@@ -42,7 +42,7 @@ const INVENTORY = [
         status: "Under Construction",
         possession: "Dec 2030",
         rera: "P52100079623",
-        image: "https://liferepublic.in/images/projects/location/17507612781749724578qriousele1.jpg",
+        image: "https://liferepublic.in/images/project/banner/175076037117497235991795X930.jpg",
         desc: "Home-automated 2 BHK flat in Sector R14 Qrious on 150-ft Spine Road at Kolte-Patil Life Republic Hinjewadi Pune. MahaRERA: P52100079623. G+25 high-rise towers, 19,000 sq.ft. Q-Club, and high-street retail boulevard."
     },
     {
@@ -60,7 +60,7 @@ const INVENTORY = [
         status: "Under Construction",
         possession: "Dec 2030",
         rera: "P52100079623",
-        image: "https://liferepublic.in/images/projects/location/17507612781749724578qriousele1.jpg",
+        image: "https://liferepublic.in/images/project/banner/175076037117497235991795X930.jpg",
         desc: "Spacious 3 BHK residence in Sector R14 Qrious at Life Republic Hinjewadi. Master bedroom suites, panoramic sundecks overlooking 390-acre township greenery, and multi-tier club amenities."
     },
     {

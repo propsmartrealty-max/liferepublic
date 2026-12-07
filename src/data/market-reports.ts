@@ -8,7 +8,7 @@ export const INSIGHTS_DATA = [
     date: "September 2026",
     readTime: "8 min read",
     category: "Market Analysis",
-    image: "https://liferepublic.in/images/gallery/eros/master-layout.webp",
+    image: "/images/gallery/eros/master-layout.webp",
     content: `
 ## The Pune Real Estate Renaissance
 
@@ -48,7 +48,7 @@ Investing in Hinjewadi today is not a speculation; it is a mathematically sound 
     date: "September 2026",
     readTime: "6 min read",
     category: "Infrastructure",
-    image: "https://liferepublic.in/images/home/slider-1.webp",
+    image: "/images/home/slider-1.webp",
     content: `
 ## The Transit-Oriented Development Premium
 
@@ -115,7 +115,7 @@ Many NRIs are securing these properties not just for immediate rental yields, bu
     date: "October 2026",
     readTime: "9 min read",
     category: "Buyer Guide",
-    image: "https://liferepublic.in/images/projects/1718284587atmosb.webp",
+    image: "/images/projects/1718284587atmosb.webp",
     content: `
 ## The Configuration Dilemma in Pune's Tech Corridor
 
@@ -157,7 +157,7 @@ As hybrid work models become permanent fixtures for major tech employers, the ps
     date: "October 2026",
     readTime: "8 min read",
     category: "Infrastructure",
-    image: "https://liferepublic.in/images/home/overview-img.jpg",
+    image: "/images/home/overview-img.jpg",
     content: `
 ## Redefining Urban Mobility in Hinjewadi
 
