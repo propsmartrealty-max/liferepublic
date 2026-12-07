@@ -1,6 +1,7 @@
 import type { Project } from '../lib/types';
 import { getProjectSlug } from '../data/slug-registry';
 import seoMatrix from '../data/seoMatrix.json';
+import { buildProjectImageAlt, humanizeImageFilename } from '../lib/image-seo';
 
 const DOMAIN = 'https://life-republic.in';
 
@@ -18,7 +19,8 @@ export const generateGlobalSchema = (path: string = '/') => {
                     '@type': 'ImageObject',
                     'url': `${DOMAIN}/logo-theme.png`,
                     'contentUrl': `${DOMAIN}/logo-theme.png`,
-                    'caption': 'Kolte Patil Life Republic Hinjewadi'
+                    'name': 'Kolte Patil Life Republic Emblem',
+                    'caption': 'Kolte Patil Life Republic Hinjewadi 390-Acre Township Logo'
                 },
                 'image': { '@id': `${DOMAIN}/#logo` },
                 'telephone': '+91-7744009295',
@@ -130,11 +132,15 @@ export const generateImageGallerySchema = (project: Project) => {
         '@type': 'ImageGallery',
         'name': `${project.title} Image Gallery`,
         'description': `project images and floor plans for ${project.title} at Life Republic Hinjewadi.`,
-        'image': images.map(url => ({
-            '@type': 'ImageObject',
-            'contentUrl': url,
-            'caption': `${project.title} Hinjewadi - ${project.category}`
-        }))
+        'image': images.map((url, idx) => {
+            const label = humanizeImageFilename(url) || `Gallery View ${idx + 1}`;
+            return {
+                '@type': 'ImageObject',
+                'contentUrl': url,
+                'name': `${project.title.split('|')[0].trim()} - ${label}`,
+                'caption': buildProjectImageAlt(project, 'gallery', { index: idx, src: url })
+            };
+        })
     };
 };
 
@@ -464,9 +470,9 @@ export const generateLocalBusinessSchema = () => {
         '@type': 'RealEstateAgent',
         '@id': `${DOMAIN}/#experience-centre`,
         'name': 'Kolte Patil Life Republic Hinjewadi Experience Centre',
-        'image': `${DOMAIN}/images/experience-centre.webp`,
+        'image': `${DOMAIN}/images/home/overview-img.jpg`,
         'telephone': '+91-7744009295',
-        'priceRange': '₹58L - ₹3.5Cr',
+        'priceRange': '₹78L - ₹3.5Cr',
         'url': DOMAIN,
         'sameAs': [
             'https://www.google.com/search?q=kolte+patil+life+republic&sca_esv=0cefd7cacdd99c8f&rlz=1C5CHFA_enIN1014IN1014&sxsrf=ANbL-n6cp4Yw7Z7Fh4G4LehvmcPQYTXMWQ:1780943573807&udm=1&lsack=1Qonau7-ML6WseMPr7iR6A4&sa=X&ved=2ahUKEwiuvdPoo_iUAxU-S2wGHS9cBO0QjGp6BAgpEAA&biw=1440&bih=778&dpr=2#sv=CAwSwgIKBmxjbF9wdhIbCgNwdnESFENnMHZaeTh4TVdoNlpERTVaRFV3EpABCgNscWkSiAFDaGxyYjJ4MFpTQndZWFJwYkNCc2FXWmxJSEpsY0hWaWJHbGpTS0RoMHNENXI0Q0FDRm9yRUFBUUFSQUNFQU1ZQUJnQkdBSVlBeUlaYTI5c2RHVWdjR0YwYVd3Z2JHbG1aU0J5WlhCMVlteHBZNUlCRVdGd1lYSjBiV1Z1ZEY5amIyMXdiR1Y0ElQKA3RicxJNbHJmOiEybTQhMWUxNSE0bTIhMTVtMSExc2hhc18xd2hlZWxjaGFpcl8xYWNjZXNzaWJsZV8xZW50cmFuY2UhMm0xITFlMyEzc0lBRT0SHgoBcRIZa29sdGUgcGF0aWwgbGlmZSByZXB1YmxpYxoSbG9jYWwtcGxhY2Utdmlld2VyGAoghsjQIg'

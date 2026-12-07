@@ -7,6 +7,7 @@ import { ShareButtons } from '../components/ui/ShareButtons';
 import { supabase } from '../lib/supabase';
 import type { BlogPost } from '../lib/types';
 import localBlogs from '../data/blogs.json';
+import { buildArticleImageAlt } from '../lib/image-seo';
 
 export const MediaCenter: React.FC = () => {
     const [posts, setPosts] = useState<BlogPost[]>(localBlogs as any);
@@ -144,7 +145,7 @@ export const MediaCenter: React.FC = () => {
                                         <div className="absolute inset-0 bg-white/30 group-hover:bg-transparent transition-all z-10"></div>
                                         <img loading="lazy"
                                             src={post.image || '/images/aerial-sunset.png'}
-                                            alt={post.title}
+                                            alt={buildArticleImageAlt(post.title, post.tags?.[0])}
                                             className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110 grayscale group-hover:grayscale-0"
                                         />
                                         <div className="absolute bottom-8 left-8 flex items-center gap-3 px-4 py-2 bg-white/10 backdrop-blur-xl rounded-xl border border-white/20 text-[#202124] z-20">

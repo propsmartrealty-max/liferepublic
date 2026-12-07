@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useParams, Link, useLocation } from 'react-router-dom';
 import { extractSiloData } from '../lib/pSEO-engine';
 import { SEO } from '../components/seo/SEO';
+import { buildProjectImageAlt } from '../lib/image-seo';
 import { 
     CheckCircle2, ChevronRight, Home, Star, MapPin, 
     Clock, ShieldCheck, ArrowRight, ChevronDown, 
@@ -250,7 +251,7 @@ export const SiloLanding: React.FC = () => {
                                                 <div className="aspect-[16/10] relative overflow-hidden bg-gray-100">
                                                     <img 
                                                         src={project.image} 
-                                                        alt={project.title}
+                                                        alt={buildProjectImageAlt({ title: project.title, category: project.category, location: project.location, configuration: project.features?.[0] }, 'card', { src: project.image })}
                                                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                                                         loading="lazy"
                                                     />

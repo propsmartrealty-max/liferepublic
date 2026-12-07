@@ -18,7 +18,7 @@ export const ITProfessionalsHub: React.FC = () => {
             {/* Hero Section */}
             <section className="relative h-[80vh] flex items-center bg-white overflow-hidden">
                 <div className="absolute inset-0">
-                    <img loading="lazy" src="/images/projects/1718284587atmosb.webp" alt="Life Republic Aerial View" className="w-full h-full object-cover opacity-40" />
+                    <img loading="lazy" src="/images/projects/1718284587atmosb.webp" alt="Aerial Skyline of Kolte Patil Life Republic 390-Acre Smart Township near Hinjewadi IT Park, Pune" className="w-full h-full object-cover opacity-40" />
                     <div className="absolute inset-0 bg-gradient-to-r from-primary-dark via-primary-dark/80 to-transparent" />
                 </div>
                 
@@ -110,8 +110,8 @@ export const ITProfessionalsHub: React.FC = () => {
                         </div>
                         <div className="lg:w-1/2">
                             <div className="grid grid-cols-2 gap-4">
-                                <img src="/images/gallery/clubhouse.webp" alt="Co-working Space" className="rounded-3xl w-full h-64 object-cover" />
-                                <img src="/images/project/gallery/1747221661duet-interior-1.jpg" alt="Smart Home" className="rounded-3xl w-full h-64 object-cover mt-12" />
+                                <img loading="lazy" src="/images/gallery/clubhouse.webp" alt="Crimson Clubhouse & Co-Working Hub for Tech Professionals at Life Republic Hinjewadi, Pune" className="rounded-3xl w-full h-64 object-cover" />
+                                <img loading="lazy" src="/images/project/gallery/1747221661duet-interior-1.jpg" alt="Smart Automation 2 BHK Residence Interior Showcase at Kolte Patil Life Republic Hinjewadi, Pune" className="rounded-3xl w-full h-64 object-cover mt-12" />
                             </div>
                         </div>
                     </div>

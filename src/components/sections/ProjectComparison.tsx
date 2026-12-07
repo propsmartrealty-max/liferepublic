@@ -4,6 +4,7 @@ import { CheckCircle2, ArrowRight, Home, IndianRupee } from 'lucide-react';
 import { Button } from '../ui/Button';
 import { api } from '../../services/api';
 import type { Project } from '../../lib/types';
+import { buildProjectImageAlt } from '../../lib/image-seo';
 
 export const ProjectComparison: React.FC = () => {
     const [projects, setProjects] = useState<Project[]>([]);
@@ -82,7 +83,7 @@ export const ProjectComparison: React.FC = () => {
                                 className="bg-[#F8F9FA] rounded-[24px] border border-white/20 overflow-hidden group hover:shadow-2xl transition-all"
                             >
                                 <div className="relative h-48">
-                                    <img loading="lazy" src={p.image} alt={p.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+                                    <img loading="lazy" src={p.image} alt={buildProjectImageAlt({ title: p.title, category: p.category, location: p.location }, 'card')} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
                                     <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent flex flex-col justify-end p-6">
                                         <h3 className="text-xl font-bold text-[#202124]">{p.title}</h3>
                                         <div className="rainbow-text-clip font-bold text-sm font-bold tracking-tight font-medium">{p.category}</div>

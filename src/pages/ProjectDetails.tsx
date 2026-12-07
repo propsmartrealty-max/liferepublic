@@ -7,11 +7,12 @@ import { projectsRegistry } from '../data/projects';
 import { ID_TO_SLUG, getProjectSlug } from '../data/slug-registry';
 import { SEO } from '../components/seo/SEO';
 import { generateClusterProductSchema } from '../utils/schemaGenerator';
+import { buildProjectImageAlt, buildAmenityImageAlt } from '../lib/image-seo';
 import { CheckCircle, Download, Calendar, Layers, ShieldCheck, ChevronLeft, ChevronRight, X, ZoomIn } from 'lucide-react';
 
 // ─── Lightbox ────────────────────────────────────────────────────────────────
-const Lightbox: React.FC<{ images: string[]; startIndex: number; onClose: () => void }> = ({
-    images, startIndex, onClose,
+const Lightbox: React.FC<{ images: string[]; alts?: string[]; startIndex: number; projectName?: string; onClose: () => void }> = ({
+    images, alts, startIndex, projectName = 'Kolte Patil Life Republic', onClose,
 }) => {
     const [idx, setIdx] = useState(startIndex);
 
@@ -62,7 +63,7 @@ const Lightbox: React.FC<{ images: string[]; startIndex: number; onClose: () => 
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ duration: 0.25 }}
                 src={images[idx]}
-                alt={`Gallery ${idx + 1}`}
+                alt={alts?.[idx] || buildProjectImageAlt({ name: projectName }, 'gallery', { index: idx, src: images[idx] })}
                 onError={(e) => {
                     (e.target as HTMLImageElement).src = '/images/projects/1747221568duet_banner.jpg';
                 }}
@@ -173,6 +174,7 @@ const ProjectDetails: React.FC = () => {
     const paramId = (params.id || params.slug || '').toLowerCase();
     const project = resolveProject(paramId);
     const [lightboxImages, setLightboxImages] = useState<string[]>([]);
+    const [lightboxAlts, setLightboxAlts] = useState<string[]>([]);
     const [lightboxStart, setLightboxStart] = useState(0);
     const [activeTab, setActiveTab] = useState('pricing');
     const navigate = useNavigate();
@@ -184,8 +186,9 @@ const ProjectDetails: React.FC = () => {
         }
     }, [paramId, navigate]);
 
-    const openLightbox = (images: string[], start = 0) => {
+    const openLightbox = (images: string[], start = 0, alts: string[] = []) => {
         setLightboxImages(images);
+        setLightboxAlts(alts);
         setLightboxStart(start);
     };
 
@@ -232,6 +235,7 @@ const ProjectDetails: React.FC = () => {
                 canonical={`/projects/${canonicalSlug}`}
                 schema={clusterSchema}
                 image={project.image}
+                imageAlt={buildProjectImageAlt(project, 'hero')}
             />
 
             {/* Lightbox */}
@@ -239,8 +243,13 @@ const ProjectDetails: React.FC = () => {
                 {lightboxImages.length > 0 && (
                     <Lightbox
                         images={lightboxImages}
+                        alts={lightboxAlts}
                         startIndex={lightboxStart}
-                        onClose={() => setLightboxImages([])}
+                        projectName={cleanName}
+                        onClose={() => {
+                            setLightboxImages([]);
+                            setLightboxAlts([]);
+                        }}
                     />
                 )}
             </AnimatePresence>
@@ -252,7 +261,7 @@ const ProjectDetails: React.FC = () => {
                     animate={{ scale: 1 }}
                     transition={{ duration: 10, ease: 'easeOut' }}
                     src={project.image}
-                    alt={`${project.name} by Kolte-Patil Developers – Premium Township in Hinjewadi, Pune`}
+                    alt={buildProjectImageAlt(project, 'hero')}
                     className="w-full h-full object-cover opacity-60"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#050505] via-[#050505]/60 to-transparent" />
@@ -263,15 +272,34 @@ const ProjectDetails: React.FC = () => {
                         {allImages.slice(1, 4).map((img, i) => (
                             <button
                                 key={i}
-                                onClick={() => openLightbox(allImages, i + 1)}
+                                onClick={() =>
+                                    openLightbox(
+                                        allImages,
+                                        i + 1,
+                                        allImages.map((src, idx) => buildProjectImageAlt(project, 'thumbnail', { index: idx, src }))
+                                    )
+                                }
+                                aria-label={`Open ${project.name} perspective view ${i + 2}`}
                                 className="w-14 h-14 sm:w-16 sm:h-16 rounded-xl overflow-hidden border border-white/20 hover:border-white/50 transition-all hover:scale-105 cursor-interactive"
                             >
-                                <img src={img} alt="" className="w-full h-full object-cover opacity-70 hover:opacity-100 transition-opacity" loading="lazy" />
+                                <img
+                                    src={img}
+                                    alt={buildProjectImageAlt(project, 'thumbnail', { index: i + 1, src: img })}
+                                    className="w-full h-full object-cover opacity-70 hover:opacity-100 transition-opacity"
+                                    loading="lazy"
+                                />
                             </button>
                         ))}
                         {allImages.length > 4 && (
                             <button
-                                onClick={() => openLightbox(allImages, 4)}
+                                onClick={() =>
+                                    openLightbox(
+                                        allImages,
+                                        4,
+                                        allImages.map((src, idx) => buildProjectImageAlt(project, 'thumbnail', { index: idx, src }))
+                                    )
+                                }
+                                aria-label={`View all ${allImages.length} ${project.name} gallery photos`}
                                 className="w-14 h-14 sm:w-16 sm:h-16 rounded-xl flex items-center justify-center text-white text-xs font-bold border border-white/20 hover:border-white/50 transition-all cursor-interactive"
                                 style={{ background: 'rgba(5,5,5,0.7)' }}
                             >
@@ -528,12 +556,20 @@ const ProjectDetails: React.FC = () => {
 
                                             {/* Architectural Blueprint Canvas */}
                                             <div 
-                                                onClick={() => openLightbox(project.floorPlans, i)}
+                                                onClick={() =>
+                                                    openLightbox(
+                                                        project.floorPlans,
+                                                        i,
+                                                        project.floorPlans.map((pSrc: string, pIdx: number) =>
+                                                            buildProjectImageAlt(project, 'floorPlan', { index: pIdx, src: pSrc })
+                                                        )
+                                                    )
+                                                }
                                                 className="bg-white rounded-xl p-4 flex items-center justify-center min-h-[240px] max-h-[260px] overflow-hidden relative cursor-pointer group/img transition-all"
                                             >
                                                 <img
                                                     src={plan}
-                                                    alt={`${project.name} Architectural Floor Plan ${i + 1} – Kolte Patil Life Republic Hinjewadi`}
+                                                    alt={buildProjectImageAlt(project, 'floorPlan', { index: i, src: plan })}
                                                     className="w-full h-full object-contain transition-transform duration-500 group-hover/img:scale-105"
                                                     loading="lazy"
                                                     onError={(e) => {
@@ -550,7 +586,15 @@ const ProjectDetails: React.FC = () => {
                                             {/* Quick Actions */}
                                             <div className="mt-4 pt-3 border-t border-white/5 flex gap-2">
                                                 <button
-                                                    onClick={() => openLightbox(project.floorPlans, i)}
+                                                    onClick={() =>
+                                                        openLightbox(
+                                                            project.floorPlans,
+                                                            i,
+                                                            project.floorPlans.map((pSrc: string, pIdx: number) =>
+                                                                buildProjectImageAlt(project, 'floorPlan', { index: pIdx, src: pSrc })
+                                                            )
+                                                        )
+                                                    }
                                                     className="flex-1 py-2.5 px-3 bg-white/5 hover:bg-white/10 rounded-xl text-[11px] font-bold uppercase tracking-wider transition-colors text-center"
                                                 >
                                                     Enlarge Plan
@@ -590,13 +634,21 @@ const ProjectDetails: React.FC = () => {
                                     {project.gallery.map((img: string, i: number) => (
                                         <button
                                             key={i}
-                                            onClick={() => openLightbox(project.gallery, i)}
+                                            onClick={() =>
+                                                openLightbox(
+                                                    project.gallery,
+                                                    i,
+                                                    project.gallery.map((gSrc: string, gIdx: number) =>
+                                                        buildProjectImageAlt(project, 'gallery', { index: gIdx, src: gSrc })
+                                                    )
+                                                )
+                                            }
                                             className="break-inside-avoid rounded-2xl overflow-hidden border border-white/10 relative group cursor-interactive block w-full text-left"
-                                            aria-label={`View gallery photo ${i + 1}`}
+                                            aria-label={`View ${project.name} gallery photo ${i + 1}`}
                                         >
                                             <img
                                                 src={img}
-                                                alt={`${project.name} Premium ${project.category} Gallery Image ${i + 1} at Life Republic Hinjewadi Pune`}
+                                                alt={buildProjectImageAlt(project, 'gallery', { index: i, src: img })}
                                                 className="w-full h-auto object-cover group-hover:scale-105 transition-transform duration-700"
                                                 loading="lazy"
                                                 onError={(e) => {
@@ -625,7 +677,7 @@ const ProjectDetails: React.FC = () => {
                                         >
                                             <img
                                                 src={amenity.icon}
-                                                alt={`${amenity.name} Luxury Amenity at ${project.name} Life Republic Hinjewadi`}
+                                                alt={buildAmenityImageAlt(amenity.name, undefined, amenity.icon)}
                                                 className="w-20 h-20 object-cover rounded-xl mix-blend-lighten opacity-90"
                                                 loading="lazy"
                                             />
@@ -651,13 +703,20 @@ const ProjectDetails: React.FC = () => {
                                 <SectionHeading>Master Layout</SectionHeading>
                                 <div className="rounded-3xl overflow-hidden border border-white/10 bg-[#0d0f12] p-4 group shadow-2xl">
                                     <button
-                                        onClick={() => openLightbox([project.masterLayout], 0)}
+                                        onClick={() =>
+                                            openLightbox(
+                                                [project.masterLayout],
+                                                0,
+                                                [buildProjectImageAlt(project, 'masterLayout', { src: project.masterLayout })]
+                                            )
+                                        }
                                         className="relative w-full aspect-[16/9] rounded-2xl overflow-hidden bg-black/60 cursor-interactive block"
-                                        aria-label="View master layout full size"
+                                        aria-label={`View ${project.name} master layout full size`}
                                     >
                                         <img
                                             src={project.masterLayout}
-                                            alt={`${project.name} Master Layout – Life Republic Hinjewadi`}
+                                            alt={buildProjectImageAlt(project, 'masterLayout', { src: project.masterLayout })}
+                                            loading="lazy"
                                             className="w-full h-full object-contain p-2 opacity-90 group-hover:opacity-100 group-hover:scale-102 transition-all duration-700"
                                             onError={(e) => {
                                                 (e.target as HTMLImageElement).src = '/images/projects/1747221568duet_banner.jpg';

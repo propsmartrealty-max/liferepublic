@@ -109,7 +109,7 @@ export const Sustainability: React.FC = () => {
                         <div className="relative aspect-square rounded-[24px] overflow-hidden border border-white/20 shadow-2xl">
                             <img loading="lazy" 
                                 src="/images/aerial-sunset.png" 
-                                alt="Sovereign Greenery" 
+                                alt="70% Open Green Canopy, 3.5-Acre Urban Park & Sustainable Solar Township Landscape at Life Republic Hinjewadi, Pune" 
                                 className="w-full h-full object-cover opacity-40 group-hover:scale-110 transition-transform duration-[3s]"
                             />
                             <div className="absolute inset-0 flex items-center justify-center">

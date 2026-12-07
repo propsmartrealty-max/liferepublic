@@ -6,6 +6,7 @@ import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import { INSIGHTS_DATA } from '../data/market-reports';
 import { SEO } from '../components/seo/SEO';
+import { buildArticleImageAlt } from '../lib/image-seo';
 
 const Article = () => {
     const { slug } = useParams();
@@ -63,6 +64,7 @@ const Article = () => {
                 description={article.excerpt}
                 canonical={`/market-reports/${article.slug}`}
                 image={article.image}
+                imageAlt={buildArticleImageAlt(article.title, article.category)}
                 type="article"
                 schema={articleSchema}
             />
@@ -79,7 +81,7 @@ const Article = () => {
                 <div className="absolute inset-0 bg-gradient-to-t from-[#050505] via-[#050505]/50 to-transparent z-10" />
                 <img 
                     src={article.image} 
-                    alt={article.title}
+                    alt={buildArticleImageAlt(article.title, article.category)}
                     className="w-full h-full object-cover"
                 />
                 

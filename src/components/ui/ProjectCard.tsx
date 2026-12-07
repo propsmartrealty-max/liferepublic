@@ -3,6 +3,7 @@ import { motion, AnimatePresence, useMotionValue, useSpring, useTransform } from
 import { Link, useNavigate } from 'react-router-dom';
 import { MapPin, Clock, Sparkles, AlertCircle, X, Maximize2, ShieldCheck, Layers, Calendar, Download, ArrowUpRight } from 'lucide-react';
 import { getProjectSlug } from '../../data/slug-registry';
+import { buildProjectImageAlt } from '../../lib/image-seo';
 
 interface Configuration {
     type: string;
@@ -105,7 +106,7 @@ export const ProjectCard = ({ project, priority }: { project: ProjectData, prior
                 >
                     <img 
                         src={displayImage} 
-                        alt={displayName} 
+                        alt={buildProjectImageAlt({ name: displayName, category: displayCategory, configuration: config, sector: project.sector, rera: displayRera }, 'card')} 
                         loading={priority ? "eager" : "lazy"}
                         className="w-full h-full object-cover transform scale-110 group-hover:scale-125 transition-transform duration-1000 ease-[cubic-bezier(0.25,1,0.5,1)]" 
                     />
@@ -257,7 +258,7 @@ export const ProjectCard = ({ project, priority }: { project: ProjectData, prior
 
                             {/* Left: Sticky Image & Hero Data */}
                             <div className="w-full md:w-2/5 relative min-h-[40vh] md:min-h-[80vh]">
-                                <img src={displayImage} alt={displayName} className="absolute inset-0 w-full h-full object-cover opacity-60" />
+                                <img src={displayImage} loading="lazy" alt={buildProjectImageAlt({ name: displayName, category: displayCategory, configuration: config, sector: project.sector, rera: displayRera }, 'modal')} className="absolute inset-0 w-full h-full object-cover opacity-60" />
                                 <div className="absolute inset-0 bg-gradient-to-t from-[#050505] via-[#050505]/60 to-transparent"></div>
                                 <div className="absolute bottom-0 left-0 p-8 w-full">
                                     <div className="inline-flex items-center gap-2 px-3 py-1 bg-white/10 rounded-full border border-white/20 mb-4 backdrop-blur-md">
@@ -319,7 +320,7 @@ export const ProjectCard = ({ project, priority }: { project: ProjectData, prior
                                             window.dispatchEvent(new CustomEvent('open-enquiry-modal', { detail: { project: displayName, type: 'Master Plan' } }));
                                         }}
                                     >
-                                        <img src={project.masterLayout || displayImage} alt="Master Layout" className="w-full h-full object-cover opacity-50 group-hover:opacity-80 transition-opacity" />
+                                        <img src={project.masterLayout || displayImage} loading="lazy" alt={buildProjectImageAlt({ name: displayName, category: displayCategory, configuration: config, sector: project.sector, rera: displayRera }, 'masterLayout')} className="w-full h-full object-cover opacity-50 group-hover:opacity-80 transition-opacity" />
                                         <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
                                             <div className="px-6 py-3 bg-rainbow-hover rounded-full font-bold uppercase tracking-widest text-xs flex items-center gap-2 text-white">
                                                 <Download size={14} /> Download PDF

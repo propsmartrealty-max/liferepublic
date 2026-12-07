@@ -66,7 +66,8 @@ export const HeroSlider = () => {
             >
                 <img 
                     src="/images/home/slider-1.webp" 
-                    alt="Life Republic Campus" 
+                    loading="lazy"
+                    alt="Kolte Patil Life Republic Township Boulevard, Landscaped Avenues & Residential Towers in Hinjewadi, Pune" 
                     className="w-full aspect-[16/7] object-cover"
                 />
             </motion.div>

@@ -75,7 +75,7 @@ export const generateJSONLD = (ctx: SEOContext) => {
             "name": `${ctx.title} | ${ctx.category} in ${ctx.location}`,
             "description": ctx.description || generateSemanticDescription(ctx),
             "url": canonical,
-            "image": ctx.image || "https://life-republic.in/og-image.jpg",
+            "image": ctx.image || "https://life-republic.in/images/gallery/eros/master-layout.webp",
             "address": {
                 "@type": "PostalAddress",
                 "streetAddress": "Kolte Patil Life Republic, Marunji",
@@ -120,7 +120,7 @@ export const generateJSONLD = (ctx: SEOContext) => {
         schemas.push({
             "@type": "LocalBusiness",
             "name": "Kolte Patil Life Republic Sales Gallery",
-            "image": "https://life-republic.in/images/gallery/sales-gallery.jpg",
+            "image": "https://life-republic.in/images/home/overview-img.jpg",
             "telePhone": "+91-20-67500000",
             "url": "https://life-republic.in",
             "address": {

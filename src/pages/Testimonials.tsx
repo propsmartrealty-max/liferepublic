@@ -201,7 +201,7 @@ export const Testimonials: React.FC = () => {
                                         </div>
                                         <img loading="lazy" 
                                             src={review.img} 
-                                            alt={`${review.name} Story`} 
+                                            alt={`${review.name} (${review.role}) Resident Story from Sector ${review.sector} at Kolte Patil Life Republic Hinjewadi, Pune`} 
                                             className="w-full h-full object-cover group-hover/video:scale-110 transition-transform duration-[2s] grayscale group-hover/video:grayscale-0"
                                         />
                                     </div>

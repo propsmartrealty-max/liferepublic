@@ -69,7 +69,12 @@ export const BrochureModal: React.FC<BrochureModalProps> = ({ isOpen, onClose, p
                         {/* Left Info Pane */}
                         <div className="hidden md:flex flex-col md:w-5/12 bg-black relative p-12 overflow-hidden justify-between">
                             <div className="absolute inset-0 z-0">
-                                <img src="/images/hero-new.jpg" className="w-full h-full object-cover opacity-40 grayscale sepia-[0.3]" alt="Architecture" />
+                                <img
+                                    src="/images/hero-new.jpg"
+                                    loading="lazy"
+                                    className="w-full h-full object-cover opacity-40 grayscale sepia-[0.3]"
+                                    alt={`${projectName} Architectural Elevation for Official E-Brochure – Kolte Patil Life Republic Hinjewadi, Pune`}
+                                />
                                 <div className="absolute inset-0 bg-gradient-to-t from-[#0F1115] via-[#0F1115]/80 to-transparent"></div>
                                 <div className="absolute inset-0 bg-gradient-to-r from-transparent to-[#0F1115]"></div>
                             </div>

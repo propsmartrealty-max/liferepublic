@@ -23,8 +23,9 @@ export const InteractiveMap = () => {
             {/* The base image */}
             <div className="relative aspect-[16/9] md:aspect-[21/9] w-full">
                 <img 
-                    src="https://liferepublic.in/images/gallery/eros/master-layout.webp" 
-                    alt="Life Republic Master Plan" 
+                    src="/images/gallery/eros/master-layout.webp" 
+                    loading="lazy"
+                    alt="Interactive 390-Acre Township Sector Master Plan Map – Kolte Patil Life Republic Hinjewadi, Pune" 
                     className="w-full h-full object-cover opacity-60"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#0A0A0A] via-transparent to-transparent pointer-events-none" />

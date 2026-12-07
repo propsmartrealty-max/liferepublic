@@ -163,27 +163,31 @@ async function generateSitemap() {
             const slug = route.replace('/projects/', '');
             const proj = projectsRegistry.find(p => (ID_TO_SLUG[p.id] || p.id) === slug || p.id === slug);
             if (proj) {
+                const cleanTitle = proj.title.split('|')[0].trim();
+                const sectorPhrase = proj.location || 'Hinjewadi';
                 if (proj.image) {
                     imgs.push({
                         loc: proj.image.startsWith('http') ? proj.image : `${DOMAIN}${proj.image}`,
-                        title: `${proj.title} - Architectural Elevation`,
-                        caption: `${proj.title} luxury residences in Sector ${proj.location || 'Hinjewadi'}`
+                        title: `${cleanTitle} - Architectural Elevation`,
+                        caption: `${cleanTitle} luxury residences in ${sectorPhrase}, Kolte Patil Life Republic Hinjewadi`
                     });
                 }
                 if (proj.masterLayout) {
                     imgs.push({
                         loc: proj.masterLayout.startsWith('http') ? proj.masterLayout : `${DOMAIN}${proj.masterLayout}`,
-                        title: `${proj.title} Master Layout Plan`,
-                        caption: `Master floor and site layout plan for ${proj.title} Life Republic`
+                        title: `${cleanTitle} Master Layout Plan`,
+                        caption: `Master site and floor layout plan for ${cleanTitle} at Life Republic Hinjewadi`
                     });
                 }
                 if (Array.isArray(proj.floorPlans)) {
-                    proj.floorPlans.forEach((fp: any) => {
-                        if (fp.image) {
+                    proj.floorPlans.forEach((fp: any, idx: number) => {
+                        const fpImage = typeof fp === 'string' ? fp : fp?.image;
+                        const fpType = typeof fp === 'string' ? `Floor Plan ${idx + 1}` : `${fp.type} Floor Plan (${fp.size || ''})`;
+                        if (fpImage) {
                             imgs.push({
-                                loc: fp.image.startsWith('http') ? fp.image : `${DOMAIN}${fp.image}`,
-                                title: `${proj.title} - ${fp.type} Floor Plan (${fp.size || ''})`,
-                                caption: `${fp.type} luxury layout with optimized carpet area at ${proj.title}`
+                                loc: fpImage.startsWith('http') ? fpImage : `${DOMAIN}${fpImage}`,
+                                title: `${cleanTitle} - ${fpType}`,
+                                caption: `${fpType} architectural layout at ${cleanTitle}, Kolte Patil Life Republic`
                             });
                         }
                     });

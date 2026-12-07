@@ -98,43 +98,45 @@ export const api = {
                     lastError = edgeErr;
                 }
 
-                // TIER 2: Direct Client-Side FormSubmit JSON Dispatch
-                try {
-                    const formSubmitBody: any = {
-                        _subject: `🚨 LEAD: ${leadName} - ${clusterName} (${config})`,
-                        _captcha: "false",
-                        _template: "table",
-                        "Applicant Name": leadName,
-                        "Mobile Number": leadPhone,
-                        "Email Address": leadEmail,
-                        "Interested Cluster": clusterName,
-                        "Configuration": config,
-                        "Inquiry Category": purpose,
-                        "Customer Message": lead.message || 'Requesting brochure, pricing, and site visit details.',
-                        "Source Touchpoint": lead.source || 'Website Modal',
-                        "Submission Timestamp (IST)": timestamp,
-                        "Page Origin URL": currentUrl
-                    };
+                // TIER 2: Opaque Fallback Dispatch (only if server-side /api/leads fails, zero email exposure on client)
+                if (!dispatched) {
+                    try {
+                        const web3FormsBody: any = {
+                            access_key: 'b28972bc-8e15-4fe5-86b7-82b12ee0e82b',
+                            subject: `🚨 LEAD: ${leadName} - ${clusterName} (${config})`,
+                            from_name: 'Life Republic Portal',
+                            "Applicant Name": leadName,
+                            "Mobile Number": leadPhone,
+                            "Email Address": leadEmail,
+                            "Interested Cluster": clusterName,
+                            "Configuration": config,
+                            "Inquiry Category": purpose,
+                            "Customer Message": lead.message || 'Requesting brochure, pricing, and site visit details.',
+                            "Source Touchpoint": lead.source || 'Website Modal',
+                            "Submission Timestamp (IST)": timestamp,
+                            "Page Origin URL": currentUrl
+                        };
 
-                    if (lead.email && lead.email.includes('@')) {
-                        formSubmitBody._replyto = lead.email;
+                        if (lead.email && lead.email.includes('@')) {
+                            web3FormsBody.replyto = lead.email;
+                        }
+
+                        const response = await fetch('https://api.web3forms.com/submit', {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json',
+                                'Accept': 'application/json'
+                            },
+                            body: JSON.stringify(web3FormsBody)
+                        });
+
+                        if (response.ok) {
+                            dispatched = true;
+                        }
+                    } catch (clientErr) {
+                        console.warn('[Lead Dispatch] Fallback dispatch failed:', clientErr);
+                        if (!dispatched) lastError = clientErr;
                     }
-
-                    const response = await fetch('https://formsubmit.co/ajax/propsmartrealty@gmail.com', {
-                        method: 'POST',
-                        headers: {
-                            'Content-Type': 'application/json',
-                            'Accept': 'application/json'
-                        },
-                        body: JSON.stringify(formSubmitBody)
-                    });
-
-                    if (response.ok) {
-                        dispatched = true;
-                    }
-                } catch (clientErr) {
-                    console.warn('[Lead Dispatch] Direct FormSubmit failed:', clientErr);
-                    if (!dispatched) lastError = clientErr;
                 }
 
                 // Fire Google Ads & Analytics Conversion Event
@@ -167,10 +169,10 @@ export const api = {
     },
     amenities: {
         getAll: async () => [
-            { id: 1, name: 'Clubhouse', title: 'Clubhouse', description: 'World-class clubhouse with modern recreational amenities', icon: 'Home', image_url: 'https://liferepublic.in/images/home/overview-img.jpg', order: 1 },
-            { id: 2, name: 'Swimming Pool', title: 'Swimming Pool', description: 'Olympic size pool with sun deck', icon: 'Droplets', image_url: 'https://liferepublic.in/images/home/overview-img.jpg', order: 2 },
-            { id: 3, name: 'Gymnasium', title: 'Gymnasium', description: 'High-tech fitness studio & cardio arena', icon: 'Dumbbell', image_url: 'https://liferepublic.in/images/home/overview-img.jpg', order: 3 },
-            { id: 4, name: 'Kids Play Area', title: 'Kids Play Area', description: 'Dedicated safe interactive outdoor zones', icon: 'Smile', image_url: 'https://liferepublic.in/images/home/overview-img.jpg', order: 4 },
+            { id: 1, name: 'Clubhouse', title: 'Clubhouse', description: 'World-class clubhouse with modern recreational amenities', icon: 'Home', image_url: '/images/gallery/clubhouse.webp', order: 1 },
+            { id: 2, name: 'Swimming Pool', title: 'Swimming Pool', description: 'Olympic size pool with sun deck', icon: 'Droplets', image_url: '/images/homeaminities/aminities/1714995818Swimming-pool.webp', order: 2 },
+            { id: 3, name: 'Gymnasium', title: 'Gymnasium', description: 'High-tech fitness studio & cardio arena', icon: 'Dumbbell', image_url: '/images/homeaminities/aminities/1708779581amenities-02.webp', order: 3 },
+            { id: 4, name: 'Kids Play Area', title: 'Kids Play Area', description: 'Dedicated safe interactive outdoor zones', icon: 'Smile', image_url: '/images/homeaminities/aminities/boulevard-1.webp', order: 4 },
         ]
     }
 };

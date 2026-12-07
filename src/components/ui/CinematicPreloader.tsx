@@ -58,7 +58,7 @@ export const CinematicPreloader = () => {
                     >
                         <img 
                             src="/logo.webp" 
-                            alt="Kolte Patil Life Republic" 
+                            alt="Kolte Patil Life Republic 390-Acre Integrated Township Emblem in Hinjewadi, Pune" 
                             className="h-20 md:h-28 object-contain drop-shadow-2xl mix-blend-lighten mb-12" 
                         />
                         

@@ -17,6 +17,7 @@ import {
     CheckCircle2
 } from 'lucide-react';
 import { CLUSTERS } from '../../lib/clusters';
+import { buildProjectImageAlt } from '../../lib/image-seo';
 
 // ─── Verified Featured Clusters for Mega Menu ─────────────────────────────────
 const FEATURED_CLUSTERS = [
@@ -290,7 +291,7 @@ export const Navbar: React.FC = () => {
                         >
                             <img
                                 src="/logo.webp"
-                                alt="Kolte Patil Life Republic Hinjewadi Pune"
+                                alt="Kolte Patil Life Republic 390-Acre Integrated Township Emblem in Hinjewadi, Pune"
                                 width="180"
                                 height="58"
                                 loading="eager"
@@ -506,7 +507,8 @@ export const Navbar: React.FC = () => {
                                             <div className="relative aspect-[4/3] rounded-xl overflow-hidden mb-3 bg-black/60">
                                                 <img
                                                     src={cluster.image}
-                                                    alt={`${cluster.name} Life Republic Hinjewadi`}
+                                                    loading="lazy"
+                                                    alt={buildProjectImageAlt({ name: cluster.name, sector: cluster.sector, configuration: cluster.typology }, 'card')}
                                                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                                                     onError={(e) => {
                                                         (e.target as HTMLImageElement).src = '/images/projects/1747221568duet_banner.jpg';

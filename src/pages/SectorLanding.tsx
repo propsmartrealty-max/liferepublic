@@ -3,6 +3,7 @@ import { useParams, Navigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { MapPin, Navigation, CheckCircle2, ArrowRight, Building2, Zap } from 'lucide-react';
 import { SEO } from '../components/seo/SEO';
+import { buildSectorImageAlt } from '../lib/image-seo';
 import { Button } from '../components/ui/Button';
 import { ProjectCard } from '../components/ui/ProjectCard';
 import { SectorMesh } from '../components/sections/SectorMesh';
@@ -172,7 +173,7 @@ export const SectorLanding: React.FC = () => {
                             <div className="aspect-square bg-[#151822] rounded-3xl overflow-hidden shadow-2xl border-8 border-white">
                                 <img loading="lazy" 
                                     src="/images/home/master-layout-full.jpg" 
-                                    alt={`${data.name} Layout`}
+                                    alt={buildSectorImageAlt(data.name, data.distance ? `${data.distance} to Hinjewadi Metro Access` : undefined)}
                                     className="w-full h-full object-cover opacity-80"
                                 />
                             </div>

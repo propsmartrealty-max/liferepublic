@@ -48,7 +48,7 @@ const VolumeItem = ({ vol, idx }: { vol: any, idx: number }) => {
             <div className="lg:w-1/2 relative group">
                 <div className={`absolute inset-0 bg-gradient-to-br ${vol.color} rounded-[5rem] blur-[120px] opacity-0 group-hover:opacity-100 transition-all duration-1000`}></div>
                 <div className="relative aspect-[16/10] rounded-[5rem] overflow-hidden shadow-[0_80px_160px_-40px_rgba(0,0,0,0.4)] border-8 border-gray-50/50 backdrop-blur-xl">
-                    <motion.img style={{ y }} src={vol.img} alt={vol.title} loading="lazy" className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-[2s] group-hover:scale-110" />
+                    <motion.img style={{ y }} src={vol.img} alt={`${vol.title} (${vol.subtitle}) – Lifestyle Showcase at Kolte Patil Life Republic Hinjewadi, Pune`} loading="lazy" className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-[2s] group-hover:scale-110" />
                     <div className="absolute inset-0 bg-gradient-to-t from-secondary/60 via-transparent to-transparent"></div>
                 </div>
             </div>
@@ -92,7 +92,7 @@ export const Lifestyle: React.FC = () => {
             
             <section className="relative h-[50vh] flex items-center justify-center overflow-hidden bg-white">
                 <motion.div style={{ scale: useTransform(smoothScroll, [0, 0.2], [1, 1.3]), y: useTransform(smoothScroll, [0, 0.2], [0, 100]) }} className="absolute inset-0">
-                    <img loading="lazy" src={volumes[0].img} alt="Sovereign Life" className="w-full h-full object-cover grayscale opacity-20" />
+                    <img loading="lazy" src={volumes[0].img} alt="Atmospheric 390-Acre Green Sanctuary & Community Living at Kolte Patil Life Republic Hinjewadi, Pune" className="w-full h-full object-cover grayscale opacity-20" />
                 </motion.div>
                 <div className="absolute inset-0 bg-gradient-to-b from-secondary via-secondary/40 to-white"></div>
                 

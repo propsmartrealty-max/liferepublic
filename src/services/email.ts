@@ -85,31 +85,29 @@ export const emailService = {
             console.warn("[Email Tier 1] Edge /api/leads failed:", edgeErr);
         }
 
-        // === TIER 2: FormSubmit Direct Relay ===
+        // === TIER 2: Opaque Web3Forms Relay (Zero Email Exposure on Client) ===
         if (!emailSent) {
             try {
-                const formSubmitUrl = "https://formsubmit.co/ajax/propsmartrealty@gmail.com";
-                const response = await fetch(formSubmitUrl, {
+                const response = await fetch(WEB3FORMS_URL, {
                     method: "POST",
                     headers: {
                         "Content-Type": "application/json",
                         "Accept": "application/json"
                     },
-                    body: JSON.stringify({
-                        _subject: payload.subject,
-                        _template: "table",
-                        ...payload
-                    })
+                    body: JSON.stringify(payload)
                 });
-                
+
                 if (response.ok) {
-                    emailSent = true;
-                    console.log("[Email Tier 2] FormSubmit dispatch successful.");
+                    const result = await response.json().catch(() => null);
+                    if (!result || result.success !== false) {
+                        emailSent = true;
+                        console.log("[Email Tier 2] Web3Forms relay dispatch successful.");
+                    }
                 } else {
-                    console.warn("[Email Tier 2] FormSubmit returned non-success:", await response.text());
+                    console.warn("[Email Tier 2] Relay returned non-success:", response.status);
                 }
             } catch (error) {
-                console.error("[Email Tier 2] FormSubmit failed:", error);
+                console.error("[Email Tier 2] Relay dispatch failed:", error);
             }
         }
 

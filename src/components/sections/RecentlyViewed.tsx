@@ -6,6 +6,7 @@ import { personalizationStore } from '../../lib/personalizationStore';
 import { api } from '../../services/api';
 import { ID_TO_SLUG } from '../../data/slug-registry';
 import type { Project } from '../../lib/types';
+import { buildProjectImageAlt } from '../../lib/image-seo';
 
 export const RecentlyViewed: React.FC = () => {
     const [recentProjects, setRecentProjects] = useState<Project[]>([]);
@@ -117,7 +118,7 @@ export const RecentlyViewed: React.FC = () => {
                                     <div className="relative aspect-[4/5] rounded-[4.5rem] overflow-hidden bg-[#F8F9FA] mb-10 shadow-2xl transition-all duration-1000 group-hover:shadow-[0_60px_120px_-30px_rgba(0,0,0,0.4)]">
                                         <img 
                                             src={project.image} 
-                                            alt={project.title} 
+                                            alt={buildProjectImageAlt({ title: project.title, category: project.category, location: project.location }, 'card')} 
                                             loading="lazy"
                                             className="absolute inset-0 w-full h-full object-cover grayscale opacity-60 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-[1.5s] group-hover:scale-110"
                                         />

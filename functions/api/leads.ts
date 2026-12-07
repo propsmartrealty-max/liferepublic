@@ -39,11 +39,11 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
         }
 
         let formSubmitSuccess = false;
-        let formSubmitResponseText = "";
-        let formSubmitStatus = 0;
+        const recipientEmail = context.env?.LEAD_RECIPIENT_EMAIL || 'propsmartrealty@gmail.com';
+        const web3FormsKey = context.env?.WEB3FORMS_KEY || 'b28972bc-8e15-4fe5-86b7-82b12ee0e82b';
 
         try {
-            const formSubmitRes = await fetch("https://formsubmit.co/ajax/propsmartrealty@gmail.com", {
+            const formSubmitRes = await fetch(`https://formsubmit.co/ajax/${recipientEmail}`, {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",
@@ -55,20 +55,46 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
                 body: JSON.stringify(formSubmitPayload)
             });
 
-            formSubmitStatus = formSubmitRes.status;
-            formSubmitResponseText = await formSubmitRes.text();
             formSubmitSuccess = formSubmitRes.ok;
         } catch (err: any) {
-            console.error("Server-side FormSubmit dispatch error:", err);
-            formSubmitResponseText = err.message || String(err);
+            console.error("Server-side relay error:", err);
+        }
+
+        // Secondary server-side backup via Web3Forms if primary FormSubmit relay fails
+        if (!formSubmitSuccess && web3FormsKey) {
+            try {
+                const w3Res = await fetch("https://api.web3forms.com/submit", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "Accept": "application/json"
+                    },
+                    body: JSON.stringify({
+                        access_key: web3FormsKey,
+                        subject: formSubmitPayload._subject,
+                        from_name: "Life Republic Portal",
+                        "Applicant Name": name,
+                        "Mobile Number": cleanPhone,
+                        "Email Address": email || "Not Provided",
+                        "Interested Cluster": cluster || "Life Republic Township",
+                        "Configuration": configuration || "Not Specified",
+                        "Inquiry Type": enquiryType || "Pricing & Brochure",
+                        "Message": message || "Requesting cost sheet and site visit walkthrough.",
+                        "Source": source || "life-republic.in",
+                        "Page URL": url || "https://life-republic.in",
+                        "Submission Timestamp (IST)": timestamp
+                    })
+                });
+                formSubmitSuccess = w3Res.ok;
+            } catch (w3Err: any) {
+                console.error("Secondary relay error:", w3Err);
+            }
         }
 
         return new Response(JSON.stringify({
             success: true,
             message: "Lead processed successfully",
             dispatched: formSubmitSuccess,
-            formSubmitStatus,
-            formSubmitResponse: formSubmitResponseText,
             timestamp
         }), {
             status: 200,
@@ -90,7 +116,7 @@ export const onRequestGet: PagesFunction<Env> = async () => {
     return new Response(JSON.stringify({
         status: "active",
         service: "Life Republic Lead Dispatch Relay",
-        destination: "propsmartrealty@gmail.com",
+        relay: "server-side-secured",
         timestamp: new Date().toISOString()
     }), {
         status: 200,

@@ -182,7 +182,7 @@ export const MasterPlan: React.FC = () => {
                     <motion.div style={{ scale }} className="h-full w-full">
                         <img loading="lazy" 
                             src="/images/home/master-layout-full.jpg" 
-                            alt="Life Republic Master Plan" 
+                            alt="Kolte Patil Life Republic 390-Acre Master Layout Plan showing 16 Residential Sectors and 150ft Spine Road, Hinjewadi Pune" 
                             onLoad={() => setImgLoaded(true)}
                             className={`w-full h-full object-cover grayscale-[30%] group-hover:grayscale-0 transition-all duration-2000 ease-out ${imgLoaded ? 'opacity-100' : 'opacity-0'}`}
                         />

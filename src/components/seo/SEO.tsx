@@ -11,6 +11,7 @@ interface SEOProps {
     keywords?: string;
     canonical?: string;
     image?: string;
+    imageAlt?: string;
     type?: 'website' | 'article' | 'product';
     schema?: Record<string, unknown> | Record<string, unknown>[] | null;
     breadcrumbItems?: { name: string; item: string }[];
@@ -64,6 +65,7 @@ export const SEO: React.FC<SEOProps> = ({
     keywords,
     canonical,
     image = '/images/gallery/eros/master-layout.webp',
+    imageAlt,
     type = 'website',
     schema,
     breadcrumbItems,
@@ -191,6 +193,9 @@ export const SEO: React.FC<SEOProps> = ({
         ? 'noindex, nofollow'
         : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
     const fullImage = image.startsWith('http') ? image : DOMAIN + image;
+    const resolvedImageAlt = (imageAlt && imageAlt.trim())
+        ? imageAlt.trim()
+        : `${finalTitle} – Architectural Showcase at Kolte Patil Life Republic Hinjewadi, Pune`;
     const serializedSchemas = allSchemas.map(s => JSON.stringify(s));
 
     // SSR Synchronous Head Collection (prevents React 19 hydration duplication)
@@ -214,11 +219,13 @@ export const SEO: React.FC<SEOProps> = ({
             { property: 'og:title', content: finalTitle },
             { property: 'og:description', content: metaDescription },
             { property: 'og:image', content: fullImage },
+            { property: 'og:image:alt', content: resolvedImageAlt },
             { property: 'twitter:card', content: 'summary_large_image' },
             { property: 'twitter:url', content: fullCanonical },
             { property: 'twitter:title', content: finalTitle },
             { property: 'twitter:description', content: metaDescription },
             { property: 'twitter:image', content: fullImage },
+            { name: 'twitter:image:alt', content: resolvedImageAlt },
         ];
         ssrHead.links = [{ rel: 'canonical', href: fullCanonical }];
         ssrHead.schemas = serializedSchemas;
@@ -254,12 +261,14 @@ export const SEO: React.FC<SEOProps> = ({
         upsertMeta('property', 'og:title', finalTitle);
         upsertMeta('property', 'og:description', metaDescription);
         upsertMeta('property', 'og:image', fullImage);
+        upsertMeta('property', 'og:image:alt', resolvedImageAlt);
 
         upsertMeta('property', 'twitter:card', 'summary_large_image');
         upsertMeta('property', 'twitter:url', fullCanonical);
         upsertMeta('property', 'twitter:title', finalTitle);
         upsertMeta('property', 'twitter:description', metaDescription);
         upsertMeta('property', 'twitter:image', fullImage);
+        upsertMeta('name', 'twitter:image:alt', resolvedImageAlt);
 
         // Synchronize JSON-LD schemas ONLY if not already rendered for this exact canonical
         const existingManaged = Array.from(
@@ -282,7 +291,7 @@ export const SEO: React.FC<SEOProps> = ({
                 document.head.appendChild(script);
             }
         }
-    }, [finalTitle, metaDescription, metaKeywords, robotsContent, fullCanonical, type, fullImage, serializedSchemas]);
+    }, [finalTitle, metaDescription, metaKeywords, robotsContent, fullCanonical, type, fullImage, resolvedImageAlt, serializedSchemas]);
 
     return null;
 };

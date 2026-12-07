@@ -235,6 +235,13 @@ export const onRequest: PagesFunction = async (context) => {
                     }
                 }
             })
+            .on('meta[property="og:image:alt"], meta[name="twitter:image:alt"]', {
+                element(el) {
+                    if (needsDynamicRewrite() && readableSlug) {
+                        el.setAttribute('content', `${dynamicTitle} – Architectural Showcase at Kolte Patil Life Republic Hinjewadi, Pune`);
+                    }
+                }
+            })
             .on('link[rel="canonical"]', {
                 element(el) {
                     hasCanonicalTag = true;

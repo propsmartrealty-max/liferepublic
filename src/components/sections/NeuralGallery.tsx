@@ -57,7 +57,7 @@ export const NeuralGallery: React.FC<NeuralGalleryProps> = ({ images, title }) =
                     >
                         <img loading="lazy"
                             src={currentSrc}
-                            alt={`${title} - ${mode} view`}
+                            alt={`${title} Architectural Elevation in ${mode === 'day' ? 'Daylight' : mode === 'sunset' ? 'Golden Hour' : 'Evening'} View – Kolte Patil Life Republic Hinjewadi, Pune`}
                             className="w-full h-full object-cover transition-all duration-1000"
                             style={useFilter ? atmosphereStyles[mode] : {}}
                         />

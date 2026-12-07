@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom';
 import { Calendar, Clock, ChevronRight, TrendingUp } from 'lucide-react';
 import { INSIGHTS_DATA } from '../data/market-reports';
 import { SEO } from '../components/seo/SEO';
+import { buildArticleImageAlt } from '../lib/image-seo';
 
 const Insights = () => {
     useEffect(() => {
@@ -63,7 +64,7 @@ const Insights = () => {
                                     <div className="absolute inset-0 bg-black/20 group-hover:bg-transparent transition-all z-10" />
                                     <img 
                                         src={article.image} 
-                                        alt={article.title}
+                                        alt={buildArticleImageAlt(article.title, article.category)}
                                         loading="lazy"
                                         className="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700 ease-out"
                                     />

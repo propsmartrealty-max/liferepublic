@@ -9,7 +9,12 @@ interface ImageModalProps {
     altText?: string;
 }
 
-export const ImageModal: React.FC<ImageModalProps> = ({ isOpen, onClose, imageSrc, altText = "Image Preview" }) => {
+export const ImageModal: React.FC<ImageModalProps> = ({
+    isOpen,
+    onClose,
+    imageSrc,
+    altText = "Kolte Patil Life Republic Hinjewadi Architectural Layout Preview"
+}) => {
     if (!imageSrc) return null;
 
     return (

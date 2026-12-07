@@ -149,8 +149,9 @@ export const EnquiryModal: React.FC<EnquiryModalProps> = ({
                             <div className="absolute inset-0 z-0">
                                 <img 
                                     src="/images/hero-new.jpg" 
+                                    loading="lazy"
                                     className="w-full h-full object-cover opacity-40 grayscale sepia-[0.2]" 
-                                    alt="Kolte-Patil Life Republic Architecture" 
+                                    alt={`${cleanProjectName} Township Residences & Cost Sheet Enquiry Visual – Kolte Patil Life Republic Hinjewadi, Pune`} 
                                 />
                                 <div className="absolute inset-0 bg-gradient-to-t from-[#090b10] via-[#090b10]/80 to-transparent"></div>
                                 <div className="absolute inset-0 bg-gradient-to-r from-transparent to-[#090b10]"></div>

@@ -86,7 +86,7 @@ export const TestimonialCarousel: React.FC = () => {
                                         whileInView={{ scale: 1, opacity: 1 }}
                                         className="relative aspect-[4/5] rounded-[24px] overflow-hidden shadow-2xl border border-white/20"
                                     >
-                                        <img loading="lazy" src={t.image} alt={t.name} className="absolute inset-0 w-full h-full object-cover" />
+                                        <img loading="lazy" src={t.image} alt={`${t.name} (${t.role}) – ${t.location} Verified Homeowner Review at Kolte Patil Life Republic Hinjewadi`} className="absolute inset-0 w-full h-full object-cover" />
                                         <div className="absolute inset-0 bg-gradient-to-t from-secondary via-transparent to-transparent opacity-60"></div>
                                     </motion.div>
                                 </div>

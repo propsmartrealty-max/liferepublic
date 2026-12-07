@@ -2,6 +2,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { Shield, Zap, School, Building2, Train, ArrowRight, CheckCircle2 } from 'lucide-react';
 import { SEO } from '../components/seo/SEO';
+import { buildProjectImageAlt, buildArticleImageAlt, buildTownshipVisualAlt } from '../lib/image-seo';
 import { Button } from '../components/ui/Button';
 import { Link } from 'react-router-dom';
 import { supabase } from '../lib/supabase';
@@ -81,12 +82,12 @@ export const TownshipGuide: React.FC = () => {
     };
 
     const clusters = [
-        { name: "Atmos", sector: "R22", segment: "Premium Apartments", slug: "sector-r22-life-republic", desc: "Modern 2 & 3 BHK residences designed for maximum ventilation and wellness." },
-        { name: "Aros", sector: "R13", segment: "Community Homes", slug: "sector-r13-life-republic", desc: "Direct access to the 4km fitness loop and vibrant social spaces." },
-        { name: "Universe", sector: "R10", segment: "Smart Homes", slug: "sector-r10-life-republic", desc: "Planet-themed living with phased excellence and futuristic infrastructure." },
-        { name: "Canvas", sector: "R5", segment: "Luxury Residences", slug: "sector-r3-life-republic", desc: "Elite 3, 3.5 & 4 BHK apartments in Pune's tallest 40-storey residential towers." },
-        { name: "Echoes", sector: "R31", segment: "Architectural Marvel", slug: "sector-r17a-life-republic", desc: "The newest launch designed by Hafeez Contractor near the 3.5-acre Urban Park." },
-        { name: "24K Espada", sector: "R31", segment: "Ultra-Luxury Villas", slug: "sector-r31-life-republic", desc: "Rare 4 & 5 Bed row houses for the crème de la crème of Hinjewadi." }
+        { name: "Atmos", sector: "R22", segment: "Premium Apartments", slug: "sector-r22-life-republic", img: "/images/home/atmos-thumb.jpg", desc: "Modern 2 & 3 BHK residences designed for maximum ventilation and wellness." },
+        { name: "Aros", sector: "R13", segment: "Community Homes", slug: "sector-r13-life-republic", img: "/images/home/aros-thumb.jpg", desc: "Direct access to the 4km fitness loop and vibrant social spaces." },
+        { name: "Universe", sector: "R10", segment: "Smart Homes", slug: "sector-r10-life-republic", img: "/images/projects/1719304446unnn1795-930.webp", desc: "Planet-themed living with phased excellence and futuristic infrastructure." },
+        { name: "Canvas", sector: "R5", segment: "Luxury Residences", slug: "sector-r3-life-republic", img: "/images/home/canvas-thumb.jpg", desc: "Elite 3, 3.5 & 4 BHK apartments in Pune's tallest 40-storey residential towers." },
+        { name: "Echoes", sector: "R31", segment: "Architectural Marvel", slug: "sector-r17a-life-republic", img: "/images/projects/1774005462Top_Banner-1795x930.jpg.jpeg", desc: "The newest launch designed by Hafeez Contractor near the 3.5-acre Urban Park." },
+        { name: "24K Espada", sector: "R31", segment: "Ultra-Luxury Villas", slug: "sector-r31-life-republic", img: "/images/home/24k-espada-thumb.jpg", desc: "Rare 4 & 5 Bed row houses for the crème de la crème of Hinjewadi." }
     ];
 
     return (
@@ -164,10 +165,10 @@ export const TownshipGuide: React.FC = () => {
                                 <div className="md:w-1/3">
                                     <div className="aspect-[4/3] bg-[#0A0A0A] rounded-2xl overflow-hidden">
                                         <img loading="lazy" 
-                                            src={`/images/home/${cluster.name.toLowerCase().replace(/\s/g, '-')}-thumb.jpg`} 
-                                            alt={cluster.name}
+                                            src={cluster.img} 
+                                            alt={buildProjectImageAlt({ name: cluster.name, sector: cluster.sector, category: cluster.segment }, 'card')}
                                             className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
-                                            onError={(e) => { e.currentTarget.src = 'https://life-republic.in/images/gallery/eros/master-layout.webp' }}
+                                            onError={(e) => { e.currentTarget.src = '/images/gallery/eros/master-layout.webp' }}
                                         />
                                     </div>
                                 </div>
@@ -309,11 +310,11 @@ export const TownshipGuide: React.FC = () => {
                         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                             {[
                                 { title: "Anisha Global School", status: "Fully Operational", img: "/images/aerial-sunset.png" },
-                                { title: "150ft Spine Road", status: "Zero Congestion", img: "https://life-republic.in/images/gallery/eros/master-layout.webp" },
+                                { title: "150ft Spine Road", status: "Zero Congestion", img: "/images/gallery/eros/master-layout.webp" },
                                 { title: "Township Fire Station", status: "24/7 Response", img: "/images/home/canvas-thumb.jpg" }
                             ].map((item, i) => (
                                 <div key={i} className="relative group rounded-3xl overflow-hidden shadow-lg h-64">
-                                    <img loading="lazy" src={item.img} alt={item.title} className="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" onError={(e) => { e.currentTarget.src = 'https://life-republic.in/images/gallery/eros/master-layout.webp' }} />
+                                    <img loading="lazy" src={item.img} alt={buildTownshipVisualAlt(item.title, `${item.status} Township Infrastructure at Life Republic Hinjewadi, Pune`)} className="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" onError={(e) => { e.currentTarget.src = '/images/gallery/eros/master-layout.webp' }} />
                                     <div className="absolute inset-0 bg-gradient-to-t from-secondary/80 to-transparent"></div>
                                     <div className="absolute bottom-6 left-6">
                                         <p className="text-xs font-bold rainbow-text-clip font-bold tracking-tight font-medium mb-1">{item.status}</p>
@@ -406,8 +407,8 @@ export const TownshipGuide: React.FC = () => {
                                 >
                                     <div className="aspect-video relative overflow-hidden">
                                         <img loading="lazy" 
-                                            src={post.image || 'https://life-republic.in/images/gallery/eros/master-layout.webp'} 
-                                            alt={post.title}
+                                            src={post.image || '/images/gallery/eros/master-layout.webp'} 
+                                            alt={buildArticleImageAlt(post.title, post.tags?.[0])}
                                             className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
                                         />
                                         <div className="absolute top-4 left-4">

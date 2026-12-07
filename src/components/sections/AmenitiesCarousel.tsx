@@ -4,6 +4,7 @@ import { Autoplay, Pagination, Navigation } from 'swiper/modules';
 import { motion } from 'framer-motion';
 import { api } from '../../services/api';
 import type { Amenity } from '../../lib/types';
+import { buildAmenityImageAlt } from '../../lib/image-seo';
 
 // Import Swiper styles
 import 'swiper/css';
@@ -111,7 +112,7 @@ export const AmenitiesCarousel: React.FC = () => {
                             <div className="group relative h-[400px] rounded-2xl overflow-hidden shadow-lg border border-white/20">
                                 <img
                                     src={item.image_url}
-                                    alt={item.title}
+                                    alt={buildAmenityImageAlt(item.title, item.description, item.image_url)}
                                     width="400"
                                     height="400"
                                     loading="lazy"

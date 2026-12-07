@@ -8,6 +8,7 @@ import { supabase } from '../lib/supabase';
 import type { BlogPost } from '../lib/types';
 import { motion } from 'framer-motion';
 import localBlogs from '../data/blogs.json';
+import { buildArticleImageAlt } from '../lib/image-seo';
 
 export const BlogPostPage: React.FC = () => {
     const { slug } = useParams<{ slug: string }>();
@@ -108,6 +109,8 @@ export const BlogPostPage: React.FC = () => {
                 keywords={post.tags?.join(', ') || 'life republic, real estate blog, hinjewadi real estate'}
                 canonical={`/media-center/${post.slug}`}
                 image={post.image}
+                imageAlt={buildArticleImageAlt(post.title, post.tags?.[0])}
+                type="article"
             />
 
             {/* Editorial Header */}
@@ -120,7 +123,7 @@ export const BlogPostPage: React.FC = () => {
                         transition={{ duration: 1.5 }}
                         className="absolute inset-0"
                     >
-                        <img loading="lazy" src={post.image} alt={post.title} className="w-full h-full object-cover grayscale" />
+                        <img loading="lazy" src={post.image} alt={buildArticleImageAlt(post.title, post.tags?.[0])} className="w-full h-full object-cover grayscale" />
                     </motion.div>
                 )}
                 
