@@ -32,15 +32,15 @@ interface UserHistory {
 
 export const personalizationStore = {
     getHistory(): UserHistory {
-        if (typeof window === 'undefined') return this.getDefaultHistory();
+        if (typeof window === 'undefined') return personalizationStore.getDefaultHistory();
         
         const data = localStorage.getItem(STORAGE_KEY);
-        if (!data) return this.getDefaultHistory();
+        if (!data) return personalizationStore.getDefaultHistory();
         
         try {
             const parsed = JSON.parse(data);
             const history: UserHistory = {
-                ...this.getDefaultHistory(),
+                ...personalizationStore.getDefaultHistory(),
                 ...parsed,
                 recentlyViewed: parsed.recentlyViewed || [],
                 searchQueries: parsed.searchQueries || [],
@@ -64,12 +64,12 @@ export const personalizationStore = {
 
             // 2. Data Retention Cleanup
             if (daysSinceLastVisit > RETENTION_DAYS) {
-                return this.getDefaultHistory();
+                return personalizationStore.getDefaultHistory();
             }
 
             return history;
         } catch {
-            return this.getDefaultHistory();
+            return personalizationStore.getDefaultHistory();
         }
     },
 
@@ -93,7 +93,7 @@ export const personalizationStore = {
     },
 
     updateIntentScore(points: number, interaction?: UserHistory['lastInteractionType']) {
-        const history = this.getHistory();
+        const history = personalizationStore.getHistory();
         const currentScore = history.intentScore || 0;
         
         // Multiplier based on interaction velocity
@@ -109,7 +109,7 @@ export const personalizationStore = {
         else if (newScore > 600) sentiment = 'high-intent';
         else if (newScore > 200) sentiment = 'intent';
         
-        this.saveHistory({
+        personalizationStore.saveHistory({
             ...history,
             intentScore: newScore,
             sentiment,
@@ -119,13 +119,13 @@ export const personalizationStore = {
     },
 
     trackProjectView(projectId: string) {
-        const history = this.getHistory();
+        const history = personalizationStore.getHistory();
         const updatedRecent = [
             projectId,
             ...history.recentlyViewed.filter(id => id !== projectId)
         ].slice(0, MAX_RECENT_PROJECTS);
 
-        this.saveHistory({
+        personalizationStore.saveHistory({
             ...history,
             recentlyViewed: updatedRecent,
             visitCount: (history.visitCount || 0) + 1,
@@ -136,7 +136,7 @@ export const personalizationStore = {
     },
 
     trackSectorVisit(sectorId: string) {
-        const history = this.getHistory();
+        const history = personalizationStore.getHistory();
         const metrics = { ...(history.sectorMetrics || {}) };
         
         const existing = metrics[sectorId] || { 
@@ -155,7 +155,7 @@ export const personalizationStore = {
             intentMultiplier: Math.min(existing.intentMultiplier + 0.15, 2.5)
         };
 
-        this.saveHistory({
+        personalizationStore.saveHistory({
             ...history,
             lastSector: sectorId,
             sectorMetrics: metrics,
@@ -166,10 +166,10 @@ export const personalizationStore = {
 
     trackSearchQuery(query: string) {
         if (!query) return;
-        const history = this.getHistory();
+        const history = personalizationStore.getHistory();
         const queries = [query, ...history.searchQueries.filter(q => q !== query)].slice(0, 10);
         
-        this.saveHistory({
+        personalizationStore.saveHistory({
             ...history,
             searchQueries: queries,
             lastVisit: Date.now(),

@@ -82,8 +82,19 @@ export const onRequest: PagesFunction = async (context) => {
         routeTag = 'lr-township, lr-core';
     }
     const isApiRoute = path.startsWith('/api/');
+    const isCrawlMeta =
+        path === '/robots.txt' ||
+        path === '/llms.txt' ||
+        path === '/llms-full.txt' ||
+        path === '/ai-catalog.json' ||
+        path === '/township-knowledge.json' ||
+        path.startsWith('/.well-known/') ||
+        path.endsWith('.xml');
     if (isApiRoute) {
         headers.set('Cloudflare-CDN-Cache-Control', 'no-store');
+    } else if (isCrawlMeta) {
+        headers.set('Cache-Tag', `${routeTag}, lr-crawl-meta, lr-global`);
+        headers.set('Cloudflare-CDN-Cache-Control', 'public, max-age=300, must-revalidate');
     } else {
         headers.set('Cache-Tag', `${routeTag}, lr-global`);
         headers.set('Cloudflare-CDN-Cache-Control', 'public, max-age=86400, stale-while-revalidate=604800');
