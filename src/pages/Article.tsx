@@ -6,6 +6,7 @@ import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import { INSIGHTS_DATA } from '../data/market-reports';
 import { SEO } from '../components/seo/SEO';
+import { EcosystemDirectory } from '../components/seo/EcosystemDirectory';
 import { buildArticleImageAlt } from '../lib/image-seo';
 
 const Article = () => {
@@ -150,6 +151,14 @@ const Article = () => {
                             </Link>
                         </div>
                     </div>
+                </div>
+
+                <div className="mt-16">
+                    <EcosystemDirectory
+                        theme="dark"
+                        heading="Explore Kolte Patil Life Republic Clusters Referenced in This Report"
+                        subheading="Review live MahaRERA registrations, carpet areas, and configuration availability across Hinjewadi's 390-acre integrated township."
+                    />
                 </div>
             </div>
         </div>

@@ -2,6 +2,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { MessageSquare, Users, Calendar, Megaphone, ArrowRight, ShieldCheck, Zap, Heart, Globe, Network, ArrowUpRight } from 'lucide-react';
 import { SEO } from '../components/seo/SEO';
+import { EcosystemDirectory } from '../components/seo/EcosystemDirectory';
 
 const forumPosts = [
     { title: 'New Organic Market this Sunday at Central Spine!', author: 'Priya S.', sector: 'Atmos (R22)', replies: 24, time: '2h ago', trending: true },
@@ -33,7 +34,7 @@ export const CommunityForum: React.FC = () => {
                             <Network size={20} className="rainbow-text-clip font-bold animate-pulse" />
                             <span className="text-[11px] font-bold tracking-tight font-semibold">Social Synthesis Matrix v6.0</span>
                         </motion.div>
-                        <h1 className="text-5xl md:text-[5rem] lg:text-[6rem] font-sans font-bold text-[#202124] mb-12 tracking-tighter leading-[0.8]">Resident <br /><span className="rainbow-text-clip font-bold italic">Authority.</span></h1>
+                        <h1 className="text-4xl md:text-6xl font-sans font-bold text-[#202124] mb-8 tracking-tighter leading-[0.95]">Kolte Patil Life Republic Community Hub &amp; <span className="rainbow-text-clip font-bold italic">Resident Forum, Hinjewadi</span></h1>
                         <p className="text-2xl md:text-3xl text-[#5F6368] leading-relaxed font-medium max-w-3xl">
                             A preview of the private digital ecosystem for Life Republic citizens. Seamlessly connect with 12,000+ families through the <span className="text-[#202124] font-bold underline decoration-accent underline-offset-8">Sovereign Social Protocol</span>.
                         </p>
@@ -50,22 +51,22 @@ export const CommunityForum: React.FC = () => {
                                 <h4 className="text-[12px] font-bold tracking-tight font-semibold rainbow-text-clip font-bold">Sovereign Pass</h4>
                                 <p className="text-[10px] text-[#202124]/40 uppercase font-bold tracking-[0.2em]">Hinjewadi Citizen Registry</p>
                             </div>
-                            <div className="w-20 h-20 bg-[#151822] border border-white/20/5 border border-white/20 rounded-3xl flex items-center justify-center font-sans text-4xl font-bold italic rainbow-text-clip font-bold shadow-2xl group-hover:rotate-12 transition-transform">LR</div>
+                            <div className="w-20 h-20 bg-[#F8F9FA] border border-gray-200 rounded-3xl flex items-center justify-center font-sans text-4xl font-bold italic rainbow-text-clip font-bold shadow-xl group-hover:rotate-12 transition-transform">LR</div>
                         </div>
                         <div className="space-y-8">
-                            <div className="h-4 w-64 bg-[#151822] border border-white/20/5 rounded-full relative overflow-hidden">
+                            <div className="h-4 w-64 bg-gray-100 border border-gray-200 rounded-full relative overflow-hidden">
                                 <motion.div 
                                     animate={{ x: ['-100%', '100%'] }}
                                     transition={{ duration: 3, repeat: Infinity }}
                                     className="absolute inset-0 bg-gradient-to-r from-transparent via-accent/40 to-transparent"
                                 />
                             </div>
-                            <div className="h-4 w-48 bg-[#151822] border border-white/20/5 rounded-full"></div>
+                            <div className="h-4 w-48 bg-gray-100 border border-gray-200 rounded-full"></div>
                         </div>
                         <div className="mt-16 flex justify-between items-end">
                             <div>
-                                <p className="text-[10px] text-[#202124]/20 tracking-tight font-semibold font-bold">Protocol Active</p>
-                                <p className="text-xl font-bold text-[#202124] tracking-[0.2em]">EST. 2026</p>
+                                <p className="text-[10px] text-[#5F6368] tracking-tight font-semibold font-bold">Township Directory</p>
+                                <p className="text-xl font-bold text-[#202124] tracking-[0.2em]">12,500+ FAMILIES</p>
                             </div>
                             <div className="flex items-center gap-4 px-8 py-3 bg-accent text-[#202124] rounded-2xl text-[12px] font-bold tracking-tight font-semibold shadow-2xl">
                                 <ShieldCheck size={20} /> Verified
@@ -92,7 +93,7 @@ export const CommunityForum: React.FC = () => {
                                     initial={{ opacity: 0, y: 30 }}
                                     whileInView={{ opacity: 1, y: 0 }}
                                     transition={{ delay: idx * 0.05 }}
-                                    className="bg-[#151822] border border-white/20 p-12 rounded-[24px] border border-white/20 hover:border-accent hover:shadow-[0_60px_120px_-30px_rgba(0,0,0,0.1)] transition-all cursor-pointer group relative overflow-hidden"
+                                    className="bg-white p-12 rounded-[24px] border border-gray-200 hover:border-accent hover:shadow-xl transition-all cursor-pointer group relative overflow-hidden"
                                 >
                                     {post.trending && (
                                         <div className="absolute top-0 right-0">
@@ -105,27 +106,27 @@ export const CommunityForum: React.FC = () => {
                                         <div className="space-y-6">
                                             <div className="flex items-center gap-6">
                                                 <span className="bg-accent/10 rainbow-text-clip font-bold px-6 py-2 rounded-full text-[11px] font-bold tracking-[0.3em] uppercase border border-accent/20">{post.sector}</span>
-                                                <span className="text-[11px] font-bold text-gray-300 tracking-tight font-medium">{post.time} Synergy</span>
+                                                <span className="text-[11px] font-bold text-[#5F6368] tracking-tight font-medium">{post.time}</span>
                                             </div>
                                             <h3 className="text-3xl md:text-4xl font-sans font-bold text-[#202124] group-hover:rainbow-text-clip font-bold transition-colors tracking-tighter leading-tight">{post.title}</h3>
                                         </div>
                                         
-                                        <div className="flex items-center justify-between border-t border-gray-50 pt-10">
+                                        <div className="flex items-center justify-between border-t border-gray-100 pt-10">
                                             <div className="flex items-center gap-6">
                                                 <div className="flex items-center gap-4">
-                                                    <div className="w-12 h-12 bg-[#F8F9FA] rounded-2xl flex items-center justify-center text-[#202124] border border-white/20 shadow-sm">
+                                                    <div className="w-12 h-12 bg-[#F8F9FA] rounded-2xl flex items-center justify-center text-[#202124] border border-gray-200 shadow-sm">
                                                         <Users size={20} />
                                                     </div>
                                                     <span className="text-base font-bold text-[#5F6368]">{post.author}</span>
                                                 </div>
                                                 <div className="flex items-center gap-4">
                                                     <MessageSquare size={20} className="rainbow-text-clip font-bold" />
-                                                    <span className="text-base font-bold text-[#5F6368]">{post.replies} Engagement Threads</span>
+                                                    <span className="text-base font-bold text-[#5F6368]">{post.replies} Replies</span>
                                                 </div>
                                             </div>
                                             <div className="flex items-center gap-3 bg-green-50 px-6 py-2 rounded-full border border-green-100">
                                                 <div className="w-2.5 h-2.5 rounded-full bg-green-500 animate-pulse"></div>
-                                                <span className="text-[11px] text-green-600 font-bold tracking-tight font-medium">{Math.floor(Math.random() * 50) + 15} residents live</span>
+                                                <span className="text-[11px] text-green-700 font-bold tracking-tight font-medium">{18 + idx * 6} active members</span>
                                             </div>
                                         </div>
                                     </div>
@@ -157,35 +158,35 @@ export const CommunityForum: React.FC = () => {
                                     </div>
                                 ))}
                             </div>
-                            <button className="mt-16 w-full bg-[#151822] border border-white/20 text-[#202124] py-8 rounded-full font-bold text-xl hover:bg-accent hover:text-[#202124] transition-all shadow-2xl relative z-10 group/btn flex items-center justify-center gap-4">
-                                Secure Resident Pass
+                            <button onClick={() => window.dispatchEvent(new CustomEvent('open-enquiry-modal'))} className="mt-16 w-full bg-[#202124] text-white py-6 rounded-full font-bold text-xl hover:bg-accent hover:text-[#202124] transition-all shadow-2xl relative z-10 group/btn flex items-center justify-center gap-4">
+                                Connect with Resident Desk
                                 <ArrowUpRight size={24} className="group-hover/btn:translate-x-2 group-hover/btn:-translate-y-2 transition-transform" />
                             </button>
                         </div>
 
-                        <div className="bg-[#151822] border border-white/20 p-16 rounded-[5rem] border border-white/20 shadow-[0_80px_160px_-40px_rgba(0,0,0,0.05)] relative overflow-hidden group">
+                        <div className="bg-white p-12 rounded-[3rem] border border-gray-200 shadow-lg relative overflow-hidden group">
                             <div className="absolute top-0 right-0 p-12 opacity-5 group-hover:rotate-12 transition-transform duration-700">
                                 <Globe size={120} />
                             </div>
-                            <h3 className="text-3xl font-bold font-sans text-[#202124] mb-12 flex items-center gap-6 relative z-10 tracking-tight">
-                                <Users size={36} className="rainbow-text-clip font-bold" />
+                            <h3 className="text-3xl font-bold font-sans text-[#202124] mb-10 flex items-center gap-4 relative z-10 tracking-tight">
+                                <Users size={32} className="rainbow-text-clip font-bold" />
                                 Community Pulse
                             </h3>
-                            <div className="grid grid-cols-2 gap-10 relative z-10">
-                                <div className="bg-[#F8F9FA]/50 p-8 rounded-[24px] border border-white/20 shadow-inner group/stat">
-                                    <div className="text-4xl font-sans font-bold text-[#202124] group-hover/stat:rainbow-text-clip font-bold transition-colors">12k+</div>
-                                    <div className="text-[11px] font-bold text-[#5F6368] tracking-tight font-semibold mt-3">Sovereign Families</div>
+                            <div className="grid grid-cols-2 gap-6 relative z-10">
+                                <div className="bg-[#F8F9FA] p-6 rounded-[24px] border border-gray-200 group/stat">
+                                    <div className="text-4xl font-sans font-bold text-[#202124] transition-colors">12k+</div>
+                                    <div className="text-[11px] font-bold text-[#5F6368] tracking-tight font-semibold mt-3">Resident Families</div>
                                 </div>
-                                <div className="bg-[#F8F9FA]/50 p-8 rounded-[24px] border border-white/20 shadow-inner group/stat">
-                                    <div className="text-4xl font-sans font-bold text-[#202124] group-hover/stat:rainbow-text-clip font-bold transition-colors">45+</div>
-                                    <div className="text-[11px] font-bold text-[#5F6368] tracking-tight font-semibold mt-3">Active Avenues</div>
+                                <div className="bg-[#F8F9FA] p-6 rounded-[24px] border border-gray-200 group/stat">
+                                    <div className="text-4xl font-sans font-bold text-[#202124] transition-colors">45+</div>
+                                    <div className="text-[11px] font-bold text-[#5F6368] tracking-tight font-semibold mt-3">Township Facilities</div>
                                 </div>
                             </div>
-                            <div className="mt-12 p-8 bg-accent/5 rounded-[24px] border border-accent/10">
-                                <div className="flex items-center gap-4 rainbow-text-clip font-bold font-bold mb-5 text-[11px] tracking-tight font-semibold">
-                                    <Zap size={20} className="animate-pulse" /> Live Intensity Matrix
+                            <div className="mt-10 p-6 bg-accent/5 rounded-[24px] border border-accent/20">
+                                <div className="flex items-center gap-4 rainbow-text-clip font-bold mb-4 text-[11px] tracking-tight font-semibold">
+                                    <Zap size={20} className="animate-pulse" /> Active Neighborhood Life
                                 </div>
-                                <div className="flex items-center gap-2 h-2.5 w-full bg-[#151822] rounded-full overflow-hidden">
+                                <div className="flex items-center gap-2 h-2.5 w-full bg-gray-200 rounded-full overflow-hidden">
                                     <motion.div 
                                         animate={{ width: ['40%', '85%', '70%'] }}
                                         transition={{ duration: 6, repeat: Infinity }}
@@ -218,12 +219,20 @@ export const CommunityForum: React.FC = () => {
                         </div>
                         <h2 className="text-5xl md:text-[5rem] lg:text-[6rem] font-sans font-bold text-[#202124] mb-8 tracking-tighter leading-[0.8] italic">Join the <span className="rainbow-text-clip font-bold">Citizenship.</span></h2>
                         <p className="text-3xl text-[#202124]/50 mb-10 font-medium leading-relaxed max-w-4xl mx-auto">Secure your place in Hinjewadi's most active integrated township. Join 12,000+ families already in residence.</p>
-                        <a href="/projects" className="inline-flex items-center gap-8 bg-[#151822] border border-white/20 text-[#202124] px-24 py-12 rounded-full font-bold text-3xl hover:bg-accent hover:scale-[1.05] transition-all shadow-2xl group/btn">
-                            Browse Sovereign Portfolio
-                            <ArrowRight size={40} className="group-hover/btn:translate-x-4 transition-transform" />
+                        <a href="/projects" className="inline-flex items-center gap-6 bg-[#202124] text-white px-16 py-8 rounded-full font-bold text-2xl hover:bg-accent hover:text-[#202124] hover:scale-[1.03] transition-all shadow-2xl group/btn">
+                            Browse Township Portfolio
+                            <ArrowRight size={32} className="group-hover/btn:translate-x-2 transition-transform" />
                         </a>
-                        <p className="text-[12px] font-bold text-[#202124]/20 tracking-tight font-semibold mt-32 block">Resident Onboarding Protocol v6.0 • 2026 Ready</p>
+                        <p className="text-[12px] font-bold text-[#5F6368] tracking-tight font-semibold mt-12 block">Kolte Patil Life Republic • Sector R1–R16 Hinjewadi</p>
                     </div>
+                </div>
+
+                <div className="mt-16">
+                    <EcosystemDirectory
+                        theme="light"
+                        heading="Explore Every Residential Sector in the Township Community"
+                        subheading="Join 12,500+ families across Atmos, Aros, Canvas, Qrious, Echoes, Duet, Universe, Arezo, ORO Avenue, 24K Espada, and Nora Plots."
+                    />
                 </div>
             </div>
         </div>

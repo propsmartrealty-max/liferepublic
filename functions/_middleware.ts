@@ -81,8 +81,13 @@ export const onRequest: PagesFunction = async (context) => {
     } else if (path === '/amenities' || path === '/connectivity' || path === '/location') {
         routeTag = 'lr-township, lr-core';
     }
-    headers.set('Cache-Tag', `${routeTag}, lr-global`);
-    headers.set('Cloudflare-CDN-Cache-Control', 'public, max-age=86400, stale-while-revalidate=604800');
+    const isApiRoute = path.startsWith('/api/');
+    if (isApiRoute) {
+        headers.set('Cloudflare-CDN-Cache-Control', 'no-store');
+    } else {
+        headers.set('Cache-Tag', `${routeTag}, lr-global`);
+        headers.set('Cloudflare-CDN-Cache-Control', 'public, max-age=86400, stale-while-revalidate=604800');
+    }
 
     // 6. Edge Geolocation & NRI Country Intelligence
     const cf = (context.request.cf || {}) as { country?: unknown; city?: unknown };
@@ -110,9 +115,10 @@ export const onRequest: PagesFunction = async (context) => {
     headers.set('X-NRI-Visitor', isNRI ? 'true' : 'false');
     headers.set('X-Preferred-Currency', preferredCurrency);
 
-    // 7. Bot & Search Crawler Identification
+    // 7. Bot, Search Engine & Frontier AI Crawler Identification
     const userAgent = context.request.headers.get('user-agent') || '';
-    const isSearchBot = /googlebot|bingbot|yandex|duckduckbot|slurp|baiduspider|gptbot|chatgpt|claudebot|perplexitybot|applebot/i.test(userAgent);
+    const isAICrawler = /gptbot|oai-searchbot|chatgpt-user|claudebot|claude-user|claude-searchbot|anthropic-ai|perplexitybot|perplexity-user|google-extended|google-cloudvertexbot|gemini-deep-research|applebot-extended|meta-externalagent|meta-externalfetcher|facebookbot|duckassistbot|cohere-ai|mistralai-user|grokbot|xai-grok|deepseekbot|amazonbot|youbot/i.test(userAgent);
+    const isSearchBot = isAICrawler || /googlebot|bingbot|yandex|duckduckbot|slurp|baiduspider|applebot/i.test(userAgent);
 
     const normalizedCanonicalPath = path.startsWith('/s/')
         ? `/search/${path.slice(3)}`
@@ -120,17 +126,23 @@ export const onRequest: PagesFunction = async (context) => {
     const canonicalUrl = `https://life-republic.in${normalizedCanonicalPath === '/' ? '/' : normalizedCanonicalPath}`;
 
     // SEO Hardening Directive & Edge Canonical Signaling
-    if (response.status === 200) {
+    if (response.status === 200 && !isApiRoute) {
         headers.set('X-Robots-Tag', 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1');
         if (!isStaticAsset) {
-            headers.set('Link', `<${canonicalUrl}>; rel="canonical", <https://life-republic.in/sitemap.xml>; rel="sitemap"`);
+            headers.set(
+                'Link',
+                `<${canonicalUrl}>; rel="canonical", <https://life-republic.in/sitemap.xml>; rel="sitemap", <https://life-republic.in/llms.txt>; rel="ai-knowledge", <https://life-republic.in/ai-catalog.json>; rel="ai-catalog"`
+            );
         }
     }
 
-    if (isSearchBot) {
-        headers.set('X-Crawler-Classification', 'search-engine-verified');
+    if (isSearchBot && !isApiRoute) {
+        headers.set('X-Crawler-Classification', isAICrawler ? 'ai-engine-verified' : 'search-engine-verified');
         headers.set('Surrogate-Control', 'max-age=604800');
         headers.set('X-Edge-Indexing-Tier', 'Enterprise-Active');
+        if (isAICrawler) {
+            headers.set('X-AI-Knowledge', 'https://life-republic.in/llms.txt');
+        }
     }
 
     // 7b. Edge Instant IndexNow Signal for Programmatic Pages & Search Crawlers

@@ -5,6 +5,7 @@ import { api } from '../../services/api';
 import { projectsRegistry } from '../../data/projects';
 import { ProjectCard } from '../../components/ui/ProjectCard';
 import { SEO } from '../../components/seo/SEO';
+import { EcosystemDirectory } from '../../components/seo/EcosystemDirectory';
 import { ShieldCheck, TrendingUp, Target, Crown, ArrowUpRight, Landmark, Gem, Zap } from 'lucide-react';
 
 export const FourBHK: React.FC = () => {
@@ -63,8 +64,8 @@ export const FourBHK: React.FC = () => {
                             <Crown size={16} className="rainbow-text-clip font-bold animate-pulse" />
                             <span className="text-[10px] font-bold tracking-tight font-semibold rainbow-text-clip font-bold">The 24K Sovereign Monograph v5.5</span>
                         </div>
-                        <h1 className="text-5xl md:text-[5rem] lg:text-[6rem] font-sans font-bold text-[#202124] mb-10 tracking-tighter leading-[0.8]">
-                            The 4BHK <br /> <span className="rainbow-text-clip font-bold italic">Authority.</span>
+                        <h1 className="text-4xl md:text-6xl lg:text-7xl font-sans font-bold text-[#202124] mb-10 tracking-tighter leading-[0.95]">
+                            4 BHK Flats, Villas & Row Houses in <span className="rainbow-text-clip font-bold italic">Kolte Patil Life Republic,</span> Hinjewadi Pune
                         </h1>
                         <p className="text-2xl md:text-3xl text-[#5F6368] font-medium max-w-4xl mx-auto leading-relaxed">
                             Bespoke villas and row houses engineered for those who demand absolute spatial sovereignty within Hinjewadi's premier managed ecosystem.
@@ -124,17 +125,17 @@ export const FourBHK: React.FC = () => {
                                         { icon: Landmark, text: "Managed Villa Protocols" }
                                     ].map((item, i) => (
                                         <li key={i} className="flex items-center gap-6 group/item">
-                                            <div className="w-14 h-14 bg-[#151822] border border-white/20/5 rounded-2xl flex items-center justify-center rainbow-text-clip font-bold group-hover/item:bg-accent group-hover/item:text-[#202124] transition-all shadow-inner border border-white/20">
+                                            <div className="w-14 h-14 bg-[#F8F9FA] rounded-2xl flex items-center justify-center rainbow-text-clip font-bold group-hover/item:bg-accent group-hover/item:text-[#202124] transition-all shadow-inner border border-gray-200">
                                                 <item.icon size={28} />
                                             </div>
-                                            <span className="text-[11px] font-bold text-[#202124]/70 tracking-tight font-semibold group-hover/item:text-[#202124] transition-colors">{item.text}</span>
+                                            <span className="text-[11px] font-bold text-[#202124]/80 tracking-tight font-semibold group-hover/item:text-[#202124] transition-colors">{item.text}</span>
                                         </li>
                                     ))}
                                 </ul>
                                 <div className="mt-16">
                                     <button 
                                         onClick={() => window.dispatchEvent(new CustomEvent('open-sovereign-concierge', { detail: { project: '4BHK Ultra-Luxury Tour' } }))}
-                                        className="w-full bg-[#151822] border border-white/20 text-[#202124] py-8 rounded-full font-bold text-xl hover:bg-accent transition-all flex items-center justify-center gap-4 group shadow-2xl"
+                                        className="w-full bg-[#202124] border border-gray-800 text-white py-8 rounded-full font-bold text-xl hover:bg-accent hover:text-[#202124] transition-all flex items-center justify-center gap-4 group shadow-2xl"
                                     >
                                         Request Private Tour 
                                         <ArrowUpRight size={24} className="group-hover:translate-x-2 group-hover:-translate-y-2 transition-transform" />
@@ -157,7 +158,7 @@ export const FourBHK: React.FC = () => {
                                         <span className="text-2xl font-sans font-bold rainbow-text-clip font-bold">Tier 1</span>
                                     </div>
                                     <div className="w-full h-px bg-gray-200 opacity-60"></div>
-                                    <div className="flex items-start gap-4 p-4 bg-[#151822] border border-white/20 rounded-2xl border border-white/20">
+                                    <div className="flex items-start gap-4 p-4 bg-white rounded-2xl border border-gray-200">
                                         <Zap size={16} className="rainbow-text-clip font-bold mt-1 shrink-0" />
                                         <p className="text-[10px] text-[#5F6368] font-medium leading-relaxed italic">
                                             *4BHK clusters at Life Republic are limited to <span className="text-[#202124] font-bold">5% of total inventory</span>, ensuring extreme long-term value preservation.
@@ -167,6 +168,17 @@ export const FourBHK: React.FC = () => {
                             </div>
                         </div>
                     </div>
+                </div>
+            </section>
+
+            <section className="container mx-auto px-4 pb-20">
+                <div className="bg-transparent">
+                    <EcosystemDirectory
+                        filterTag="4bhk"
+                        theme="light"
+                        heading="Explore 4 BHK Villas, Row Houses & Complete Life Republic Ecosystem"
+                        subheading="Browse ultra-low-density 24K Espada Row Houses, Sound of Soul Villas, 24K Manor 4 BHK residences, Sector R10 Canvas, and every township residential avenue across 390 acres."
+                    />
                 </div>
             </section>
         </div>

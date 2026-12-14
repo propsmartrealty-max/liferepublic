@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { SEO } from '../components/seo/SEO';
+import { EcosystemDirectory } from '../components/seo/EcosystemDirectory';
 import { Calendar, ArrowLeft, User, Clock, Sparkles, Target, ChevronRight } from 'lucide-react';
 import { Button } from '../components/ui/Button';
 import { ShareButtons } from '../components/ui/ShareButtons';
@@ -114,12 +115,12 @@ export const BlogPostPage: React.FC = () => {
             />
 
             {/* Editorial Header */}
-            <header className="relative pt-4 pb-20 bg-white overflow-hidden">
-                <div className="absolute inset-0 bg-gradient-to-b from-black/60 to-secondary z-10"></div>
+            <header className="relative pt-8 pb-20 bg-[#F8F9FA] overflow-hidden border-b border-gray-200">
+                <div className="absolute inset-0 bg-gradient-to-b from-white/95 via-white/90 to-[#F8F9FA] z-10"></div>
                 {post.image && (
                     <motion.div 
-                        initial={{ scale: 1.1, opacity: 0 }}
-                        animate={{ scale: 1, opacity: 0.3 }}
+                        initial={{ scale: 1.05, opacity: 0 }}
+                        animate={{ scale: 1, opacity: 0.12 }}
                         transition={{ duration: 1.5 }}
                         className="absolute inset-0"
                     >
@@ -129,24 +130,24 @@ export const BlogPostPage: React.FC = () => {
                 
                 <div className="container mx-auto px-4 relative z-20">
                     <div className="max-w-4xl mx-auto">
-                        <Link to="/media-center" className="inline-flex items-center rainbow-text-clip font-bold hover:text-[#202124] mb-12 transition-colors group">
+                        <Link to="/media-center" className="inline-flex items-center rainbow-text-clip font-bold hover:text-[#202124] mb-10 transition-colors group">
                             <ArrowLeft size={16} className="mr-2 group-hover:-translate-x-1 transition-transform" /> Back to Media Center
                         </Link>
                         
-                        <div className="flex flex-wrap items-center gap-6 text-[10px] font-bold tracking-tight font-semibold rainbow-text-clip font-bold/80 mb-8">
+                        <div className="flex flex-wrap items-center gap-6 text-[10px] font-bold tracking-tight font-semibold rainbow-text-clip mb-6">
                             <span className="flex items-center gap-2"><Calendar size={14} /> {formatDate(post.published_at || post.created_at)}</span>
-                            <span className="flex items-center gap-2"><User size={14} /> {post.author || 'Sovereign Editor'}</span>
+                            <span className="flex items-center gap-2"><User size={14} /> {post.author || 'Life Republic Advisory'}</span>
                             <span className="flex items-center gap-2"><Clock size={14} /> {Math.ceil(post.content.length / 1000)} MIN READ</span>
                         </div>
                         
-                        <h1 className="text-4xl md:text-5xl font-sans font-bold text-[#202124] mb-12 leading-tight tracking-tighter">
+                        <h1 className="text-4xl md:text-5xl font-sans font-bold text-[#202124] mb-8 leading-tight tracking-tighter">
                             {post.title}
                         </h1>
 
                         {post.tags && post.tags.length > 0 && (
                             <div className="flex flex-wrap gap-3">
                                 {post.tags.map(tag => (
-                                    <span key={tag} className="bg-[#151822] border border-white/20/10 backdrop-blur-md text-[#202124]/70 border border-white/20 px-4 py-1.5 rounded-full text-[10px] font-bold tracking-tight font-medium">
+                                    <span key={tag} className="bg-white text-[#202124] border border-gray-200 px-4 py-1.5 rounded-full text-[10px] font-bold tracking-tight font-medium">
                                         #{tag}
                                     </span>
                                 ))}
@@ -156,9 +157,9 @@ export const BlogPostPage: React.FC = () => {
                 </div>
             </header>
 
-            <article className="relative bg-[#151822] border border-white/20 -mt-12 rounded-t-[4rem] z-30 shadow-2xl">
+            <article className="relative bg-white border border-gray-200 -mt-12 rounded-t-[4rem] z-30 shadow-2xl">
                 <div className="max-w-4xl mx-auto px-6 py-12">
-                    <div className="prose prose-xl max-w-none prose-headings:font-sans prose-headings:text-[#202124] prose-headings:font-bold prose-p:text-gray-600 prose-p:leading-relaxed prose-a:rainbow-text-clip font-bold prose-strong:text-[#202124] prose-img:rounded-[2rem] prose-img:shadow-2xl font-medium">
+                    <div className="prose prose-xl max-w-none prose-headings:font-sans prose-headings:text-[#202124] prose-headings:font-bold prose-p:text-[#3C4043] prose-p:leading-relaxed prose-a:rainbow-text-clip font-bold prose-strong:text-[#202124] prose-img:rounded-[2rem] prose-img:shadow-2xl font-medium">
                         <div dangerouslySetInnerHTML={{ __html: post.content }} />
                     </div>
 
@@ -194,7 +195,7 @@ export const BlogPostPage: React.FC = () => {
                             <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
                                 {related.map((item, idx) => (
                                     <Link key={item.id} to={`/media-center/${item.slug}`} className="group">
-                                        <div className="bg-[#151822] border border-white/20 rounded-[2rem] border border-white/20 p-8 h-full flex flex-col hover:border-accent transition-all hover:shadow-xl hover:shadow-accent/5">
+                                        <div className="bg-white rounded-[2rem] border border-gray-200 p-8 h-full flex flex-col hover:border-accent transition-all hover:shadow-xl hover:shadow-accent/5">
                                             <div className="text-[9px] font-bold rainbow-text-clip font-bold tracking-tight font-medium mb-4">{formatDate(item.published_at)}</div>
                                             <h3 className="text-lg font-sans font-bold text-[#202124] mb-4 line-clamp-2 group-hover:rainbow-text-clip font-bold transition-colors">{item.title}</h3>
                                             <div className="mt-auto flex items-center gap-2 text-[9px] font-bold text-[#202124] tracking-tight font-semibold">
@@ -220,11 +221,18 @@ export const BlogPostPage: React.FC = () => {
                             Synthesize your personal investment portfolio using our AI-driven Thesis engine.
                         </p>
                         <Link to="/township-intelligence">
-                            <button className="bg-[#151822] border border-white/20 text-[#202124] px-12 py-5 rounded-full font-bold shadow-2xl hover:bg-accent transition-all">
-                                Initiate Portfolio Synthesis
+                            <button className="bg-[#202124] text-white px-12 py-5 rounded-full font-bold shadow-2xl hover:bg-accent hover:text-[#202124] transition-all">
+                                Explore Township Intelligence
                             </button>
                         </Link>
                     </div>
+                </div>
+                <div className="container mx-auto px-4 mt-16">
+                    <EcosystemDirectory
+                        theme="light"
+                        heading="Explore Kolte Patil Life Republic Residential Clusters"
+                        subheading="Connect editorial updates directly to MahaRERA-registered towers, row houses, villas, and bungalow plots inside Hinjewadi's 390-acre township."
+                    />
                 </div>
             </section>
         </div>

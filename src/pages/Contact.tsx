@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Phone, MapPin, Navigation, CheckCircle2, ArrowRight } from 'lucide-react';
 import { SEO } from '../components/seo/SEO';
+import { EcosystemDirectory } from '../components/seo/EcosystemDirectory';
 import { api } from '../services/api';
 
 
@@ -114,17 +115,17 @@ export const Contact: React.FC = () => {
                 canonical="/contact"
                 schema={contactSchemas}
             />
-                        <section className="bg-white text-[#202124] pt-32 pb-20">
+            <section className="bg-white text-[#202124] pt-24 pb-12">
                 <div className="container mx-auto px-4 text-center">
                     <motion.h1
                         initial={{ opacity: 0, y: 30 }}
                         animate={{ opacity: 1, y: 0 }}
-                        className="text-5xl md:text-5xl font-sans font-bold mb-6"
+                        className="text-4xl md:text-5xl font-sans font-bold text-[#202124] mb-6"
                     >
-                        Contact Kolte Patil Life Republic Sales
+                        Contact Kolte Patil Life Republic Sales &amp; Township Desk, Hinjewadi
                     </motion.h1>
-                    <p className="text-xl max-w-2xl mx-auto text-gray-300">
-                        Get in touch with us to find your dream home at Life Republic.
+                    <p className="text-xl max-w-2xl mx-auto text-[#5F6368]">
+                        Connect with the Marunji–Hinjewadi Experience Centre for direct unit availability, MahaRERA documents, floor plans, and site visits across all 16 clusters.
                     </p>
                 </div>
             </section>
@@ -163,7 +164,7 @@ export const Contact: React.FC = () => {
                             </div>
 
 
-                            <div className="mt-8 rounded-xl overflow-hidden shadow-lg border border-white/20 h-[300px]">
+                            <div className="mt-8 rounded-xl overflow-hidden shadow-lg border border-gray-200 h-[300px]">
                                 <iframe 
                                     src="https://maps.google.com/maps?q=Kolte-Patil%20Life%20Republic%2C%20Marunji%2C%20Pune&t=m&z=15&output=embed&iwloc=near" 
                                     width="100%" 
@@ -193,6 +194,30 @@ export const Contact: React.FC = () => {
                     <div className="p-0">
                         <ContactForm />
                     </div>
+                </div>
+            </section>
+
+            <section className="py-12 bg-[#F8F9FA]">
+                <div className="container mx-auto px-4">
+                    <div className="max-w-5xl mx-auto rounded-[28px] border border-gray-200 bg-white p-8 md:p-10 mb-8">
+                        <h2 className="text-2xl md:text-3xl font-sans font-bold text-[#202124] mb-4">
+                            What You Can Verify at the Kolte Patil Life Republic Experience Centre
+                        </h2>
+                        <p className="text-[#5F6368] leading-relaxed mb-4">
+                            Located at Survey No. 74 in Marunji, Hinjewadi, the Experience Centre gives homebuyers guided tours across sample flats, the 150-foot spine avenue, Anisha Global School, and the 3.5-acre Urban Park. You can compare MahaRERA schedules across Sector R10 (Canvas, Atmos, Aros), Qrious, Echoes, Duet, ORO Avenue, 24K Espada, Sound of Soul, and Nora Plots with full payment schedule clarity.
+                        </p>
+                        <div className="flex flex-wrap gap-3">
+                            <Link to="/projects" className="text-sm font-semibold text-[#202124] underline">Explore All 16 Township Sectors</Link>
+                            <Link to="/township-guide" className="text-sm font-semibold text-[#202124] underline">390-Acre Masterplan Guide</Link>
+                            <Link to="/location" className="text-sm font-semibold text-[#202124] underline">Directions &amp; Hinjewadi Transit Map</Link>
+                        </div>
+                    </div>
+
+                    <EcosystemDirectory
+                        theme="light"
+                        heading="Select a Cluster Before Your Township Site Visit"
+                        subheading="Compare carpet areas, RERA IDs, possession windows, and sector highlights across the entire Life Republic portfolio."
+                    />
                 </div>
             </section>
         </div>

@@ -61,29 +61,29 @@ export const NeuralSearch: React.FC<{ isOpen: boolean; onClose: () => void }> = 
     return (
         <AnimatePresence>
             {isOpen && (
-                <div className="fixed inset-0 z-[200] flex items-start justify-center pt-24 px-4 bg-white/80 backdrop-blur-md">
+                <div role="dialog" aria-modal="true" aria-label="Search Kolte Patil Life Republic" className="fixed inset-0 z-[200] flex items-start justify-center pt-24 px-4 bg-black/50 backdrop-blur-md">
                     <motion.div
                         initial={{ opacity: 0, y: -20, scale: 0.95 }}
                         animate={{ opacity: 1, y: 0, scale: 1 }}
                         exit={{ opacity: 0, y: -20, scale: 0.95 }}
-                        className="w-full max-w-2xl bg-[#151822] border border-white/20 rounded-[2rem] shadow-2xl overflow-hidden border border-white/20"
+                        className="w-full max-w-2xl bg-white rounded-[2rem] shadow-2xl overflow-hidden border border-gray-200"
                         onKeyDown={handleKeyDown}
                     >
                         {/* Search Input */}
-                        <div className="relative p-6 border-b border-white/20 flex items-center gap-4">
+                        <div className="relative p-6 border-b border-gray-200 flex items-center gap-4">
                             <Search className={`${isSearching ? 'animate-pulse rainbow-text-clip font-bold' : 'text-[#5F6368]'}`} size={24} />
                             <input
                                 ref={inputRef}
                                 type="text"
                                 value={query}
                                 onChange={(e) => setQuery(e.target.value)}
-                                placeholder="Search Township (e.g. '3 BHK near School', 'Echoes')..."
-                                className="flex-1 bg-transparent border-none outline-none text-xl font-medium text-[#202124] placeholder:text-gray-300"
+                                placeholder="Search Township (e.g. '3 BHK Canvas', 'Echoes', 'Plots')..."
+                                className="flex-1 bg-transparent border-none outline-none text-xl font-medium text-[#202124] placeholder:text-[#5F6368]/60"
                             />
-                            <div className="flex items-center gap-2 px-2 py-1 bg-[#F8F9FA] rounded-lg border border-white/20 text-[10px] font-bold text-[#5F6368] tracking-tight font-medium">
+                            <div className="flex items-center gap-2 px-2 py-1 bg-[#F8F9FA] rounded-lg border border-gray-200 text-[10px] font-bold text-[#5F6368] tracking-tight font-medium">
                                 <Command size={10} /> K
                             </div>
-                            <button onClick={onClose} className="p-2 hover:bg-[#F8F9FA] rounded-full text-[#5F6368]">
+                            <button onClick={onClose} aria-label="Close Search" className="p-2 hover:bg-[#F8F9FA] rounded-full text-[#5F6368]">
                                 <X size={20} />
                             </button>
                         </div>
@@ -97,28 +97,28 @@ export const NeuralSearch: React.FC<{ isOpen: boolean; onClose: () => void }> = 
                                             key={idx}
                                             onClick={() => handleSelect(result)}
                                             onMouseEnter={() => setSelectedIndex(idx)}
-                                            className={`w-full flex items-center gap-4 p-4 rounded-2xl transition-all text-left ${idx === selectedIndex ? 'bg-accent/5 border-accent/20 border' : 'bg-transparent border border-transparent'}`}
+                                            className={`w-full flex items-center gap-4 p-4 rounded-2xl transition-all text-left ${idx === selectedIndex ? 'bg-gray-100 border-gray-300 border' : 'bg-transparent border border-transparent hover:bg-gray-50'}`}
                                         >
-                                            <div className={`p-3 rounded-xl ${idx === selectedIndex ? 'bg-accent text-[#202124]' : 'bg-[#151822] text-[#5F6368]'}`}>
+                                            <div className={`p-3 rounded-xl ${idx === selectedIndex ? 'bg-[#202124] text-white' : 'bg-[#F8F9FA] text-[#5F6368] border border-gray-200'}`}>
                                                 {result.type === 'project' && <Building size={20} />}
                                                 {result.type === 'sector' && <MapPin size={20} />}
                                                 {result.type === 'config' && <Sparkles size={20} />}
                                                 {(result.type === 'avenue' || result.type === 'locality') && <Info size={20} />}
                                             </div>
                                             <div className="flex-1">
-                                                <h4 className={`font-bold transition-colors ${idx === selectedIndex ? 'text-[#202124]' : 'text-gray-300'}`}>
+                                                <h4 className="font-bold text-[#202124] transition-colors">
                                                     {result.title}
                                                 </h4>
                                                 <p className="text-xs text-[#5F6368]">{result.subtitle}</p>
                                             </div>
-                                            <ArrowRight className={`transition-all ${idx === selectedIndex ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-4'}`} size={16} />
+                                            <ArrowRight className={`text-[#202124] transition-all ${idx === selectedIndex ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-4'}`} size={16} />
                                         </button>
                                     ))}
                                 </div>
                             ) : query.length > 0 ? (
                                 <div className="py-12 text-center">
-                                    <div className="text-gray-300 mb-2 font-sans italic text-lg">No tectonic matches found...</div>
-                                    <p className="text-xs text-[#5F6368]">Try searching for a sector name, configuration, or local landmark.</p>
+                                    <div className="text-[#202124] mb-2 font-sans italic text-lg">No matching township results found</div>
+                                    <p className="text-xs text-[#5F6368]">Try searching for a sector name, configuration (2 BHK, 3 BHK, 4 BHK), or cluster like Echoes, Canvas, Duet, or Nora.</p>
                                 </div>
                             ) : (
                                 <div className="py-8 px-4">

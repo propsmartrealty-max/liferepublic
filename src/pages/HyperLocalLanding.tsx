@@ -2,6 +2,7 @@ import React, { useMemo } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { SEO } from '../components/seo/SEO';
+import { EcosystemDirectory } from '../components/seo/EcosystemDirectory';
 import { TrendingUp, Clock, Shield, ArrowRight, Zap, Target } from 'lucide-react';
 import { Button } from '../components/ui/Button';
 import { ProjectCard } from '../components/ui/ProjectCard';
@@ -243,6 +244,12 @@ export const HyperLocalLanding: React.FC = () => {
                         ))}
                     </div>
                 </div>
+
+                <EcosystemDirectory
+                    theme="dark"
+                    heading="Complete Kolte Patil Life Republic Ecosystem Directory"
+                    subheading="Compare every residential cluster, villa avenue, bungalow plot, and buyer guide across our 390-acre integrated township in Marunji–Hinjewadi, Pune."
+                />
             </div>
         </div>
     );

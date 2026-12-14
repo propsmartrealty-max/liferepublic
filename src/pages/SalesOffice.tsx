@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { MapPin, Navigation, Clock, ShieldCheck, Car, Calendar, ArrowRight, Building2, PhoneCall, Sparkles } from 'lucide-react';
 import { SEO } from '../components/seo/SEO';
+import { EcosystemDirectory } from '../components/seo/EcosystemDirectory';
 import { EnquiryModal } from '../components/ui/EnquiryModal';
 
 export const SalesOffice: React.FC = () => {
@@ -364,6 +365,14 @@ export const SalesOffice: React.FC = () => {
                         </div>
                     ))}
                 </div>
+            </section>
+
+            <section className="py-12 px-4 md:px-8 max-w-6xl mx-auto">
+                <EcosystemDirectory
+                    theme="dark"
+                    heading="Explore Sample Flats & Township Sectors Before Your Visit"
+                    subheading="Preview MahaRERA numbers, floor plan configurations, and possession schedules across all 16 Kolte Patil Life Republic residential clusters."
+                />
             </section>
 
             <EnquiryModal

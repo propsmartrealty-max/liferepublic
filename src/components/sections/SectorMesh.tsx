@@ -23,7 +23,7 @@ export const SectorMesh: React.FC = () => {
                     <AnimatePresence>
                         {hoveredSectorId && (
                             <motion.path 
-                                d={`M ${Math.random() * 200 + 100} ${Math.random() * 400 + 200} Q 600 400 ${Math.random() * 200 + 1000} ${Math.random() * 400 + 200}`}
+                                d="M 180 280 Q 600 400 1080 280"
                                 fill="none" 
                                 stroke="var(--accent)" 
                                 strokeWidth="2"
@@ -62,7 +62,7 @@ export const SectorMesh: React.FC = () => {
                     </div>
 
                     {/* Global Proximity HUD v6.5 */}
-                    <div className="bg-[#151822] border border-white/20/5 backdrop-blur-3xl p-12 rounded-[3.5rem] border border-white/20 w-full lg:w-[450px] relative group overflow-hidden shadow-2xl">
+                    <div className="bg-[#F8F9FA] p-12 rounded-[3.5rem] border border-gray-200 w-full lg:w-[450px] relative group overflow-hidden shadow-2xl">
                         <div className="absolute top-0 right-0 w-48 h-48 bg-accent/10 rounded-full blur-[80px] group-hover:scale-150 transition-transform duration-1000"></div>
                         <div className="relative z-10">
                             <div className="flex items-center gap-4 mb-10">
@@ -74,7 +74,7 @@ export const SectorMesh: React.FC = () => {
                                     <div key={i} className="flex justify-between items-center group/item">
                                         <div className="flex items-center gap-3">
                                             <div className="w-1.5 h-1.5 bg-accent rounded-full animate-pulse"></div>
-                                            <span className="text-[10px] font-bold text-[#202124]/40 tracking-tight font-medium group-hover/item:text-[#202124] transition-colors">{a.name}</span>
+                                            <span className="text-[10px] font-bold text-[#5F6368] tracking-tight font-medium group-hover/item:text-[#202124] transition-colors">{a.name}</span>
                                         </div>
                                         <span className="text-lg font-mono font-bold text-[#202124] tracking-tighter">{a.distance}</span>
                                     </div>
@@ -87,7 +87,7 @@ export const SectorMesh: React.FC = () => {
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
                     {/* Residential Node Matrix */}
                     <div className="lg:col-span-1 space-y-12 h-[700px] overflow-y-auto pr-4 custom-scrollbar">
-                        <div className="bg-[#151822] border border-white/20/5 backdrop-blur-3xl rounded-[3.5rem] p-10 border border-white/20 shadow-2xl">
+                        <div className="bg-[#F8F9FA] rounded-[3.5rem] p-10 border border-gray-200 shadow-2xl">
                             <div className="flex items-center gap-4 mb-12">
                                 <Target size={24} className="rainbow-text-clip font-bold" />
                                 <h3 className="font-bold text-[#202124] tracking-tight font-semibold text-[11px]">Residential Nodes</h3>
@@ -101,12 +101,12 @@ export const SectorMesh: React.FC = () => {
                                     >
                                         <Link to={`/projects/${s.slug}`} className="flex items-center justify-between group">
                                             <div className="flex flex-col">
-                                                <span className="text-[#5F6368] group-hover:rainbow-text-clip font-bold text-base font-bold transition-all tracking-tight leading-none mb-1">{s.name.split('(')[0]}</span>
-                                                <span className="text-[9px] text-[#202124]/10 font-bold tracking-tight font-medium">{s.segment}</span>
+                                                <span className="text-[#202124] group-hover:rainbow-text-clip font-bold text-base transition-all tracking-tight leading-none mb-1">{s.name.split('(')[0]}</span>
+                                                <span className="text-[10px] text-[#5F6368] font-semibold tracking-tight">{s.segment}</span>
                                             </div>
                                             <div className="flex items-center gap-3">
-                                                <div className={`w-2 h-2 rounded-full transition-all duration-500 ${hoveredSectorId === s.id ? 'bg-accent scale-150 shadow-[0_0_15px_var(--accent)]' : 'bg-white/10 group-hover:bg-accent/40'}`}></div>
-                                                <span className="text-[10px] text-[#202124]/20 font-bold uppercase tracking-tighter">{s.id.toUpperCase()}</span>
+                                                <div className={`w-2 h-2 rounded-full transition-all duration-500 ${hoveredSectorId === s.id ? 'bg-accent scale-150 shadow-[0_0_15px_var(--accent)]' : 'bg-gray-300 group-hover:bg-accent/40'}`}></div>
+                                                <span className="text-[10px] text-[#5F6368] font-bold uppercase tracking-tighter">{s.id.toUpperCase()}</span>
                                             </div>
                                         </Link>
                                     </li>
@@ -124,7 +124,7 @@ export const SectorMesh: React.FC = () => {
                                     initial={{ opacity: 0, scale: 0.95, y: 30 }}
                                     animate={{ opacity: 1, scale: 1, y: 0 }}
                                     exit={{ opacity: 0, scale: 0.95, y: 30 }}
-                                    className="absolute inset-0 bg-[#151822] border border-white/20/5 backdrop-blur-3xl rounded-[24px] border border-accent/20 p-16 flex flex-col items-center justify-center text-center overflow-hidden shadow-2xl"
+                                    className="absolute inset-0 bg-[#F8F9FA] rounded-[24px] border border-accent/25 p-16 flex flex-col items-center justify-center text-center overflow-hidden shadow-2xl"
                                 >
                                     <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,var(--accent)_0%,transparent_70%)] opacity-20 animate-pulse"></div>
                                     
@@ -134,11 +134,11 @@ export const SectorMesh: React.FC = () => {
                                                 <div className="absolute inset-0 border-2 border-accent/30 rounded-3xl animate-ping"></div>
                                                 <Layers size={40} />
                                             </div>
-                                            <div className="h-16 w-px bg-transparent/10"></div>
+                                            <div className="h-16 w-px bg-gray-200"></div>
                                             <div className="text-left">
                                                 <span className="text-[10px] font-bold rainbow-text-clip font-bold tracking-tight font-semibold block mb-2">Investment Velocity</span>
                                                 <div className="flex items-center gap-3">
-                                                    <div className="h-2 w-32 bg-[#151822] border border-white/20/10 rounded-full overflow-hidden">
+                                                    <div className="h-2 w-32 bg-gray-200 rounded-full overflow-hidden">
                                                         <motion.div 
                                                             initial={{ width: 0 }}
                                                             animate={{ width: `${activeSector.investment_velocity * 100}%` }}
@@ -166,15 +166,15 @@ export const SectorMesh: React.FC = () => {
                                                 { label: 'Occupancy', val: activeSector.occupancy, icon: Activity },
                                                 { label: 'Infrastructure', val: activeSector.distance, icon: Route }
                                             ].map((m, i) => (
-                                                <div key={i} className="bg-[#151822] border border-white/20/5 p-6 rounded-3xl border border-white/20 flex flex-col items-center gap-3">
-                                                    <m.icon size={20} className="rainbow-text-clip font-bold/60" />
-                                                    <span className="text-[9px] font-bold text-[#202124]/20 tracking-tight font-medium">{m.label}</span>
+                                                <div key={i} className="bg-white p-6 rounded-3xl border border-gray-200 flex flex-col items-center gap-3">
+                                                    <m.icon size={20} className="rainbow-text-clip font-bold" />
+                                                    <span className="text-[10px] font-bold text-[#5F6368] tracking-tight font-medium">{m.label}</span>
                                                     <span className="text-sm font-bold text-[#202124] text-center">{m.val}</span>
                                                 </div>
                                             ))}
                                         </div>
 
-                                        <Link to={`/projects/${activeSector.slug}`} className="inline-flex items-center gap-4 bg-accent text-[#202124] px-10 py-5 rounded-full font-bold text-lg hover:scale-105 transition-transform shadow-2xl">
+                                        <Link to={`/projects/${activeSector.slug}`} className="inline-flex items-center gap-4 bg-[#202124] text-white px-10 py-5 rounded-full font-bold text-lg hover:scale-105 transition-transform shadow-2xl">
                                             Access Project Monograph <Zap size={18} />
                                         </Link>
                                     </div>
@@ -184,17 +184,17 @@ export const SectorMesh: React.FC = () => {
                                     key="empty"
                                     initial={{ opacity: 0 }}
                                     animate={{ opacity: 1 }}
-                                    className="absolute inset-0 flex flex-col items-center justify-center text-center border-[4px] border-dashed border-white/20 rounded-[24px]"
+                                    className="absolute inset-0 flex flex-col items-center justify-center text-center border-[4px] border-dashed border-gray-200 rounded-[24px]"
                                 >
                                     <div className="relative">
-                                        <Sparkles size={80} className="text-[#202124]/10 mb-12 animate-pulse" />
+                                        <Sparkles size={80} className="text-[#5F6368]/30 mb-12 animate-pulse" />
                                         <motion.div 
                                             animate={{ rotate: 360 }}
                                             transition={{ duration: 15, repeat: Infinity, ease: "linear" }}
-                                            className="absolute inset-0 border-2 border-white/20 rounded-full scale-150"
+                                            className="absolute inset-0 border-2 border-gray-200 rounded-full scale-150"
                                         />
                                     </div>
-                                    <p className="text-[#202124]/20 font-bold tracking-tight font-semibold text-[11px] max-w-xs leading-relaxed">Select a Residential Node to Calibrate Infrastructure Synthesis</p>
+                                    <p className="text-[#5F6368] font-bold tracking-tight font-semibold text-[11px] max-w-xs leading-relaxed">Select a Residential Node to Calibrate Infrastructure Synthesis</p>
                                 </motion.div>
                             )}
                         </AnimatePresence>
@@ -202,7 +202,7 @@ export const SectorMesh: React.FC = () => {
 
                     {/* Infrastructure Spines v6.5 */}
                     <div className="lg:col-span-1 space-y-12">
-                        <div className="bg-[#151822] border border-white/20/5 backdrop-blur-3xl rounded-[3.5rem] p-10 border border-white/20 shadow-2xl group">
+                        <div className="bg-[#F8F9FA] rounded-[3.5rem] p-10 border border-gray-200 shadow-2xl group">
                             <div className="flex items-center gap-4 mb-12">
                                 <Zap size={24} className="rainbow-text-clip font-bold animate-pulse" />
                                 <h3 className="font-bold text-[#202124] tracking-tight font-semibold text-[11px]">Infrastructure Backbones</h3>
@@ -211,8 +211,8 @@ export const SectorMesh: React.FC = () => {
                                 {sectorsData.avenues.map((a) => (
                                     <li key={a.id}>
                                         <Link to={`/location/${a.slug}`} className="flex items-center justify-between group/link">
-                                            <span className="text-[#5F6368] group-hover/link:rainbow-text-clip font-bold text-lg font-bold transition-all tracking-tight">{a.name}</span>
-                                            <div className="w-10 h-10 bg-[#151822] border border-white/20/5 border border-white/20 rounded-xl flex items-center justify-center text-[#202124]/20 group-hover/link:rainbow-text-clip font-bold group-hover/link:border-white/20 transition-all">
+                                            <span className="text-[#202124] group-hover/link:rainbow-text-clip font-bold text-lg transition-all tracking-tight">{a.name}</span>
+                                            <div className="w-10 h-10 bg-white border border-gray-200 rounded-xl flex items-center justify-center text-[#5F6368] group-hover/link:rainbow-text-clip font-bold group-hover/link:border-accent/40 transition-all">
                                                 <Route size={18} />
                                             </div>
                                         </Link>

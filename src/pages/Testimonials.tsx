@@ -1,6 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { SEO } from '../components/seo/SEO';
+import { EcosystemDirectory } from '../components/seo/EcosystemDirectory';
 import { Star, Quote, PlayCircle, Users, Heart, Sparkles, Trophy, ShieldCheck, Cpu, Network, ArrowUpRight, Globe } from 'lucide-react';
 
 const reviews = [
@@ -227,7 +228,7 @@ export const Testimonials: React.FC = () => {
                                             <ShieldCheck size={16} />
                                             Verified Citizen
                                         </div>
-                                        <p className="text-[10px] font-bold text-gray-300 tracking-tight font-semibold">Since {review.tenure} • Sector {review.sector}</p>
+                                        <p className="text-[10px] font-bold text-[#5F6368] tracking-tight font-semibold">Since {review.tenure} • Sector {review.sector}</p>
                                     </div>
                                 </div>
                             </motion.div>
@@ -259,12 +260,22 @@ export const Testimonials: React.FC = () => {
                             >
                                 Secure Site Visit <ArrowUpRight size={32} className="group-hover/btn:translate-x-2 group-hover/btn:-translate-y-2 transition-transform" />
                             </button>
-                            <a href="/lifestyle" className="bg-[#151822] border border-white/20 border-2 border-white/20 text-[#202124] px-20 py-10 rounded-full font-bold text-2xl hover:bg-[#F8F9FA] transition-all flex items-center justify-center gap-6 group/btn2">
+                            <a href="/lifestyle" className="bg-white border-2 border-gray-200 text-[#202124] px-20 py-10 rounded-full font-bold text-2xl hover:bg-[#F8F9FA] transition-all flex items-center justify-center gap-6 group/btn2">
                                 The Lifestyle Monograph <Globe size={32} className="group-hover/btn2:rotate-12 transition-transform rainbow-text-clip font-bold" />
                             </a>
                         </div>
-                        <p className="text-[12px] font-bold text-gray-200 tracking-tight font-semibold mt-24 block">Citizenship Handshake v6.5 • 2026 Synchronized</p>
+                        <p className="text-[12px] font-bold text-[#5F6368] tracking-tight font-semibold mt-24 block">Kolte Patil Life Republic • 12,500+ Resident Community</p>
                     </motion.div>
+                </div>
+            </section>
+
+            <section className="py-12 bg-[#F8F9FA]">
+                <div className="container mx-auto px-4">
+                    <EcosystemDirectory
+                        theme="light"
+                        heading="Residential Sectors Reviewed Across Life Republic"
+                        subheading="Explore resident feedback across ready towers like Arezo, Universe, and Aros as well as Atmos, Canvas, Echoes, Qrious, Duet, and 24K Espada."
+                    />
                 </div>
             </section>
         </div>

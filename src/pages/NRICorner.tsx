@@ -5,6 +5,7 @@ import { Globe, TrendingUp, Landmark, ShieldCheck } from 'lucide-react';
 import { NRIInvestorHub } from '../components/sections/NRIInvestorHub';
 import { ROICalculator } from '../components/sections/ROICalculator';
 import { BrochureEngine } from '../components/ui/BrochureEngine';
+import { EcosystemDirectory } from '../components/seo/EcosystemDirectory';
 
 export const NRICorner: React.FC = () => {
     return (
@@ -17,20 +18,18 @@ export const NRICorner: React.FC = () => {
             />
             
             {/* Hero */}
-            <section className="relative h-[40vh] flex items-center justify-center bg-white text-[#202124] overflow-hidden">
-                <div className="absolute inset-0 bg-black/60 z-10"></div>
-                {/* Placeholder for a global/map themed image */}
-                <div className="absolute inset-0 bg-gradient-to-r from-black to-black opacity-80"></div>
+            <section className="relative h-[40vh] flex items-center justify-center bg-[#0F172A] text-white overflow-hidden">
+                <div className="absolute inset-0 bg-gradient-to-r from-[#0F172A] via-[#111827] to-[#0F172A] opacity-90 z-10"></div>
                 <div className="container mx-auto px-4 relative z-20 text-center">
                     <motion.h1
                         initial={{ opacity: 0, y: 30 }}
                         animate={{ opacity: 1, y: 0 }}
-                        className="text-4xl md:text-5xl font-sans font-bold mb-4"
+                        className="text-4xl md:text-5xl font-sans font-bold text-white mb-4"
                     >
-                        NRI Investment: Kolte Patil Life Republic
+                        NRI Property Investment in <span className="text-amber-300">Kolte Patil Life Republic,</span> Hinjewadi Pune
                     </motion.h1>
-                    <p className="text-xl max-w-2xl mx-auto text-gray-300">
-                        Secure your roots in India with Pune's most trusted township.
+                    <p className="text-xl max-w-2xl mx-auto text-gray-200">
+                        Build long-term residential wealth in West Pune's flagship 390-acre RERA-registered township.
                     </p>
                 </div>
             </section>
@@ -44,25 +43,25 @@ export const NRICorner: React.FC = () => {
                     </div>
 
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-                        <div className="bg-[#151822] border border-white/20 p-8 rounded-xl shadow-sm hover:shadow-md transition-shadow">
+                        <div className="bg-white border border-gray-200 p-8 rounded-xl shadow-sm hover:shadow-md transition-shadow">
                             <TrendingUp className="w-12 h-12 rainbow-text-clip font-bold mb-6" />
-                            <h3 className="text-xl font-bold mb-3">High Capital Appreciation</h3>
-                            <p className="text-gray-600 text-sm">Hinjewadi has seen a consistent 8-10% annual appreciation due to the IT boom and Metro connectivity.</p>
+                            <h3 className="text-xl font-bold text-[#202124] mb-3">High Capital Appreciation</h3>
+                            <p className="text-[#5F6368] text-sm">Hinjewadi benefits from sustained IT corridor hiring, expressway access, and Pune Metro Line 3 expansion.</p>
                         </div>
-                        <div className="bg-[#151822] border border-white/20 p-8 rounded-xl shadow-sm hover:shadow-md transition-shadow">
+                        <div className="bg-white border border-gray-200 p-8 rounded-xl shadow-sm hover:shadow-md transition-shadow">
                             <Landmark className="w-12 h-12 rainbow-text-clip font-bold mb-6" />
-                            <h3 className="text-xl font-bold mb-3">Rental Yield</h3>
-                            <p className="text-gray-600 text-sm">With thousands of IT professionals nearby, rental demand is perennial, offering 4-5% rental fields.</p>
+                            <h3 className="text-xl font-bold text-[#202124] mb-3">Rental Yield</h3>
+                            <p className="text-[#5F6368] text-sm">With thousands of IT professionals working nearby, occupied Life Republic clusters sustain consistent tenant demand.</p>
                         </div>
-                        <div className="bg-[#151822] border border-white/20 p-8 rounded-xl shadow-sm hover:shadow-md transition-shadow">
+                        <div className="bg-white border border-gray-200 p-8 rounded-xl shadow-sm hover:shadow-md transition-shadow">
                             <ShieldCheck className="w-12 h-12 rainbow-text-clip font-bold mb-6" />
-                            <h3 className="text-xl font-bold mb-3">Trusted Developer</h3>
-                            <p className="text-gray-600 text-sm">Kolte Patil Developers is a listed entity (NSE/BSE) ensuring transparency and timely delivery.</p>
+                            <h3 className="text-xl font-bold text-[#202124] mb-3">Trusted Developer</h3>
+                            <p className="text-[#5F6368] text-sm">Kolte Patil Developers is a listed entity (NSE/BSE) ensuring governance transparency and MahaRERA compliance.</p>
                         </div>
-                        <div className="bg-[#151822] border border-white/20 p-8 rounded-xl shadow-sm hover:shadow-md transition-shadow">
+                        <div className="bg-white border border-gray-200 p-8 rounded-xl shadow-sm hover:shadow-md transition-shadow">
                             <Globe className="w-12 h-12 rainbow-text-clip font-bold mb-6" />
-                            <h3 className="text-xl font-bold mb-3">Remote Management</h3>
-                            <p className="text-gray-600 text-sm">Our dedicated NRI desk helps with documentation, home loans, and property management from abroad.</p>
+                            <h3 className="text-xl font-bold text-[#202124] mb-3">Remote Management</h3>
+                            <p className="text-[#5F6368] text-sm">Our dedicated NRI desk assists overseas buyers with KYC, FEMA/NRE/NRO compliance, home loans, and digital allotment.</p>
                         </div>
                     </div>
                 </div>
@@ -81,13 +80,13 @@ export const NRICorner: React.FC = () => {
             <section className="py-20 bg-white text-[#202124]">
                 <div className="container mx-auto px-4">
                     <div className="text-center mb-8">
-                        <h2 className="text-3xl font-sans font-bold mb-4">Seamless Remote Buying Process</h2>
-                        <p className="text-gray-300">Own a home in India without stepping out of your country.</p>
+                        <h2 className="text-3xl font-sans font-bold text-[#202124] mb-4">Seamless Remote Buying Process</h2>
+                        <p className="text-[#5F6368]">Own a RERA-registered home or plot in India from anywhere in the world.</p>
                     </div>
 
                     <div className="grid grid-cols-1 md:grid-cols-4 gap-4 relative">
                         {/* Connecting Line (Desktop) */}
-                        <div className="hidden md:block absolute top-1/2 left-0 w-full h-0.5 bg-gray-700 -z-0 -translate-y-full"></div>
+                        <div className="hidden md:block absolute top-1/2 left-0 w-full h-0.5 bg-gray-200 -z-0 -translate-y-full"></div>
 
                         {[
                             { step: '01', title: 'Virtual Tour', desc: 'Schedule a video call with our sales expert for a live site tour.' },
@@ -95,7 +94,7 @@ export const NRICorner: React.FC = () => {
                             { step: '03', title: 'Documentation', desc: 'Complete KYC and booking formalities via secure email/portal.' },
                             { step: '04', title: 'Payment', desc: 'Transfer booking amount via secure NRE/NRO transaction.' }
                         ].map((item, idx) => (
-                            <div key={idx} className="relative z-10 bg-white border border-gray-700 p-6 rounded-xl text-center hover:border-accent transition-colors">
+                            <div key={idx} className="relative z-10 bg-[#F8F9FA] border border-gray-200 p-6 rounded-xl text-center hover:border-accent transition-colors">
                                 <div className="w-10 h-10 rounded-full bg-accent text-[#202124] flex items-center justify-center font-bold mx-auto mb-4 text-sm">
                                     {item.step}
                                 </div>
@@ -112,19 +111,29 @@ export const NRICorner: React.FC = () => {
                 <div className="container mx-auto px-4 max-w-4xl">
                     <h2 className="text-3xl font-sans font-bold text-[#202124] mb-12 text-center">NRI FAQ</h2>
                     <div className="space-y-6">
-                        <div className="border border-white/20 rounded-lg p-6">
-                            <h3 className="font-bold text-lg mb-2">Can NRIs buy property in India?</h3>
-                            <p className="text-gray-600">Yes, NRIs holding a valid Indian passport or PIO/OCI card can buy both residential and commercial properties in India.</p>
+                        <div className="border border-gray-200 rounded-lg p-6">
+                            <h3 className="font-bold text-[#202124] text-lg mb-2">Can NRIs buy property in India?</h3>
+                            <p className="text-[#5F6368]">Yes, NRIs holding a valid Indian passport or PIO/OCI card can buy both residential and commercial properties in India.</p>
                         </div>
-                        <div className="border border-white/20 rounded-lg p-6">
-                            <h3 className="font-bold text-lg mb-2">Do I need a power of attorney (POA)?</h3>
-                            <p className="text-gray-600">While not mandatory for purchase, a special POA allows someone to complete formalities on your behalf if you cannot be physically present.</p>
+                        <div className="border border-gray-200 rounded-lg p-6">
+                            <h3 className="font-bold text-[#202124] text-lg mb-2">Do I need a power of attorney (POA)?</h3>
+                            <p className="text-[#5F6368]">While not mandatory for purchase, a special POA allows someone to complete formalities on your behalf if you cannot be physically present.</p>
                         </div>
-                        <div className="border border-white/20 rounded-lg p-6">
-                            <h3 className="font-bold text-lg mb-2">Can I get a home loan?</h3>
-                            <p className="text-gray-600">Yes, most Indian banks provide home loans to NRIs for up to 80% of the property value, subject to eligibility.</p>
+                        <div className="border border-gray-200 rounded-lg p-6">
+                            <h3 className="font-bold text-[#202124] text-lg mb-2">Can I get a home loan?</h3>
+                            <p className="text-[#5F6368]">Yes, most Indian banks provide home loans to NRIs for up to 80% of the property value, subject to eligibility.</p>
                         </div>
                     </div>
+                </div>
+            </section>
+
+            <section className="py-16 bg-[#F8F9FA]">
+                <div className="container mx-auto px-4">
+                    <EcosystemDirectory
+                        theme="light"
+                        heading="NRI Investment Clusters Across Kolte Patil Life Republic"
+                        subheading="Explore ready, near-possession, and newly launched MahaRERA projects ideal for long-term NRI rental yield and capital growth."
+                    />
                 </div>
             </section>
         </div>

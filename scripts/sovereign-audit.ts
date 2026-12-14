@@ -68,6 +68,9 @@ function extractJsxImgTags(source: string): string[] {
     return tags;
 }
 const sensitiveLeakRegex = /propsmart|propsmartrealty@gmail\.com/i;
+const legacyDomainRegex = new RegExp('liferepublic' + '\\.in', 'i');
+const FUNCTIONS_DIR = path.resolve(process.cwd(), 'functions');
+const SCRIPTS_DIR = path.resolve(process.cwd(), 'scripts');
 const genericAlts = new Set([
     'architecture',
     'infrastructure',
@@ -187,14 +190,51 @@ walkDir(DIST_DIR, (filepath) => {
         errorCount++;
     }
 
-    // Audit every rendered <img> in dist HTML for descriptive alt attributes
+    // Audit every rendered <img> in dist HTML for descriptive alt attributes and non-empty src
     const imgTags = [...content.matchAll(imgTagRegex)];
     for (const match of imgTags) {
         const tag = match[0];
+        if (/\bsrc\s*=\s*(?:"\s*"|'\s*')/i.test(tag) || !/\bsrc\s*=/i.test(tag)) {
+            console.error(`❌ [Anomaly: ImageSrc] Empty or missing img src in ${relativePath}`);
+            errorCount++;
+        }
         const altMatch = tag.match(imgAltExtractRegex);
         const altVal = (altMatch?.[1] ?? altMatch?.[2] ?? '').trim();
         if (!altMatch || altVal.length < 10 || genericAlts.has(altVal.toLowerCase())) {
             console.error(`❌ [Anomaly: ImageAlt] Missing, empty, or generic img alt="${altVal}" in ${relativePath}`);
+            errorCount++;
+        }
+    }
+
+    // Enforce SSR <main> content depth, non-empty <h1>, and internal linking gates
+    const isUtilityOrLegal =
+        /^(404|search|privacy-policy|terms-of-service|disclaimer|thank-you|index-template)\.html$/i.test(relativePath) ||
+        relativePath.startsWith('server/');
+    const mainMatch = content.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i);
+    if (mainMatch && !isUtilityOrLegal) {
+        const mainHtml = mainMatch[1];
+        const h1Matches = [...content.matchAll(/<h1\b[^>]*>([\s\S]*?)<\/h1>/gi)];
+        const primaryH1 = (h1Matches[0]?.[1] ?? '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+        if (primaryH1.length < 5) {
+            console.error(`❌ [Anomaly: SSRHeading] Missing or empty <h1> in ${relativePath}`);
+            errorCount++;
+        }
+
+        const plainMainText = mainHtml
+            .replace(/<(script|style|noscript|svg)\b[^>]*>[\s\S]*?<\/\1>/gi, ' ')
+            .replace(/<[^>]+>/g, ' ')
+            .replace(/&[a-z0-9#]+;/gi, ' ')
+            .replace(/\s+/g, ' ')
+            .trim();
+        const wordCount = plainMainText ? plainMainText.split(' ').filter(Boolean).length : 0;
+        if (wordCount < 450) {
+            console.error(`❌ [Anomaly: SSRThinContent] <main> has only ${wordCount} words (< 450) in ${relativePath}`);
+            errorCount++;
+        }
+
+        const internalMainLinks = [...mainHtml.matchAll(/<a\b[^>]*\bhref\s*=\s*(?:"(\/[^"]*)"|'(\/[^']*)')/gi)];
+        if (internalMainLinks.length < 10) {
+            console.error(`❌ [Anomaly: SSRInternalLinks] <main> has only ${internalMainLinks.length} internal links (< 10) in ${relativePath}`);
             errorCount++;
         }
     }
@@ -210,6 +250,10 @@ walkAllFiles(SRC_DIR, (filepath) => {
         console.error(`❌ [Anomaly: Privacy] Restricted identifier exposed in UI source: ${rel}`);
         errorCount++;
     }
+    if (legacyDomainRegex.test(txt)) {
+        console.error(`❌ [Anomaly: Domain] Legacy unhyphenated domain reference in UI source: ${rel}`);
+        errorCount++;
+    }
 
     const jsxImgs = extractJsxImgTags(txt);
     for (const tag of jsxImgs) {
@@ -220,7 +264,7 @@ walkAllFiles(SRC_DIR, (filepath) => {
     }
 });
 
-// Audit built bundle (dist), public/, and index.html for zero PropSmart / private Gmail exposure
+// Audit built bundle (dist), public/, functions/, scripts/, and index.html
 for (const dir of [DIST_DIR, PUBLIC_DIR]) {
     walkAllFiles(dir, (filepath) => {
         if (!/\.(js|mjs|cjs|html|json|xml|txt|css|svg)$/i.test(filepath)) return;
@@ -229,11 +273,32 @@ for (const dir of [DIST_DIR, PUBLIC_DIR]) {
             console.error(`❌ [Anomaly: Privacy] Restricted identifier exposed in artifact: ${path.relative(process.cwd(), filepath)}`);
             errorCount++;
         }
+        if (legacyDomainRegex.test(txt)) {
+            console.error(`❌ [Anomaly: Domain] Legacy unhyphenated domain reference in artifact: ${path.relative(process.cwd(), filepath)}`);
+            errorCount++;
+        }
     });
 }
-if (fs.existsSync('index.html') && sensitiveLeakRegex.test(fs.readFileSync('index.html', 'utf8'))) {
-    console.error('❌ [Anomaly: Privacy] Restricted identifier exposed in index.html');
-    errorCount++;
+for (const dir of [FUNCTIONS_DIR, SCRIPTS_DIR]) {
+    walkAllFiles(dir, (filepath) => {
+        if (!/\.(ts|tsx|js|jsx|cjs|mjs)$/i.test(filepath)) return;
+        const txt = fs.readFileSync(filepath, 'utf8');
+        if (legacyDomainRegex.test(txt)) {
+            console.error(`❌ [Anomaly: Domain] Legacy unhyphenated domain reference in ${path.relative(process.cwd(), filepath)}`);
+            errorCount++;
+        }
+    });
+}
+if (fs.existsSync('index.html')) {
+    const indexHtml = fs.readFileSync('index.html', 'utf8');
+    if (sensitiveLeakRegex.test(indexHtml)) {
+        console.error('❌ [Anomaly: Privacy] Restricted identifier exposed in index.html');
+        errorCount++;
+    }
+    if (legacyDomainRegex.test(indexHtml)) {
+        console.error('❌ [Anomaly: Domain] Legacy unhyphenated domain reference in index.html');
+        errorCount++;
+    }
 }
 
 // Verify sitemap <image:loc> on https://life-republic.in resolves to existing files in public/
@@ -248,6 +313,98 @@ if (fs.existsSync(mainSitemapPath)) {
             errorCount++;
         }
     }
+}
+
+// Audit AI endpoints, structured GEO knowledge feeds, frontier crawler directives, and zero stale RERA/key exposure
+const requiredAiFiles = [
+    path.join(FUNCTIONS_DIR, 'api/ai-chat.ts'),
+    path.join(FUNCTIONS_DIR, 'api/search.ts'),
+    path.join(PUBLIC_DIR, 'llms.txt'),
+    path.join(PUBLIC_DIR, 'llms-full.txt'),
+    path.join(PUBLIC_DIR, 'township-knowledge.json'),
+    path.join(PUBLIC_DIR, 'ai-catalog.json'),
+    path.join(PUBLIC_DIR, '.well-known/ai-catalog.json'),
+    path.join(PUBLIC_DIR, '.well-known/ard.json'),
+    path.join(PUBLIC_DIR, '.well-known/llms.txt'),
+    path.join(PUBLIC_DIR, 'robots.txt'),
+];
+for (const filePath of requiredAiFiles) {
+    if (!fs.existsSync(filePath)) {
+        console.error(`❌ [Anomaly: AIGEO] Missing required AI readiness artifact: ${path.relative(process.cwd(), filePath)}`);
+        errorCount++;
+    }
+}
+
+const knowledgeJsonPath = path.join(DIST_DIR, 'township-knowledge.json');
+if (!fs.existsSync(knowledgeJsonPath)) {
+    console.error('❌ [Anomaly: AIGEO] dist/township-knowledge.json missing from build output');
+    errorCount++;
+} else {
+    try {
+        const parsedKnowledge = JSON.parse(fs.readFileSync(knowledgeJsonPath, 'utf8'));
+        if (parsedKnowledge.totalClusters !== 16 || !Array.isArray(parsedKnowledge.clusters) || parsedKnowledge.clusters.length !== 16) {
+            console.error(`❌ [Anomaly: AIGEO] Expected 16 clusters in township-knowledge.json, found ${parsedKnowledge.totalClusters}`);
+            errorCount++;
+        }
+        if (!Array.isArray(parsedKnowledge.supportedModels) || parsedKnowledge.supportedModels.length < 9) {
+            console.error('❌ [Anomaly: AIGEO] Supported AI models list incomplete in township-knowledge.json');
+            errorCount++;
+        }
+    } catch (e: any) {
+        console.error(`❌ [Anomaly: AIGEO] Invalid JSON in dist/township-knowledge.json: ${e.message}`);
+        errorCount++;
+    }
+}
+
+const robotsPath = path.join(PUBLIC_DIR, 'robots.txt');
+if (fs.existsSync(robotsPath)) {
+    const robotsTxt = fs.readFileSync(robotsPath, 'utf8');
+    const requiredBots = [
+        'GPTBot',
+        'OAI-SearchBot',
+        'ChatGPT-User',
+        'ClaudeBot',
+        'Claude-User',
+        'Claude-SearchBot',
+        'PerplexityBot',
+        'Google-Extended',
+        'Google-CloudVertexBot',
+        'Applebot-Extended',
+        'Meta-ExternalAgent',
+        'GrokBot',
+        'DeepSeekBot',
+        'MistralAI-User',
+        'DuckAssistBot',
+        'cohere-ai',
+    ];
+    for (const bot of requiredBots) {
+        if (!robotsTxt.includes(bot)) {
+            console.error(`❌ [Anomaly: AICrawler] ${bot} missing from public/robots.txt`);
+            errorCount++;
+        }
+    }
+    if (!robotsTxt.includes('/api/ai-chat') || !robotsTxt.includes('/api/search') || !robotsTxt.includes('/township-knowledge.json')) {
+        console.error('❌ [Anomaly: AICrawler] Missing /api/ai-chat, /api/search, or /township-knowledge.json allowance in public/robots.txt');
+        errorCount++;
+    }
+}
+
+const staleReraRegex = /\b(P52100028753|P52100052344|P52100054789|P52100049756|P52100030584|P52100051288)\b/;
+const clientKeyLeakRegex = /\b(AIza[0-9A-Za-z_-]{20,}|sk-[0-9A-Za-z_-]{20,}|VITE_GEMINI_API_KEY)\b/;
+for (const dir of [SRC_DIR, DIST_DIR, PUBLIC_DIR]) {
+    walkAllFiles(dir, (filepath) => {
+        if (!/\.(ts|tsx|js|mjs|cjs|html|json|txt)$/i.test(filepath)) return;
+        const txt = fs.readFileSync(filepath, 'utf8');
+        const rel = path.relative(process.cwd(), filepath);
+        if (staleReraRegex.test(txt)) {
+            console.error(`❌ [Anomaly: Grounding] Hallucinated/stale RERA ID detected in ${rel}`);
+            errorCount++;
+        }
+        if (clientKeyLeakRegex.test(txt)) {
+            console.error(`❌ [Anomaly: AISecurity] Potential AI secret key or client Gemini key reference in ${rel}`);
+            errorCount++;
+        }
+    });
 }
 
 console.log(`\n📊 Sovereign Audit Summary:`);

@@ -49,7 +49,7 @@ const FEATURED_CLUSTERS = [
         price: '₹89 Lakhs*',
         status: 'New Launch',
         possession: 'Dec 2028',
-        image: 'https://liferepublic.in/images/project/banner/175076037117497235991795X930.jpg'
+        image: '/images/project/banner/175076037117497235991795x930.jpg'
     },
     {
         name: 'Duet',
@@ -79,7 +79,7 @@ const FEATURED_CLUSTERS = [
         price: '₹3.4 Cr*',
         status: 'Signature Luxury',
         possession: 'Dec 2027',
-        image: 'https://liferepublic.in/images/project/banner/1710841863video%20thumb%20images1795-929.webp'
+        image: '/images/project/banner/1710841863video-thumb-images1795-929.webp'
     },
     {
         name: 'Sound of Soul',
@@ -89,7 +89,7 @@ const FEATURED_CLUSTERS = [
         price: '₹2.90 Cr*',
         status: 'Ready Possession',
         possession: 'Ready to Move',
-        image: 'https://liferepublic.in/images/project/banner/1718811004sos1795-930.webp'
+        image: '/images/project/banner/1718811004sos1795-930.webp'
     },
     {
         name: 'Aros',
@@ -105,7 +105,7 @@ const FEATURED_CLUSTERS = [
 
 const TOWNSHIP_HIGHLIGHTS = [
     {
-        title: '150-Acre Master Ecosystem',
+        title: '390-Acre Master Ecosystem',
         desc: 'Self-sustainable gated mega-township with multi-layer security',
         path: '/township-guide#master-plan',
         icon: Trees

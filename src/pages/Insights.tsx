@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom';
 import { Calendar, Clock, ChevronRight, TrendingUp } from 'lucide-react';
 import { INSIGHTS_DATA } from '../data/market-reports';
 import { SEO } from '../components/seo/SEO';
+import { EcosystemDirectory } from '../components/seo/EcosystemDirectory';
 import { buildArticleImageAlt } from '../lib/image-seo';
 
 const Insights = () => {
@@ -98,6 +99,14 @@ const Insights = () => {
                             </Link>
                         </motion.div>
                     ))}
+                </div>
+
+                <div className="mt-16">
+                    <EcosystemDirectory
+                        theme="dark"
+                        heading="Featured Clusters Across Hinjewadi's 390-Acre Township"
+                        subheading="Explore active launches and ready-to-move projects cited in our West Pune property market and Metro Line 3 reports."
+                    />
                 </div>
             </div>
         </div>

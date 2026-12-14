@@ -10,15 +10,38 @@
   "entries": [
     {
       "identifier": "township-concierge",
-      "displayName": "Life Republic AI Township Concierge",
+      "displayName": "Life Republic Multi-Model AI Concierge",
       "type": "application/json",
       "url": "https://life-republic.in/api/ai-chat",
-      "description": "Interactive AI concierge providing deterministic information about residential inventory, floor plans, pricing, MahaRERA certifications, and VIP site visit bookings for Kolte Patil Life Republic Hinjewadi.",
+      "description": "Multi-model edge AI concierge (Google Gemini, OpenAI, Anthropic Claude, Perplexity, xAI Grok, DeepSeek, Mistral, Cloudflare Workers AI, and deterministic canonical fallback) grounded on all 16 MahaRERA clusters at Kolte Patil Life Republic Hinjewadi.",
       "representativeQueries": [
         "What are the starting prices for 2 BHK in Life Republic?",
         "Tell me about Sector R5 Canvas apartments",
-        "How far is Life Republic from Hinjewadi Phase 1?",
-        "Schedule a site visit to Kolte Patil Life Republic"
+        "Share MahaRERA numbers across all Life Republic clusters",
+        "How far is Life Republic from Hinjewadi Phase 1 and Metro Line 3?"
+      ]
+    },
+    {
+      "identifier": "township-search-api",
+      "displayName": "Life Republic Semantic Township Search API",
+      "type": "application/json",
+      "url": "https://life-republic.in/api/search",
+      "description": "Real-time GET/POST search API indexing all 16 MahaRERA clusters, sectors, avenues, localities, amenities, and configuration guides with canonical URLs.",
+      "representativeQueries": [
+        "2 BHK flats near Anisha Global School",
+        "Echoes R31 vs Duet R34 Hinjewadi",
+        "Bungalow plots Nora Sector R17B"
+      ]
+    },
+    {
+      "identifier": "township-knowledge-graph",
+      "displayName": "Life Republic Structured JSON Knowledge Graph",
+      "type": "application/json",
+      "url": "https://life-republic.in/township-knowledge.json",
+      "description": "Canonical JSON dataset of all 16 residential clusters, carpet areas, possession timelines, MahaRERA IDs, amenities, and 20 township buyer guides.",
+      "representativeQueries": [
+        "All 16 clusters of Kolte Patil Life Republic Hinjewadi",
+        "24K Espada and Sound of Soul specifications"
       ]
     },
     {
@@ -26,7 +49,7 @@
       "displayName": "Life Republic Real Estate Inventory Catalog",
       "type": "application/json",
       "url": "https://life-republic.in/google-products.json",
-      "description": "Machine-readable catalog of all active residential towers, apartments, row houses, and bungalow plots with verified MahaRERA numbers and price ranges.",
+      "description": "Machine-readable catalog of active residential towers, apartments, row houses, and bungalow plots with verified MahaRERA numbers and price ranges.",
       "representativeQueries": [
         "Find available 3 BHK flats in Hinjewadi Pune",
         "MahaRERA numbers of Life Republic sectors",
@@ -45,11 +68,21 @@
       ]
     },
     {
+      "identifier": "llm-summary",
+      "displayName": "Life Republic Concise AI Grounding Spec",
+      "type": "text/markdown",
+      "url": "https://life-republic.in/llms.txt",
+      "description": "Concise markdown summary for fast LLM indexing across all 16 Life Republic sectors and connectivity corridors.",
+      "representativeQueries": [
+        "Summary of Kolte Patil Life Republic Hinjewadi"
+      ]
+    },
+    {
       "identifier": "llm-knowledge-base",
       "displayName": "Life Republic Comprehensive Knowledge Graph",
-      "type": "text/plain",
+      "type": "text/markdown",
       "url": "https://life-republic.in/llms-full.txt",
-      "description": "Complete textual corpus detailing 390-acre township infrastructure, Crimson Anisha Global School, connectivity routes, rental yields, and sector layout.",
+      "description": "Complete textual monograph covering all 16 clusters, 390-acre infrastructure, Crimson Anisha Global School, Metro Line 3 connectivity, rental yields, and Sales Office details.",
       "representativeQueries": [
         "Detailed master plan of Kolte Patil Life Republic",
         "School and healthcare infrastructure inside Life Republic"

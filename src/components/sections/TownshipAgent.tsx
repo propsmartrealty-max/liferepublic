@@ -1,16 +1,54 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, Send, Sparkles, Map, Phone, BrainCircuit, MessageSquare, ExternalLink, Calendar } from 'lucide-react';
-import { aiService } from '../../services/ai';
+import { X, Send, Sparkles, BrainCircuit, ExternalLink, Calendar, Cpu } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { aiService, AI_MODEL_CATALOG, type AIProviderId } from '../../services/ai';
 import { usePersonalizationStore } from '../../lib/personalizationStore';
+
+interface ChatMessage {
+    role: 'user' | 'agent';
+    content: string;
+    providerLabel?: string;
+    suggestedLinks?: { label: string; path: string }[];
+}
+
+function escapeHtml(text: string): string {
+    return text
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+}
+
+function formatSafeAgentMessage(content: string): string {
+    const escaped = escapeHtml(content);
+    return escaped
+        .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+        .replace(/\[([^\]]+)\]\(((?:https:\/\/life-republic\.in)?\/[A-Za-z0-9\-._~/#?&=+%]+)\)/g, (_, label, href) => {
+            const normalizedHref = href.startsWith('https://life-republic.in')
+                ? href.replace('https://life-republic.in', '') || '/'
+                : href;
+            return `<a href="${normalizedHref}" class="underline font-semibold text-blue-700 hover:text-blue-900">${label}</a>`;
+        })
+        .replace(/\n\n+/g, '<br /><br />')
+        .replace(/\n/g, '<br />');
+}
 
 export const TownshipAgent: React.FC = () => {
     const [isOpen, setIsOpen] = useState(false);
-    const [messages, setMessages] = useState<{ role: 'user' | 'agent'; content: string }[]>([
-        { 
-            role: 'agent', 
-            content: "Welcome to Kolte-Patil Life Republic. I am your AI Township Concierge. How may I assist you with cluster availability, floor plans, pricing, or scheduling a VIP site visit?" 
-        }
+    const [selectedProvider, setSelectedProvider] = useState<AIProviderId>('auto');
+    const [messages, setMessages] = useState<ChatMessage[]>([
+        {
+            role: 'agent',
+            content:
+                'Welcome to **Kolte Patil Life Republic, Hinjewadi**. Ask our multi-model AI concierge about all **16 clusters**, carpet areas, **MahaRERA registrations**, Hinjewadi commute times, or site visits.',
+            providerLabel: 'Multi-Model Grounded Engine',
+            suggestedLinks: [
+                { label: 'All 16 Clusters', path: '/projects' },
+                { label: 'Township Guide', path: '/township-guide' },
+            ],
+        },
     ]);
     const [input, setInput] = useState('');
     const [isTyping, setIsTyping] = useState(false);
@@ -23,38 +61,54 @@ export const TownshipAgent: React.FC = () => {
         }
     }, [messages, isTyping]);
 
+    useEffect(() => {
+        const handleOpen = () => setIsOpen(true);
+        window.addEventListener('open-sovereign-ai', handleOpen);
+        return () => window.removeEventListener('open-sovereign-ai', handleOpen);
+    }, []);
+
     const handleSend = async (forcedQuery?: string) => {
-        const query = forcedQuery || input.trim();
+        const query = (forcedQuery || input).trim();
         if (!query || isTyping) return;
 
         setInput('');
-        setMessages(prev => [...prev, { role: 'user', content: query }]);
+        setMessages((prev) => [...prev, { role: 'user', content: query }]);
         setIsTyping(true);
         updateIntentScore(5);
 
-        const history = messages.map(m => ({
-            role: m.role === 'user' ? 'user' : 'model' as 'user' | 'model',
-            parts: [{ text: m.content }]
+        const history = messages.map((m) => ({
+            role: (m.role === 'user' ? 'user' : 'model') as 'user' | 'model',
+            parts: [{ text: m.content }],
         }));
 
-        const response = await aiService.askTownshipAgent(query, history);
-        
+        const reply = await aiService.askTownshipAgent(query, history, selectedProvider);
+        const descriptor = AI_MODEL_CATALOG.find((m) => m.id === reply.provider);
+
         setIsTyping(false);
-        setMessages(prev => [...prev, { role: 'agent', content: response }]);
+        setMessages((prev) => [
+            ...prev,
+            {
+                role: 'agent',
+                content: reply.answer,
+                providerLabel: descriptor ? `${descriptor.label} (${reply.model})` : reply.model,
+                suggestedLinks: reply.suggestedLinks,
+            },
+        ]);
     };
 
     const handleOpenEnquiry = (type: string) => {
-        window.dispatchEvent(new CustomEvent('open-enquiry-modal', {
-            detail: {
-                project: 'Life Republic Township',
-                type: `AI Concierge: ${type}`
-            }
-        }));
+        window.dispatchEvent(
+            new CustomEvent('open-enquiry-modal', {
+                detail: {
+                    project: 'Life Republic Township',
+                    type: `AI Concierge: ${type}`,
+                },
+            })
+        );
     };
 
     return (
         <>
-            {/* Floating Trigger: Positioned on Bottom Left to avoid collision with WhatsApp Widget */}
             <motion.button
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
@@ -71,21 +125,22 @@ export const TownshipAgent: React.FC = () => {
                 </div>
                 <div className="text-left hidden sm:block">
                     <div className="text-xs font-bold leading-tight">AI Concierge</div>
-                    <div className="text-[10px] text-gray-400 font-medium">Ask Anything</div>
+                    <div className="text-[10px] text-gray-300 font-medium">All Models Ready</div>
                 </div>
             </motion.button>
 
-            {/* Chat Modal Interface */}
             <AnimatePresence>
                 {isOpen && (
                     <motion.div
+                        role="dialog"
+                        aria-modal="true"
+                        aria-label="Township Multi-Model AI Concierge"
                         initial={{ opacity: 0, scale: 0.92, y: 40 }}
                         animate={{ opacity: 1, scale: 1, y: 0 }}
                         exit={{ opacity: 0, scale: 0.92, y: 40 }}
                         transition={{ duration: 0.25, ease: 'easeOut' }}
-                        className="fixed bottom-20 left-4 sm:left-6 z-50 w-[calc(100vw-2rem)] sm:w-[410px] bg-white rounded-2xl shadow-[0_25px_60px_-15px_rgba(0,0,0,0.3)] border border-gray-200 overflow-hidden flex flex-col h-[560px] max-h-[85vh]"
+                        className="fixed bottom-20 left-4 sm:left-6 z-50 w-[calc(100vw-2rem)] sm:w-[430px] bg-white rounded-2xl shadow-[0_25px_60px_-15px_rgba(0,0,0,0.3)] border border-gray-200 overflow-hidden flex flex-col h-[590px] max-h-[85vh]"
                     >
-                        {/* Header */}
                         <div className="p-4 bg-[#151822] text-white flex items-center justify-between border-b border-gray-800">
                             <div className="flex items-center gap-3">
                                 <div className="w-9 h-9 rounded-xl bg-accent/20 flex items-center justify-center text-[#E5C07B] border border-white/10">
@@ -94,42 +149,82 @@ export const TownshipAgent: React.FC = () => {
                                 <div>
                                     <h3 className="font-bold text-sm leading-tight text-white flex items-center gap-1.5">
                                         Township AI Concierge
-                                        <span className="px-1.5 py-0.5 bg-emerald-900/60 text-emerald-400 text-[9px] rounded font-semibold border border-emerald-700/50">
+                                        <span className="px-1.5 py-0.5 bg-emerald-900/60 text-emerald-300 text-[9px] rounded font-semibold border border-emerald-700/50">
                                             Online
                                         </span>
                                     </h3>
-                                    <p className="text-[11px] text-gray-400 font-medium">
-                                        Kolte-Patil Life Republic Knowledge Base
+                                    <p className="text-[11px] text-gray-300 font-medium">
+                                        All 16 MahaRERA Clusters · Hinjewadi
                                     </p>
                                 </div>
                             </div>
-                            <button 
-                                onClick={() => setIsOpen(false)} 
-                                className="p-1.5 rounded-lg text-gray-400 hover:text-white hover:bg-white/10 transition-colors"
+                            <button
+                                onClick={() => setIsOpen(false)}
+                                className="p-1.5 rounded-lg text-gray-300 hover:text-white hover:bg-white/10 transition-colors"
                                 aria-label="Close Concierge"
                             >
                                 <X size={20} />
                             </button>
                         </div>
 
-                        {/* Chat Messages Body */}
-                        <div ref={scrollRef} className="flex-1 overflow-y-auto p-4 space-y-4 bg-gray-50/50 text-sm">
+                        <div className="px-3 py-2 bg-[#F8F9FA] border-b border-gray-200 flex items-center justify-between gap-2 text-[11px]">
+                            <span className="flex items-center gap-1.5 font-semibold text-[#5F6368]">
+                                <Cpu size={13} className="text-[#202124]" /> Model Engine
+                            </span>
+                            <select
+                                aria-label="Select AI Model Provider"
+                                value={selectedProvider}
+                                onChange={(e) => setSelectedProvider(e.target.value as AIProviderId)}
+                                className="bg-white border border-gray-300 rounded-lg px-2 py-1 text-[11px] font-semibold text-[#202124] focus:outline-none focus:border-gray-500"
+                            >
+                                {AI_MODEL_CATALOG.map((m) => (
+                                    <option key={m.id} value={m.id}>
+                                        {m.label}
+                                    </option>
+                                ))}
+                            </select>
+                        </div>
+
+                        <div ref={scrollRef} className="flex-1 overflow-y-auto p-4 space-y-4 bg-gray-50/70 text-sm">
                             {messages.map((msg, idx) => (
                                 <motion.div
                                     key={idx}
                                     initial={{ opacity: 0, y: 6 }}
                                     animate={{ opacity: 1, y: 0 }}
-                                    className={`flex ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}
+                                    className={`flex flex-col ${msg.role === 'user' ? 'items-end' : 'items-start'}`}
                                 >
-                                    <div className={`max-w-[88%] p-3.5 rounded-2xl text-xs sm:text-sm leading-relaxed shadow-sm ${
-                                        msg.role === 'user' 
-                                        ? 'bg-[#151822] text-white rounded-br-none' 
-                                        : 'bg-white text-[#202124] border border-gray-200 rounded-bl-none'
-                                    }`}>
-                                        <div dangerouslySetInnerHTML={{ 
-                                            __html: msg.content.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>') 
-                                        }} />
+                                    <div
+                                        className={`max-w-[90%] p-3.5 rounded-2xl text-xs sm:text-sm leading-relaxed shadow-sm ${
+                                            msg.role === 'user'
+                                                ? 'bg-[#151822] text-white rounded-br-none'
+                                                : 'bg-white text-[#202124] border border-gray-200 rounded-bl-none'
+                                        }`}
+                                    >
+                                        <div
+                                            dangerouslySetInnerHTML={{
+                                                __html: formatSafeAgentMessage(msg.content),
+                                            }}
+                                        />
+                                        {msg.role === 'agent' && msg.suggestedLinks && msg.suggestedLinks.length > 0 && (
+                                            <div className="flex flex-wrap gap-1.5 mt-3 pt-2 border-t border-gray-100">
+                                                {msg.suggestedLinks.map((linkItem) => (
+                                                    <Link
+                                                        key={linkItem.path}
+                                                        to={linkItem.path}
+                                                        onClick={() => setIsOpen(false)}
+                                                        className="px-2 py-1 rounded-md bg-gray-100 hover:bg-gray-200 text-[#202124] text-[10px] font-semibold transition-colors"
+                                                    >
+                                                        {linkItem.label} →
+                                                    </Link>
+                                                ))}
+                                            </div>
+                                        )}
                                     </div>
+                                    {msg.role === 'agent' && msg.providerLabel && (
+                                        <span className="mt-1 px-1 text-[10px] text-[#5F6368] font-medium">
+                                            {msg.providerLabel}
+                                        </span>
+                                    )}
                                 </motion.div>
                             ))}
                             {isTyping && (
@@ -143,15 +238,15 @@ export const TownshipAgent: React.FC = () => {
                             )}
                         </div>
 
-                        {/* Suggested Prompt Chips */}
                         <div className="px-3 py-2 bg-white border-t border-gray-100 flex gap-2 overflow-x-auto no-scrollbar">
                             {[
-                                { label: "2 & 3 BHK Prices", q: "What are the latest 2 and 3 BHK prices at Life Republic?" },
-                                { label: "Commute to IT Park", q: "How far is Hinjewadi Phase 1 IT Park from the township?" },
-                                { label: "Anisha Global School", q: "Tell me about Crimson Anisha Global School inside the township." },
-                                { label: "Rental Yield & ROI", q: "What is the expected rental yield and appreciation in Hinjewadi?" }
+                                { label: '2 & 3 BHK Prices', q: 'What are the latest 2 and 3 BHK prices across Life Republic?' },
+                                { label: 'MahaRERA Numbers', q: 'Share the MahaRERA registration numbers and possession timeline.' },
+                                { label: 'Echoes vs Duet', q: 'Compare Kolte Patil Echoes and Duet for 2 BHK buyers.' },
+                                { label: '24K Espada & Plots', q: 'Tell me about 24K Espada row houses and Nora Bungalow Plots.' },
+                                { label: 'IT Park & Metro', q: 'How far is Hinjewadi Phase 1 IT Park and Pune Metro Line 3?' },
                             ].map((chip, i) => (
-                                <button 
+                                <button
                                     key={i}
                                     onClick={() => handleSend(chip.q)}
                                     className="flex-shrink-0 px-3 py-1.5 bg-gray-100 hover:bg-gray-200 text-[#202124] text-[11px] font-semibold rounded-full transition-colors"
@@ -161,11 +256,10 @@ export const TownshipAgent: React.FC = () => {
                             ))}
                         </div>
 
-                        {/* Instant Action Bar */}
                         <div className="px-3 py-2 bg-gray-50 border-t border-gray-200 flex items-center justify-between gap-2 text-xs">
                             <button
                                 onClick={() => handleOpenEnquiry('VIP Site Visit Booking')}
-                                className="flex-1 py-1.5 px-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg font-bold text-[11px] transition-colors flex items-center justify-center gap-1"
+                                className="flex-1 py-1.5 px-2 bg-emerald-700 hover:bg-emerald-800 text-white rounded-lg font-bold text-[11px] transition-colors flex items-center justify-center gap-1"
                             >
                                 <Calendar size={13} /> Book VIP Visit
                             </button>
@@ -177,7 +271,6 @@ export const TownshipAgent: React.FC = () => {
                             </button>
                         </div>
 
-                        {/* Input Area */}
                         <div className="p-3 bg-white border-t border-gray-100">
                             <div className="relative flex items-center">
                                 <input
@@ -188,7 +281,7 @@ export const TownshipAgent: React.FC = () => {
                                     placeholder="Ask about sectors, prices, RERA..."
                                     className="w-full pl-3.5 pr-11 py-2.5 bg-gray-100 border border-transparent rounded-xl focus:bg-white focus:border-gray-300 focus:outline-none text-xs sm:text-sm text-[#202124] placeholder-gray-500 transition-all"
                                 />
-                                <button 
+                                <button
                                     onClick={() => handleSend()}
                                     disabled={!input.trim() || isTyping}
                                     className="absolute right-1.5 p-2 bg-[#151822] text-white rounded-lg hover:bg-black transition-all disabled:opacity-40"

@@ -2,6 +2,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { Shield, Zap, School, Building2, Train, ArrowRight, CheckCircle2 } from 'lucide-react';
 import { SEO } from '../components/seo/SEO';
+import { EcosystemDirectory } from '../components/seo/EcosystemDirectory';
 import { buildProjectImageAlt, buildArticleImageAlt, buildTownshipVisualAlt } from '../lib/image-seo';
 import { Button } from '../components/ui/Button';
 import { Link } from 'react-router-dom';
@@ -457,6 +458,16 @@ export const TownshipGuide: React.FC = () => {
                             Download Comprehensive Guide (PDF)
                         </Button>
                     </div>
+                </div>
+            </section>
+
+            <section className="py-12 bg-black border-t border-white/10">
+                <div className="container mx-auto px-4">
+                    <EcosystemDirectory
+                        theme="dark"
+                        heading="All 16 Township Sectors & Direct Floor Plan Links"
+                        subheading="Access individual sector pages, MahaRERA IDs, possession windows, and configuration hubs across Kolte Patil Life Republic Hinjewadi."
+                    />
                 </div>
             </section>
         </div>

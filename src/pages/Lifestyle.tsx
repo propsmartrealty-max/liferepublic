@@ -2,6 +2,7 @@ import React, { useRef } from 'react';
 import { motion, useScroll, useTransform, useSpring } from 'framer-motion';
 import { Trees, Users, ShieldCheck, School, Wind, Zap, Globe, Cpu, ArrowUpRight } from 'lucide-react';
 import { SEO } from '../components/seo/SEO';
+import { EcosystemDirectory } from '../components/seo/EcosystemDirectory';
 
 const volumes = [
     {
@@ -102,18 +103,18 @@ export const Lifestyle: React.FC = () => {
                             <Wind size={24} className="rainbow-text-clip font-bold animate-pulse" />
                             <span className="text-[12px] font-bold tracking-tight font-semibold rainbow-text-clip font-bold">The Lifestyle Monograph v6.5</span>
                         </div>
-                        <h1 className="text-5xl md:text-[5rem] lg:text-[6rem] font-sans font-bold text-[#202124] mb-4 tracking-tighter leading-[0.75]">
-                            Atmospheric <br /> <span className="italic rainbow-text-clip font-bold">Sovereignty.</span>
+                        <h1 className="text-4xl md:text-6xl lg:text-7xl font-sans font-bold text-[#202124] mb-4 tracking-tighter leading-[0.95]">
+                            Township Lifestyle at <br /> <span className="italic rainbow-text-clip font-bold">Kolte Patil Life Republic, Hinjewadi</span>
                         </h1>
                         <p className="text-3xl md:text-4xl text-text-muted max-w-6xl mx-auto leading-relaxed font-medium italic">
-                            Synthesizing nature, infrastructure, and community into a high-fidelity resident experience. Welcome to the **15-Minute Sovereign City**.
+                            Synthesizing nature, schools, retail avenues, and community parks into a seamless 390-acre resident experience in Hinjewadi, Pune.
                         </p>
                     </motion.div>
                 </div>
                 
                 <div className="absolute bottom-24 left-24 hidden lg:flex items-center gap-8 text-text-muted">
                     <div className="flex items-center gap-3"><Zap size={24} className="rainbow-text-clip font-bold" /><span className="text-[11px] font-bold tracking-tight font-semibold">Atmosphere Sync Active</span></div>
-                    <div className="flex items-center gap-3"><Globe size={24} /><span className="text-[11px] font-bold tracking-tight font-semibold">400-Acre structural mesh</span></div>
+                    <div className="flex items-center gap-3"><Globe size={24} /><span className="text-[11px] font-bold tracking-tight font-semibold">390-Acre structural mesh</span></div>
                 </div>
                 <div className="absolute bottom-24 right-24 animate-bounce">
                     <div className="w-px h-32 bg-gradient-to-b from-accent to-transparent"></div>
@@ -157,22 +158,30 @@ export const Lifestyle: React.FC = () => {
                             ))}
                         </div>
                         
-                        <div className="mt-64 text-center">
+                        <div className="mt-24 text-center">
                             <button 
                                 onClick={() => window.dispatchEvent(new CustomEvent('open-sovereign-concierge'))}
-                                className="bg-[#151822] border border-white/20 text-[#202124] px-28 py-14 rounded-full font-bold text-3xl md:text-4xl hover:bg-accent transition-all shadow-[0_60px_120px_-30px_rgba(0,0,0,0.6)] flex items-center gap-4 mx-auto group hover:scale-[1.05]"
+                                className="bg-[#202124] border border-gray-800 text-white px-16 md:px-24 py-8 rounded-full font-bold text-2xl md:text-3xl hover:bg-accent hover:text-[#202124] transition-all shadow-2xl flex items-center gap-4 mx-auto group hover:scale-[1.03]"
                             >
-                                Initiate Citizenship Synthesis <ArrowUpRight size={54} className="group-hover:translate-x-4 group-hover:-translate-y-4 transition-transform" />
+                                Schedule Township Tour <ArrowUpRight size={36} className="group-hover:translate-x-2 group-hover:-translate-y-2 transition-transform" />
                             </button>
-                            <div className="mt-24 space-y-4">
-                                <p className="text-[12px] font-bold text-[#202124]/20 tracking-tight font-semibold block">Secure Residency Protocol v6.5</p>
-                                <div className="flex items-center justify-center gap-3 text-[10px] rainbow-text-clip font-bold/40 font-bold tracking-tight font-medium">
-                                    <ShieldCheck size={14} /> Encrypted Session Active
+                            <div className="mt-10 space-y-4">
+                                <p className="text-[12px] font-bold text-[#5F6368] tracking-tight font-semibold block">Kolte Patil Life Republic · Sector R1–R16 Hinjewadi</p>
+                                <div className="flex items-center justify-center gap-3 text-[10px] rainbow-text-clip font-bold tracking-tight font-medium">
+                                    <ShieldCheck size={14} /> Official Township Advisory Desk
                                 </div>
                             </div>
                         </div>
                     </div>
                 </div>
+            </section>
+
+            <section className="container mx-auto px-4 py-16">
+                <EcosystemDirectory
+                    theme="light"
+                    heading="Explore Lifestyle Across All 16 Life Republic Sectors"
+                    subheading="Compare high-rise towers, duet villas, 24K row houses, and boutique bungalow plots sharing Anisha Global School, the High Street retail promenade, and the 3.5-acre Urban Park."
+                />
             </section>
         </div>
     );

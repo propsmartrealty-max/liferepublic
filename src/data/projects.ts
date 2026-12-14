@@ -77,14 +77,14 @@ export const projectsRegistry: Project[] = [
             }
         ],
         "gallery": [
-            "https://liferepublic.in/images/project/gallery/1727440628GATE%20SCULPTURE.webp",
-            "https://liferepublic.in/images/project/gallery/1727440638GATE.webp",
-            "https://liferepublic.in/images/project/gallery/1727440648Living.webp",
-            "https://liferepublic.in/images/project/gallery/1727440618DECK.webp",
-            "https://liferepublic.in/images/project/gallery/1727440555BALCONY%201.webp",
-            "https://liferepublic.in/images/project/gallery/1727440659LOBBY.webp",
-            "https://liferepublic.in/images/project/gallery/1727440680MASTER%20BEDROOM.webp",
-            "https://liferepublic.in/images/project/gallery/1727440765TERRACE%2001.webp"
+            "/images/project/gallery/1727440628gate-sculpture.webp",
+            "/images/project/gallery/1727440638gate.webp",
+            "/images/project/gallery/1727440648living.webp",
+            "/images/project/gallery/1727440618deck.webp",
+            "/images/project/gallery/1727440555balcony-1.webp",
+            "/images/project/gallery/1727440659lobby.webp",
+            "/images/project/gallery/1727440680master-bedroom.webp",
+            "/images/project/gallery/1727440765terrace-01.webp"
         ],
         "specifications": [
             {
@@ -154,12 +154,12 @@ export const projectsRegistry: Project[] = [
             }
         ],
         "gallery": [
-            "https://liferepublic.in/images/project/gallery/1774005843Elevation%2001%20A.jpg",
-            "https://liferepublic.in/images/project/gallery/1774005826Balcony.jpg",
-            "https://liferepublic.in/images/project/gallery/1774005885Living%20Room.jpg",
-            "https://liferepublic.in/images/project/gallery/1774005907Master%20Bedroom.jpg",
-            "https://liferepublic.in/images/project/gallery/1774005871Gate.jpg",
-            "https://liferepublic.in/images/project/gallery/1774005858Elevation%2003%20–%20Evening.jpg"
+            "/images/project/gallery/1774005843elevation-01-a.jpg",
+            "/images/project/gallery/1774005826balcony.jpg",
+            "/images/project/gallery/1774005885living-room.jpg",
+            "/images/project/gallery/1774005907master-bedroom.jpg",
+            "/images/project/gallery/1774005871gate.jpg",
+            "/images/project/gallery/1774005858elevation-03-evening.jpg"
         ],
         "specifications": [
             {
@@ -179,7 +179,7 @@ export const projectsRegistry: Project[] = [
         "category": "Lifestyle",
         "location": "Sector R14 (Qrious)",
         "price": "₹89 Lakhs*",
-        "image": "https://liferepublic.in/images/project/banner/175076037117497235991795X930.jpg",
+        "image": "/images/project/banner/175076037117497235991795x930.jpg",
         "description": "Discover Qrious at Kolte Patil Life Republic Township (Sector R14). A premium 7.58-acre residential enclave offering high-rise luxury towers and an exclusive 19,000 sq.ft. Q Club.",
         "features": [
             "2 & 3 BHK",
@@ -239,11 +239,11 @@ export const projectsRegistry: Project[] = [
             }
         ],
         "gallery": [
-            "https://liferepublic.in/images/project/gallery/17507608261749723734QriousBedroom.jpg",
-            "https://liferepublic.in/images/project/gallery/17507608341749723762QriousLiving.jpg",
-            "https://liferepublic.in/images/project/gallery/17507608441750750916qrious%20gallery1.jpg",
-            "https://liferepublic.in/images/project/gallery/17507608521750750923qrious%20gallery2.jpg",
-            "https://liferepublic.in/images/project/gallery/17507608601750750943qrious%20gallery3.jpg"
+            "/images/project/gallery/17507608261749723734qriousbedroom.jpg",
+            "/images/project/gallery/17507608341749723762qriousliving.jpg",
+            "/images/project/gallery/17507608441750750916qrious-gallery1.jpg",
+            "/images/project/gallery/17507608521750750923qrious-gallery2.jpg",
+            "/images/project/gallery/17507608601750750943qrious-gallery3.jpg"
         ],
         "specifications": [
             {
@@ -316,8 +316,8 @@ export const projectsRegistry: Project[] = [
             "/images/project/gallery/1747221661duet-interior-1.jpg",
             "/images/project/gallery/1747221668duet-interior-2.jpg",
             "/images/project/gallery/1747221674duet-interior-3.jpg",
-            "https://liferepublic.in/images/project/aminities/1747221749~370%20ft.%20Jogging%20Track.jpg",
-            "https://liferepublic.in/images/project/aminities/1747221826Lounge%20Pool.jpg"
+            "/images/project/aminities/1747221749370-ft.-jogging-track.jpg",
+            "/images/project/aminities/1747221826lounge-pool.jpg"
         ],
         "specifications": [
             {
@@ -377,10 +377,10 @@ export const projectsRegistry: Project[] = [
             }
         ],
         "gallery": [
-            "https://liferepublic.in/images/project/gallery/1710507570atmos1.webp",
-            "https://liferepublic.in/images/project/gallery/17182847281.webp",
-            "https://liferepublic.in/images/project/gallery/1710507583atmos3%20copy.webp",
-            "https://liferepublic.in/images/project/gallery/1710507590atmos4.webp"
+            "/images/project/gallery/1710507570atmos1.webp",
+            "/images/project/gallery/17182847281.webp",
+            "/images/project/gallery/1710507583atmos3-copy.webp",
+            "/images/project/gallery/1710507590atmos4.webp"
         ],
         "specifications": [
             {
@@ -401,7 +401,7 @@ export const projectsRegistry: Project[] = [
         "category": "Villas",
         "location": "Sector R24 (24K Espada)",
         "price": "₹3.4 Cr*",
-        "image": "https://liferepublic.in/images/project/banner/1710841863video%20thumb%20images1795-929.webp",
+        "image": "/images/project/banner/1710841863video-thumb-images1795-929.webp",
         "description": "24K Espada at Kolte Patil Life Republic Hinjewadi. Ultra-luxury 4 & 5 BHK row houses with private elevators and private garden estates.",
         "features": [
             "4 & 5 BHK Row Houses",
@@ -442,11 +442,11 @@ export const projectsRegistry: Project[] = [
             }
         ],
         "gallery": [
-            "https://liferepublic.in/images/project/gallery/1726064815Espada-Gallery-1.webp",
-            "https://liferepublic.in/images/project/gallery/1726064913Espada-Gallery-2.webp",
-            "https://liferepublic.in/images/project/gallery/17091023711.webp",
-            "https://liferepublic.in/images/project/gallery/17091023852.webp",
-            "https://liferepublic.in/images/project/gallery/17091023963.webp"
+            "/images/project/gallery/1726064815espada-gallery-1.webp",
+            "/images/project/gallery/1726064913espada-gallery-2.webp",
+            "/images/project/gallery/17091023711.webp",
+            "/images/project/gallery/17091023852.webp",
+            "/images/project/gallery/17091023963.webp"
         ],
         "specifications": [
             {
@@ -467,7 +467,7 @@ export const projectsRegistry: Project[] = [
         "category": "Villas",
         "location": "Sector R15 (Sound of Soul)",
         "price": "₹2.90 Cr*",
-        "image": "https://liferepublic.in/images/project/banner/1718811004sos1795-930.webp",
+        "image": "/images/project/banner/1718811004sos1795-930.webp",
         "description": "Sound of Soul at Kolte Patil Life Republic Hinjewadi. Completed luxury 4 BHK row houses designed for serenity and expansive green living.",
         "features": [
             "4 BHK Row Houses",
@@ -497,10 +497,10 @@ export const projectsRegistry: Project[] = [
             }
         ],
         "gallery": [
-            "https://liferepublic.in/images/project/gallery/1726067387sos-Gallery-1.webp",
-            "https://liferepublic.in/images/project/gallery/171083217216iwl4kistlc61v7xa2_11zon.webp",
-            "https://liferepublic.in/images/project/gallery/171083220416iwl4kistlc61y05f6_11zon.webp",
-            "https://liferepublic.in/images/project/gallery/171083222016iwl4kistlc61z11b4_11zon.webp"
+            "/images/project/gallery/1726067387sos-gallery-1.webp",
+            "/images/project/gallery/171083217216iwl4kistlc61v7xa2_11zon.webp",
+            "/images/project/gallery/171083220416iwl4kistlc61y05f6_11zon.webp",
+            "/images/project/gallery/171083222016iwl4kistlc61z11b4_11zon.webp"
         ],
         "specifications": [
             {
@@ -571,9 +571,9 @@ export const projectsRegistry: Project[] = [
             }
         ],
         "gallery": [
-            "https://liferepublic.in/images/project/gallery/1709192588interioraros4.webp",
-            "https://liferepublic.in/images/project/gallery/1709192604interioraros3.webp",
-            "https://liferepublic.in/images/project/gallery/1709193098interioraros1.webp"
+            "/images/project/gallery/1709192588interioraros4.webp",
+            "/images/project/gallery/1709192604interioraros3.webp",
+            "/images/project/gallery/1709193098interioraros1.webp"
         ],
         "specifications": [
             {
@@ -626,9 +626,9 @@ export const projectsRegistry: Project[] = [
             }
         ],
         "gallery": [
-            "https://liferepublic.in/images/project/gallery/17108326182%20(1).webp",
-            "https://liferepublic.in/images/project/gallery/17108326353.webp",
-            "https://liferepublic.in/images/project/gallery/17108326524.webp"
+            "/images/project/gallery/17108326182-1-.webp",
+            "/images/project/gallery/17108326353.webp",
+            "/images/project/gallery/17108326524.webp"
         ],
         "specifications": [
             {
@@ -649,7 +649,7 @@ export const projectsRegistry: Project[] = [
         "category": "Plots",
         "location": "Sector Nora (Plots)",
         "price": "₹1.80Cr*",
-        "image": "https://liferepublic.in/images/project/banner/1719302446noraa1795-930.webp",
+        "image": "/images/project/banner/1719302446noraa1795-930.webp",
         "description": "Nora Bungalow Plots at Kolte Patil Life Republic Hinjewadi. Gated, fully serviced residential plots from 2,000 sq.ft. to build your custom dream home.",
         "features": [
             "Gated Plots",
@@ -678,9 +678,9 @@ export const projectsRegistry: Project[] = [
             }
         ],
         "gallery": [
-            "https://liferepublic.in/images/project/gallery/1719302625dg.webp",
-            "https://liferepublic.in/images/project/gallery/1719302638dgd%20(2).webp",
-            "https://liferepublic.in/images/project/gallery/1719302647dgd.webp"
+            "/images/project/gallery/1719302625dg.webp",
+            "/images/project/gallery/1719302638dgd-2-.webp",
+            "/images/project/gallery/1719302647dgd.webp"
         ],
         "specifications": [
             {
@@ -701,7 +701,7 @@ export const projectsRegistry: Project[] = [
         "category": "Villas",
         "location": "Sector R24 / Signature Villa Enclave",
         "price": "₹3.5 Cr*",
-        "image": "https://liferepublic.in/images/project/banner/1710841863video%20thumb%20images1795-929.webp",
+        "image": "/images/project/banner/1710841863video-thumb-images1795-929.webp",
         "description": "Signature luxury villas at Kolte Patil Life Republic Hinjewadi. Bespoke 4 & 5 BHK independent homes with private landscaped courtyards and terrace decks.",
         "features": [
             "Independent Villas",
@@ -731,8 +731,8 @@ export const projectsRegistry: Project[] = [
             }
         ],
         "gallery": [
-            "https://liferepublic.in/images/project/gallery/1726064815Espada-Gallery-1.webp",
-            "https://liferepublic.in/images/project/gallery/1726064913Espada-Gallery-2.webp"
+            "/images/project/gallery/1726064815espada-gallery-1.webp",
+            "/images/project/gallery/1726064913espada-gallery-2.webp"
         ],
         "specifications": [
             {
@@ -782,9 +782,9 @@ export const projectsRegistry: Project[] = [
             }
         ],
         "gallery": [
-            "https://liferepublic.in/images/project/gallery/17108361891%20(1).webp",
-            "https://liferepublic.in/images/project/gallery/17261451861715334648Slider%20DJI_0241-Edit%20AA.webp",
-            "https://liferepublic.in/images/project/gallery/17261451961715334657Slider%20DJI_0476-Edit%20A.webp"
+            "/images/project/gallery/17108361891-1-.webp",
+            "/images/project/gallery/17261451861715334648slider-dji_0241-edit-aa.webp",
+            "/images/project/gallery/17261451961715334657slider-dji_0476-edit-a.webp"
         ],
         "specifications": [
             {
@@ -805,7 +805,7 @@ export const projectsRegistry: Project[] = [
         "category": "Smart Homes",
         "location": "Sector R2 (ORO Avenue)",
         "price": "Sold Out",
-        "image": "https://liferepublic.in/images/project/banner/1718816352oa1795-930.webp",
+        "image": "/images/project/banner/1718816352oa1795-930.webp",
         "description": "ORO Avenue at Kolte Patil Life Republic Hinjewadi. Successfully completed phase featuring smart 2 BHK apartments with ready amenities.",
         "features": [
             "2 BHK Residences",
@@ -834,9 +834,9 @@ export const projectsRegistry: Project[] = [
             }
         ],
         "gallery": [
-            "https://liferepublic.in/images/project/gallery/17108372251%20(1).webp",
-            "https://liferepublic.in/images/project/gallery/17108372342%20(1).webp",
-            "https://liferepublic.in/images/project/gallery/17108372413%20(1).webp"
+            "/images/project/gallery/17108372251-1-.webp",
+            "/images/project/gallery/17108372342-1-.webp",
+            "/images/project/gallery/17108372413-1-.webp"
         ],
         "specifications": [
             {
@@ -857,7 +857,7 @@ export const projectsRegistry: Project[] = [
         "category": "Smart Homes",
         "location": "Sector R16 (i-Towers)",
         "price": "Sold Out",
-        "image": "https://liferepublic.in/images/project/banner/17261448181718806116it1795-930.webp",
+        "image": "/images/project/banner/17261448181718806116it1795-930.webp",
         "description": "i-Towers at Kolte Patil Life Republic Hinjewadi. Technology-forward high-rise homes in a completed gated sector.",
         "features": [
             "2 & 3 BHK",
@@ -886,9 +886,9 @@ export const projectsRegistry: Project[] = [
             }
         ],
         "gallery": [
-            "https://liferepublic.in/images/project/gallery/17261450251715336502DJI_0035-Edit.webp",
-            "https://liferepublic.in/images/project/gallery/17261450331715336512DJI_0041-Edit.webp",
-            "https://liferepublic.in/images/project/gallery/17261450401715336522DJI_0101-Edit.webp"
+            "/images/project/gallery/17261450251715336502dji_0035-edit.webp",
+            "/images/project/gallery/17261450331715336512dji_0041-edit.webp",
+            "/images/project/gallery/17261450401715336522dji_0101-edit.webp"
         ],
         "specifications": [
             {
@@ -909,7 +909,7 @@ export const projectsRegistry: Project[] = [
         "category": "Lifestyle",
         "location": "First Avenue",
         "price": "₹75 Lakhs*",
-        "image": "https://liferepublic.in/images/project/banner/1710841939video%20thumb%20images1795-929.webp",
+        "image": "/images/project/banner/1710841939video-thumb-images1795-929.webp",
         "description": "First Avenue at Kolte Patil Life Republic Hinjewadi. Established residential phase with lush landscaped surroundings.",
         "features": [
             "2 & 3 BHK",
@@ -948,9 +948,9 @@ export const projectsRegistry: Project[] = [
             }
         ],
         "gallery": [
-            "https://liferepublic.in/images/project/gallery/1718800534fag1.webp",
-            "https://liferepublic.in/images/project/gallery/1718800683fag3.webp",
-            "https://liferepublic.in/images/project/gallery/17108365373%20(1).webp"
+            "/images/project/gallery/1718800534fag1.webp",
+            "/images/project/gallery/1718800683fag3.webp",
+            "/images/project/gallery/17108365373-1-.webp"
         ],
         "specifications": [
             {
@@ -971,7 +971,7 @@ export const projectsRegistry: Project[] = [
         "category": "Smart Homes",
         "location": "3rd Avenue",
         "price": "Sold Out",
-        "image": "https://liferepublic.in/images/project/banner/172614435417182629801795-930.webp",
+        "image": "/images/project/banner/172614435417182629801795-930.webp",
         "description": "3rd Avenue at Kolte Patil Life Republic Hinjewadi. Ready residential enclave offering comfortable 2 BHK flats.",
         "features": [
             "2 BHK",
@@ -1000,9 +1000,9 @@ export const projectsRegistry: Project[] = [
             }
         ],
         "gallery": [
-            "https://liferepublic.in/images/project/gallery/17261444911715335971DJI_0255-Edit.webp",
-            "https://liferepublic.in/images/project/gallery/17261445011715335982DSC_4970-Edit.webp",
-            "https://liferepublic.in/images/project/gallery/17261445121715336004DSC_5055-Edit.webp"
+            "/images/project/gallery/17261444911715335971dji_0255-edit.webp",
+            "/images/project/gallery/17261445011715335982dsc_4970-edit.webp",
+            "/images/project/gallery/17261445121715336004dsc_5055-edit.webp"
         ],
         "specifications": [
             {

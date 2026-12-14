@@ -1,6 +1,8 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { SEO } from '../components/seo/SEO';
+import { EcosystemDirectory } from '../components/seo/EcosystemDirectory';
+import { Link } from 'react-router-dom';
 import { Train, ShoppingBag, Briefcase, Zap, Compass, Target, Navigation, ArrowUpRight, BarChart3 } from 'lucide-react';
 
 const SovereignMap = React.lazy(() => import('../components/ui/SovereignMap').then(module => ({ default: module.SovereignMap })));
@@ -58,13 +60,13 @@ export const LocationHighlights: React.FC = () => {
                             className="inline-flex items-center gap-4 px-6 py-3 bg-[#E5C07B]/10 border border-[#E5C07B]/30 rounded-full mb-12 backdrop-blur-xl"
                         >
                             <Compass size={16} className="text-[#E5C07B] animate-spin-slow" />
-                            <span className="text-xs uppercase tracking-wider font-semibold text-[#E5C07B]">Infrastructure Synthesis 2026</span>
+                            <span className="text-xs uppercase tracking-wider font-semibold text-[#E5C07B]">Hinjewadi Infrastructure &amp; Transit Guide</span>
                         </motion.div>
-                        <h1 className="text-5xl md:text-8xl font-sans font-bold text-white mb-10 tracking-tight leading-none">
-                            The Strategic <br /> <span className="text-[#E5C07B] italic">Epicenter.</span>
+                        <h1 className="text-4xl md:text-6xl lg:text-7xl font-sans font-bold text-white mb-10 tracking-tight leading-[1.02]">
+                            Kolte Patil Life Republic Location, <span className="text-[#E5C07B] italic">Hinjewadi Connectivity</span> &amp; Metro Line 3
                         </h1>
                         <p className="text-xl md:text-2xl text-gray-300 font-light max-w-3xl leading-relaxed mb-12">
-                            Synthesizing the Rajiv Gandhi Infotech Park's economic velocity with the 2026 Metro expansion. A 390-acre structural masterclass.
+                            Connecting the Rajiv Gandhi Infotech Park phases 1, 2, and 3 in Marunji–Hinjewadi with Pune Metro Line 3 and the Mumbai–Pune Expressway across a 390-acre masterplan.
                         </p>
                         
                         <div className="flex gap-8">
@@ -229,13 +231,36 @@ export const LocationHighlights: React.FC = () => {
                                     </button>
                                 </a>
                                 <a href="/contact">
-                                    <button className="bg-transparent border-2 border-white/20 text-[#202124] px-16 py-7 rounded-full font-bold text-lg hover:bg-white/5 transition-all">
+                                    <button className="bg-transparent border-2 border-gray-300 text-[#202124] px-16 py-7 rounded-full font-bold text-lg hover:bg-gray-100 transition-all">
                                         Secure Site Visit
                                     </button>
                                 </a>
                             </div>
                         </motion.div>
                     </div>
+                </div>
+            </section>
+
+            <section className="py-12 bg-white">
+                <div className="container mx-auto px-4">
+                    <div className="max-w-5xl mx-auto rounded-[28px] border border-gray-200 bg-[#F8F9FA] p-8 md:p-10 mb-8">
+                        <h2 className="text-2xl md:text-3xl font-sans font-bold text-[#202124] mb-4">
+                            Why Marunji–Hinjewadi Connectivity Drives Every Sector Inside Life Republic
+                        </h2>
+                        <p className="text-[#5F6368] leading-relaxed mb-4">
+                            Situated at Survey No. 74, Marunji in Hinjewadi, Kolte Patil Life Republic connects IT campuses in Phase 1, Phase 2, and Phase 3 directly with residential sectors along a 150-foot central spine road. Commuters gain predictable access to Wipro Circle, Infosys Phase 2, TCS Sahyadri Park, and the Mumbai–Pune Expressway while avoiding highway congestion inside a self-contained township.
+                        </p>
+                        <div className="flex flex-wrap gap-3 pt-2">
+                            <Link to="/connectivity-hub" className="text-sm font-semibold text-[#202124] underline hover:text-accent">Connectivity &amp; Commute Times</Link>
+                            <Link to="/it-professionals-hinjewadi" className="text-sm font-semibold text-[#202124] underline hover:text-accent">Walk-to-Work Guide for IT Teams</Link>
+                            <Link to="/township-guide" className="text-sm font-semibold text-[#202124] underline hover:text-accent">390-Acre Masterplan Guide</Link>
+                        </div>
+                    </div>
+                    <EcosystemDirectory
+                        theme="light"
+                        heading="Explore Every Residential Sector by Connectivity & Budget"
+                        subheading="Access detailed RERA profiles, floor plans, and possession timelines across all 16 clusters inside Kolte Patil Life Republic, Hinjewadi."
+                    />
                 </div>
             </section>
         </div>

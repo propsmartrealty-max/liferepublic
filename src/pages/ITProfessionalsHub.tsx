@@ -4,6 +4,7 @@ import { Briefcase, Laptop, Wifi, Clock, TrendingUp } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { Button } from '../components/ui/Button';
 import { SEO } from '../components/seo/SEO';
+import { EcosystemDirectory } from '../components/seo/EcosystemDirectory';
 
 export const ITProfessionalsHub: React.FC = () => {
     return (
@@ -16,10 +17,10 @@ export const ITProfessionalsHub: React.FC = () => {
             />
 
             {/* Hero Section */}
-            <section className="relative h-[80vh] flex items-center bg-white overflow-hidden">
+            <section className="relative h-[80vh] flex items-center bg-[#0F172A] overflow-hidden">
                 <div className="absolute inset-0">
-                    <img loading="lazy" src="/images/projects/1718284587atmosb.webp" alt="Aerial Skyline of Kolte Patil Life Republic 390-Acre Smart Township near Hinjewadi IT Park, Pune" className="w-full h-full object-cover opacity-40" />
-                    <div className="absolute inset-0 bg-gradient-to-r from-primary-dark via-primary-dark/80 to-transparent" />
+                    <img loading="lazy" src="/images/projects/1718284587atmosb.webp" alt="Aerial Skyline of Kolte Patil Life Republic 390-Acre Smart Township near Hinjewadi IT Park, Pune" className="w-full h-full object-cover opacity-35" />
+                    <div className="absolute inset-0 bg-gradient-to-r from-[#0F172A] via-[#0F172A]/85 to-[#111827]/50" />
                 </div>
                 
                 <div className="container mx-auto px-6 relative z-10">
@@ -29,14 +30,14 @@ export const ITProfessionalsHub: React.FC = () => {
                         transition={{ duration: 0.8 }}
                         className="max-w-3xl space-y-8"
                     >
-                        <span className="rainbow-text-clip font-bold text-sm font-bold tracking-tight font-semibold block">
-                            Rajiv Gandhi IT Park
+                        <span className="text-amber-300 text-sm font-bold tracking-tight block">
+                            Rajiv Gandhi IT Park · Hinjewadi Phase 1, 2 &amp; 3
                         </span>
-                        <h1 className="text-5xl md:text-5xl font-sans font-bold text-[#202124] tracking-tighter leading-[1.1]">
-                            The Ultimate <br /><span className="rainbow-text-clip font-bold italic">Work-Life</span> Synthesis.
+                        <h1 className="text-4xl md:text-5xl lg:text-6xl font-sans font-bold text-white tracking-tighter leading-[1.08]">
+                            Flats for IT Professionals in <span className="text-amber-300 italic">Kolte Patil Life Republic,</span> Hinjewadi Pune
                         </h1>
-                        <p className="text-xl text-gray-300 leading-relaxed font-medium">
-                            Designed exclusively for the visionaries shaping the future in Pune's IT Corridor. Reduce your commute, elevate your lifestyle, and secure your financial future in a 390-acre smart township.
+                        <p className="text-xl text-gray-200 leading-relaxed font-medium">
+                            Designed for engineers and technology leaders working across Hinjewadi Phase 1, Phase 2, and Phase 3. Reduce daily commute time inside a 390-acre integrated township.
                         </p>
                         <div className="pt-8 flex flex-wrap gap-6">
                             <Button size="lg" className="rounded-full px-10 py-6 font-bold tracking-tight font-medium text-xs shadow-2xl" onClick={() => window.dispatchEvent(new CustomEvent('open-enquiry-modal'))}>
@@ -135,6 +136,16 @@ export const ITProfessionalsHub: React.FC = () => {
                             </Button>
                         </Link>
                     </div>
+                </div>
+            </section>
+
+            <section className="py-12 bg-[#F8F9FA]">
+                <div className="container mx-auto px-6">
+                    <EcosystemDirectory
+                        theme="light"
+                        heading="IT-Corridor Residential Clusters at Kolte Patil Life Republic"
+                        subheading="Compare commute-friendly 2 BHK & 3 BHK smart residences alongside spacious 4 BHK luxury homes, row houses, villas, and plots near Infosys, Wipro, and TCS Hinjewadi."
+                    />
                 </div>
             </section>
         </div>

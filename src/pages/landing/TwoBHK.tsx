@@ -4,6 +4,7 @@ import { projectsRegistry } from '../../data/projects';
 import type { Project } from '../../lib/types';
 import { ProjectCard } from '../../components/ui/ProjectCard';
 import { SEO } from '../../components/seo/SEO';
+import { EcosystemDirectory } from '../../components/seo/EcosystemDirectory';
 import { motion } from 'framer-motion';
 import { Sparkles, TrendingUp, Target, Layout, ArrowUpRight, Calculator, Landmark, Shield } from 'lucide-react';
 
@@ -52,7 +53,7 @@ export const TwoBHK: React.FC = () => {
                             <Sparkles size={16} className="rainbow-text-clip font-bold animate-pulse" />
                             <span className="text-[10px] font-bold tracking-tight font-semibold rainbow-text-clip font-bold">The Efficiency Collection v5.5</span>
                         </motion.div>
-                        <h1 className="text-5xl md:text-[5rem] lg:text-[6rem] font-sans font-bold text-[#202124] mb-10 tracking-tighter leading-[0.8]">Synthesizing <br /> <span className="rainbow-text-clip font-bold italic">Efficiency.</span></h1>
+                        <h1 className="text-4xl md:text-6xl lg:text-7xl font-sans font-bold text-[#202124] mb-10 tracking-tighter leading-[0.95]">2 BHK Flats in <span className="rainbow-text-clip font-bold italic">Kolte Patil Life Republic,</span> Hinjewadi Pune</h1>
                         <p className="text-2xl md:text-3xl text-[#5F6368] max-w-4xl leading-relaxed font-medium">The Life Republic 2 BHK collection is engineered for the modern professional, synthesizing smart spatial flow with high-yield investment potential.</p>
                     </div>
                 </div>
@@ -82,12 +83,12 @@ export const TwoBHK: React.FC = () => {
                         <div className="lg:col-span-5 space-y-12">
                             <h2 className="text-5xl md:text-5xl font-sans font-bold tracking-tighter leading-tight">The Yield <br /><span className="rainbow-text-clip font-bold italic">Synthesis Delta.</span></h2>
                             <p className="text-2xl text-[#5F6368] leading-relaxed font-medium">A 2 BHK residence at Life Republic isn't just a home; it's a high-liquidity financial asset positioned at the epicenter of Pune's IT growth.</p>
-                            <div className="p-8 bg-[#151822] border border-white/20/5 rounded-[24px] border border-white/20"><div className="flex items-center gap-4 rainbow-text-clip font-bold mb-3"><Target size={20} /><span className="text-[11px] font-bold tracking-tight font-semibold">Market Scarcity</span></div><p className="text-lg font-bold text-[#202124] tracking-tight font-semibold">Premium 2 BHK inventory in Hinjewadi Ph 3 is projected to face a 12% supply-gap by 2026.</p></div>
+                            <div className="p-8 bg-[#F8F9FA] rounded-[24px] border border-gray-200"><div className="flex items-center gap-4 rainbow-text-clip font-bold mb-3"><Target size={20} /><span className="text-[11px] font-bold tracking-tight font-semibold">Market Scarcity</span></div><p className="text-lg font-bold text-[#202124] tracking-tight font-semibold">Ready and near-possession 2 BHK inventory inside integrated Hinjewadi Phase 2–Marunji townships commands resilient IT-corridor demand.</p></div>
                         </div>
-                        <div className="lg:col-span-7 bg-[#151822] border border-white/20/5 backdrop-blur-3xl rounded-[24px] p-12 md:p-20 border border-white/20 shadow-2xl">
+                        <div className="lg:col-span-7 bg-[#F8F9FA] rounded-[24px] p-12 md:p-20 border border-gray-200 shadow-2xl">
                             <div className="space-y-12">
-                                <div className="flex items-center gap-8 p-8 bg-[#151822] border border-white/20/5 rounded-[24px] border border-white/20"><div className="p-5 bg-accent text-[#202124] rounded-2xl"><Calculator size={32} /></div><div><p className="text-[10px] font-bold text-[#202124]/40 tracking-tight font-semibold mb-2">Average Rental Yield</p><p className="text-4xl font-sans font-bold text-[#202124] tracking-tighter">~4.2% p.a.</p></div></div>
-                                <div className="flex items-center gap-8 p-8 bg-[#151822] border border-white/20/5 rounded-[24px] border border-white/20"><div className="p-5 bg-white rainbow-text-clip font-bold rounded-2xl border border-accent/20"><Landmark size={32} /></div><div><p className="text-[10px] font-bold text-[#202124]/40 tracking-tight font-semibold mb-2">Projected Appreciation (2026)</p><p className="text-4xl font-sans font-bold rainbow-text-clip font-bold tracking-tighter">+12.5% YoY</p></div></div>
+                                <div className="flex items-center gap-8 p-8 bg-white rounded-[24px] border border-gray-200"><div className="p-5 bg-accent text-white rounded-2xl"><Calculator size={32} /></div><div><p className="text-[10px] font-bold text-[#5F6368] tracking-tight font-semibold mb-2">Average Rental Yield</p><p className="text-4xl font-sans font-bold text-[#202124] tracking-tighter">~4.2% p.a.</p></div></div>
+                                <div className="flex items-center gap-8 p-8 bg-white rounded-[24px] border border-gray-200"><div className="p-5 bg-gray-100 rainbow-text-clip font-bold rounded-2xl border border-accent/20"><Landmark size={32} /></div><div><p className="text-[10px] font-bold text-[#5F6368] tracking-tight font-semibold mb-2">Capital Appreciation Trajectory</p><p className="text-4xl font-sans font-bold rainbow-text-clip font-bold tracking-tighter">+12.5% YoY</p></div></div>
                             </div>
                         </div>
                     </div>
@@ -99,6 +100,15 @@ export const TwoBHK: React.FC = () => {
                         <p className="text-[10px] font-bold text-[#5F6368] tracking-tight font-semibold mt-16 block">Secure Yield Access Protocol v5.5</p>
                     </div>
                 </section>
+
+                <div className="bg-transparent">
+                    <EcosystemDirectory
+                        filterTag="2bhk"
+                        theme="light"
+                        heading="Compare 2 BHK Sectors & Complete Life Republic Ecosystem"
+                        subheading="Evaluate every 2 BHK cluster inside Kolte Patil Life Republic — including Qrious, Echoes, Arezo, Duet, ORO Avenue, Atmos, and R10 sectors — alongside larger 3 BHK, 4 BHK, villa, and bungalow plot avenues."
+                    />
+                </div>
             </div>
         </div>
     );

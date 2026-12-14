@@ -10,7 +10,6 @@ export const SectorLinkMesh: React.FC = () => {
 
     const relatedSectors = sectorsData.sectors
         .filter(s => !currentPath.includes(s.slug))
-        .sort(() => 0.5 - Math.random())
         .slice(0, 4);
 
     const relatedAvenues = sectorsData.avenues

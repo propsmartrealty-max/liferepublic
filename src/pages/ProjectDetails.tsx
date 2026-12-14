@@ -6,6 +6,8 @@ import { CLUSTERS } from '../lib/clusters';
 import { projectsRegistry } from '../data/projects';
 import { ID_TO_SLUG, getProjectSlug } from '../data/slug-registry';
 import { SEO } from '../components/seo/SEO';
+import { ProjectDeepDiveContent } from '../components/seo/ProjectDeepDiveContent';
+import { RERA_REGISTRY } from '../data/rera';
 import { generateClusterProductSchema } from '../utils/schemaGenerator';
 import { buildProjectImageAlt, buildAmenityImageAlt } from '../lib/image-seo';
 import { CheckCircle, Download, Calendar, Layers, ShieldCheck, ChevronLeft, ChevronRight, X, ZoomIn } from 'lucide-react';
@@ -140,6 +142,9 @@ const resolveProject = (paramId: string) => {
             (p.title && clean.length > 2 && p.title.toLowerCase().includes(clean))
         );
         if (regProj) {
+            const featureRera = regProj.features?.find((f: string) => /maharera|rera/i.test(f))?.replace(/^.*?(P[RM]\d+|P\d+)/i, '$1');
+            const registryRera = RERA_REGISTRY.find(r => r.title.toLowerCase().includes((regProj.title?.split('|')[0] || '').toLowerCase().replace(/kolte patil life republic\s*/i, '').trim().split(' ')[0]))?.rera;
+            const resolvedRera = (regProj as any).rera || (featureRera && /^[A-Z0-9]+$/i.test(featureRera) ? featureRera : '') || registryRera || 'P52100022278';
             found = {
                 id: regProj.id,
                 name: regProj.title?.split('|')[0]?.trim().replace(/^Kolte Patil Life Republic\s*/i, '') || regProj.title,
@@ -149,7 +154,7 @@ const resolveProject = (paramId: string) => {
                 category: regProj.category,
                 description: regProj.description || regProj.overview,
                 price: regProj.price,
-                rera: (regProj as any).rera || 'Available on Request',
+                rera: resolvedRera,
                 image: regProj.image,
                 masterLayout: regProj.masterLayout || regProj.image,
                 configurations: regProj.floorPlans?.map(fp => ({
@@ -352,9 +357,9 @@ const ProjectDetails: React.FC = () => {
                                     initial={{ opacity: 0, y: 20 }}
                                     animate={{ opacity: 1, y: 0 }}
                                     transition={{ delay: 0.1 }}
-                                    className="text-5xl md:text-6xl font-sans font-bold text-white mb-6 tracking-tight leading-none"
+                                    className="text-4xl sm:text-5xl md:text-6xl font-sans font-bold text-white mb-6 tracking-tight leading-tight"
                                 >
-                                    {project.name}
+                                    {cleanName} <span className="block text-xl sm:text-2xl font-medium text-[#E5C07B] mt-2">Kolte Patil Life Republic, Hinjewadi Pune</span>
                                 </motion.h1>
 
                                 <motion.p
@@ -668,29 +673,33 @@ const ProjectDetails: React.FC = () => {
                         {/* Amenities */}
                         <section id="amenities">
                             <SectionHeading>World-Class Amenities</SectionHeading>
-                            {project.amenitiesList?.length > 0 ? (
+                            {project.amenitiesList?.length > 0 && project.amenitiesList.some((a: any) => Boolean(a?.icon)) ? (
                                 <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-6">
                                     {project.amenitiesList.map((amenity: any, i: number) => (
                                         <div
                                             key={i}
                                             className="bg-white/5 border border-white/10 rounded-2xl p-6 flex flex-col items-center justify-center gap-4 hover:bg-white/10 transition-colors"
                                         >
-                                            <img
-                                                src={amenity.icon}
-                                                alt={buildAmenityImageAlt(amenity.name, undefined, amenity.icon)}
-                                                className="w-20 h-20 object-cover rounded-xl mix-blend-lighten opacity-90"
-                                                loading="lazy"
-                                            />
+                                            {amenity.icon ? (
+                                                <img
+                                                    src={amenity.icon}
+                                                    alt={buildAmenityImageAlt(amenity.name, undefined, amenity.icon)}
+                                                    className="w-20 h-20 object-cover rounded-xl mix-blend-lighten opacity-90"
+                                                    loading="lazy"
+                                                />
+                                            ) : (
+                                                <CheckCircle size={28} className="text-[#E5C07B]" />
+                                            )}
                                             <span className="text-xs font-bold text-white/80 text-center uppercase tracking-widest">{amenity.name}</span>
                                         </div>
                                     ))}
                                 </div>
                             ) : (
                                 <div className="grid grid-cols-2 md:grid-cols-3 gap-6">
-                                    {commonAmenities.map((amenity, i) => (
+                                    {(project.amenitiesList?.length > 0 ? project.amenitiesList.map((a: any) => a.name) : commonAmenities).map((amenity: string, i: number) => (
                                         <div key={i} className="flex items-center gap-3 p-4 rounded-2xl bg-white/5 border border-white/10">
-                                            <CheckCircle size={20} className="text-white/50 shrink-0" />
-                                            <span className="text-sm font-bold text-white/80">{amenity}</span>
+                                            <CheckCircle size={20} className="text-[#E5C07B] shrink-0" />
+                                            <span className="text-sm font-bold text-white/85">{amenity}</span>
                                         </div>
                                     ))}
                                 </div>
@@ -731,7 +740,7 @@ const ProjectDetails: React.FC = () => {
                                     </button>
                                     <div className="mt-4 flex flex-col sm:flex-row items-center justify-between gap-3 px-2">
                                         <p className="text-xs text-white/50 tracking-wider">
-                                            Official 150-Acre Township Master Plan • MahaRERA Compliant Master Blueprint
+                                            Official 390-Acre Township Master Plan • MahaRERA Compliant Master Blueprint
                                         </p>
                                         <button
                                             onClick={() => window.dispatchEvent(new CustomEvent('open-enquiry-modal', { detail: { project: project.name, type: 'Master Layout Download' } }))}
@@ -799,6 +808,14 @@ const ProjectDetails: React.FC = () => {
 
                 </div>
             </div>
+
+            <ProjectDeepDiveContent
+                projectId={project.id}
+                projectName={cleanName}
+                rera={project.rera}
+                sector={project.sector}
+                canonicalSlug={canonicalSlug}
+            />
         </div>
     );
 };

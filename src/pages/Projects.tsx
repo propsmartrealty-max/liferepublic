@@ -2,10 +2,14 @@ import React, { useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { CLUSTERS } from '../lib/clusters';
+import { projectsRegistry } from '../data/projects';
+import { getProjectSlug } from '../data/slug-registry';
+import { ALL_ECOSYSTEM_PROJECTS } from '../data/ecosystem-content';
 import { ProjectCard } from '../components/ui/ProjectCard';
 import { SectorComparison } from '../components/sections/SectorComparison';
 import { SectorMesh } from '../components/sections/SectorMesh';
 import { RecentlyViewed } from '../components/sections/RecentlyViewed';
+import { EcosystemDirectory } from '../components/seo/EcosystemDirectory';
 import { SEO } from '../components/seo/SEO';
 
 interface ProjectsProps {
@@ -31,20 +35,47 @@ const Projects: React.FC<ProjectsProps> = ({
         window.scrollTo(0, 0);
     }, []);
 
+    const unifiedClusters = ALL_ECOSYSTEM_PROJECTS.map((eco) => {
+        const existingCluster = CLUSTERS.find((c) => c.id === eco.id || getProjectSlug(c.id, c.slug) === eco.slug);
+        if (existingCluster) return existingCluster;
+        const regProj = projectsRegistry.find((p) => p.id === eco.slug || p.id.includes(eco.id));
+        return {
+            id: eco.id,
+            slug: eco.slug,
+            name: eco.name.replace(/^Kolte Patil\s+/i, ''),
+            category: eco.typologyLabel,
+            description: regProj?.description || eco.investmentThesis,
+            price: eco.price,
+            rera: eco.rera,
+            image: regProj?.image || '/images/gallery/eros/master-layout.webp',
+            status: eco.status,
+            possession: eco.possession,
+            sector: eco.sector,
+            usp: eco.connectivityHighlight,
+            masterLayout: regProj?.masterLayout || '/images/home/master-layout-full.jpg',
+            configurations: regProj?.floorPlans?.map((fp) => ({
+                type: fp.type,
+                size: fp.size,
+                price: eco.price,
+                image: fp.image,
+            })) || [],
+        };
+    });
+
     const displayedClusters = filterCategory
-        ? CLUSTERS.filter((c) => {
+        ? unifiedClusters.filter((c) => {
               if (filterCategory === 'row-houses') {
-                  return c.id.includes('espada') || c.id.includes('sound-of-soul') || c.name.toLowerCase().includes('row house') || c.description.toLowerCase().includes('row house');
+                  return c.id.includes('espada') || c.id.includes('sound-of-soul') || c.category.toLowerCase().includes('row house');
               }
               if (filterCategory === 'plots') {
-                  return c.category === 'Plots' || c.id.includes('nora') || c.name.toLowerCase().includes('plot') || c.description.toLowerCase().includes('plot');
+                  return c.id.includes('nora') || c.category.toLowerCase().includes('plot');
               }
               if (filterCategory === 'villas') {
-                  return c.category === 'Luxury' || c.category === 'Villas' || c.id.includes('villa') || c.id.includes('espada') || c.id.includes('sound-of-soul');
+                  return c.id.includes('villa') || c.id.includes('espada') || c.id.includes('sound-of-soul') || c.category.toLowerCase().includes('villa');
               }
               return true;
           })
-        : CLUSTERS;
+        : unifiedClusters;
 
     return (
         <div className="pt-32 pb-20 bg-black min-h-[50vh]">
@@ -71,11 +102,24 @@ const Projects: React.FC<ProjectsProps> = ({
 
                 {/* Grid displaying the exact ordered clusters */}
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                    {(displayedClusters.length > 0 ? displayedClusters : CLUSTERS).map((cluster) => (
+                    {(displayedClusters.length > 0 ? displayedClusters : unifiedClusters).map((cluster) => (
                         <ProjectCard key={cluster.id} project={cluster} />
                     ))}
                 </div>
             </div>
+
+            <EcosystemDirectory
+                filterTag={
+                    filterCategory === 'plots'
+                        ? 'plot'
+                        : filterCategory === 'row-houses'
+                            ? 'row-house'
+                            : filterCategory === 'villas'
+                                ? 'villa'
+                                : undefined
+                }
+                theme="dark"
+            />
 
             {/* Semantic Project Cluster Mesh */}
             <section className="py-16 bg-[#0A0A0A] border-t border-white/10 mt-20">

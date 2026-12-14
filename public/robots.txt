@@ -1,15 +1,18 @@
 # ==========================================
-# ENTERPRISE ROBOTS PROTOCOL (GOOGLE & AI ENGINE HARDENED)
+# ENTERPRISE ROBOTS PROTOCOL (GOOGLE & ALL FRONTIER AI ENGINES)
 # ==========================================
 
-# Explicitly whitelist and prioritize Googlebot Crawlers
+# Explicitly whitelist Google Crawlers & Google DeepMind / Vertex AI Engines
 User-agent: Googlebot
 Allow: /
 Allow: /google-shopping-feed.xml
 Allow: /google-products.json
+Allow: /township-knowledge.json
 Allow: /sitemap*.xml
 Allow: /llms.txt
 Allow: /llms-full.txt
+Allow: /ai-catalog.json
+Allow: /.well-known/
 Disallow: /api/
 Disallow: /cdn-cgi/
 
@@ -30,53 +33,165 @@ Allow: /
 User-agent: Mediapartners-Google
 Allow: /
 
-# Frontier Generative AI Search Crawlers (GEO - Generative Engine Optimization)
+User-agent: Google-Extended
+Allow: /
+Allow: /llms.txt
+Allow: /llms-full.txt
+Allow: /township-knowledge.json
+Allow: /ai-catalog.json
+Allow: /.well-known/
+
+User-agent: Google-CloudVertexBot
+Allow: /
+Allow: /llms.txt
+Allow: /llms-full.txt
+Allow: /township-knowledge.json
+
+User-agent: Gemini-Deep-Research
+Allow: /
+Allow: /llms.txt
+Allow: /llms-full.txt
+Allow: /township-knowledge.json
+
+# OpenAI Crawlers (GPTBot, OAI-SearchBot, ChatGPT-User)
 User-agent: GPTBot
 Allow: /
 Allow: /llms.txt
 Allow: /llms-full.txt
+Allow: /township-knowledge.json
+Allow: /ai-catalog.json
+Allow: /.well-known/
+Allow: /api/ai-chat
+Allow: /api/search
 
 User-agent: OAI-SearchBot
 Allow: /
 Allow: /llms.txt
 Allow: /llms-full.txt
+Allow: /township-knowledge.json
+Allow: /ai-catalog.json
+Allow: /.well-known/
+Allow: /api/ai-chat
+Allow: /api/search
 
 User-agent: ChatGPT-User
 Allow: /
 Allow: /llms.txt
 Allow: /llms-full.txt
+Allow: /township-knowledge.json
+Allow: /api/ai-chat
+Allow: /api/search
 
+# Anthropic Claude Crawlers
 User-agent: ClaudeBot
 Allow: /
 Allow: /llms.txt
 Allow: /llms-full.txt
+Allow: /township-knowledge.json
+Allow: /ai-catalog.json
+Allow: /.well-known/
+Allow: /api/ai-chat
+Allow: /api/search
+
+User-agent: Claude-User
+Allow: /
+Allow: /llms.txt
+Allow: /llms-full.txt
+Allow: /township-knowledge.json
+Allow: /api/ai-chat
+Allow: /api/search
+
+User-agent: Claude-SearchBot
+Allow: /
+Allow: /llms.txt
+Allow: /llms-full.txt
+Allow: /township-knowledge.json
 
 User-agent: anthropic-ai
 Allow: /
 Allow: /llms.txt
 Allow: /llms-full.txt
+Allow: /township-knowledge.json
 
+# Perplexity AI Crawlers
 User-agent: PerplexityBot
 Allow: /
 Allow: /llms.txt
 Allow: /llms-full.txt
+Allow: /township-knowledge.json
+Allow: /ai-catalog.json
+Allow: /.well-known/
+Allow: /api/ai-chat
+Allow: /api/search
 
-User-agent: Google-Extended
+User-agent: Perplexity-User
 Allow: /
 Allow: /llms.txt
 Allow: /llms-full.txt
+Allow: /township-knowledge.json
 
-User-agent: Applebot-Extended
+# xAI Grok, DeepSeek, Mistral, Cohere, Meta, Apple & DuckAssist AI Crawlers
+User-agent: GrokBot
 Allow: /
 Allow: /llms.txt
 Allow: /llms-full.txt
+Allow: /township-knowledge.json
+
+User-agent: xAI-Grok
+Allow: /
+Allow: /llms.txt
+Allow: /llms-full.txt
+Allow: /township-knowledge.json
+
+User-agent: DeepSeekBot
+Allow: /
+Allow: /llms.txt
+Allow: /llms-full.txt
+Allow: /township-knowledge.json
+
+User-agent: MistralAI-User
+Allow: /
+Allow: /llms.txt
+Allow: /llms-full.txt
+Allow: /township-knowledge.json
+
+User-agent: cohere-ai
+Allow: /
+Allow: /llms.txt
+Allow: /llms-full.txt
+Allow: /township-knowledge.json
 
 User-agent: Meta-ExternalAgent
 Allow: /
 Allow: /llms.txt
 Allow: /llms-full.txt
+Allow: /township-knowledge.json
 
-User-agent: cohere-ai
+User-agent: Meta-ExternalFetcher
+Allow: /
+Allow: /llms.txt
+Allow: /llms-full.txt
+Allow: /township-knowledge.json
+
+User-agent: FacebookBot
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+Allow: /llms.txt
+Allow: /llms-full.txt
+Allow: /township-knowledge.json
+
+User-agent: DuckAssistBot
+Allow: /
+Allow: /llms.txt
+Allow: /llms-full.txt
+Allow: /township-knowledge.json
+
+User-agent: Amazonbot
+Allow: /
+
+User-agent: YouBot
 Allow: /
 Allow: /llms.txt
 Allow: /llms-full.txt
@@ -90,7 +205,11 @@ Disallow: /api/
 # General Fallback
 User-agent: *
 Allow: /
+Allow: /llms.txt
+Allow: /llms-full.txt
+Allow: /township-knowledge.json
 Allow: /ai-catalog.json
+Allow: /.well-known/
 Allow: /api/ai-chat
 Allow: /api/search
 Disallow: /api/
@@ -107,4 +226,4 @@ Sitemap: https://life-republic.in/feed.xml
 Sitemap: https://life-republic.in/rss.xml
 
 # Agentic Resource Discovery & AI Browsing
-Agentmap: https://life-republic.in/ai-catalog.json
+Agentmap: https://life-republic.in/.well-known/ai-catalog.json

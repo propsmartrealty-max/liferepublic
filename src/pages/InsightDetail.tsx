@@ -5,6 +5,7 @@ import { generateArticleSchema } from '../utils/schemaGenerator';
 import { ChevronRight, Calendar, Tag } from 'lucide-react';
 import { Button } from '../components/ui/Button';
 import { SEO } from '../components/seo/SEO';
+import { EcosystemDirectory } from '../components/seo/EcosystemDirectory';
 
 export const InsightDetail: React.FC = () => {
     const { slug } = useParams<{ slug: string }>();
@@ -82,10 +83,10 @@ export const InsightDetail: React.FC = () => {
                     {/* Sidebar */}
                     <div className="lg:col-span-4">
                         <div className="sticky top-32 space-y-8">
-                            <div className="bg-[#151822] border border-white/20 rounded-3xl p-8 shadow-2xl border border-white/20 relative overflow-hidden">
+                            <div className="bg-white rounded-3xl p-8 shadow-xl border border-gray-200 relative overflow-hidden">
                                 <div className="absolute top-0 right-0 w-32 h-32 bg-accent/5 rounded-bl-[100%] pointer-events-none"></div>
-                                <h3 className="text-2xl font-sans font-bold text-[#E5C07B] mb-2">Interested in {article.title.split('|')[0].trim()}?</h3>
-                                <p className="text-sm text-[#202124] mb-6">Schedule a virtual tour or get the latest price sheet.</p>
+                                <h3 className="text-2xl font-sans font-bold text-[#202124] mb-2">Interested in {article.title.split('|')[0].trim()}?</h3>
+                                <p className="text-sm text-[#5F6368] mb-6">Schedule a virtual tour or get the latest unit price sheet and MahaRERA details.</p>
                                 <Button 
                                     className="w-full shadow-lg" 
                                     onClick={() => window.dispatchEvent(new CustomEvent('open-enquiry-modal'))}
@@ -95,6 +96,14 @@ export const InsightDetail: React.FC = () => {
                             </div>
                         </div>
                     </div>
+                </div>
+
+                <div className="mt-16">
+                    <EcosystemDirectory
+                        theme="light"
+                        heading="Explore All 16 Kolte Patil Life Republic Clusters & Guides"
+                        subheading="Move from buyer research directly into active residential clusters, MahaRERA schedules, and Hinjewadi configuration hubs."
+                    />
                 </div>
             </div>
         </div>

@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { SEO } from '../components/seo/SEO';
+import { EcosystemDirectory } from '../components/seo/EcosystemDirectory';
 import { projectsRegistry as projects } from '../data/projects';
 import { ID_TO_SLUG } from '../data/slug-registry';
 import { supabase } from '../lib/supabase';
@@ -38,7 +39,10 @@ export const HTMLSitemap: React.FC = () => {
             />
 
             <div className="container mx-auto px-4 mt-12">
-                <h1 className="text-4xl md:text-5xl font-sans font-bold text-[#202124] mb-12">Site Directory</h1>
+                <h1 className="text-4xl md:text-5xl font-sans font-bold text-[#202124] mb-4">Kolte Patil Life Republic Hinjewadi Site Directory</h1>
+                <p className="text-[#5F6368] text-base max-w-4xl mb-10 leading-relaxed">
+                    Browse every official landing page, MahaRERA-registered residential cluster (Qrious, Echoes, Atmos, Canvas, Aros, Duet, 24K Espada, Sound of Soul, Nora Bungalow Plots, ORO Avenue, Arezo, Universe, i-Towers Exente), location guide, market report, and buyer resource inside the 390-acre Marunji–Hinjewadi township ecosystem.
+                </p>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                     
@@ -194,6 +198,14 @@ export const HTMLSitemap: React.FC = () => {
                         </div>
                     </div>
 
+                </div>
+
+                <div className="mt-12">
+                    <EcosystemDirectory
+                        theme="light"
+                        heading="Complete Township Sector Comparison Table"
+                        subheading="Direct cluster-by-cluster reference covering configurations, pricing benchmarks, possession schedules, and MahaRERA IDs across Life Republic."
+                    />
                 </div>
             </div>
         </div>

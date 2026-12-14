@@ -31,16 +31,16 @@ export const SectorComparison: React.FC = () => {
                     </div>
                 </div>
 
-                <div className="bg-[#151822] border border-white/20 rounded-[3.5rem] shadow-2xl shadow-secondary/5 border border-white/20 overflow-hidden">
+                <div className="bg-white border border-gray-200 rounded-[3.5rem] shadow-2xl overflow-hidden">
                     <div className="overflow-x-auto">
                         <table className="w-full text-left border-collapse min-w-[900px]">
                             <thead>
-                                <tr className="bg-white text-[#202124]">
-                                    <th className="p-10 font-bold text-[10px] tracking-tight font-semibold border-r border-white/20">Synthesis / Cluster</th>
+                                <tr className="bg-[#F8F9FA] text-[#202124] border-b border-gray-200">
+                                    <th className="p-10 font-bold text-[10px] tracking-tight font-semibold border-r border-gray-200">Synthesis / Cluster</th>
                                     {comparisonSectors.map((s, i) => (
-                                        <th key={i} className="p-10 text-center border-r border-white/20 last:border-r-0">
+                                        <th key={i} className="p-10 text-center border-r border-gray-200 last:border-r-0">
                                             <div className="flex flex-col items-center">
-                                                <div className="w-12 h-12 bg-[#151822] border border-white/20/10 rounded-2xl flex items-center justify-center rainbow-text-clip font-bold mb-4">
+                                                <div className="w-12 h-12 bg-white border border-gray-200 rounded-2xl flex items-center justify-center rainbow-text-clip font-bold mb-4 shadow-sm">
                                                     <Zap size={24} />
                                                 </div>
                                                 <span className="text-2xl font-sans font-bold">{s.name.split(' (')[0]}</span>
@@ -49,7 +49,7 @@ export const SectorComparison: React.FC = () => {
                                                         <Star key={i} size={10} className="fill-accent rainbow-text-clip font-bold" />
                                                     ))}
                                                 </div>
-                                                <span className="text-[9px] font-bold rainbow-text-clip font-bold/60 tracking-tight font-semibold mt-3 bg-[#151822] border border-white/20/5 px-3 py-1 rounded-full border border-white/20">
+                                                <span className="text-[9px] font-bold rainbow-text-clip font-bold tracking-tight font-semibold mt-3 bg-white px-3 py-1 rounded-full border border-gray-200">
                                                     {s.segment}
                                                 </span>
                                             </div>
@@ -57,9 +57,9 @@ export const SectorComparison: React.FC = () => {
                                     ))}
                                 </tr>
                             </thead>
-                            <tbody className="divide-y divide-gray-50">
+                            <tbody className="divide-y divide-gray-200">
                                 <tr>
-                                    <td className="p-10 font-bold text-[#202124] text-sm bg-[#F8F9FA]/50 border-r border-white/20">Investment Velocity</td>
+                                    <td className="p-10 font-bold text-[#202124] text-sm bg-[#F8F9FA] border-r border-gray-200">Investment Velocity</td>
                                     {comparisonSectors.map((s, i) => (
                                         <td key={i} className="p-10 text-center border-r border-gray-50 last:border-r-0">
                                             <span className="text-2xl font-bold text-[#202124]">{(s.investment_velocity * 10).toFixed(1)}/10</span>
@@ -102,11 +102,11 @@ export const SectorComparison: React.FC = () => {
                                         ))}
                                     </tr>
                                 ))}
-                                <tr className="bg-white/5">
-                                    <td className="p-10 font-bold text-[#202124] text-sm border-r border-white/20">Occupancy Status</td>
+                                <tr className="bg-[#F8F9FA]">
+                                    <td className="p-10 font-bold text-[#202124] text-sm border-r border-gray-200">Occupancy Status</td>
                                     {comparisonSectors.map((s, i) => (
-                                        <td key={i} className="p-10 text-center border-r border-gray-50 last:border-r-0">
-                                            <span className="text-[9px] font-bold text-[#202124] tracking-tight font-medium bg-[#151822] border border-white/20 border border-white/20 px-4 py-2 rounded-full shadow-sm">
+                                        <td key={i} className="p-10 text-center border-r border-gray-200 last:border-r-0">
+                                            <span className="text-[10px] font-bold text-[#202124] tracking-tight font-medium bg-white border border-gray-200 px-4 py-2 rounded-full shadow-sm">
                                                 {s.occupancy}
                                             </span>
                                         </td>

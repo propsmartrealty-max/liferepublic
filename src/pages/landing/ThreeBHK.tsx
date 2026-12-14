@@ -4,6 +4,7 @@ import { projectsRegistry } from '../../data/projects';
 import type { Project } from '../../lib/types';
 import { ProjectCard } from '../../components/ui/ProjectCard';
 import { SEO } from '../../components/seo/SEO';
+import { EcosystemDirectory } from '../../components/seo/EcosystemDirectory';
 import { motion } from 'framer-motion';
 import { Maximize, Layout, ShieldCheck, Zap, Sparkles, Target, ArrowUpRight, Building2 } from 'lucide-react';
 
@@ -55,8 +56,8 @@ export const ThreeBHK: React.FC = () => {
                             <Sparkles size={16} className="rainbow-text-clip font-bold animate-pulse" />
                             <span className="text-[10px] font-bold tracking-tight font-semibold rainbow-text-clip font-bold">The Premium Collection v5.5</span>
                         </motion.div>
-                        <h1 className="text-5xl md:text-[5rem] lg:text-[6rem] font-sans font-bold text-[#202124] mb-10 tracking-tighter leading-[0.8]">
-                            Synthesizing <br /> <span className="rainbow-text-clip font-bold italic">Grandeur.</span>
+                        <h1 className="text-4xl md:text-6xl lg:text-7xl font-sans font-bold text-[#202124] mb-10 tracking-tighter leading-[0.95]">
+                            3 BHK Luxury Flats in <span className="rainbow-text-clip font-bold italic">Kolte Patil Life Republic,</span> Hinjewadi Pune
                         </h1>
                         <p className="text-2xl md:text-3xl text-[#5F6368] max-w-4xl leading-relaxed font-medium">
                             The Life Republic 3 BHK collection is engineered for those who demand uncompromising spatial depth, tectonic integrity, and atmospheric luxury.
@@ -121,7 +122,7 @@ export const ThreeBHK: React.FC = () => {
                             <p className="text-2xl text-[#5F6368] leading-relaxed font-medium">
                                 Standalone 3 BHK units in Hinjewadi often compromise on peripheral depth. Life Republic's township infrastructure adds 390-acres of "Extended Living Room" to your private residence.
                             </p>
-                            <div className="p-8 bg-white/5 rounded-[24px] border border-white/20 group-hover:bg-[#151822] border border-white/20/10 transition-all">
+                            <div className="p-8 bg-[#F8F9FA] rounded-[24px] border border-gray-200 group-hover:bg-white transition-all">
                                 <div className="flex items-center gap-4 rainbow-text-clip font-bold mb-3">
                                     <Target size={20} className="animate-pulse" />
                                     <span className="text-[11px] font-bold tracking-tight font-semibold">Growth Multiplier</span>
@@ -130,25 +131,25 @@ export const ThreeBHK: React.FC = () => {
                             </div>
                         </div>
                         
-                        <div className="lg:col-span-7 bg-[#151822] border border-white/20/5 backdrop-blur-3xl rounded-[24px] p-12 md:p-20 border border-white/20 shadow-2xl">
+                        <div className="lg:col-span-7 bg-[#F8F9FA] rounded-[24px] p-12 md:p-20 border border-gray-200 shadow-2xl">
                             <table className="w-full text-left">
                                 <thead>
-                                    <tr className="border-b border-white/20">
-                                        <th className="pb-10 text-[11px] font-bold tracking-tight font-semibold text-[#202124]/40">Technical Feature</th>
-                                        <th className="pb-10 text-[11px] font-bold tracking-tight font-semibold text-[#202124]/40">Standalone Tower</th>
+                                    <tr className="border-b border-gray-200">
+                                        <th className="pb-10 text-[11px] font-bold tracking-tight font-semibold text-[#5F6368]">Technical Feature</th>
+                                        <th className="pb-10 text-[11px] font-bold tracking-tight font-semibold text-[#5F6368]">Standalone Tower</th>
                                         <th className="pb-10 text-[11px] font-bold tracking-tight font-semibold rainbow-text-clip font-bold">Sovereign 3 BHK</th>
                                     </tr>
                                 </thead>
-                                <tbody className="divide-y divide-white/5">
+                                <tbody className="divide-y divide-gray-200">
                                     {[
                                         { f: "Air Integrity", s: "Blocked by Adjacent Wings", l: "3-Side Open Ventilation" },
                                         { f: "Road Width", s: "30-40ft Local Road", l: "150ft Sovereign Spine Road" },
                                         { f: "Security Tier", s: "Gate Guard Only", l: "Integrated Township QRT" },
                                         { f: "Amenity Depth", s: "Rooftop/Basement", l: "390 Acres of Managed Parks" }
                                     ].map((row, i) => (
-                                        <tr key={i} className="group/row hover:bg-transparent/5 transition-colors">
-                                            <td className="py-8 font-sans font-bold text-[#202124]/80 text-2xl tracking-tighter">{row.f}</td>
-                                            <td className="py-8 text-[#202124]/30 text-lg font-medium">{row.s}</td>
+                                        <tr key={i} className="group/row hover:bg-white transition-colors">
+                                            <td className="py-8 font-sans font-bold text-[#202124] text-2xl tracking-tighter">{row.f}</td>
+                                            <td className="py-8 text-[#5F6368] text-lg font-medium">{row.s}</td>
                                             <td className="py-8 rainbow-text-clip font-bold font-bold italic text-xl flex items-center gap-3">
                                                 <div className="w-2 h-2 bg-accent rounded-full animate-pulse"></div> {row.l}
                                             </td>
@@ -182,6 +183,15 @@ export const ThreeBHK: React.FC = () => {
                         <p className="text-[10px] font-bold text-[#5F6368] tracking-tight font-semibold mt-16 block">Secure Ledger Access Protocol v5.5</p>
                     </div>
                 </section>
+
+                <div className="bg-transparent mt-12">
+                    <EcosystemDirectory
+                        filterTag="3bhk"
+                        theme="light"
+                        heading="Compare 3 BHK Sectors & Complete Life Republic Ecosystem"
+                        subheading="Compare 3 BHK residences across Sector R10 Canvas, Atmos, Qrious, i-Towers Exente, Arezo, and 24K Espada alongside 2 BHK, 4 BHK, villa, and plot avenues in Hinjewadi."
+                    />
+                </div>
             </div>
         </div>
     );
