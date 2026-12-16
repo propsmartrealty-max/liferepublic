@@ -22,6 +22,7 @@ import { SEO } from '../components/seo/SEO';
 import { projectsRegistry } from '../data/projects';
 import { RERA_REGISTRY, RERA_DISCLAIMER } from '../data/rera';
 import { buildProjectImageAlt } from '../lib/image-seo';
+import { getMobileHeroPath } from '../lib/mobile-hero';
 
 const HOME_FAQS = [
     {
@@ -497,7 +498,7 @@ export const Home: React.FC = () => {
                         >
                             <div className="relative h-60 overflow-hidden">
                                 <img
-                                    src={project.image}
+                                    src={getMobileHeroPath(project.image) || project.image}
                                     alt={buildProjectImageAlt({ title: project.title, category: project.category, location: project.location, configuration: project.features?.[0] }, 'card', { src: project.image })}
                                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                                     loading="lazy"

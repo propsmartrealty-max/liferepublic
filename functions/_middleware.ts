@@ -59,13 +59,19 @@ export const onRequest: PagesFunction = async (context) => {
     const userAgentPre = context.request.headers.get('user-agent') || '';
     const isAIPre = /gptbot|oai-searchbot|chatgpt-user|claudebot|claude-user|claude-searchbot|anthropic-ai|perplexitybot|perplexity-user|google-extended|google-cloudvertexbot|gemini-deep-research|applebot-extended|meta-externalagent|meta-externalfetcher|facebookbot|duckassistbot|cohere-ai|mistralai-user|grokbot|xai-grok|deepseekbot|amazonbot|youbot/i.test(userAgentPre);
     const isBotPre = isAIPre || /googlebot|bingbot|yandex|duckduckbot|slurp|baiduspider|applebot/i.test(userAgentPre);
-    const cfPre = (context.request.cf || {}) as { country?: unknown; city?: unknown };
-    const countryPre = (typeof cfPre.country === 'string' ? cfPre.country : 'IN') || 'IN';
-    const isNRIPre = countryPre !== 'IN';
     const edgeCache = typeof caches !== 'undefined' ? ((caches as any).default as Cache | undefined) : undefined;
-    const canEdgeCache = context.request.method === 'GET' && !isApiRequest && !isStaticAsset && !url.search;
+    const checkParams = new URLSearchParams(url.search);
+    for (const trackingKey of [
+        'gclid', 'fbclid', 'gad_source', 'gbraid', 'wbraid',
+        'utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'utm_id',
+        'srsltid', '_gl', 'ref', 'cb'
+    ]) {
+        checkParams.delete(trackingKey);
+    }
+    const hasFunctionalQuery = [...checkParams.keys()].length > 0;
+    const canEdgeCache = context.request.method === 'GET' && !isApiRequest && !isStaticAsset && !hasFunctionalQuery;
     const edgeCacheKey = canEdgeCache
-        ? new Request(`https://${url.host}${path}?__lr_geo=${isNRIPre ? countryPre : 'IN'}&__lr_v=${EDGE_CACHE_VERSION}`, { method: 'GET' })
+        ? new Request(`https://${url.host}${path}?__lr_v=${EDGE_CACHE_VERSION}`, { method: 'GET' })
         : null;
 
     if (edgeCache && edgeCacheKey) {
@@ -209,6 +215,42 @@ export const onRequest: PagesFunction = async (context) => {
 
     const contentType = headers.get('content-type') || '';
 
+    // Fast-path for homepage ('/') — pre-rendered HTML is always canonical and avoids HTMLRewriter CPU overhead.
+    if (contentType.includes('text/html') && response.status === 200 && path === '/') {
+        const fastResponse = new Response(response.body, {
+            status: response.status,
+            statusText: response.statusText,
+            headers
+        });
+        if (edgeCache && edgeCacheKey) {
+            const cacheHeaders = new Headers(headers);
+            cacheHeaders.delete('content-length');
+            cacheHeaders.delete('content-encoding');
+            cacheHeaders.delete('etag');
+            cacheHeaders.delete('vary');
+            cacheHeaders.delete('set-cookie');
+            cacheHeaders.delete('transfer-encoding');
+            cacheHeaders.set('Cache-Control', 'public, s-maxage=86400, max-age=300');
+            const clonedForCache = fastResponse.clone();
+            context.waitUntil(
+                clonedForCache.arrayBuffer().then((buf) =>
+                    edgeCache.put(
+                        edgeCacheKey,
+                        new Response(buf, { status: 200, headers: cacheHeaders })
+                    )
+                ).catch(() => {})
+            );
+            const missHeaders = new Headers(fastResponse.headers);
+            missHeaders.set('X-Edge-Cache', 'MISS');
+            return new Response(fastResponse.body, {
+                status: fastResponse.status,
+                statusText: fastResponse.statusText,
+                headers: missHeaders,
+            });
+        }
+        return fastResponse;
+    }
+
     // 8. Streaming Edge HTML Rewriting
     // Preserves authentic SSG / SSR pre-rendered schema, canonical, and title.
     // On dynamic SPA fallbacks (non-root path served from index.html), strips homepage JSON-LD/DOM
@@ -340,7 +382,13 @@ export const onRequest: PagesFunction = async (context) => {
 
         if (edgeCache && edgeCacheKey) {
             const cacheHeaders = new Headers(headers);
-            cacheHeaders.set('Cache-Control', 'public, max-age=300, stale-while-revalidate=3600');
+            cacheHeaders.delete('content-length');
+            cacheHeaders.delete('content-encoding');
+            cacheHeaders.delete('etag');
+            cacheHeaders.delete('vary');
+            cacheHeaders.delete('set-cookie');
+            cacheHeaders.delete('transfer-encoding');
+            cacheHeaders.set('Cache-Control', 'public, s-maxage=86400, max-age=300');
             const clonedForCache = transformed.clone();
             context.waitUntil(
                 clonedForCache.arrayBuffer().then((buf) =>

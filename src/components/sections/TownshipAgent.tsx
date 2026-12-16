@@ -35,8 +35,8 @@ function formatSafeAgentMessage(content: string): string {
         .replace(/\n/g, '<br />');
 }
 
-export const TownshipAgent: React.FC = () => {
-    const [isOpen, setIsOpen] = useState(false);
+export const TownshipAgent: React.FC<{ defaultOpen?: boolean }> = ({ defaultOpen = false }) => {
+    const [isOpen, setIsOpen] = useState(defaultOpen);
     const [selectedProvider, setSelectedProvider] = useState<AIProviderId>('auto');
     const [messages, setMessages] = useState<ChatMessage[]>([
         {

@@ -1,4 +1,5 @@
 import React, { useState, useEffect, lazy, Suspense } from 'react';
+import { BrainCircuit } from 'lucide-react';
 import { Navbar } from './Navbar';
 import { Footer } from './Footer';
 import { FloatingContact } from '../ui/FloatingContact';
@@ -21,6 +22,9 @@ export const Layout: React.FC<LayoutProps> = ({ children, ariaLabel }) => {
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [enquiryProject, setEnquiryProject] = useState<string | undefined>(undefined);
   const [enquiryType, setEnquiryType] = useState<string | undefined>(undefined);
+  const [agentMounted, setAgentMounted] = useState(false);
+  const [agentDefaultOpen, setAgentDefaultOpen] = useState(false);
+  const [exitIntentMounted, setExitIntentMounted] = useState(false);
 
   useEffect(() => {
     const handleEnquiryOpen = (e: any) => {
@@ -31,9 +35,16 @@ export const Layout: React.FC<LayoutProps> = ({ children, ariaLabel }) => {
         setIsEnquiryOpen(true);
     };
     const handleSearchOpen = () => setIsSearchOpen(true);
-    
+    const handleAgentOpen = () => {
+        setAgentDefaultOpen(true);
+        setAgentMounted(true);
+    };
+
     window.addEventListener('open-enquiry-modal', handleEnquiryOpen as any);
     window.addEventListener('open-neural-search', handleSearchOpen);
+    window.addEventListener('open-sovereign-ai', handleAgentOpen);
+
+    const exitTimer = window.setTimeout(() => setExitIntentMounted(true), 4500);
 
     const handleKeyDown = (e: KeyboardEvent) => {
         if ((e.metaKey || e.ctrlKey)) {
@@ -46,8 +57,10 @@ export const Layout: React.FC<LayoutProps> = ({ children, ariaLabel }) => {
     window.addEventListener('keydown', handleKeyDown);
 
     return () => {
+      window.clearTimeout(exitTimer);
       window.removeEventListener('open-enquiry-modal', handleEnquiryOpen);
       window.removeEventListener('open-neural-search', handleSearchOpen);
+      window.removeEventListener('open-sovereign-ai', handleAgentOpen);
       window.removeEventListener('keydown', handleKeyDown);
     };
   }, []);
@@ -62,8 +75,30 @@ export const Layout: React.FC<LayoutProps> = ({ children, ariaLabel }) => {
       </main>
       <Footer />
       <FloatingContact />
+      {!agentMounted && (
+        <button
+          type="button"
+          onClick={() => {
+            setAgentDefaultOpen(true);
+            setAgentMounted(true);
+          }}
+          className="fixed bottom-6 left-6 z-50 flex items-center gap-2.5 px-4 py-3 bg-[#151822] text-white rounded-full shadow-2xl border border-white/20 backdrop-blur-md group hover:bg-[#1f2433] transition-all"
+          aria-label="Open AI Township Concierge"
+        >
+          <div className="relative flex items-center justify-center w-8 h-8 rounded-full bg-accent/20 text-[#E5C07B]">
+            <BrainCircuit size={18} />
+            <span className="absolute -top-0.5 -right-0.5 flex h-2.5 w-2.5">
+              <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+            </span>
+          </div>
+          <div className="text-left hidden sm:block">
+            <div className="text-xs font-bold leading-tight">AI Concierge</div>
+            <div className="text-[10px] text-gray-300 font-medium">All Models Ready</div>
+          </div>
+        </button>
+      )}
       <Suspense fallback={null}>
-        <TownshipAgent />
+        {agentMounted && <TownshipAgent defaultOpen={agentDefaultOpen} />}
         {isEnquiryOpen && (
           <EnquiryModal 
             isOpen={isEnquiryOpen}
@@ -82,7 +117,7 @@ export const Layout: React.FC<LayoutProps> = ({ children, ariaLabel }) => {
             onClose={() => setIsSearchOpen(false)}
           />
         )}
-        <ExitIntentModal />
+        {exitIntentMounted && <ExitIntentModal />}
       </Suspense>
     </div>
   );

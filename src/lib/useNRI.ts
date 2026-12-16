@@ -24,17 +24,56 @@ export function getNRIData(): NRIData {
     }
 
     const nriMeta = document.querySelector('meta[name="nri-visitor"]')?.getAttribute('content');
-    const countryMeta = document.querySelector('meta[name="visitor-country"]')?.getAttribute('content') || 'IN';
-    const currencyMeta = document.querySelector('meta[name="preferred-currency"]')?.getAttribute('content') || 'INR';
+    const countryMeta = document.querySelector('meta[name="visitor-country"]')?.getAttribute('content');
+    const currencyMeta = document.querySelector('meta[name="preferred-currency"]')?.getAttribute('content');
 
-    const isNRI = nriMeta === 'true' || countryMeta !== 'IN';
-    const currency = isNRI ? (currencyMeta !== 'INR' ? currencyMeta : 'USD') : 'INR';
-    const info = CURRENCY_RATES[currency] || CURRENCY_RATES['USD'];
+    let country = countryMeta || 'IN';
+    let currency = currencyMeta || 'INR';
+    let isNRI = nriMeta === 'true' || Boolean(countryMeta && countryMeta !== 'IN');
+
+    if (!countryMeta && typeof Intl !== 'undefined') {
+        try {
+            const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+            if (tz && tz !== 'Asia/Kolkata' && tz !== 'Asia/Calcutta') {
+                isNRI = true;
+                if (tz.startsWith('Asia/Dubai') || tz.startsWith('Asia/Muscat')) {
+                    country = 'AE';
+                    currency = 'AED';
+                } else if (tz === 'Europe/London') {
+                    country = 'GB';
+                    currency = 'GBP';
+                } else if (tz.startsWith('Europe/')) {
+                    country = 'EU';
+                    currency = 'EUR';
+                } else if (tz.startsWith('Asia/Singapore')) {
+                    country = 'SG';
+                    currency = 'SGD';
+                } else if (tz.startsWith('Australia/')) {
+                    country = 'AU';
+                    currency = 'AUD';
+                } else if (tz.includes('Toronto') || tz.includes('Vancouver')) {
+                    country = 'CA';
+                    currency = 'CAD';
+                } else if (tz.startsWith('America/')) {
+                    country = 'US';
+                    currency = 'USD';
+                } else {
+                    country = 'INTL';
+                    currency = 'USD';
+                }
+            }
+        } catch {
+            // Keep default India configuration
+        }
+    }
+
+    const resolvedCurrency = isNRI ? (currency !== 'INR' ? currency : 'USD') : 'INR';
+    const info = CURRENCY_RATES[resolvedCurrency] || CURRENCY_RATES['USD'];
 
     return {
         isNRI,
-        country: countryMeta,
-        currency,
+        country,
+        currency: resolvedCurrency,
         symbol: isNRI ? info.symbol : '₹',
         rate: isNRI ? info.rate : 1.0
     };

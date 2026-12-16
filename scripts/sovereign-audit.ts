@@ -500,9 +500,10 @@ walkAllFiles(DIST_DIR, (filepath) => {
             }
         }
     }
+    const hasInlineCss = html.includes('<style data-inlined-css>');
     const cssIdx = html.search(/<link\b[^>]*rel=["']stylesheet["']/i);
     const modIdx = html.search(/<link\b[^>]*rel=["']modulepreload["']/i);
-    if (modIdx !== -1 && (cssIdx === -1 || cssIdx > modIdx)) {
+    if (modIdx !== -1 && !hasInlineCss && (cssIdx === -1 || cssIdx > modIdx)) {
         console.error(`❌ [Anomaly: CWV] dist/${rel} loads modulepreload JS before blocking stylesheet`);
         errorCount++;
     }
