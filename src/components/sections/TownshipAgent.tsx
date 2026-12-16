@@ -139,7 +139,7 @@ export const TownshipAgent: React.FC<{ defaultOpen?: boolean }> = ({ defaultOpen
                         animate={{ opacity: 1 }}
                         exit={{ opacity: 0 }}
                         transition={{ duration: 0.12, ease: 'easeOut' }}
-                        className="fixed bottom-20 left-4 sm:left-6 z-50 w-[calc(100vw-2rem)] sm:w-[430px] bg-white rounded-2xl shadow-[0_25px_60px_-15px_rgba(0,0,0,0.3)] border border-gray-200 overflow-hidden flex flex-col h-[590px] max-h-[85vh]"
+                        className="fixed bottom-20 left-4 sm:left-6 z-[120] w-[calc(100vw-2rem)] sm:w-[430px] bg-white rounded-2xl shadow-[0_25px_60px_-15px_rgba(0,0,0,0.3)] border border-gray-200 overflow-hidden flex flex-col h-[590px] max-h-[85vh]"
                     >
                         <div className="p-4 bg-[#151822] text-white flex items-center justify-between border-b border-gray-800">
                             <div className="flex items-center gap-3">

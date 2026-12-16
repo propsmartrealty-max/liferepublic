@@ -41,7 +41,7 @@ export const CookieConsent: React.FC = () => {
                     animate={{ y: 0, opacity: 1 }}
                     exit={{ y: 100, opacity: 0 }}
                     transition={{ type: "spring", stiffness: 300, damping: 30 }}
-                    className="fixed bottom-4 left-4 right-4 md:bottom-8 md:left-8 md:max-w-md z-[9999]"
+                    className="fixed bottom-4 left-4 right-4 md:bottom-8 md:left-8 md:max-w-md z-[60]"
                     role="region"
                     aria-label="Cookie and Privacy Consent"
                 >
