@@ -434,7 +434,7 @@ export const Home: React.FC = () => {
                     <div className="lg:col-span-5 relative">
                         <div className="relative rounded-2xl overflow-hidden border border-white/20 shadow-2xl group">
                             <img
-                                src="/images/home/master-township.webp"
+                                src="/images/home/master-township.webp?v=2"
                                 alt="Kolte Patil Life Republic Master Layout 390 Acres"
                                 className="w-full h-auto object-cover group-hover:scale-105 transition-transform duration-700"
                                 loading="lazy"

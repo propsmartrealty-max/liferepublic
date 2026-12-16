@@ -290,7 +290,7 @@ export const Navbar: React.FC = () => {
                             aria-label="Kolte Patil Life Republic Hinjewadi Homepage"
                         >
                             <img
-                                src="/logo.webp"
+                                src="/logo.webp?v=2"
                                 alt="Kolte Patil Life Republic 390-Acre Integrated Township Emblem in Hinjewadi, Pune"
                                 width="180"
                                 height="58"

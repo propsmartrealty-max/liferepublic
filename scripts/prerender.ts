@@ -161,22 +161,11 @@ async function prerender() {
                 }
             }
 
-            // Inline main stylesheet into <head> before hero image preloads to eliminate blocking CSS network roundtrip,
-            // and defer JS execution/modulepreloads to </body> so mobile 4G bandwidth goes straight to LCP hero image.
-            const cssLinks = routeTemplate.match(/<link\s+rel="stylesheet"\s+crossorigin[^>]+href="(\/assets\/css\/[^"]+)"[^>]*>/gi) || [];
-            const inlinedStyles: string[] = [];
+            // Keep external compressed CSS <link> in <head> before hero preloads (faster Slow 4G FCP than inlining 117KB raw CSS),
+            // while stripping <link rel="modulepreload"> and deferring <script type="module"> to </body>.
+            const cssLinks = routeTemplate.match(/<link\s+rel="stylesheet"\s+crossorigin[^>]+href="\/assets\/css\/[^"]+"[^>]*>/gi) || [];
             for (const cssTag of cssLinks) {
                 routeTemplate = routeTemplate.replace(cssTag, '');
-                const hrefMatch = cssTag.match(/href="([^"]+)"/i);
-                if (hrefMatch) {
-                    const cssDiskPath = path.join(OUT_DIR, hrefMatch[1].replace(/^\/+/, ''));
-                    if (fs.existsSync(cssDiskPath)) {
-                        const rawCss = fs.readFileSync(cssDiskPath, 'utf8').replace(/<\/style/gi, '<\\/style');
-                        inlinedStyles.push(`<style data-inlined-css>${rawCss}</style>`);
-                    } else {
-                        inlinedStyles.push(cssTag);
-                    }
-                }
             }
             const modulePreloads = routeTemplate.match(/<link\s+rel="modulepreload"\s+crossorigin[^>]+href="\/assets\/js\/[^"]+"[^>]*>/gi) || [];
             for (const mpTag of modulePreloads) {
@@ -186,10 +175,10 @@ async function prerender() {
             for (const scTag of entryScripts) {
                 routeTemplate = routeTemplate.replace(scTag, '');
             }
-            if (inlinedStyles.length > 0) {
+            if (cssLinks.length > 0) {
                 routeTemplate = routeTemplate.replace(
                     /(<link\s+rel="preload"\s+as="image"|<!--app-head-->)/i,
-                    (matched) => `${inlinedStyles.join('\n  ')}\n  ${matched}`
+                    (matched) => `${cssLinks.join('\n  ')}\n  ${matched}`
                 );
             }
             if (entryScripts.length > 0) {
