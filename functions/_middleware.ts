@@ -1,3 +1,5 @@
+import { EDGE_CACHE_VERSION } from './_build-version';
+
 export const onRequest: PagesFunction = async (context) => {
     const url = new URL(context.request.url);
     const path = url.pathname;
@@ -63,7 +65,7 @@ export const onRequest: PagesFunction = async (context) => {
     const edgeCache = typeof caches !== 'undefined' ? ((caches as any).default as Cache | undefined) : undefined;
     const canEdgeCache = context.request.method === 'GET' && !isApiRequest && !isStaticAsset && !url.search;
     const edgeCacheKey = canEdgeCache
-        ? new Request(`https://${url.host}${path}?__lr_geo=${isNRIPre ? countryPre : 'IN'}&__lr_v=2`, { method: 'GET' })
+        ? new Request(`https://${url.host}${path}?__lr_geo=${isNRIPre ? countryPre : 'IN'}&__lr_v=${EDGE_CACHE_VERSION}`, { method: 'GET' })
         : null;
 
     if (edgeCache && edgeCacheKey) {

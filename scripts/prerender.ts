@@ -218,6 +218,14 @@ async function prerender() {
         try { fs.unlinkSync(templatePath); } catch {}
     }
 
+    const buildVersionFile = path.resolve(process.cwd(), 'functions/_build-version.ts');
+    const buildTag = `v${Date.now().toString(36)}`;
+    fs.writeFileSync(
+        buildVersionFile,
+        `// Auto-stamped by scripts/prerender.ts so Cloudflare Edge Cache invalidates across builds\nexport const EDGE_CACHE_VERSION = '${buildTag}';\n`
+    );
+    console.log(`🏷️ Stamped EDGE_CACHE_VERSION=${buildTag}`);
+
     console.log('✅ SSG Prerendering Finished.');
     process.exit(0);
 }
