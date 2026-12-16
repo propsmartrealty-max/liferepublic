@@ -78,6 +78,9 @@ export const Layout: React.FC<LayoutProps> = ({ children, ariaLabel }) => {
       {!agentMounted && (
         <button
           type="button"
+          onMouseEnter={() => {
+            void import('../sections/TownshipAgent');
+          }}
           onClick={() => {
             setAgentDefaultOpen(true);
             setAgentMounted(true);

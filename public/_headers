@@ -97,6 +97,9 @@
 
 # Sitemaps, Feeds, and Robots (Fresh within 5 minutes for fast crawler/AI updates)
 /*.xml
+  ! Cache-Control
+  ! CDN-Cache-Control
+  ! Cloudflare-CDN-Cache-Control
   Cache-Control: public, max-age=300, must-revalidate, stale-while-revalidate=3600
   CDN-Cache-Control: public, max-age=300, must-revalidate
   Cloudflare-CDN-Cache-Control: public, max-age=300, must-revalidate
@@ -105,6 +108,9 @@
   Access-Control-Allow-Origin: *
 
 /*.json
+  ! Cache-Control
+  ! CDN-Cache-Control
+  ! Cloudflare-CDN-Cache-Control
   Cache-Control: public, max-age=300, must-revalidate, stale-while-revalidate=3600
   CDN-Cache-Control: public, max-age=300, must-revalidate
   Cloudflare-CDN-Cache-Control: public, max-age=300, must-revalidate
@@ -112,37 +118,27 @@
   Content-Type: application/json; charset=UTF-8
   Access-Control-Allow-Origin: *
 
-/robots.txt
-  Cache-Control: public, max-age=300, must-revalidate
-  CDN-Cache-Control: public, max-age=300, must-revalidate
-  Cloudflare-CDN-Cache-Control: public, max-age=300, must-revalidate
-  Cache-Tag: lr-robots, lr-seo
-  Content-Type: text/plain; charset=UTF-8
-  Access-Control-Allow-Origin: *
-
 /*.txt
+  ! Cache-Control
+  ! CDN-Cache-Control
+  ! Cloudflare-CDN-Cache-Control
   Cache-Control: public, max-age=300, must-revalidate
   CDN-Cache-Control: public, max-age=300, must-revalidate
   Cloudflare-CDN-Cache-Control: public, max-age=300, must-revalidate
-  Cache-Tag: lr-txt, lr-seo
-  Content-Type: text/plain; charset=UTF-8
-  Access-Control-Allow-Origin: *
-
-# Generative Engine Optimization (llms.txt & llms-full.txt)
-/llms*.txt
-  Cache-Control: public, max-age=300, must-revalidate
-  CDN-Cache-Control: public, max-age=300, must-revalidate
-  Cloudflare-CDN-Cache-Control: public, max-age=300, must-revalidate
-  Cache-Tag: lr-ai, lr-llms
+  Cache-Tag: lr-txt, lr-seo, lr-ai
   Content-Type: text/plain; charset=UTF-8
   Access-Control-Allow-Origin: *
 
 # Agentic Resource Discovery (.well-known/ai-catalog.json & .well-known/ard.json)
 /.well-known/*
+  ! Cache-Control
+  ! CDN-Cache-Control
+  ! Cloudflare-CDN-Cache-Control
   Cache-Control: public, max-age=300, must-revalidate
   CDN-Cache-Control: public, max-age=300, must-revalidate
   Cloudflare-CDN-Cache-Control: public, max-age=300, must-revalidate
   Cache-Tag: lr-ai, lr-ard
+  Access-Control-Allow-Origin: *
   Content-Type: application/json; charset=UTF-8
   Access-Control-Allow-Origin: *
 
