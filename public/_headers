@@ -95,49 +95,53 @@
   Cache-Tag: lr-fonts, lr-immutable
   Access-Control-Allow-Origin: *
 
-# Sitemaps, Feeds, and Robots (Fresh within 1 hour, stale allowed for bots)
+# Sitemaps, Feeds, and Robots (Fresh within 5 minutes for fast crawler/AI updates)
 /*.xml
-  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
-  CDN-Cache-Control: public, max-age=7200, stale-while-revalidate=86400
-  Cloudflare-CDN-Cache-Control: public, max-age=7200, stale-while-revalidate=86400
+  Cache-Control: public, max-age=300, must-revalidate, stale-while-revalidate=3600
+  CDN-Cache-Control: public, max-age=300, must-revalidate
+  Cloudflare-CDN-Cache-Control: public, max-age=300, must-revalidate
   Cache-Tag: lr-sitemaps, lr-feeds
   Content-Type: application/xml; charset=UTF-8
   Access-Control-Allow-Origin: *
 
 /*.json
-  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
-  CDN-Cache-Control: public, max-age=7200, stale-while-revalidate=86400
-  Cloudflare-CDN-Cache-Control: public, max-age=7200, stale-while-revalidate=86400
+  Cache-Control: public, max-age=300, must-revalidate, stale-while-revalidate=3600
+  CDN-Cache-Control: public, max-age=300, must-revalidate
+  Cloudflare-CDN-Cache-Control: public, max-age=300, must-revalidate
   Cache-Tag: lr-data, lr-products
   Content-Type: application/json; charset=UTF-8
   Access-Control-Allow-Origin: *
 
 /robots.txt
-  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+  Cache-Control: public, max-age=300, must-revalidate
+  CDN-Cache-Control: public, max-age=300, must-revalidate
+  Cloudflare-CDN-Cache-Control: public, max-age=300, must-revalidate
   Cache-Tag: lr-robots, lr-seo
   Content-Type: text/plain; charset=UTF-8
   Access-Control-Allow-Origin: *
 
 /*.txt
-  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+  Cache-Control: public, max-age=300, must-revalidate
+  CDN-Cache-Control: public, max-age=300, must-revalidate
+  Cloudflare-CDN-Cache-Control: public, max-age=300, must-revalidate
   Cache-Tag: lr-txt, lr-seo
   Content-Type: text/plain; charset=UTF-8
   Access-Control-Allow-Origin: *
 
 # Generative Engine Optimization (llms.txt & llms-full.txt)
 /llms*.txt
-  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
-  CDN-Cache-Control: public, max-age=7200, stale-while-revalidate=86400
-  Cloudflare-CDN-Cache-Control: public, max-age=7200, stale-while-revalidate=86400
+  Cache-Control: public, max-age=300, must-revalidate
+  CDN-Cache-Control: public, max-age=300, must-revalidate
+  Cloudflare-CDN-Cache-Control: public, max-age=300, must-revalidate
   Cache-Tag: lr-ai, lr-llms
   Content-Type: text/plain; charset=UTF-8
   Access-Control-Allow-Origin: *
 
 # Agentic Resource Discovery (.well-known/ai-catalog.json & .well-known/ard.json)
 /.well-known/*
-  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
-  CDN-Cache-Control: public, max-age=7200, stale-while-revalidate=86400
-  Cloudflare-CDN-Cache-Control: public, max-age=7200, stale-while-revalidate=86400
+  Cache-Control: public, max-age=300, must-revalidate
+  CDN-Cache-Control: public, max-age=300, must-revalidate
+  Cloudflare-CDN-Cache-Control: public, max-age=300, must-revalidate
   Cache-Tag: lr-ai, lr-ard
   Content-Type: application/json; charset=UTF-8
   Access-Control-Allow-Origin: *

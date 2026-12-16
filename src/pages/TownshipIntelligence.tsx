@@ -22,7 +22,7 @@ export const TownshipIntelligence: React.FC = () => {
                 {/* Header Section */}
                 <div className="max-w-4xl mb-10">
                     <motion.span 
-                        initial={{ opacity: 0, y: 10 }}
+                        initial={false}
                         animate={{ opacity: 1, y: 0 }}
                         className="rainbow-text-clip font-bold text-[10px] font-bold tracking-tight font-semibold block mb-6"
                     >

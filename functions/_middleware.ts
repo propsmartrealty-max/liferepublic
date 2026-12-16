@@ -52,6 +52,38 @@ export const onRequest: PagesFunction = async (context) => {
         }
     }
 
+    // 1b. Cloudflare Edge Cache API fast-path for pre-rendered HTML GET routes
+    const isApiRequest = path.startsWith('/api/');
+    const userAgentPre = context.request.headers.get('user-agent') || '';
+    const isAIPre = /gptbot|oai-searchbot|chatgpt-user|claudebot|claude-user|claude-searchbot|anthropic-ai|perplexitybot|perplexity-user|google-extended|google-cloudvertexbot|gemini-deep-research|applebot-extended|meta-externalagent|meta-externalfetcher|facebookbot|duckassistbot|cohere-ai|mistralai-user|grokbot|xai-grok|deepseekbot|amazonbot|youbot/i.test(userAgentPre);
+    const isBotPre = isAIPre || /googlebot|bingbot|yandex|duckduckbot|slurp|baiduspider|applebot/i.test(userAgentPre);
+    const cfPre = (context.request.cf || {}) as { country?: unknown; city?: unknown };
+    const countryPre = (typeof cfPre.country === 'string' ? cfPre.country : 'IN') || 'IN';
+    const isNRIPre = countryPre !== 'IN';
+    const edgeCache = typeof caches !== 'undefined' ? ((caches as any).default as Cache | undefined) : undefined;
+    const canEdgeCache = context.request.method === 'GET' && !isApiRequest && !isStaticAsset && !url.search;
+    const edgeCacheKey = canEdgeCache
+        ? new Request(`https://${url.host}${path}?__lr_geo=${isNRIPre ? countryPre : 'IN'}&__lr_v=2`, { method: 'GET' })
+        : null;
+
+    if (edgeCache && edgeCacheKey) {
+        const cached = await edgeCache.match(edgeCacheKey);
+        if (cached) {
+            const hitHeaders = new Headers(cached.headers);
+            hitHeaders.set('Cache-Control', 'public, max-age=0, must-revalidate, stale-while-revalidate=86400');
+            hitHeaders.set('X-Edge-Cache', 'HIT');
+            if (isBotPre) {
+                hitHeaders.set('X-Crawler-Classification', isAIPre ? 'ai-engine-verified' : 'search-engine-verified');
+                if (isAIPre) hitHeaders.set('X-AI-Knowledge', 'https://life-republic.in/llms.txt');
+            }
+            return new Response(cached.body, {
+                status: cached.status,
+                statusText: cached.statusText,
+                headers: hitHeaders,
+            });
+        }
+    }
+
     // 2. Fetch Origin Response
     const response = await context.next();
     const headers = new Headers(response.headers);
@@ -298,11 +330,28 @@ export const onRequest: PagesFunction = async (context) => {
                 }
             });
 
-        return rewriter.transform(new Response(response.body, {
+        const transformed = rewriter.transform(new Response(response.body, {
             status: response.status,
             statusText: response.statusText,
             headers
         }));
+
+        if (edgeCache && edgeCacheKey) {
+            const cacheHeaders = new Headers(headers);
+            cacheHeaders.set('Cache-Control', 'public, max-age=300, stale-while-revalidate=3600');
+            const clonedForCache = transformed.clone();
+            context.waitUntil(
+                clonedForCache.arrayBuffer().then((buf) =>
+                    edgeCache.put(
+                        edgeCacheKey,
+                        new Response(buf, { status: 200, headers: cacheHeaders })
+                    )
+                ).catch(() => {})
+            );
+            return transformed;
+        }
+
+        return transformed;
     }
 
     return new Response(response.body, {

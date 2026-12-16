@@ -25,7 +25,7 @@ export const ITProfessionalsHub: React.FC = () => {
                 
                 <div className="container mx-auto px-6 relative z-10">
                     <motion.div 
-                        initial={{ opacity: 0, y: 30 }}
+                        initial={false}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.8 }}
                         className="max-w-3xl space-y-8"

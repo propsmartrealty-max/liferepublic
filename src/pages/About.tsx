@@ -18,7 +18,7 @@ export const About: React.FC = () => {
             <section className="bg-[#E5C07B] pt-4 pb-16">
                 <div className="container mx-auto px-4 text-center">
                     <motion.h1
-                        initial={{ opacity: 0, y: 20 }}
+                        initial={false}
                         animate={{ opacity: 1, y: 0 }}
                         className="text-4xl md:text-5xl font-sans font-bold text-[#202124] mb-6"
                     >

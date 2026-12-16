@@ -145,13 +145,9 @@ export const HyperLocalLanding: React.FC = () => {
                 {/* Authority Header */}
                 <div className="flex flex-col lg:flex-row gap-8 items-start mb-32">
                     <div className="lg:w-2/3">
-                        <motion.div
-                            initial={{ opacity: 0, x: -20 }}
-                            animate={{ opacity: 1, x: 0 }}
-                            className="flex items-center gap-2 text-[#E5C07B] text-xs font-bold uppercase tracking-wider mb-6"
-                        >
+                        <div className="flex items-center gap-2 text-[#E5C07B] text-xs font-bold uppercase tracking-wider mb-6">
                             <Target size={14} /> Market Intelligence Report 2026
-                        </motion.div>
+                        </div>
                         <h1 className="text-4xl sm:text-5xl md:text-6xl font-sans font-bold text-white mb-6 leading-[1.1]">
                             {config.title.split('|')[0]}
                         </h1>

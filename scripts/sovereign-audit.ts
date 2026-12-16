@@ -407,6 +407,80 @@ for (const dir of [SRC_DIR, DIST_DIR, PUBLIC_DIR]) {
     });
 }
 
+// Core Web Vitals (Mobile LCP / Preload / Asset Payload / Edge Bypass) Audit Gates
+const mobileHeroDir = path.join(PUBLIC_DIR, 'images', 'mobile-hero');
+if (!fs.existsSync(mobileHeroDir)) {
+    console.error('❌ [Anomaly: CWV] public/images/mobile-hero directory is missing');
+    errorCount++;
+} else {
+    const mobileHeroFiles = fs.readdirSync(mobileHeroDir).filter((f) => f.endsWith('.webp'));
+    if (mobileHeroFiles.length === 0) {
+        console.error('❌ [Anomaly: CWV] No .webp assets found in public/images/mobile-hero');
+        errorCount++;
+    }
+    for (const file of mobileHeroFiles) {
+        const sizeBytes = fs.statSync(path.join(mobileHeroDir, file)).size;
+        if (sizeBytes > 80 * 1024) {
+            console.error(`❌ [Anomaly: CWV] Mobile hero asset too large (${(sizeBytes / 1024).toFixed(1)} KB > 80 KB): public/images/mobile-hero/${file}`);
+            errorCount++;
+        }
+    }
+}
+
+walkAllFiles(SRC_DIR, (filepath) => {
+    if (!/\.(ts|tsx|js|jsx|css)$/i.test(filepath)) return;
+    const txt = fs.readFileSync(filepath, 'utf8');
+    if (/aerial-(?:sunset|night)\.png/i.test(txt)) {
+        const rel = path.relative(process.cwd(), filepath);
+        console.error(`❌ [Anomaly: CWV] Heavy aerial PNG reference found in ${rel}; use optimized .webp instead`);
+        errorCount++;
+    }
+});
+
+const routesJsonPath = path.join(PUBLIC_DIR, '_routes.json');
+if (!fs.existsSync(routesJsonPath)) {
+    console.error('❌ [Anomaly: EdgeCache] public/_routes.json is missing');
+    errorCount++;
+} else {
+    try {
+        const routesCfg = JSON.parse(fs.readFileSync(routesJsonPath, 'utf8'));
+        const excludes: string[] = Array.isArray(routesCfg.exclude) ? routesCfg.exclude : [];
+        if (!excludes.includes('/assets/*') || !excludes.includes('/images/*')) {
+            console.error('❌ [Anomaly: EdgeCache] public/_routes.json must exclude /assets/* and /images/*');
+            errorCount++;
+        }
+    } catch {
+        console.error('❌ [Anomaly: EdgeCache] Invalid JSON in public/_routes.json');
+        errorCount++;
+    }
+}
+
+walkAllFiles(DIST_DIR, (filepath) => {
+    if (!filepath.endsWith('.html')) return;
+    const rel = path.relative(DIST_DIR, filepath);
+    const html = fs.readFileSync(filepath, 'utf8');
+    if (rel !== 'index.html') {
+        const linkTags = html.match(/<link\b[^>]*>/gi) || [];
+        for (const tag of linkTags) {
+            if (/rel=["']preload["']/i.test(tag) && /\/hero-new(?:-mobile\.avif|\.webp)/i.test(tag)) {
+                console.error(`❌ [Anomaly: CWV] Non-home route dist/${rel} retains unused homepage hero preload`);
+                errorCount++;
+                break;
+            }
+        }
+    }
+    const cssIdx = html.search(/<link\b[^>]*rel=["']stylesheet["']/i);
+    const modIdx = html.search(/<link\b[^>]*rel=["']modulepreload["']/i);
+    if (modIdx !== -1 && (cssIdx === -1 || cssIdx > modIdx)) {
+        console.error(`❌ [Anomaly: CWV] dist/${rel} loads modulepreload JS before blocking stylesheet`);
+        errorCount++;
+    }
+    if (/<main\b[^>]*>\s*<div[^>]*style=["'][^"']*opacity:\s*0\b/i.test(html)) {
+        console.error(`❌ [Anomaly: CWV] dist/${rel} renders invisible opacity:0 main wrapper in SSR HTML`);
+        errorCount++;
+    }
+});
+
 console.log(`\n📊 Sovereign Audit Summary:`);
 console.log(`   Files Scanned: ${fileCount}`);
 console.log(`   Anomalies Detected: ${errorCount}`);

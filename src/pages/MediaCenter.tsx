@@ -60,17 +60,10 @@ export const MediaCenter: React.FC = () => {
             />
 
             {/* Sovereign Hero */}
-            <section className="relative pt-40 pb-32 bg-white overflow-hidden">
-                <div className="absolute inset-0 bg-gradient-to-b from-black/80 via-transparent to-secondary z-10"></div>
-                <div className="absolute inset-0 bg-[url('/images/aerial-sunset.png')] bg-cover bg-center opacity-30 grayscale blur-[2px]"></div>
-                
+            <section className="relative pt-32 pb-20 bg-gradient-to-br from-[#F8F9FA] via-white to-[#FDF8EE] overflow-hidden border-b border-gray-200">
                 <div className="container mx-auto px-4 relative z-20 text-center">
-                    <motion.div
-                        initial={{ opacity: 0, y: 50 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 1 }}
-                    >
-                        <div className="inline-flex items-center gap-4 px-6 py-3 bg-accent/20 border border-accent/30 rounded-full mb-12 backdrop-blur-xl">
+                    <div>
+                        <div className="inline-flex items-center gap-4 px-6 py-3 bg-accent/20 border border-accent/30 rounded-full mb-10">
                             <Newspaper size={16} className="rainbow-text-clip font-bold" />
                             <span className="text-[10px] font-bold tracking-tight font-semibold rainbow-text-clip font-bold">Sovereign Archive v5.5</span>
                         </div>
@@ -80,7 +73,7 @@ export const MediaCenter: React.FC = () => {
                         <p className="text-2xl text-[#5F6368] font-medium max-w-3xl mx-auto leading-relaxed">
                             Synthesizing the structural evolution of Pune's premier township. Access the definitive monograph of our 2026 Hinjewadi transformation.
                         </p>
-                    </motion.div>
+                    </div>
                 </div>
 
                 {/* Sovereign News Ticker */}
@@ -144,7 +137,7 @@ export const MediaCenter: React.FC = () => {
                                     <Link to={`/media-center/${post.slug}`} className="relative block h-80 overflow-hidden bg-gray-200">
                                         <div className="absolute inset-0 bg-white/30 group-hover:bg-transparent transition-all z-10"></div>
                                         <img loading="lazy"
-                                            src={post.image || '/images/aerial-sunset.png'}
+                                            src={post.image || '/images/aerial-sunset.webp'}
                                             alt={buildArticleImageAlt(post.title, post.tags?.[0])}
                                             className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110 grayscale group-hover:grayscale-0"
                                         />

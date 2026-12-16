@@ -3,6 +3,7 @@ import fs from 'fs';
 import { projectsRegistry as projects } from '../src/data/projects';
 import { ID_TO_SLUG } from '../src/data/slug-registry';
 import { pseoRegistry } from '../src/data/pseo-registry';
+import { getMobileHeroPath } from '../src/lib/mobile-hero';
 import { generateLongTailKeywords } from '../src/data/seo-clusters';
 import { INSIGHTS_DATA } from '../src/data/market-reports';
 import dotenv from 'dotenv';
@@ -139,7 +140,40 @@ async function prerender() {
             console.log(`Rendering: ${route}`);
             const { html: appHtml, head: headHtml, title, description } = await render(route);
 
-            let renderedHtml = template
+            let routeTemplate = template;
+
+            // Only the homepage renders hero-new-mobile.avif / hero-new.webp; strip unused hero preloads on sub-routes
+            if (route !== '/') {
+                routeTemplate = routeTemplate
+                    .replace(/<link\s+rel="preload"[^>]*href="\/hero-new[^"]*"[^>]*>\s*/gi, '');
+            }
+
+            // Inject route-specific mobile/desktop hero preload for project pages
+            if (route.startsWith('/projects/')) {
+                const routeSlug = route.replace('/projects/', '');
+                const matchedProject = projects.find((p) => (ID_TO_SLUG[p.id] || p.id) === routeSlug);
+                if (matchedProject?.image) {
+                    const mobileHero = getMobileHeroPath(matchedProject.image);
+                    const heroPreloads = mobileHero
+                        ? `<link rel="preload" as="image" href="${mobileHero}" type="image/webp" media="(max-width: 640px)" fetchpriority="high" />\n  <link rel="preload" as="image" href="${matchedProject.image}" media="(min-width: 641px)" fetchpriority="high" />`
+                        : `<link rel="preload" as="image" href="${matchedProject.image}" fetchpriority="high" />`;
+                    routeTemplate = routeTemplate.replace('<!--app-head-->', `${heroPreloads}\n  <!--app-head-->`);
+                }
+            }
+
+            // Ensure render-blocking stylesheet appears before JS modulepreloads so FCP paints cleanly
+            const cssLinks = routeTemplate.match(/<link\s+rel="stylesheet"\s+crossorigin[^>]+href="\/assets\/css\/[^"]+"[^>]*>/gi) || [];
+            if (cssLinks.length > 0) {
+                for (const cssTag of cssLinks) {
+                    routeTemplate = routeTemplate.replace(cssTag, '');
+                }
+                routeTemplate = routeTemplate.replace(
+                    /(<script\s+type="module"\s+crossorigin[^>]+src="\/assets\/js\/)/i,
+                    `${cssLinks.join('\n  ')}\n  $1`
+                );
+            }
+
+            let renderedHtml = routeTemplate
                 .replace('<!--app-head-->', headHtml || '')
                 .replace('<!--app-html-->', appHtml || '');
 

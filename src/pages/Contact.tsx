@@ -118,7 +118,7 @@ export const Contact: React.FC = () => {
             <section className="bg-white text-[#202124] pt-24 pb-12">
                 <div className="container mx-auto px-4 text-center">
                     <motion.h1
-                        initial={{ opacity: 0, y: 30 }}
+                        initial={false}
                         animate={{ opacity: 1, y: 0 }}
                         className="text-4xl md:text-5xl font-sans font-bold text-[#202124] mb-6"
                     >

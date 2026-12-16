@@ -102,45 +102,35 @@ export const Testimonials: React.FC = () => {
             />
             
             {/* Community Pulse Header v6.5 */}
-            <section className="bg-white text-[#202124] pt-56 pb-40 relative overflow-hidden">
-                <div className="absolute inset-0 bg-gradient-to-b from-secondary via-secondary/60 to-white z-0"></div>
-                <div className="absolute inset-0 bg-[url('/images/home/atmos-thumb.jpg')] bg-cover bg-center grayscale opacity-10 blur-[2px] scale-110"></div>
-                
+            <section className="bg-gradient-to-b from-[#F8F9FA] via-white to-white text-[#202124] pt-36 pb-24 relative overflow-hidden">
                 <div className="container mx-auto px-4 relative z-10">
-                    <div className="max-w-7xl mx-auto text-center mb-32">
-                        <motion.div 
-                            initial={{ opacity: 0, y: 20 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            className="inline-flex items-center gap-6 px-10 py-4 bg-accent/10 border border-accent/20 rounded-full mb-8 backdrop-blur-3xl shadow-2xl"
-                        >
+                    <div className="max-w-7xl mx-auto text-center mb-20">
+                        <div className="inline-flex items-center gap-6 px-10 py-4 bg-accent/10 border border-accent/20 rounded-full mb-8 shadow-xl">
                             <ShieldCheck size={20} className="rainbow-text-clip font-bold animate-pulse" />
                             <span className="text-[12px] font-bold tracking-tight font-semibold rainbow-text-clip font-bold">Verified Resident Feedback 2026</span>
-                        </motion.div>
+                        </div>
                         <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-sans font-bold mb-8 tracking-tight leading-[1.1]">
                             Kolte Patil Life Republic <span className="rainbow-text-clip font-bold">Reviews & Ratings</span>
                         </h1>
-                        <p className="text-xl sm:text-2xl text-[#202124]/70 max-w-4xl mx-auto leading-relaxed font-light">
+                        <p className="text-xl sm:text-2xl text-[#5F6368] max-w-4xl mx-auto leading-relaxed font-light">
                             Real resident reviews and feedback from 12,500+ homeowners living in the 390-acre Kolte Patil Life Republic integrated township in Hinjewadi, Pune.
                         </p>
                     </div>
 
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-7xl mx-auto">
                         {communityStats.map((stat, idx) => (
-                            <motion.div 
+                            <div 
                                 key={idx}
-                                initial={{ opacity: 0, scale: 0.9, y: 30 }}
-                                animate={{ opacity: 1, scale: 1, y: 0 }}
-                                transition={{ delay: 0.15 * idx }}
-                                className="bg-white/5 backdrop-blur-3xl border border-white/20 p-16 rounded-[4.5rem] flex flex-col gap-10 group hover:bg-[#151822] border border-white/20/10 transition-all shadow-[0_50px_100px_-20px_rgba(0,0,0,0.5)]"
+                                className="bg-white border border-gray-200 p-12 rounded-[3rem] flex flex-col gap-8 group hover:border-accent transition-all shadow-lg"
                             >
-                                <div className={`w-24 h-24 bg-white/5 rounded-[24px] ${stat.color} flex items-center justify-center shadow-inner group-hover:rotate-12 transition-transform border border-white/20`}>
+                                <div className={`w-20 h-20 bg-[#F8F9FA] rounded-[24px] ${stat.color} flex items-center justify-center shadow-inner group-hover:rotate-12 transition-transform border border-gray-200`}>
                                     <stat.icon size={48} strokeWidth={1} />
                                 </div>
                                 <div>
                                     <div className="text-5xl font-sans font-bold tracking-tighter mb-2 italic group-hover:rainbow-text-clip font-bold transition-colors">{stat.value}</div>
-                                    <div className="text-[14px] font-bold tracking-tight font-semibold text-[#202124]/20">{stat.label}</div>
+                                    <div className="text-[14px] font-bold tracking-tight font-semibold text-[#5F6368]">{stat.label}</div>
                                 </div>
-                            </motion.div>
+                            </div>
                         ))}
                     </div>
                 </div>

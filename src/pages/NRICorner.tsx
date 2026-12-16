@@ -22,7 +22,7 @@ export const NRICorner: React.FC = () => {
                 <div className="absolute inset-0 bg-gradient-to-r from-[#0F172A] via-[#111827] to-[#0F172A] opacity-90 z-10"></div>
                 <div className="container mx-auto px-4 relative z-20 text-center">
                     <motion.h1
-                        initial={{ opacity: 0, y: 30 }}
+                        initial={false}
                         animate={{ opacity: 1, y: 0 }}
                         className="text-4xl md:text-5xl font-sans font-bold text-white mb-4"
                     >

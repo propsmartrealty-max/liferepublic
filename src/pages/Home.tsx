@@ -310,6 +310,7 @@ export const Home: React.FC = () => {
                             alt="Kolte Patil Life Republic Hinjewadi Pune 390-Acre Township"
                             className="w-full h-full object-cover opacity-60 scale-100"
                             loading="eager"
+                            decoding="sync"
                             fetchPriority="high"
                             width="480"
                             height="270"

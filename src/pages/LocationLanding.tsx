@@ -48,17 +48,10 @@ export const LocationLanding: React.FC<LocationLandingProps> = ({ locationName, 
 
             {/* Sovereign Location Hero v6.5 */}
             <section className="relative min-h-[70vh] py-16 flex items-center bg-[#0F172A] text-white overflow-hidden">
-                <div className="absolute inset-0 bg-gradient-to-r from-[#0F172A] via-[#0F172A]/85 to-[#111827]/70 z-10"></div>
-                <div className="absolute inset-0 bg-[url('/images/aerial-night.png')] bg-cover bg-center opacity-25 grayscale blur-[2px] scale-110"></div>
-                <div className="absolute top-0 right-0 w-[1000px] h-full bg-accent/5 rounded-full blur-[200px] pointer-events-none -mr-96"></div>
+                <div className="absolute inset-0 bg-gradient-to-br from-[#0F172A] via-[#111827] to-[#0a0a0a] z-10"></div>
                 
                 <div className="container mx-auto px-4 relative z-20">
-                    <motion.div
-                        initial={{ opacity: 0, y: 50 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 1.5, ease: "circOut" }}
-                        className="max-w-6xl"
-                    >
+                    <div className="max-w-6xl">
                         <div className="inline-flex items-center gap-6 px-8 py-3 bg-white/10 border border-white/20 rounded-full mb-8 backdrop-blur-3xl shadow-2xl">
                             <Target size={20} className="text-amber-300 animate-pulse" />
                             <span className="text-[12px] font-bold tracking-tight text-amber-300">Strategic Township Advantage · Hinjewadi West</span>
@@ -80,7 +73,7 @@ export const LocationLanding: React.FC<LocationLandingProps> = ({ locationName, 
                                 View Transit Matrix <BarChart3 size={24} className="group-hover:rotate-12 transition-transform" />
                             </a>
                         </div>
-                    </motion.div>
+                    </div>
                 </div>
                 
                 <div className="absolute bottom-8 left-8 hidden lg:flex items-center gap-6 text-gray-300">

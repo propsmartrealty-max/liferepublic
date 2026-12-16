@@ -21,7 +21,7 @@ export const AerialTour: React.FC = () => {
                     className="absolute inset-0"
                 >
                     <img loading="lazy" 
-                        src="/images/aerial-sunset.png" 
+                        src="/images/aerial-sunset.webp" 
                         alt="Aerial Sunset View of Kolte Patil Life Republic 390-Acre Integrated Township and 150ft Spine Road, Hinjewadi Pune" 
                         className="w-full h-full object-cover"
                     />

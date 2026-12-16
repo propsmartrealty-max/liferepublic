@@ -25,7 +25,7 @@ export const Sustainability: React.FC = () => {
                 <div className="flex flex-col lg:flex-row items-end justify-between mb-32 gap-8">
                     <div className="max-w-4xl">
                         <motion.div 
-                            initial={{ opacity: 0, x: -30 }}
+                            initial={false}
                             animate={{ opacity: 1, x: 0 }}
                             className="inline-flex items-center gap-4 px-6 py-3 bg-white text-[#202124] rounded-full mb-10 shadow-xl"
                         >
@@ -79,7 +79,7 @@ export const Sustainability: React.FC = () => {
                     whileInView={{ opacity: 1, y: 0 }}
                     className="bg-white rounded-[5rem] p-16 md:p-28 text-[#202124] relative overflow-hidden shadow-[0_80px_160px_-40px_rgba(0,0,0,0.5)] group"
                 >
-                    <div className="absolute inset-0 bg-[url('/images/aerial-sunset.png')] bg-cover bg-center opacity-5 grayscale pointer-events-none group-hover:scale-110 transition-transform duration-1000"></div>
+                    <div className="absolute inset-0 bg-[url('/images/aerial-sunset.webp')] bg-cover bg-center opacity-5 grayscale pointer-events-none group-hover:scale-110 transition-transform duration-1000"></div>
                     <div className="absolute top-0 right-0 w-1/2 h-full bg-emerald-500/5 skew-x-12 transform translate-x-32 group-hover:translate-x-24 transition-transform duration-[2s]"></div>
                     
                     <div className="relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-24 items-center">
@@ -109,7 +109,7 @@ export const Sustainability: React.FC = () => {
                         
                         <div className="relative aspect-square rounded-[24px] overflow-hidden border border-gray-200 shadow-2xl">
                             <img loading="lazy" 
-                                src="/images/aerial-sunset.png" 
+                                src="/images/aerial-sunset.webp" 
                                 alt="70% Open Green Canopy, 3.5-Acre Urban Park & Sustainable Solar Township Landscape at Life Republic Hinjewadi, Pune" 
                                 className="w-full h-full object-cover opacity-40 group-hover:scale-110 transition-transform duration-[3s]"
                             />

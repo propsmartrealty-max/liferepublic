@@ -31,18 +31,13 @@ export const Connectivity: React.FC = () => {
             />
 
             {/* Hero Section */}
-            <section className="relative py-16 bg-white overflow-hidden">
-                <div className="absolute inset-0 bg-[url('/images/aerial-night.png')] bg-cover bg-center opacity-10 grayscale"></div>
+            <section className="relative py-16 bg-gradient-to-br from-[#F8F9FA] via-white to-[#FDF8EE] overflow-hidden border-b border-gray-200">
                 <div className="container mx-auto px-4 relative z-10">
                     <div className="max-w-4xl mx-auto text-center">
-                        <motion.div 
-                            initial={{ opacity: 0, scale: 0.9 }}
-                            animate={{ opacity: 1, scale: 1 }}
-                            className="inline-flex items-center gap-3 px-4 py-2 bg-accent/20 border border-accent/30 rounded-full mb-8"
-                        >
+                        <div className="inline-flex items-center gap-3 px-4 py-2 bg-accent/20 border border-accent/30 rounded-full mb-8">
                             <Route size={14} className="rainbow-text-clip font-bold" />
                             <span className="text-[10px] font-bold tracking-tight font-semibold rainbow-text-clip font-bold">Sovereign Transit Protocol</span>
-                        </motion.div>
+                        </div>
                         <h1 className="text-5xl md:text-5xl font-sans font-bold text-[#202124] mb-8 leading-tight">
                             The Spine of <br /> <span className="rainbow-text-clip font-bold italic">Future Mobility.</span>
                         </h1>
@@ -161,7 +156,7 @@ export const Connectivity: React.FC = () => {
 
             {/* CTA */}
             <section className="py-16 bg-white relative overflow-hidden">
-                <div className="absolute inset-0 bg-[url('/images/aerial-night.png')] bg-cover bg-center opacity-10"></div>
+                <div className="absolute inset-0 bg-[url('/images/aerial-night.webp')] bg-cover bg-center opacity-10"></div>
                 <div className="container mx-auto px-4 relative z-10 text-center">
                     <h2 className="text-4xl md:text-5xl font-sans font-bold text-[#202124] mb-8">Synthesize Your Commute.</h2>
                     <p className="text-xl text-[#5F6368] mb-12 max-w-2xl mx-auto font-medium">
@@ -169,7 +164,7 @@ export const Connectivity: React.FC = () => {
                     </p>
                     <a 
                         href="/contact" 
-                        className="inline-flex items-center gap-4 bg-[#151822] border border-white/20 text-[#202124] px-12 py-6 rounded-full font-bold text-lg hover:bg-accent transition-all hover:scale-105 shadow-2xl"
+                        className="inline-flex items-center gap-4 bg-[#202124] border border-gray-800 text-white px-12 py-6 rounded-full font-bold text-lg hover:bg-accent hover:text-[#202124] transition-all hover:scale-105 shadow-2xl"
                     >
                         Schedule a Sovereign Tour
                         <ArrowRight size={20} />

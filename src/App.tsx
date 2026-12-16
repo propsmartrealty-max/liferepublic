@@ -51,49 +51,11 @@ import { CustomCursor } from './components/ui/CustomCursor';
 import { ExitIntentOffer } from './components/ui/ExitIntentOffer';
 import { useEffect } from 'react';
 
-// Lazy load Admin components
-
-import { motion, AnimatePresence } from 'framer-motion';
-
 export const PageLoader = () => (
-  <motion.div 
-    initial={{ opacity: 0 }}
-    animate={{ opacity: 1 }}
-    exit={{ opacity: 0 }}
-    transition={{ duration: 0.8, ease: "easeInOut" }}
-    className="min-h-[75vh] flex flex-col items-center justify-center bg-[#E5C07B] fixed inset-0 z-[1000]"
-  >
-    <div className="w-full max-w-xs px-8">
-      {/* Premium minimal expanding line loader */}
-      <div className="w-full h-[1px] bg-gray-200 relative overflow-hidden">
-        <motion.div 
-          initial={{ x: '-100%' }}
-          animate={{ x: '100%' }}
-          transition={{ repeat: Infinity, duration: 1.5, ease: "easeInOut" }}
-          className="absolute top-0 left-0 w-full h-full bg-accent"
-        />
-      </div>
-      
-      <div className="mt-8 flex flex-col items-center space-y-3">
-        <motion.div 
-          initial={{ opacity: 0, y: 5 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.2 }}
-          className="text-[10px] font-bold text-white tracking-tight font-semibold"
-        >
-          Kolte Patil
-        </motion.div>
-        <motion.div 
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.4 }}
-          className="text-[9px] font-light text-gray-400 tracking-tight font-semibold"
-        >
-          Life Republic
-        </motion.div>
-      </div>
-    </div>
-  </motion.div>
+  <div
+    aria-hidden="true"
+    className="fixed top-0 left-0 right-0 h-1 bg-accent/80 animate-pulse z-[1000] pointer-events-none"
+  />
 );
 
 function App() {
@@ -111,8 +73,7 @@ function App() {
       <CustomCursor />
       <CookieConsent />
       <ScrollToTop />
-      <AnimatePresence mode="wait">
-        <Suspense fallback={<PageLoader />}>
+      <Suspense fallback={<PageLoader />}>
           <Routes location={location} key={location.pathname}>
             {/* Public Routes */}
             <Route path="/" element={
@@ -424,8 +385,7 @@ function App() {
           {/* Catch-all for 404 */}
           <Route path="*" element={<NotFound />} />
         </Routes>
-        </Suspense>
-      </AnimatePresence>
+      </Suspense>
       </GlobalErrorBoundary>
     </>
   );

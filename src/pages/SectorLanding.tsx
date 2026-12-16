@@ -94,11 +94,7 @@ export const SectorLanding: React.FC = () => {
             <section className="relative py-12 bg-white overflow-hidden">
                 <div className="absolute inset-0 opacity-5"></div>
                 <div className="container mx-auto px-4 relative">
-                    <motion.div
-                        initial={{ opacity: 0, y: 20 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        className="max-w-3xl"
-                    >
+                    <div className="max-w-3xl">
                         <div className="flex items-center gap-3 rainbow-text-clip font-bold mb-6">
                             <div className="p-2 bg-accent/10 rounded-lg">
                                 {typeIcon()}
@@ -109,16 +105,16 @@ export const SectorLanding: React.FC = () => {
                             {sectorData.branding || data.name} <br />
                             <span className="rainbow-text-clip font-bold underline decoration-accent/30">Life Republic</span>
                         </h1>
-                        <p className="text-gray-300 text-lg md:text-xl leading-relaxed mb-8">
+                        <p className="text-[#5F6368] text-lg md:text-xl leading-relaxed mb-8">
                             {data.usp} Ideally positioned for <strong>{sectorData.target}</strong>, located approximately {data.distance} within the sovereign domain of Hinjewadi.
                         </p>
                         <div className="flex flex-wrap gap-4">
                             <Button variant="primary" size="lg" className="rounded-full shadow-2xl hover:scale-105 transition-all" onClick={() => window.dispatchEvent(new CustomEvent('open-sovereign-concierge'))}>
                                 Request {sectorData.segment} Price List 2026
                             </Button>
-                            <Button variant="outline" size="lg" className="rounded-full border-white text-[#202124]">Download ROI Roadmap</Button>
+                            <Button variant="outline" size="lg" className="rounded-full border-gray-300 text-[#202124]">Download ROI Roadmap</Button>
                         </div>
-                    </motion.div>
+                    </div>
                 </div>
             </section>
 

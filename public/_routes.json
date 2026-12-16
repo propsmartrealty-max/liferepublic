@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "include": ["/*"],
+  "exclude": [
+    "/assets/*",
+    "/images/*",
+    "/fonts/*",
+    "/hero-*",
+    "/favicon*",
+    "/apple-touch-icon*",
+    "/pwa-*",
+    "/site.webmanifest",
+    "/manifest.json",
+    "/.well-known/*",
+    "/*.xml",
+    "/*.json",
+    "/*.txt"
+  ]
+}

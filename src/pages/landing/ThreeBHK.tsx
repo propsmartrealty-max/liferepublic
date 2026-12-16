@@ -42,20 +42,13 @@ export const ThreeBHK: React.FC = () => {
             />
 
             {/* Sovereign Hero */}
-            <section className="relative pt-48 pb-32 bg-white overflow-hidden">
-                <div className="absolute inset-0 bg-gradient-to-b from-black/80 via-transparent to-secondary z-10"></div>
-                <div className="absolute inset-0 bg-[url('/images/aerial-sunset.png')] bg-cover bg-center opacity-30 grayscale blur-[1px]"></div>
-                
+            <section className="relative pt-32 pb-20 bg-gradient-to-br from-[#F8F9FA] via-white to-[#FDF8EE] overflow-hidden border-b border-gray-200">
                 <div className="container mx-auto px-4 relative z-20">
                     <div className="max-w-5xl">
-                        <motion.div 
-                            initial={{ opacity: 0, x: -30 }}
-                            animate={{ opacity: 1, x: 0 }}
-                            className="inline-flex items-center gap-4 px-6 py-3 bg-accent/20 border border-accent/30 rounded-full mb-12 backdrop-blur-xl"
-                        >
+                        <div className="inline-flex items-center gap-4 px-6 py-3 bg-accent/20 border border-accent/30 rounded-full mb-8">
                             <Sparkles size={16} className="rainbow-text-clip font-bold animate-pulse" />
                             <span className="text-[10px] font-bold tracking-tight font-semibold rainbow-text-clip font-bold">The Premium Collection v5.5</span>
-                        </motion.div>
+                        </div>
                         <h1 className="text-4xl md:text-6xl lg:text-7xl font-sans font-bold text-[#202124] mb-10 tracking-tighter leading-[0.95]">
                             3 BHK Luxury Flats in <span className="rainbow-text-clip font-bold italic">Kolte Patil Life Republic,</span> Hinjewadi Pune
                         </h1>

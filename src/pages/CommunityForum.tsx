@@ -27,7 +27,7 @@ export const CommunityForum: React.FC = () => {
                 <div className="flex flex-col lg:flex-row justify-between items-center gap-32 mb-40">
                     <div className="max-w-4xl text-center lg:text-left">
                         <motion.div 
-                            initial={{ opacity: 0, x: -30 }}
+                            initial={false}
                             animate={{ opacity: 1, x: 0 }}
                             className="inline-flex items-center gap-6 px-8 py-4 bg-white text-[#202124] rounded-full mb-12 backdrop-blur-3xl shadow-2xl"
                         >
@@ -138,7 +138,7 @@ export const CommunityForum: React.FC = () => {
                     {/* Sidebar Synthesis v6.0 */}
                     <div className="lg:col-span-4 space-y-12">
                         <div className="bg-white p-16 rounded-[5rem] text-[#202124] relative overflow-hidden shadow-2xl group">
-                            <div className="absolute inset-0 bg-[url('/images/aerial-sunset.png')] bg-cover bg-center opacity-10 grayscale pointer-events-none group-hover:scale-110 transition-transform duration-1000"></div>
+                            <div className="absolute inset-0 bg-[url('/images/aerial-sunset.webp')] bg-cover bg-center opacity-10 grayscale pointer-events-none group-hover:scale-110 transition-transform duration-1000"></div>
                             <h3 className="text-4xl font-bold font-sans mb-12 flex items-center gap-6 relative z-10 tracking-tight">
                                 <Calendar size={40} className="rainbow-text-clip font-bold" />
                                 Sovereign Events
@@ -212,7 +212,7 @@ export const CommunityForum: React.FC = () => {
                 </div>
 
                 <div className="mt-48 text-center bg-white p-32 md:p-48 rounded-[7rem] relative overflow-hidden group shadow-[0_120px_240px_-60px_rgba(0,0,0,0.6)] border border-white/20">
-                    <div className="absolute inset-0 bg-[url('/images/aerial-sunset.png')] bg-cover bg-center opacity-10 grayscale pointer-events-none group-hover:scale-105 transition-transform duration-1000"></div>
+                    <div className="absolute inset-0 bg-[url('/images/aerial-sunset.webp')] bg-cover bg-center opacity-10 grayscale pointer-events-none group-hover:scale-105 transition-transform duration-1000"></div>
                     <div className="relative z-10 max-w-5xl mx-auto">
                         <div className="w-32 h-32 bg-accent text-[#202124] rounded-[3.5rem] flex items-center justify-center mx-auto mb-8 shadow-2xl group-hover:scale-110 transition-transform">
                             <Heart size={64} className="animate-pulse" />

@@ -48,20 +48,15 @@ export const LocationHighlights: React.FC = () => {
             />
 
             {/* Sovereign Nexus Hero */}
-            <section className="relative pt-40 pb-32 bg-[#0a0a0a] text-white overflow-hidden">
-                <div className="absolute inset-0 bg-gradient-to-b from-black/80 via-[#0a0a0a]/60 to-[#0a0a0a] z-10"></div>
-                <div className="absolute inset-0 bg-[url('/images/aerial-sunset.png')] bg-cover bg-center opacity-30 grayscale blur-[1px]"></div>
+            <section className="relative pt-32 pb-20 bg-[#0a0a0a] text-white overflow-hidden">
+                <div className="absolute inset-0 bg-gradient-to-br from-[#0F172A] via-[#0a0a0a] to-black z-10"></div>
                 
                 <div className="container mx-auto px-4 relative z-20">
                     <div className="max-w-5xl">
-                        <motion.div 
-                            initial={{ opacity: 0, x: -30 }}
-                            animate={{ opacity: 1, x: 0 }}
-                            className="inline-flex items-center gap-4 px-6 py-3 bg-[#E5C07B]/10 border border-[#E5C07B]/30 rounded-full mb-12 backdrop-blur-xl"
-                        >
+                        <div className="inline-flex items-center gap-4 px-6 py-3 bg-[#E5C07B]/10 border border-[#E5C07B]/30 rounded-full mb-10">
                             <Compass size={16} className="text-[#E5C07B] animate-spin-slow" />
                             <span className="text-xs uppercase tracking-wider font-semibold text-[#E5C07B]">Hinjewadi Infrastructure &amp; Transit Guide</span>
-                        </motion.div>
+                        </div>
                         <h1 className="text-4xl md:text-6xl lg:text-7xl font-sans font-bold text-white mb-10 tracking-tight leading-[1.02]">
                             Kolte Patil Life Republic Location, <span className="text-[#E5C07B] italic">Hinjewadi Connectivity</span> &amp; Metro Line 3
                         </h1>
@@ -211,7 +206,7 @@ export const LocationHighlights: React.FC = () => {
             <section className="py-16 bg-white">
                 <div className="container mx-auto px-4">
                     <div className="max-w-6xl mx-auto p-20 md:p-32 bg-white rounded-[5rem] text-center relative overflow-hidden shadow-2xl">
-                        <div className="absolute inset-0 bg-[url('/images/aerial-sunset.png')] bg-cover bg-center grayscale opacity-5"></div>
+                        <div className="absolute inset-0 bg-[url('/images/aerial-sunset.webp')] bg-cover bg-center grayscale opacity-5"></div>
                         <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-accent/5 rounded-full blur-[150px]"></div>
                         
                         <motion.div

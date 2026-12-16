@@ -12,7 +12,7 @@ const volumes = [
         desc: 'Within the Sovereign Republic, education is not a commute, but a tectonic stroll. The Anisha Global School sits at the heart of the township, fostering intellectual growth in a secure, zero-transit environment.',
         metrics: ['400m to Anisha Global', 'CBSE / IGCSE Curriculum', '5-Acre Sports Matrix'],
         icon: School,
-        img: '/images/aerial-sunset.png',
+        img: '/images/aerial-sunset.webp',
         color: 'from-black/30 to-transparent'
     },
     {
@@ -22,7 +22,7 @@ const volumes = [
         desc: 'Escape the IT corridor’s density. Our 3.5-acre Urban Park and the surrounding 70% open spaces provide an atmospheric retreat for residents to disconnect and rejuvenate within nature.',
         metrics: ['7,700+ Native Trees', '12+ Theme Gardens', '3.5 Acre Urban Park Hub'],
         icon: Trees,
-        img: '/images/aerial-sunset.png',
+        img: '/images/aerial-sunset.webp',
         color: 'from-emerald-500/30 to-transparent'
     },
     {
@@ -32,7 +32,7 @@ const volumes = [
         desc: 'Life Republic is a living organism. With over 12,000 families in residence, the community pulse is felt in every festival, club meeting, and evening gathering at the 150ft Spine Road Hub.',
         metrics: ['12,000+ Verified Families', '25+ Resident Interests', 'Weekly Community Marquee'],
         icon: Users,
-        img: '/images/aerial-sunset.png',
+        img: '/images/aerial-sunset.webp',
         color: 'from-accent/30 to-transparent'
     }
 ];
@@ -98,7 +98,7 @@ export const Lifestyle: React.FC = () => {
                 <div className="absolute inset-0 bg-gradient-to-b from-secondary via-secondary/40 to-white"></div>
                 
                 <div className="container mx-auto px-4 relative z-10 text-center">
-                    <motion.div initial={{ opacity: 0, y: 100 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1.8, ease: "circOut" }}>
+                    <motion.div initial={false} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
                         <div className="inline-flex items-center gap-4 px-12 py-5 bg-accent/10 border border-accent/20 rounded-full mb-4 backdrop-blur-3xl shadow-2xl">
                             <Wind size={24} className="rainbow-text-clip font-bold animate-pulse" />
                             <span className="text-[12px] font-bold tracking-tight font-semibold rainbow-text-clip font-bold">The Lifestyle Monograph v6.5</span>
@@ -128,7 +128,7 @@ export const Lifestyle: React.FC = () => {
             </section>
 
             <section className="py-72 bg-white relative overflow-hidden group">
-                <div className="absolute inset-0 opacity-10 bg-[url('/images/aerial-sunset.png')] bg-cover bg-center grayscale blur-[2px] group-hover:scale-110 transition-transform duration-[3s]"></div>
+                <div className="absolute inset-0 opacity-10 bg-[url('/images/aerial-sunset.webp')] bg-cover bg-center grayscale blur-[2px] group-hover:scale-110 transition-transform duration-[3s]"></div>
                 <div className="absolute top-0 right-0 w-[800px] h-[800px] bg-accent/5 rounded-full blur-[200px] pointer-events-none -mr-48 -mt-48"></div>
                 
                 <div className="container mx-auto px-4 relative z-10 text-center">

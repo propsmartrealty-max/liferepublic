@@ -50,16 +50,9 @@ export const FourBHK: React.FC = () => {
             />
 
             {/* Sovereign Hero */}
-            <section className="relative pt-48 pb-32 bg-white overflow-hidden">
-                <div className="absolute inset-0 bg-gradient-to-b from-black/80 via-transparent to-secondary z-10"></div>
-                <div className="absolute inset-0 bg-[url('/images/aerial-sunset.png')] bg-cover bg-center opacity-30 grayscale blur-[1px]"></div>
-                
+            <section className="relative pt-32 pb-20 bg-gradient-to-br from-[#F8F9FA] via-white to-[#FDF8EE] overflow-hidden border-b border-gray-200">
                 <div className="container mx-auto px-4 relative z-20 text-center">
-                    <motion.div
-                        initial={{ opacity: 0, y: 50 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 1 }}
-                    >
+                    <div>
                         <div className="inline-flex items-center gap-4 px-8 py-3 bg-accent/20 border border-accent/30 rounded-full mb-12 backdrop-blur-xl">
                             <Crown size={16} className="rainbow-text-clip font-bold animate-pulse" />
                             <span className="text-[10px] font-bold tracking-tight font-semibold rainbow-text-clip font-bold">The 24K Sovereign Monograph v5.5</span>
@@ -70,7 +63,7 @@ export const FourBHK: React.FC = () => {
                         <p className="text-2xl md:text-3xl text-[#5F6368] font-medium max-w-4xl mx-auto leading-relaxed">
                             Bespoke villas and row houses engineered for those who demand absolute spatial sovereignty within Hinjewadi's premier managed ecosystem.
                         </p>
-                    </motion.div>
+                    </div>
                 </div>
             </section>
 

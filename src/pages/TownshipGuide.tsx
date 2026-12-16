@@ -106,7 +106,7 @@ export const TownshipGuide: React.FC = () => {
                 <div className="absolute inset-0 opacity-5"></div>
                 <div className="container mx-auto px-4 relative">
                     <motion.div
-                        initial={{ opacity: 0, y: 20 }}
+                        initial={false}
                         animate={{ opacity: 1, y: 0 }}
                         className="max-w-4xl mx-auto text-center"
                     >
@@ -310,7 +310,7 @@ export const TownshipGuide: React.FC = () => {
                         </div>
                         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                             {[
-                                { title: "Anisha Global School", status: "Fully Operational", img: "/images/aerial-sunset.png" },
+                                { title: "Anisha Global School", status: "Fully Operational", img: "/images/aerial-sunset.webp" },
                                 { title: "150ft Spine Road", status: "Zero Congestion", img: "/images/gallery/eros/master-layout.webp" },
                                 { title: "Township Fire Station", status: "24/7 Response", img: "/images/home/canvas-thumb.jpg" }
                             ].map((item, i) => (

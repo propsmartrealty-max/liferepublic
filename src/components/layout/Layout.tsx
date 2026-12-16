@@ -1,6 +1,4 @@
 import React, { useState, useEffect, lazy, Suspense } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { useLocation } from 'react-router-dom';
 import { Navbar } from './Navbar';
 import { Footer } from './Footer';
 import { FloatingContact } from '../ui/FloatingContact';
@@ -19,7 +17,6 @@ interface LayoutProps {
 }
 
 export const Layout: React.FC<LayoutProps> = ({ children, ariaLabel }) => {
-  const location = useLocation();
   const [isEnquiryOpen, setIsEnquiryOpen] = useState(false);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [enquiryProject, setEnquiryProject] = useState<string | undefined>(undefined);
@@ -61,17 +58,7 @@ export const Layout: React.FC<LayoutProps> = ({ children, ariaLabel }) => {
       <Navbar />
       <Breadcrumbs />
       <main className="flex-grow" aria-label={ariaLabel}>
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={location.pathname}
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -10 }}
-            transition={{ duration: 0.5, ease: "circOut" }}
-          >
-            {children}
-          </motion.div>
-        </AnimatePresence>
+        <div>{children}</div>
       </main>
       <Footer />
       <FloatingContact />

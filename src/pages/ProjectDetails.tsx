@@ -7,6 +7,7 @@ import { projectsRegistry } from '../data/projects';
 import { ID_TO_SLUG, getProjectSlug } from '../data/slug-registry';
 import { SEO } from '../components/seo/SEO';
 import { ProjectDeepDiveContent } from '../components/seo/ProjectDeepDiveContent';
+import { getMobileHeroPath } from '../lib/mobile-hero';
 import { RERA_REGISTRY } from '../data/rera';
 import { generateClusterProductSchema } from '../utils/schemaGenerator';
 import { buildProjectImageAlt, buildAmenityImageAlt } from '../lib/image-seo';
@@ -261,19 +262,26 @@ const ProjectDetails: React.FC = () => {
 
             {/* ── Cinematic Hero ─────────────────────────────────────── */}
             <div className="relative h-[80vh] w-full bg-black overflow-hidden">
-                <motion.img
-                    initial={{ scale: 1.1 }}
-                    animate={{ scale: 1 }}
-                    transition={{ duration: 10, ease: 'easeOut' }}
-                    src={project.image}
-                    alt={buildProjectImageAlt(project, 'hero')}
-                    className="w-full h-full object-cover opacity-60"
-                />
+                <picture className="block w-full h-full">
+                    {getMobileHeroPath(project.image) && (
+                        <source media="(max-width: 640px)" srcSet={getMobileHeroPath(project.image)} type="image/webp" />
+                    )}
+                    <img
+                        src={project.image}
+                        alt={buildProjectImageAlt(project, 'hero')}
+                        width={1795}
+                        height={930}
+                        loading="eager"
+                        decoding="sync"
+                        fetchPriority="high"
+                        className="w-full h-full object-cover opacity-60"
+                    />
+                </picture>
                 <div className="absolute inset-0 bg-gradient-to-t from-[#050505] via-[#050505]/60 to-transparent" />
 
-                {/* Gallery thumbnails */}
+                {/* Gallery thumbnails (hidden on narrow mobile to avoid bandwidth contention with LCP hero) */}
                 {allImages.length > 1 && (
-                    <div className="absolute top-24 right-4 flex flex-col gap-2">
+                    <div className="hidden md:flex absolute top-24 right-4 flex-col gap-2">
                         {allImages.slice(1, 4).map((img, i) => (
                             <button
                                 key={i}
@@ -292,6 +300,8 @@ const ProjectDetails: React.FC = () => {
                                     alt={buildProjectImageAlt(project, 'thumbnail', { index: i + 1, src: img })}
                                     className="w-full h-full object-cover opacity-70 hover:opacity-100 transition-opacity"
                                     loading="lazy"
+                                    decoding="async"
+                                    fetchPriority="low"
                                 />
                             </button>
                         ))}
@@ -327,7 +337,7 @@ const ProjectDetails: React.FC = () => {
                                 </Link>
 
                                 <motion.div
-                                    initial={{ opacity: 0, y: 20 }}
+                                    initial={false}
                                     animate={{ opacity: 1, y: 0 }}
                                     className="flex flex-wrap items-center gap-2 mb-6"
                                 >
@@ -354,7 +364,7 @@ const ProjectDetails: React.FC = () => {
                                 </motion.div>
 
                                 <motion.h1
-                                    initial={{ opacity: 0, y: 20 }}
+                                    initial={false}
                                     animate={{ opacity: 1, y: 0 }}
                                     transition={{ delay: 0.1 }}
                                     className="text-4xl sm:text-5xl md:text-6xl font-sans font-bold text-white mb-6 tracking-tight leading-tight"
@@ -363,7 +373,7 @@ const ProjectDetails: React.FC = () => {
                                 </motion.h1>
 
                                 <motion.p
-                                    initial={{ opacity: 0, y: 20 }}
+                                    initial={false}
                                     animate={{ opacity: 1, y: 0 }}
                                     transition={{ delay: 0.2 }}
                                     className="text-xl md:text-2xl text-white/70 max-w-2xl font-light"
@@ -373,7 +383,7 @@ const ProjectDetails: React.FC = () => {
                             </div>
 
                             <motion.div
-                                initial={{ opacity: 0, x: 20 }}
+                                initial={false}
                                 animate={{ opacity: 1, x: 0 }}
                                 transition={{ delay: 0.3 }}
                                 className="flex flex-col gap-4 min-w-[300px]"
