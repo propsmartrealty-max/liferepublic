@@ -295,7 +295,6 @@ export const Navbar: React.FC = () => {
                                 width="180"
                                 height="58"
                                 loading="eager"
-                                fetchPriority="high"
                                 className={`object-contain transition-all duration-300 ${scrolled ? 'h-12' : 'h-14'}`}
                                 style={{ mixBlendMode: 'lighten' }}
                             />

@@ -226,4 +226,4 @@ Sitemap: https://life-republic.in/feed.xml
 Sitemap: https://life-republic.in/rss.xml
 
 # Agentic Resource Discovery & AI Browsing
-Agentmap: https://life-republic.in/.well-known/ai-catalog.json
+Agentmap: https://life-republic.in/.well-known/ard.json

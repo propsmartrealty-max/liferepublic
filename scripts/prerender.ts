@@ -161,16 +161,28 @@ async function prerender() {
                 }
             }
 
-            // Ensure render-blocking stylesheet appears before JS modulepreloads so FCP paints cleanly
+            // Keep render-blocking CSS in <head> before hero image preloads, and defer JS execution/modulepreloads to </body>
+            // so initial 4G mobile bandwidth goes 100% to CSS (FCP) + Hero Image (LCP) rather than 180KB of hydration scripts.
             const cssLinks = routeTemplate.match(/<link\s+rel="stylesheet"\s+crossorigin[^>]+href="\/assets\/css\/[^"]+"[^>]*>/gi) || [];
+            for (const cssTag of cssLinks) {
+                routeTemplate = routeTemplate.replace(cssTag, '');
+            }
+            const modulePreloads = routeTemplate.match(/<link\s+rel="modulepreload"\s+crossorigin[^>]+href="\/assets\/js\/[^"]+"[^>]*>/gi) || [];
+            for (const mpTag of modulePreloads) {
+                routeTemplate = routeTemplate.replace(mpTag, '');
+            }
+            const entryScripts = routeTemplate.match(/<script\s+type="module"\s+crossorigin[^>]+src="\/assets\/js\/[^"]+"><\/script>/gi) || [];
+            for (const scTag of entryScripts) {
+                routeTemplate = routeTemplate.replace(scTag, '');
+            }
             if (cssLinks.length > 0) {
-                for (const cssTag of cssLinks) {
-                    routeTemplate = routeTemplate.replace(cssTag, '');
-                }
                 routeTemplate = routeTemplate.replace(
-                    /(<script\s+type="module"\s+crossorigin[^>]+src="\/assets\/js\/)/i,
+                    /(<link\s+rel="preload"\s+as="image"|<!--app-head-->)/i,
                     `${cssLinks.join('\n  ')}\n  $1`
                 );
+            }
+            if (entryScripts.length > 0) {
+                routeTemplate = routeTemplate.replace('</body>', `  ${entryScripts.join('\n  ')}\n</body>`);
             }
 
             let renderedHtml = routeTemplate

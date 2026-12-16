@@ -335,6 +335,37 @@ for (const filePath of requiredAiFiles) {
     }
 }
 
+for (const manifestPath of [
+    path.join(PUBLIC_DIR, '.well-known/ard.json'),
+    path.join(PUBLIC_DIR, '.well-known/ai-catalog.json'),
+    path.join(PUBLIC_DIR, 'ai-catalog.json'),
+]) {
+    if (fs.existsSync(manifestPath)) {
+        try {
+            const parsed = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
+            const rel = path.relative(process.cwd(), manifestPath);
+            if ('$schema' in parsed || parsed.specVersion !== '1.0' || !Array.isArray(parsed.entries) || parsed.entries.length === 0) {
+                console.error(`❌ [Anomaly: AIGEO] ARD manifest schema invalid in ${rel}`);
+                errorCount++;
+            } else {
+                for (const entry of parsed.entries) {
+                    if (!/^urn:air:life-republic\.in:[^:]+(?::[^:]+)?$/i.test(String(entry.identifier || ''))) {
+                        console.error(`❌ [Anomaly: AIGEO] Invalid ARD entry identifier "${entry.identifier}" in ${rel}`);
+                        errorCount++;
+                    }
+                    if (!Array.isArray(entry.representativeQueries) || entry.representativeQueries.length < 2) {
+                        console.error(`❌ [Anomaly: AIGEO] Entry "${entry.identifier}" requires >= 2 representativeQueries in ${rel}`);
+                        errorCount++;
+                    }
+                }
+            }
+        } catch (e: any) {
+            console.error(`❌ [Anomaly: AIGEO] Malformed JSON in ARD manifest ${manifestPath}: ${e.message}`);
+            errorCount++;
+        }
+    }
+}
+
 const knowledgeJsonPath = path.join(DIST_DIR, 'township-knowledge.json');
 if (!fs.existsSync(knowledgeJsonPath)) {
     console.error('❌ [Anomaly: AIGEO] dist/township-knowledge.json missing from build output');

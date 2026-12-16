@@ -174,7 +174,7 @@ export const onRequest: PagesFunction = async (context) => {
         if (!isStaticAsset) {
             headers.set(
                 'Link',
-                `<${canonicalUrl}>; rel="canonical", <https://life-republic.in/sitemap.xml>; rel="sitemap", <https://life-republic.in/llms.txt>; rel="ai-knowledge", <https://life-republic.in/ai-catalog.json>; rel="ai-catalog"`
+                `<${canonicalUrl}>; rel="canonical", <https://life-republic.in/sitemap.xml>; rel="sitemap", <https://life-republic.in/llms.txt>; rel="ai-knowledge", <https://life-republic.in/.well-known/ard.json>; rel="ard"`
             );
         }
     }
@@ -348,7 +348,13 @@ export const onRequest: PagesFunction = async (context) => {
                     )
                 ).catch(() => {})
             );
-            return transformed;
+            const missHeaders = new Headers(transformed.headers);
+            missHeaders.set('X-Edge-Cache', 'MISS');
+            return new Response(transformed.body, {
+                status: transformed.status,
+                statusText: transformed.statusText,
+                headers: missHeaders,
+            });
         }
 
         return transformed;

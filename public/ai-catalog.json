@@ -1,5 +1,4 @@
 {
-  "$schema": "https://agenticresourcediscovery.org/schemas/v1/ai-catalog.schema.json",
   "specVersion": "1.0",
   "host": {
     "displayName": "Kolte-Patil Life Republic Hinjewadi",
@@ -9,7 +8,7 @@
   },
   "entries": [
     {
-      "identifier": "township-concierge",
+      "identifier": "urn:air:life-republic.in:township-concierge:api",
       "displayName": "Life Republic Multi-Model AI Concierge",
       "type": "application/json",
       "url": "https://life-republic.in/api/ai-chat",
@@ -22,7 +21,7 @@
       ]
     },
     {
-      "identifier": "township-search-api",
+      "identifier": "urn:air:life-republic.in:township-search:api",
       "displayName": "Life Republic Semantic Township Search API",
       "type": "application/json",
       "url": "https://life-republic.in/api/search",
@@ -34,7 +33,7 @@
       ]
     },
     {
-      "identifier": "township-knowledge-graph",
+      "identifier": "urn:air:life-republic.in:township-knowledge:dataset",
       "displayName": "Life Republic Structured JSON Knowledge Graph",
       "type": "application/json",
       "url": "https://life-republic.in/township-knowledge.json",
@@ -45,7 +44,7 @@
       ]
     },
     {
-      "identifier": "property-catalog",
+      "identifier": "urn:air:life-republic.in:property-catalog:dataset",
       "displayName": "Life Republic Real Estate Inventory Catalog",
       "type": "application/json",
       "url": "https://life-republic.in/google-products.json",
@@ -57,7 +56,7 @@
       ]
     },
     {
-      "identifier": "google-property-feed",
+      "identifier": "urn:air:life-republic.in:google-property-feed:feed",
       "displayName": "Google Merchant Real Estate Feed",
       "type": "application/xml",
       "url": "https://life-republic.in/google-property-feed.xml",
@@ -68,19 +67,20 @@
       ]
     },
     {
-      "identifier": "llm-summary",
+      "identifier": "urn:air:life-republic.in:llm-summary:skill",
       "displayName": "Life Republic Concise AI Grounding Spec",
-      "type": "text/markdown",
+      "type": "application/agent-skills+md",
       "url": "https://life-republic.in/llms.txt",
       "description": "Concise markdown summary for fast LLM indexing across all 16 Life Republic sectors and connectivity corridors.",
       "representativeQueries": [
-        "Summary of Kolte Patil Life Republic Hinjewadi"
+        "Summary of Kolte Patil Life Republic Hinjewadi",
+        "Life Republic 390 acre township overview and starting prices"
       ]
     },
     {
-      "identifier": "llm-knowledge-base",
+      "identifier": "urn:air:life-republic.in:llm-knowledge-base:skill",
       "displayName": "Life Republic Comprehensive Knowledge Graph",
-      "type": "text/markdown",
+      "type": "application/agent-skills+md",
       "url": "https://life-republic.in/llms-full.txt",
       "description": "Complete textual monograph covering all 16 clusters, 390-acre infrastructure, Crimson Anisha Global School, Metro Line 3 connectivity, rental yields, and Sales Office details.",
       "representativeQueries": [
