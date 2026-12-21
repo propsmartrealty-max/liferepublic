@@ -124,7 +124,7 @@ export const TownshipAgent: React.FC<{ defaultOpen?: boolean }> = ({ defaultOpen
                     </span>
                 </div>
                 <div className="text-left hidden sm:block">
-                    <div className="text-xs font-bold leading-tight">AI Concierge</div>
+                    <div className="text-xs font-bold leading-tight">{'AI Concierge '}</div>
                     <div className="text-[10px] text-gray-300 font-medium">All Models Ready</div>
                 </div>
             </motion.button>
