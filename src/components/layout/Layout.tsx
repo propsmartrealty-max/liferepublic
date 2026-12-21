@@ -44,7 +44,16 @@ export const Layout: React.FC<LayoutProps> = ({ children, ariaLabel }) => {
     window.addEventListener('open-neural-search', handleSearchOpen);
     window.addEventListener('open-sovereign-ai', handleAgentOpen);
 
-    const exitTimer = window.setTimeout(() => setExitIntentMounted(true), 4500);
+    let exitTimer: number | undefined;
+    const onPointerMove = () => {
+        if (!window.matchMedia('(pointer: coarse)').matches) {
+            setExitIntentMounted(true);
+        }
+    };
+    if (!window.matchMedia('(pointer: coarse)').matches) {
+        window.addEventListener('mousemove', onPointerMove, { once: true, passive: true });
+        exitTimer = window.setTimeout(() => setExitIntentMounted(true), 10000);
+    }
 
     const handleKeyDown = (e: KeyboardEvent) => {
         if ((e.metaKey || e.ctrlKey)) {
@@ -57,7 +66,8 @@ export const Layout: React.FC<LayoutProps> = ({ children, ariaLabel }) => {
     window.addEventListener('keydown', handleKeyDown);
 
     return () => {
-      window.clearTimeout(exitTimer);
+      if (exitTimer) window.clearTimeout(exitTimer);
+      window.removeEventListener('mousemove', onPointerMove);
       window.removeEventListener('open-enquiry-modal', handleEnquiryOpen);
       window.removeEventListener('open-neural-search', handleSearchOpen);
       window.removeEventListener('open-sovereign-ai', handleAgentOpen);

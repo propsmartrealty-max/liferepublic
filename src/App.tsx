@@ -1,6 +1,6 @@
 import { GlobalErrorBoundary } from './components/ui/GlobalErrorBoundary';
 import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
-import { Suspense, lazy } from 'react';
+import { Suspense, lazy, useEffect, useState } from 'react';
 import Home from './pages/Home';
 
 // Route-Level Code Splitting (Reduces initial JS bundle by 80%+ for Google Core Web Vitals)
@@ -45,13 +45,12 @@ const Disclaimer = lazy(() => import('./pages/legal/Disclaimer').then((m: any) =
 const SalesOffice = lazy(() => import('./pages/SalesOffice').then((m: any) => ({ default: m.SalesOffice || m.default })));
 
 
-// Defer lightweight non-critical overlays until after initial homepage hydration
+// Deferred overlay components — mounted post-hydration without blocking initial paint
 const CookieConsent = lazy(() => import('./components/ui/CookieConsent').then((m: any) => ({ default: m.CookieConsent })));
 const CustomCursor = lazy(() => import('./components/ui/CustomCursor').then((m: any) => ({ default: m.CustomCursor })));
 
 import { Layout } from './components/layout/Layout';
 import { ScrollToTop } from './components/layout/ScrollToTop';
-import { useEffect } from 'react';
 
 export const PageLoader = () => (
   <div
@@ -62,20 +61,37 @@ export const PageLoader = () => (
 
 function App() {
   const location = useLocation();
+  const [mountOverlays, setMountOverlays] = useState(false);
+  const [isFinePointer, setIsFinePointer] = useState(false);
 
   useEffect(() => {
     if (!sessionStorage.getItem('lr_entry_page')) {
       sessionStorage.setItem('lr_entry_page', window.location.pathname);
     }
+    if (window.matchMedia('(pointer: fine)').matches) {
+      setIsFinePointer(true);
+    }
+    const activateOverlays = () => {
+      setMountOverlays(true);
+    };
+    const evts = ['scroll', 'pointerdown', 'keydown', 'mousemove'] as const;
+    evts.forEach((evt) => window.addEventListener(evt, activateOverlays, { once: true, passive: true }));
+    const timer = window.setTimeout(activateOverlays, 8000);
+    return () => {
+      window.clearTimeout(timer);
+      evts.forEach((evt) => window.removeEventListener(evt, activateOverlays));
+    };
   }, []);
 
   return (
     <>
       <GlobalErrorBoundary>
-      <Suspense fallback={null}>
-        <CustomCursor />
-        <CookieConsent />
-      </Suspense>
+      {mountOverlays && (
+        <Suspense fallback={null}>
+          {isFinePointer && <CustomCursor />}
+          <CookieConsent />
+        </Suspense>
+      )}
       <ScrollToTop />
       <Suspense fallback={<PageLoader />}>
           <Routes location={location} key={location.pathname}>
