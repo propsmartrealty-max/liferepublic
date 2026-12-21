@@ -53,10 +53,18 @@ export const BlogPostPage: React.FC = () => {
     const [error, setError] = useState<string | null>(null);
 
     useEffect(() => {
+        const localPost = (localBlogs as EnrichedLocalBlog[]).find((b) => b.slug === slug) || null;
+        if (localPost) {
+            setPost(localPost);
+            setRelated((localBlogs as EnrichedLocalBlog[]).filter((b) => b.slug !== slug).slice(0, 3));
+            setError(null);
+            setLoading(false);
+            return;
+        }
+
         const fetchPost = async () => {
             if (!slug) return;
             try {
-                let postData: EnrichedLocalBlog | null = null;
                 const { data, error: sbErr } = await supabase
                     .from('posts')
                     .select('*')
@@ -64,29 +72,23 @@ export const BlogPostPage: React.FC = () => {
                     .single();
 
                 if (sbErr || !data) {
-                    const localPost = (localBlogs as EnrichedLocalBlog[]).find((b) => b.slug === slug);
-                    if (localPost) {
-                        postData = localPost;
-                    } else {
-                        throw new Error('Post not found locally or in DB');
-                    }
-                } else {
-                    postData = data as EnrichedLocalBlog;
+                    throw new Error('Post not found locally or in DB');
                 }
 
+                const postData = data as EnrichedLocalBlog;
                 setPost(postData);
 
                 const { data: relatedData } = await supabase
                     .from('posts')
                     .select('*')
                     .eq('published', true)
-                    .neq('id', postData.id)
+                    .neq('slug', slug)
                     .limit(3);
 
-                if (!relatedData || relatedData.length === 0) {
-                    setRelated((localBlogs as EnrichedLocalBlog[]).filter((b) => b.slug !== slug).slice(0, 3));
-                } else {
+                if (relatedData && relatedData.length > 0) {
                     setRelated(relatedData as EnrichedLocalBlog[]);
+                } else {
+                    setRelated((localBlogs as EnrichedLocalBlog[]).filter((b) => b.slug !== slug).slice(0, 3));
                 }
             } catch (err: any) {
                 console.error('Error fetching post:', err.message);

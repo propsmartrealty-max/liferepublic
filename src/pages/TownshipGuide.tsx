@@ -28,7 +28,7 @@ export const TownshipGuide: React.FC = () => {
                     .limit(3);
                 
                 if (error) throw error;
-                if (data) setLatestPosts(data);
+                if (data && data.length > 0) setLatestPosts(data);
             } catch (err) {
                 console.error('Error fetching latest posts:', err);
             }
