@@ -114,7 +114,7 @@ export const TownshipAgent: React.FC<{ defaultOpen?: boolean }> = ({ defaultOpen
                 whileTap={{ scale: 0.95 }}
                 onClick={() => setIsOpen(true)}
                 className="fixed bottom-6 left-6 z-50 flex items-center gap-2.5 px-4 py-3 bg-[#151822] text-white rounded-full shadow-2xl border border-white/20 backdrop-blur-md group hover:bg-[#1f2433] transition-all"
-                aria-label="AI Concierge — Open Township Assistant"
+                aria-label="AI Concierge All Models Ready — Open Township Assistant"
             >
                 <div className="relative flex items-center justify-center w-8 h-8 rounded-full bg-accent/20 text-[#E5C07B]">
                     <BrainCircuit size={18} />

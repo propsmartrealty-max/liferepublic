@@ -383,7 +383,7 @@ export const Navbar: React.FC = () => {
                             whileHover={{ scale: 1.05 }}
                             whileTap={{ scale: 0.95 }}
                             className="hidden sm:flex items-center gap-2 px-3.5 py-2.5 rounded-full bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-white/70 hover:text-white transition-all text-xs font-bold uppercase tracking-wider cursor-interactive"
-                            aria-label="Search Township Clusters"
+                            aria-label="Search Township Clusters ⌘K"
                             title="Quick Search (⌘K / Ctrl+K)"
                         >
                             <Search size={14} className="text-white/80" />
