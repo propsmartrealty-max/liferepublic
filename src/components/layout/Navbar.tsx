@@ -290,12 +290,12 @@ export const Navbar: React.FC = () => {
                             aria-label="Kolte Patil Life Republic Hinjewadi Homepage"
                         >
                             <img
-                                src="/logo.webp?v=2"
+                                src="/logo.webp?v=3"
                                 alt="Kolte Patil Life Republic 390-Acre Integrated Township Emblem in Hinjewadi, Pune"
-                                width="180"
+                                width="114"
                                 height="58"
                                 loading="eager"
-                                className={`object-contain transition-all duration-300 ${scrolled ? 'h-12' : 'h-14'}`}
+                                className={`object-contain transition-all duration-300 ${scrolled ? 'h-12 w-auto' : 'h-14 w-auto'}`}
                                 style={{ mixBlendMode: 'lighten' }}
                             />
                         </Link>
@@ -387,7 +387,7 @@ export const Navbar: React.FC = () => {
                             title="Quick Search (⌘K / Ctrl+K)"
                         >
                             <Search size={14} className="text-white/80" />
-                            <span className="hidden xl:inline text-[11px] font-mono opacity-60">⌘K</span>
+                            <span aria-hidden="true" className="hidden xl:inline text-[11px] font-mono opacity-60">⌘K</span>
                         </motion.button>
 
                         {/* Phone Consultation Icon Trigger (Number sits behind icon) */}

@@ -16,27 +16,27 @@ export const NotFound: React.FC = () => {
                 canonical="/404"
                 noindex={true}
             />
-            <main className="flex-grow pt-4 pb-20 px-4 text-center">
+            <main className="flex-grow pt-36 pb-20 px-4 text-center">
                 <div className="max-w-2xl mx-auto">
-                    <h1 className="text-9xl font-bold text-gray-200 mb-4">404</h1>
-                    <h2 className="text-3xl font-sans font-bold text-[#202124] mb-6">Oops! We can't find that page.</h2>
+                    <h1 className="text-9xl font-bold text-gray-300 mb-4">404</h1>
+                    <h2 className="text-3xl font-sans font-bold text-[#202124] mb-6">Oops! We can&apos;t find that page.</h2>
                     <p className="text-gray-600 mb-10 text-lg">
-                        It seems you've wandered off the map. But don't worry, finding your dream home is easier than finding this page.
+                        It seems you&apos;ve wandered off the map. But don&apos;t worry, finding your dream home is easier than finding this page.
                     </p>
 
-                    <div className="bg-[#151822] border border-white/20 p-8 rounded-2xl shadow-sm border border-white/20 mb-12">
-                        <h3 className="text-lg font-bold text-[#202124] mb-4">What were you looking for?</h3>
+                    <div className="bg-[#151822] border border-white/20 p-8 rounded-2xl shadow-lg mb-12 text-white">
+                        <h3 className="text-lg font-bold text-white mb-6">What were you looking for?</h3>
                         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                            <Link to="/" className="flex flex-col items-center p-4 rounded-lg bg-[#F8F9FA] hover:bg-accent/10 hover:rainbow-text-clip font-bold transition-colors group">
-                                <Home className="w-8 h-8 mb-2 text-[#5F6368] group-hover:rainbow-text-clip font-bold" />
+                            <Link to="/" className="flex flex-col items-center p-4 rounded-lg bg-[#F8F9FA] text-[#202124] hover:bg-[#E5C07B] font-bold transition-colors group">
+                                <Home className="w-8 h-8 mb-2 text-[#202124]" />
                                 <span className="font-semibold">Homepage</span>
                             </Link>
-                            <Link to="/projects" className="flex flex-col items-center p-4 rounded-lg bg-[#F8F9FA] hover:bg-accent/10 hover:rainbow-text-clip font-bold transition-colors group">
-                                <Search className="w-8 h-8 mb-2 text-[#5F6368] group-hover:rainbow-text-clip font-bold" />
+                            <Link to="/projects" className="flex flex-col items-center p-4 rounded-lg bg-[#F8F9FA] text-[#202124] hover:bg-[#E5C07B] font-bold transition-colors group">
+                                <Search className="w-8 h-8 mb-2 text-[#202124]" />
                                 <span className="font-semibold">Browse Projects</span>
                             </Link>
-                            <Link to="/contact" className="flex flex-col items-center p-4 rounded-lg bg-[#F8F9FA] hover:bg-accent/10 hover:rainbow-text-clip font-bold transition-colors group">
-                                <Phone className="w-8 h-8 mb-2 text-[#5F6368] group-hover:rainbow-text-clip font-bold" />
+                            <Link to="/contact" className="flex flex-col items-center p-4 rounded-lg bg-[#F8F9FA] text-[#202124] hover:bg-[#E5C07B] font-bold transition-colors group">
+                                <Phone className="w-8 h-8 mb-2 text-[#202124]" />
                                 <span className="font-semibold">Contact Us</span>
                             </Link>
                         </div>

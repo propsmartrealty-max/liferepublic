@@ -37,8 +37,7 @@ export const generateGlobalSchema = (path: string = '/') => {
                     'https://en.wikipedia.org/wiki/Kolte-Patil_Developers',
                     'https://www.facebook.com/KoltePatilDevelopers/',
                     'https://www.linkedin.com/company/kolte-patil-developers-limited/',
-                    'https://www.youtube.com/c/KoltePatilDevelopersLtd',
-                    'https://www.google.com/search?q=kolte+patil+life+republic&sca_esv=0cefd7cacdd99c8f&rlz=1C5CHFA_enIN1014IN1014&sxsrf=ANbL-n6cp4Yw7Z7Fh4G4LehvmcPQYTXMWQ:1780943573807&udm=1&lsack=1Qonau7-ML6WseMPr7iR6A4&sa=X&ved=2ahUKEwiuvdPoo_iUAxU-S2wGHS9cBO0QjGp6BAgpEAA&biw=1440&bih=778&dpr=2#sv=CAwSwgIKBmxjbF9wdhIbCgNwdnESFENnMHZaeTh4TVdoNlpERTVaRFV3EpABCgNscWkSiAFDaGxyYjJ4MFpTQndZWFJwYkNCc2FXWmxJSEpsY0hWaWJHbGpTS0RoMHNENXI0Q0FDRm9yRUFBUUFSQUNFQU1ZQUJnQkdBSVlBeUlaYTI5c2RHVWdjR0YwYVd3Z2JHbG1aU0J5WlhCMVlteHBZNUlCRVdGd1lYSjBiV1Z1ZEY5amIyMXdiR1Y0ElQKA3RicxJNbHJmOiEybTQhMWUxNSE0bTIhMTVtMSExc2hhc18xd2hlZWxjaGFpcl8xYWNjZXNzaWJsZV8xZW50cmFuY2UhMm0xITFlMyEzc0lBRT0SHgoBcRIZa29sdGUgcGF0aWwgbGlmZSByZXB1YmxpYxoSbG9jYWwtcGxhY2Utdmlld2VyGAoghsjQIg'
+                    'https://www.youtube.com/c/KoltePatilDevelopersLtd'
                 ],
                 'parentOrganization': {
                     '@type': 'Organization',
@@ -68,7 +67,7 @@ export const generateGlobalSchema = (path: string = '/') => {
                 'name': 'Kolte Patil Life Republic',
                 'description': '390-Acre Integrated Township in Hinjewadi, Pune',
                 'publisher': { '@id': `${DOMAIN}/#organization` },
-                'keywords': seoMatrix.base.join(', '),
+                'keywords': seoMatrix.base.slice(0, 12).join(', '),
                 'potentialAction': [{
                     '@type': 'SearchAction',
                     'target': `${DOMAIN}/search?q={search_term_string}`,
@@ -82,7 +81,7 @@ export const generateGlobalSchema = (path: string = '/') => {
                 'name': 'Kolte Patil Life Republic Hinjewadi | Township Site',
                 'isPartOf': { '@id': `${DOMAIN}/#website` },
                 'about': { '@id': `${DOMAIN}/#organization` },
-                'keywords': seoMatrix.base.slice(0, 25).join(', '),
+                'keywords': seoMatrix.base.slice(0, 10).join(', '),
                 'provider': { '@id': `${DOMAIN}/#organization` },
                 'mainEntity': { '@id': `${DOMAIN}/#organization` },
                 'primaryImageOfPage': { '@id': `${DOMAIN}${path}#primaryimage` },
@@ -308,7 +307,8 @@ export const generateClusterProductSchema = (cluster: any) => {
                         'reviewRating': {
                             '@type': 'Rating',
                             'ratingValue': '5',
-                            'bestRating': '5'
+                            'bestRating': '5',
+                            'worstRating': '1'
                         }
                     },
                     {
@@ -319,7 +319,8 @@ export const generateClusterProductSchema = (cluster: any) => {
                         'reviewRating': {
                             '@type': 'Rating',
                             'ratingValue': '5',
-                            'bestRating': '5'
+                            'bestRating': '5',
+                            'worstRating': '1'
                         }
                     }
                 ],
@@ -475,7 +476,8 @@ export const generateLocalBusinessSchema = () => {
         'priceRange': '₹78L - ₹3.5Cr',
         'url': DOMAIN,
         'sameAs': [
-            'https://www.google.com/search?q=kolte+patil+life+republic&sca_esv=0cefd7cacdd99c8f&rlz=1C5CHFA_enIN1014IN1014&sxsrf=ANbL-n6cp4Yw7Z7Fh4G4LehvmcPQYTXMWQ:1780943573807&udm=1&lsack=1Qonau7-ML6WseMPr7iR6A4&sa=X&ved=2ahUKEwiuvdPoo_iUAxU-S2wGHS9cBO0QjGp6BAgpEAA&biw=1440&bih=778&dpr=2#sv=CAwSwgIKBmxjbF9wdhIbCgNwdnESFENnMHZaeTh4TVdoNlpERTVaRFV3EpABCgNscWkSiAFDaGxyYjJ4MFpTQndZWFJwYkNCc2FXWmxJSEpsY0hWaWJHbGpTS0RoMHNENXI0Q0FDRm9yRUFBUUFSQUNFQU1ZQUJnQkdBSVlBeUlaYTI5c2RHVWdjR0YwYVd3Z2JHbG1aU0J5WlhCMVlteHBZNUlCRVdGd1lYSjBiV1Z1ZEY5amIyMXdiR1Y0ElQKA3RicxJNbHJmOiEybTQhMWUxNSE0bTIhMTVtMSExc2hhc18xd2hlZWxjaGFpcl8xYWNjZXNzaWJsZV8xZW50cmFuY2UhMm0xITFlMyEzc0lBRT0SHgoBcRIZa29sdGUgcGF0aWwgbGlmZSByZXB1YmxpYxoSbG9jYWwtcGxhY2Utdmlld2VyGAoghsjQIg'
+            'https://www.koltepatil.com/',
+            'https://en.wikipedia.org/wiki/Kolte-Patil_Developers'
         ],
         'address': {
             '@type': 'PostalAddress',

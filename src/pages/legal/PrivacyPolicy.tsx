@@ -37,7 +37,7 @@ export const PrivacyPolicy: React.FC = () => {
                         </ul>
 
                         <h2>3. Google Analytics & Advertising</h2>
-                        <p>We use Google Analytics and Google Ads to understand our audience and deliver relevant advertisements. Google may use cookies to serve ads based on your prior visits to our website. You may opt out of personalized advertising by visiting Google's Ads Settings (<a href="https://adssettings.google.com" target="_blank" rel="noopener noreferrer">https://adssettings.google.com</a>).</p>
+                        <p>We use Google Analytics and Google Ads to understand our audience and deliver relevant advertisements. Google may use cookies to serve ads based on your prior visits to our website. You may opt out of personalized advertising by visiting the <a href="https://adssettings.google.com/" target="_blank" rel="noopener noreferrer">Google Ads Preferences Portal</a>.</p>
 
                         <h2>4. Non-Disclosure & No Sale of Personal Data</h2>
                         <p>We strictly do not sell, rent, trade, or share your personally identifiable information with third-party advertisers or unauthorized external brokers. Your details are used solely by our authorized project sales relationship managers to provide you with the requested property brochures, price lists, and site visit scheduling.</p>

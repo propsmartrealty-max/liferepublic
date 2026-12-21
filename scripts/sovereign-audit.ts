@@ -486,9 +486,42 @@ if (!fs.existsSync(routesJsonPath)) {
     }
 }
 
+const routeManifestPath = path.join(FUNCTIONS_DIR, '_route-manifest.ts');
+if (!fs.existsSync(routeManifestPath)) {
+    console.error('❌ [Anomaly: Edge404] functions/_route-manifest.ts missing');
+    errorCount++;
+}
+
+const rawUrlAnchorRegex = /<a\b[^>]*>\s*https?:\/\/[^<\s]+\s*<\/a>/i;
+walkAllFiles(SRC_DIR, (filepath) => {
+    if (!/\.(tsx|jsx)$/i.test(filepath)) return;
+    const txt = fs.readFileSync(filepath, 'utf8');
+    const rel = path.relative(process.cwd(), filepath);
+    if (rawUrlAnchorRegex.test(txt)) {
+        console.error(`❌ [Anomaly: SEOLinkText] Raw URL used as clickable anchor text in ${rel}`);
+        errorCount++;
+    }
+    if (/https:\/\/www\.google\.com\/search\?/i.test(txt)) {
+        console.error(`❌ [Anomaly: SchemaSameAs] Noisy Google Search query URL found in ${rel}`);
+        errorCount++;
+    }
+});
+
+const heroDesktopPath = path.join(PUBLIC_DIR, 'hero-new.webp');
+if (fs.existsSync(heroDesktopPath) && fs.statSync(heroDesktopPath).size > 85 * 1024) {
+    console.error(`❌ [Anomaly: CWV] public/hero-new.webp exceeds 85 KB budget (${(fs.statSync(heroDesktopPath).size / 1024).toFixed(1)} KB)`);
+    errorCount++;
+}
+const heroMobAvifPath = path.join(PUBLIC_DIR, 'hero-new-mobile.avif');
+if (fs.existsSync(heroMobAvifPath) && fs.statSync(heroMobAvifPath).size > 12 * 1024) {
+    console.error(`❌ [Anomaly: CWV] public/hero-new-mobile.avif exceeds 12 KB budget (${(fs.statSync(heroMobAvifPath).size / 1024).toFixed(1)} KB)`);
+    errorCount++;
+}
+
 walkAllFiles(DIST_DIR, (filepath) => {
     if (!filepath.endsWith('.html')) return;
     const rel = path.relative(DIST_DIR, filepath);
+    if (rel === 'template.html' || rel === 'app-shell.html' || rel.startsWith('google')) return;
     const html = fs.readFileSync(filepath, 'utf8');
     if (rel !== 'index.html') {
         const linkTags = html.match(/<link\b[^>]*>/gi) || [];
@@ -510,6 +543,22 @@ walkAllFiles(DIST_DIR, (filepath) => {
     if (/<main\b[^>]*>\s*<div[^>]*style=["'][^"']*opacity:\s*0\b/i.test(html)) {
         console.error(`❌ [Anomaly: CWV] dist/${rel} renders invisible opacity:0 main wrapper in SSR HTML`);
         errorCount++;
+    }
+    // Check Product Rich Result completeness whenever review/aggregateRating is present
+    const ldMatches = [...html.matchAll(/<script\s+[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)];
+    for (const m of ldMatches) {
+        try {
+            const parsed = JSON.parse(m[1]);
+            const items = Array.isArray(parsed) ? parsed : (parsed['@graph'] || [parsed]);
+            for (const item of items) {
+                if (item && item['@type'] === 'Product' && (item.aggregateRating || item.review)) {
+                    if (!item.offers || !item.image) {
+                        console.error(`❌ [Anomaly: RichResults] Product schema missing offers/image in dist/${rel}`);
+                        errorCount++;
+                    }
+                }
+            }
+        } catch {}
     }
 });
 

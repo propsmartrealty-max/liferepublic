@@ -156,7 +156,7 @@ export const SEO: React.FC<SEOProps> = ({
         .split(',')
         .map(t => t.trim())
         .filter(Boolean);
-    const metaKeywords = [...new Set(combinedTerms)].join(', ');
+    const metaKeywords = [...new Set(combinedTerms)].slice(0, 14).join(', ');
 
     const globalSchema = generateGlobalSchema(location.pathname);
     const navSchema = generateSiteNavigationSchema();

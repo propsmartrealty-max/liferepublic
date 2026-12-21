@@ -64,10 +64,19 @@ export const Testimonials: React.FC = () => {
             "@type": "Product",
             "name": "Kolte Patil Life Republic Hinjewadi",
             "description": "390-Acre integrated gated township in Hinjewadi Pune with 12,500+ happy resident families.",
+            "image": "https://life-republic.in/hero-new.webp",
             "url": "https://life-republic.in/testimonials",
             "brand": {
                 "@type": "Brand",
                 "name": "Kolte-Patil Developers Ltd."
+            },
+            "offers": {
+                "@type": "AggregateOffer",
+                "priceCurrency": "INR",
+                "lowPrice": "7800000",
+                "highPrice": "35000000",
+                "offerCount": "16",
+                "availability": "https://schema.org/InStock"
             },
             "aggregateRating": {
                 "@type": "AggregateRating",
@@ -85,7 +94,8 @@ export const Testimonials: React.FC = () => {
                 "reviewRating": {
                     "@type": "Rating",
                     "ratingValue": String(r.rating),
-                    "bestRating": "5"
+                    "bestRating": "5",
+                    "worstRating": "1"
                 }
             }))
         }

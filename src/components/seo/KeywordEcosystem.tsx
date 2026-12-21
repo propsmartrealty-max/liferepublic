@@ -141,7 +141,7 @@ export const KeywordEcosystem: React.FC = () => {
                                 <Link
                                     key={i}
                                     to={`/search/${intentKw.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`}
-                                    className="px-2.5 py-1 rounded bg-white border border-gray-200 hover:border-amber-500 hover:text-amber-700 transition-colors"
+                                    className="lr-eco-pill"
                                 >
                                     {intentKw}
                                 </Link>
@@ -165,7 +165,7 @@ export const KeywordEcosystem: React.FC = () => {
                                             <li key={pi}>
                                                 <Link 
                                                     to={clusterSlugs[projKey] || '/projects'}
-                                                    className="hover:text-amber-600 hover:underline truncate block"
+                                                    className="lr-eco-link truncate block"
                                                     title={pk}
                                                 >
                                                     {pk}
@@ -188,7 +188,7 @@ export const KeywordEcosystem: React.FC = () => {
                                 <Link
                                     key={i}
                                     to={`/search/${kw.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`}
-                                    className="px-2 py-0.5 rounded bg-white border border-gray-200 text-gray-600 hover:text-amber-600 hover:border-amber-400 text-[10px] transition-colors"
+                                    className="lr-eco-tag"
                                 >
                                     {kw}
                                 </Link>

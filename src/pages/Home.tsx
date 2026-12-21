@@ -190,7 +190,7 @@ export const Home: React.FC = () => {
             "@id": "https://life-republic.in/#township-residences",
             "name": "Kolte Patil Life Republic Hinjewadi",
             "description": "390-Acre Integrated Gated Township in Marunji, Hinjewadi, Pune offering premium 2, 2.5, 3 & 4 BHK apartments, luxury row houses, and bungalow plots.",
-            "image": "https://life-republic.in/hero-new.jpg",
+            "image": "https://life-republic.in/hero-new.webp",
             "brand": {
                 "@type": "Brand",
                 "name": "Kolte-Patil Developers Ltd.",
@@ -205,7 +205,7 @@ export const Home: React.FC = () => {
                 "lowPrice": "7800000",
                 "highPrice": "35000000",
                 "price": "7800000",
-                "offerCount": "11",
+                "offerCount": "16",
                 "availability": "https://schema.org/InStock",
                 "validFrom": "2026-01-01"
             },
@@ -226,7 +226,8 @@ export const Home: React.FC = () => {
                     "reviewRating": {
                         "@type": "Rating",
                         "ratingValue": "5",
-                        "bestRating": "5"
+                        "bestRating": "5",
+                        "worstRating": "1"
                     }
                 },
                 {
@@ -237,7 +238,8 @@ export const Home: React.FC = () => {
                     "reviewRating": {
                         "@type": "Rating",
                         "ratingValue": "5",
-                        "bestRating": "5"
+                        "bestRating": "5",
+                        "worstRating": "1"
                     }
                 }
             ]
@@ -303,11 +305,11 @@ export const Home: React.FC = () => {
             <header className="relative min-h-[92vh] flex items-center justify-center overflow-hidden px-4 md:px-8 border-b border-white/10">
                 <div className="absolute inset-0 z-0">
                     <picture>
-                        <source media="(max-width: 640px)" srcSet="/hero-new-mobile.avif" type="image/avif" />
-                        <source media="(max-width: 640px)" srcSet="/hero-new-mobile.webp" type="image/webp" />
-                        <source srcSet="/hero-new.webp" type="image/webp" />
+                        <source media="(max-width: 640px)" srcSet="/hero-new-mobile.avif?v=3" type="image/avif" />
+                        <source media="(max-width: 640px)" srcSet="/hero-new-mobile.webp?v=3" type="image/webp" />
+                        <source srcSet="/hero-new.webp?v=3" type="image/webp" />
                         <img
-                            src="/hero-new-mobile.webp"
+                            src="/hero-new-mobile.webp?v=3"
                             alt="Kolte Patil Life Republic Hinjewadi Pune 390-Acre Township"
                             className="w-full h-full object-cover opacity-60 scale-100"
                             loading="eager"
