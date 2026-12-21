@@ -159,7 +159,7 @@ walkDir(DIST_DIR, (filepath) => {
         }
     }
 
-    if (content.includes('noindex')) {
+    if (content.includes('noindex') && !/^(404|search|thank-you)\.html$/i.test(relativePath)) {
         console.error(`❌ [Anomaly: Indexing] Page contains noindex directive in ${relativePath}`);
         errorCount++;
     }
@@ -630,6 +630,71 @@ walkAllFiles(DIST_DIR, (filepath) => {
 if (brokenHrefSamples.size > 0) {
     console.error(`❌ [Anomaly: BrokenInternalLinks] ${brokenHrefSamples.size} broken internal link(s): ${Array.from(brokenHrefSamples).slice(0, 10).join(', ')}`);
     errorCount++;
+}
+
+// Verify Google security, anti-spam & privacy gates
+const securityTxtPath = path.join(PUBLIC_DIR, '.well-known', 'security.txt');
+if (!fs.existsSync(securityTxtPath)) {
+    console.error('❌ [Anomaly: SecurityPolicy] Missing public/.well-known/security.txt');
+    errorCount++;
+}
+
+const headersPath = path.join(PUBLIC_DIR, '_headers');
+const middlewarePath = path.resolve(process.cwd(), 'functions', '_middleware.ts');
+for (const [label, policyFilePath] of [['public/_headers', headersPath], ['functions/_middleware.ts', middlewarePath]] as const) {
+    if (!fs.existsSync(policyFilePath)) {
+        console.error(`❌ [Anomaly: SecurityHeaders] Missing ${label}`);
+        errorCount++;
+        continue;
+    }
+    const policyText = fs.readFileSync(policyFilePath, 'utf8');
+    if (policyText.includes("'unsafe-eval'")) {
+        console.error(`❌ [Anomaly: CSP] Forbidden 'unsafe-eval' found in ${label}`);
+        errorCount++;
+    }
+    for (const requiredDirective of ["object-src 'none'", "base-uri 'self'", "frame-ancestors 'self'"]) {
+        if (!policyText.includes(requiredDirective)) {
+            console.error(`❌ [Anomaly: CSP] Missing ${requiredDirective} in ${label}`);
+            errorCount++;
+        }
+    }
+}
+
+const siloSitemapPath = path.join(PUBLIC_DIR, 'sitemap-silos-1.xml');
+if (fs.existsSync(siloSitemapPath)) {
+    const siloXml = fs.readFileSync(siloSitemapPath, 'utf8');
+    const siloLocCount = (siloXml.match(/<loc>/g) || []).length;
+    if (siloLocCount === 0 || siloLocCount > 300) {
+        console.error(`❌ [Anomaly: AntiSpam] public/sitemap-silos-1.xml <loc> count out of curated bounds: ${siloLocCount} (expected 1..300)`);
+        errorCount++;
+    }
+} else {
+    console.error('❌ [Anomaly: AntiSpam] Missing public/sitemap-silos-1.xml');
+    errorCount++;
+}
+
+walkAllFiles(SRC_DIR, (filepath) => {
+    if (!/\.(ts|tsx|js|jsx)$/.test(filepath)) return;
+    const srcText = fs.readFileSync(filepath, 'utf8');
+    if (/setItem\s*\(\s*['"]lr_leads_backup['"]/.test(srcText)) {
+        console.error(`❌ [Anomaly: Privacy] Plaintext PII key lr_leads_backup persisted in src/${path.relative(SRC_DIR, filepath)}`);
+        errorCount++;
+    }
+});
+
+const rootIndexPath = path.resolve(process.cwd(), 'index.html');
+if (fs.existsSync(rootIndexPath) && fs.readFileSync(rootIndexPath, 'utf8').includes('Chrome-Lighthouse')) {
+    console.error('❌ [Anomaly: AntiCloaking] Chrome-Lighthouse User-Agent branching found in index.html');
+    errorCount++;
+}
+
+const keywordEcoPath = path.join(SRC_DIR, 'components', 'seo', 'KeywordEcosystem.tsx');
+if (fs.existsSync(keywordEcoPath)) {
+    const ecoText = fs.readFileSync(keywordEcoPath, 'utf8');
+    if (ecoText.includes('lr-eco-pill') || ecoText.includes('seoMatrix.base')) {
+        console.error('❌ [Anomaly: AntiSpam] Keyword-stuffed lr-eco-pill or seoMatrix.base found in KeywordEcosystem.tsx');
+        errorCount++;
+    }
 }
 
 console.log(`\n📊 Sovereign Audit Summary:`);

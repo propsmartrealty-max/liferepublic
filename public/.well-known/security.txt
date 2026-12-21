@@ -1,0 +1,6 @@
+# RFC 9116 Security Vulnerability Disclosure Policy
+Contact: https://life-republic.in/contact
+Preferred-Languages: en
+Canonical: https://life-republic.in/.well-known/security.txt
+Expires: 2027-12-31T23:59:59.000Z
+Policy: https://life-republic.in/privacy-policy

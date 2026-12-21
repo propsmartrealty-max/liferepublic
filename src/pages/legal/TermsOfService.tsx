@@ -18,7 +18,7 @@ export const TermsOfService: React.FC = () => {
                     </div>
                     
                     <div className="prose prose-lg prose-invert prose-headings:font-sans prose-headings:text-white max-w-none text-gray-300">
-                        <p>Last updated: {new Date().toLocaleDateString()}</p>
+                        <p>Last updated: December 21, 2026</p>
                         
                         <h2>1. Agreement to Terms</h2>
                         <p>By accessing this website, you agree to be bound by these Terms and Conditions of Use, all applicable laws and regulations, and agree that you are responsible for compliance with any applicable local laws.</p>

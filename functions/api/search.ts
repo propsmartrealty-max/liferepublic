@@ -1,3 +1,4 @@
+import { buildApiHeaders, cleanTextField, readBoundedJson, resolveCorsOrigin } from '../_security';
 import { sanitizeQueryInput, searchTownshipKnowledge, TOWNSHIP_CORE_FACTS } from '../../src/data/ai-knowledge';
 import sectorsData from '../../src/data/sectors.json';
 
@@ -5,17 +6,8 @@ interface Env {
     [key: string]: unknown;
 }
 
-const HEADERS = {
-    'Content-Type': 'application/json; charset=utf-8',
-    'Access-Control-Allow-Origin': '*',
-    'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
-    'Access-Control-Allow-Headers': 'Content-Type',
-    'Cache-Control': 'public, max-age=300',
-    'X-Content-Type-Options': 'nosniff',
-};
-
 function runSearch(rawQuery: string, limit = 12) {
-    const query = sanitizeQueryInput(rawQuery);
+    const query = sanitizeQueryInput(cleanTextField(rawQuery, 160));
     const coreMatches = searchTownshipKnowledge(query, limit);
     const q = query.toLowerCase();
 
@@ -62,19 +54,40 @@ function runSearch(rawQuery: string, limit = 12) {
     };
 }
 
-export const onRequestOptions: PagesFunction<Env> = async () => new Response(null, { status: 204, headers: HEADERS });
+export const onRequestOptions: PagesFunction<Env> = async (context) => {
+    const corsOrigin = resolveCorsOrigin(context.request, true);
+    return new Response(null, { status: 204, headers: buildApiHeaders(corsOrigin, 'GET, POST, OPTIONS', 'public, max-age=300') });
+};
 
 export const onRequestGet: PagesFunction<Env> = async (context) => {
+    const corsOrigin = resolveCorsOrigin(context.request, true);
+    const headers = buildApiHeaders(corsOrigin, 'GET, POST, OPTIONS', 'public, max-age=300');
     const url = new URL(context.request.url);
     const q = url.searchParams.get('q') || url.searchParams.get('query') || '';
     const limitParam = Number(url.searchParams.get('limit') || 12);
     const limit = Number.isFinite(limitParam) ? Math.min(Math.max(1, limitParam), 30) : 12;
-    return new Response(JSON.stringify(runSearch(q, limit), null, 2), { status: 200, headers: HEADERS });
+    return new Response(JSON.stringify(runSearch(q, limit), null, 2), { status: 200, headers });
 };
 
 export const onRequestPost: PagesFunction<Env> = async (context) => {
-    const body: any = await context.request.json().catch(() => ({}));
-    const q = typeof body?.query === 'string' ? body.query : typeof body?.q === 'string' ? body.q : '';
-    const limit = typeof body?.limit === 'number' ? Math.min(Math.max(1, body.limit), 30) : 12;
-    return new Response(JSON.stringify(runSearch(q, limit), null, 2), { status: 200, headers: HEADERS });
+    const corsOrigin = resolveCorsOrigin(context.request, true);
+    const headers = buildApiHeaders(corsOrigin, 'GET, POST, OPTIONS', 'public, max-age=300');
+    const parsed = await readBoundedJson(context.request, 16 * 1024);
+    if (!parsed.ok) {
+        return new Response(JSON.stringify({ success: false, error: parsed.error }), {
+            status: parsed.status,
+            headers,
+        });
+    }
+    const q =
+        typeof parsed.data.query === 'string'
+            ? parsed.data.query
+            : typeof parsed.data.q === 'string'
+              ? parsed.data.q
+              : '';
+    const limit =
+        typeof parsed.data.limit === 'number' && Number.isFinite(parsed.data.limit)
+            ? Math.min(Math.max(1, parsed.data.limit), 30)
+            : 12;
+    return new Response(JSON.stringify(runSearch(q, limit), null, 2), { status: 200, headers });
 };

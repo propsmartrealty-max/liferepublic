@@ -18,10 +18,6 @@ export const api = {
     leads: {
         create: async (lead: LeadSubmission) => {
             try {
-                const escapeHtml = (str: string) => 
-                    str.replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m] || m));
-
-                const formData = new FormData();
                 const leadName = lead.name?.trim() || 'Valued Visitor';
                 const leadPhone = lead.phone?.trim() || '';
                 const leadEmail = lead.email?.trim() || 'Not Provided';
@@ -31,34 +27,17 @@ export const api = {
                 const currentUrl = lead.url || (typeof window !== 'undefined' ? window.location.href : 'https://life-republic.in');
                 const timestamp = new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' });
 
-                const safeLeadName = escapeHtml(leadName);
-                const safeLeadPhone = escapeHtml(leadPhone);
-                const safeLeadEmail = escapeHtml(leadEmail);
-                const safeClusterName = escapeHtml(clusterName);
-                const safeConfig = escapeHtml(config);
-                const safePurpose = escapeHtml(purpose);
-                const safeMessage = escapeHtml(lead.message || 'Interested in receiving brochure, cost sheet, and booking site tour.');
-                const safeUrl = escapeHtml(currentUrl);
-
-                // 1. Sovereign Local Lead Persistence Backup (Zero Lead Drop Guarantee)
+                // Store only non-PII submission receipt in sessionStorage (zero plaintext phone/email in localStorage)
                 try {
-                    if (typeof window !== 'undefined' && window.localStorage) {
-                        const existing = JSON.parse(localStorage.getItem('lr_leads_backup') || '[]');
-                        existing.unshift({
-                            name: leadName,
-                            phone: leadPhone,
-                            email: leadEmail,
-                            cluster: clusterName,
-                            configuration: config,
-                            purpose,
-                            message: lead.message,
-                            source: lead.source,
-                            url: currentUrl,
-                            timestamp
-                        });
-                        localStorage.setItem('lr_leads_backup', JSON.stringify(existing.slice(0, 100)));
+                    if (typeof window !== 'undefined' && window.sessionStorage) {
+                        const existing = JSON.parse(window.sessionStorage.getItem('lr_lead_receipts') || '[]');
+                        existing.unshift({ cluster: clusterName, configuration: config, purpose, timestamp });
+                        window.sessionStorage.setItem('lr_lead_receipts', JSON.stringify(existing.slice(0, 10)));
+                        window.localStorage?.removeItem('lr_leads_backup');
                     }
-                } catch (_) {}
+                } catch {
+                    // Ignore storage restrictions in private browsing
+                }
 
                 const leadPayload = {
                     name: leadName,
@@ -73,10 +52,8 @@ export const api = {
                 };
 
                 let dispatched = false;
-                let lastError = null;
 
                 // TIER 1: Edge Server-Side Cloudflare Function (/api/leads)
-                // Immune to browser ad-blockers, tracking blockers, and CORS issues
                 try {
                     const edgeResponse = await fetch('/api/leads', {
                         method: 'POST',
@@ -93,28 +70,27 @@ export const api = {
                             dispatched = true;
                         }
                     }
-                } catch (edgeErr) {
-                    console.warn('[Lead Dispatch] Edge function failed, falling back to client FormSubmit:', edgeErr);
-                    lastError = edgeErr;
+                } catch {
+                    dispatched = false;
                 }
 
                 // TIER 2: Opaque Fallback Dispatch (only if server-side /api/leads fails, zero email exposure on client)
                 if (!dispatched) {
                     try {
-                        const web3FormsBody: any = {
+                        const web3FormsBody: Record<string, string> = {
                             access_key: 'b28972bc-8e15-4fe5-86b7-82b12ee0e82b',
-                            subject: `🚨 LEAD: ${leadName} - ${clusterName} (${config})`,
+                            subject: `LEAD: ${leadName} - ${clusterName} (${config})`,
                             from_name: 'Life Republic Portal',
-                            "Applicant Name": leadName,
-                            "Mobile Number": leadPhone,
-                            "Email Address": leadEmail,
-                            "Interested Cluster": clusterName,
-                            "Configuration": config,
-                            "Inquiry Category": purpose,
-                            "Customer Message": lead.message || 'Requesting brochure, pricing, and site visit details.',
-                            "Source Touchpoint": lead.source || 'Website Modal',
-                            "Submission Timestamp (IST)": timestamp,
-                            "Page Origin URL": currentUrl
+                            'Applicant Name': leadName,
+                            'Mobile Number': leadPhone,
+                            'Email Address': leadEmail,
+                            'Interested Cluster': clusterName,
+                            'Configuration': config,
+                            'Inquiry Category': purpose,
+                            'Customer Message': lead.message || 'Requesting brochure, pricing, and site visit details.',
+                            'Source Touchpoint': lead.source || 'Website Modal',
+                            'Submission Timestamp (IST)': timestamp,
+                            'Page Origin URL': currentUrl
                         };
 
                         if (lead.email && lead.email.includes('@')) {
@@ -133,22 +109,24 @@ export const api = {
                         if (response.ok) {
                             dispatched = true;
                         }
-                    } catch (clientErr) {
-                        console.warn('[Lead Dispatch] Fallback dispatch failed:', clientErr);
-                        if (!dispatched) lastError = clientErr;
+                    } catch {
+                        // Fail gracefully without exposing relay keys
                     }
                 }
 
-                // Fire Google Ads & Analytics Conversion Event
-                if (typeof window !== 'undefined' && (window as any).gtag) {
+                // Fire Google Ads & Analytics Conversion Event when gtag is initialized
+                const gtagFn = (window as { gtag?: (...args: unknown[]) => void }).gtag;
+                if (typeof window !== 'undefined' && typeof gtagFn === 'function') {
                     try {
-                        (window as any).gtag('event', 'generate_lead', {
+                        gtagFn('event', 'generate_lead', {
                             event_category: 'Lead Generation',
                             event_label: `${clusterName} - ${config}`,
                             value: 1.0,
                             currency: 'INR'
                         });
-                    } catch (_) {}
+                    } catch {
+                        // Ignore analytics hook errors
+                    }
                 }
 
                 return { success: true, message: 'Lead submitted successfully' };

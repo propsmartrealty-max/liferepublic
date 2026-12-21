@@ -18,7 +18,7 @@ export const PrivacyPolicy: React.FC = () => {
                     </div>
                     
                     <div className="prose prose-lg prose-invert prose-headings:font-sans prose-headings:text-white max-w-none text-gray-300">
-                        <p>Last updated: {new Date().toLocaleDateString()}</p>
+                        <p>Last updated: December 21, 2026</p>
                         
                         <h2>1. Information Collection</h2>
                         <p>When you use our website, we may collect personal information that you voluntarily provide to us when you express an interest in obtaining information about us or our products and services, such as:</p>
@@ -45,8 +45,11 @@ export const PrivacyPolicy: React.FC = () => {
                         <h2>5. Communication Consent & DND Regulations</h2>
                         <p>By submitting your telephone number on our website forms, you expressly grant permission to our sales desk to reach out via phone calls, SMS, and WhatsApp messages regarding project availability and booking appointments, overriding any prior registration on the National Do Not Call (NDNC) registry or Telecom Do Not Disturb (DND) registry.</p>
 
-                        <h2>6. Data Retention & Deletion Requests</h2>
-                        <p>You have the right to request access to the personal data we hold about you or request immediate deletion of your contact number from our calling database. To exercise these rights, please email us at privacy@life-republic.in with the subject line "Data Deletion Request".</p>
+                        <h2>6. Data Retention &amp; Deletion Requests (India DPDP Act 2023)</h2>
+                        <p>In accordance with the Digital Personal Data Protection Act, 2023 (India), you have the right to request access, correction, grievance redressal, or immediate erasure of the personal data we hold about you from our advisory records. To exercise these rights, please email us at privacy@life-republic.in with the subject line &ldquo;Data Deletion Request&rdquo;.</p>
+
+                        <h2>7. Google Consent Mode v2 &amp; Cookie Governance</h2>
+                        <p>We implement Google Consent Mode v2 (<code>ad_storage</code>, <code>ad_user_data</code>, <code>ad_personalization</code>, <code>analytics_storage</code>) defaulting to denied until you grant explicit consent via our cookie governance controls. Declining non-essential storage does not affect your access to project information, floor plans, or site-visit scheduling.</p>
 
                         <h2>7. Data Security</h2>
                         <p>We have implemented appropriate technical and organizational security measures designed to protect the security of any personal information we process. All data transmission is encrypted via 256-bit SSL/TLS protocol.</p>

@@ -1,6 +1,5 @@
 import type { Project } from '../lib/types';
 import { getProjectSlug } from '../data/slug-registry';
-import seoMatrix from '../data/seoMatrix.json';
 import { buildProjectImageAlt, humanizeImageFilename } from '../lib/image-seo';
 
 const DOMAIN = 'https://life-republic.in';
@@ -67,7 +66,7 @@ export const generateGlobalSchema = (path: string = '/') => {
                 'name': 'Kolte Patil Life Republic',
                 'description': '390-Acre Integrated Township in Hinjewadi, Pune',
                 'publisher': { '@id': `${DOMAIN}/#organization` },
-                'keywords': seoMatrix.base.slice(0, 12).join(', '),
+                'keywords': 'Kolte Patil Life Republic Hinjewadi, 2 BHK Flats Hinjewadi, 3 BHK Apartments Pune, 24K Espada Row Houses, Nora Bungalow Plots, MahaRERA Township Marunji',
                 'potentialAction': [{
                     '@type': 'SearchAction',
                     'target': `${DOMAIN}/search?q={search_term_string}`,
@@ -81,7 +80,7 @@ export const generateGlobalSchema = (path: string = '/') => {
                 'name': 'Kolte Patil Life Republic Hinjewadi | Township Site',
                 'isPartOf': { '@id': `${DOMAIN}/#website` },
                 'about': { '@id': `${DOMAIN}/#organization` },
-                'keywords': seoMatrix.base.slice(0, 10).join(', '),
+                'keywords': 'Kolte Patil Life Republic Hinjewadi, Integrated Township Marunji Pune, 2 3 4 BHK Flats Hinjewadi, MahaRERA Registered',
                 'provider': { '@id': `${DOMAIN}/#organization` },
                 'mainEntity': { '@id': `${DOMAIN}/#organization` },
                 'primaryImageOfPage': { '@id': `${DOMAIN}${path}#primaryimage` },

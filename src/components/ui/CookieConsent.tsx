@@ -25,11 +25,25 @@ export const CookieConsent: React.FC = () => {
 
     const acceptCookies = () => {
         localStorage.setItem('cookie-consent', 'accepted');
+        const gtagFn = (window as unknown as { gtag?: (...args: unknown[]) => void }).gtag;
+        gtagFn?.('consent', 'update', {
+            ad_storage: 'granted',
+            ad_user_data: 'granted',
+            ad_personalization: 'granted',
+            analytics_storage: 'granted'
+        });
         setIsVisible(false);
     };
 
     const declineCookies = () => {
         localStorage.setItem('cookie-consent', 'declined');
+        const gtagFn = (window as unknown as { gtag?: (...args: unknown[]) => void }).gtag;
+        gtagFn?.('consent', 'update', {
+            ad_storage: 'denied',
+            ad_user_data: 'denied',
+            ad_personalization: 'denied',
+            analytics_storage: 'denied'
+        });
         setIsVisible(false);
     };
 

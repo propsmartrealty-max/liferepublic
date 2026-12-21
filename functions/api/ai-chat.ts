@@ -1,3 +1,4 @@
+import { buildApiHeaders, cleanTextField, readBoundedJson, resolveCorsOrigin } from '../_security';
 import {
     AI_MODEL_CATALOG,
     buildGroundedSystemPrompt,
@@ -19,7 +20,6 @@ interface Env {
     AI?: {
         run: (model: string, input: { messages: { role: string; content: string }[]; max_tokens?: number; temperature?: number }) => Promise<{ response?: string }>;
     };
-    [key: string]: unknown;
 }
 
 interface ChatHistoryTurn {
@@ -28,19 +28,10 @@ interface ChatHistoryTurn {
     parts?: { text?: string }[];
 }
 
-const JSON_HEADERS = {
-    'Content-Type': 'application/json; charset=utf-8',
-    'Access-Control-Allow-Origin': '*',
-    'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
-    'Access-Control-Allow-Headers': 'Content-Type',
-    'Cache-Control': 'no-store, max-age=0',
-    'X-Content-Type-Options': 'nosniff',
-};
-
 function normalizeHistory(history: ChatHistoryTurn[] = []): { role: 'user' | 'assistant'; content: string }[] {
     if (!Array.isArray(history)) return [];
     return history
-        .slice(-8)
+        .slice(-6)
         .map((turn) => {
             const role: 'user' | 'assistant' = turn?.role === 'user' ? 'user' : 'assistant';
             const text =
@@ -49,7 +40,7 @@ function normalizeHistory(history: ChatHistoryTurn[] = []): { role: 'user' | 'as
                     : Array.isArray(turn?.parts)
                       ? turn.parts.map((p) => p?.text || '').join(' ')
                       : '';
-            return { role, content: sanitizeQueryInput(text) };
+            return { role, content: sanitizeQueryInput(cleanTextField(text, 400)) };
         })
         .filter((t) => t.content.length > 0);
 }
@@ -234,9 +225,11 @@ async function runProvider(
     return null;
 }
 
-export const onRequestOptions: PagesFunction<Env> = async () => new Response(null, { status: 204, headers: JSON_HEADERS });
+export const onRequestOptions: PagesFunction<Env> = async (context) =>
+    new Response(null, { status: 204, headers: buildApiHeaders(resolveCorsOrigin(context.request, true), 'GET, POST, OPTIONS') });
 
 export const onRequestGet: PagesFunction<Env> = async (context) => {
+    const headers = buildApiHeaders(resolveCorsOrigin(context.request, true), 'GET, POST, OPTIONS');
     const env = context.env || {};
     return new Response(
         JSON.stringify(
@@ -277,27 +270,37 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
             null,
             2
         ),
-        { status: 200, headers: JSON_HEADERS }
+        { status: 200, headers }
     );
 };
 
 export const onRequestPost: PagesFunction<Env> = async (context) => {
+    const headers = buildApiHeaders(resolveCorsOrigin(context.request, true), 'GET, POST, OPTIONS');
     try {
-        const body: any = await context.request.json().catch(() => ({}));
-        const rawMessages = Array.isArray(body?.messages) ? body.messages : [];
-        const lastUserMessage = [...rawMessages].reverse().find((m: any) => m?.role === 'user')?.content;
-        const query = sanitizeQueryInput(body?.query || body?.message || body?.prompt || lastUserMessage || '');
+        const parsed = await readBoundedJson(context.request, 16 * 1024);
+        if (!parsed.ok) {
+            return new Response(JSON.stringify({ success: false, error: parsed.error }), {
+                status: parsed.status,
+                headers,
+            });
+        }
+        const body = parsed.data;
+        const rawMessages = Array.isArray(body.messages) ? (body.messages as ChatHistoryTurn[]) : [];
+        const lastUserMessage = [...rawMessages].reverse().find((m) => m?.role === 'user')?.content;
+        const query = sanitizeQueryInput(
+            cleanTextField(body.query || body.message || body.prompt || lastUserMessage || '', 500)
+        );
 
         if (!query) {
             return new Response(JSON.stringify({ success: false, error: 'A non-empty query string is required.' }), {
                 status: 400,
-                headers: JSON_HEADERS,
+                headers,
             });
         }
 
-        const requestedProvider = (typeof body?.provider === 'string' ? body.provider : 'auto') as AIProviderId;
+        const requestedProvider = (typeof body.provider === 'string' ? body.provider : 'auto') as AIProviderId;
         const canonical = getCanonicalTownshipAnswer(query);
-        const history = normalizeHistory(body?.history || rawMessages.slice(0, -1));
+        const history = normalizeHistory((body.history as ChatHistoryTurn[]) || rawMessages.slice(0, -1));
         const systemPrompt = buildGroundedSystemPrompt();
 
         const providerOrder: Exclude<AIProviderId, 'auto' | 'canonical'>[] = [
@@ -346,15 +349,15 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
                 suggestedLinks: canonical.suggestedLinks,
                 timestamp: new Date().toISOString(),
             }),
-            { status: 200, headers: JSON_HEADERS }
+            { status: 200, headers }
         );
-    } catch (error: any) {
+    } catch {
         return new Response(
             JSON.stringify({
                 success: false,
-                error: error?.message || 'Unable to process AI request.',
+                error: 'Unable to process AI request.',
             }),
-            { status: 500, headers: JSON_HEADERS }
+            { status: 500, headers }
         );
     }
 };

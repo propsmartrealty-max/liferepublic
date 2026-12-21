@@ -111,7 +111,7 @@ export const onRequest: PagesFunction = async (context) => {
     const userAgentPre = context.request.headers.get('user-agent') || '';
     const isAIPre = /gptbot|oai-searchbot|chatgpt-user|claudebot|claude-user|claude-searchbot|anthropic-ai|perplexitybot|perplexity-user|google-extended|google-cloudvertexbot|gemini-deep-research|applebot-extended|meta-externalagent|meta-externalfetcher|facebookbot|duckassistbot|cohere-ai|mistralai-user|grokbot|xai-grok|deepseekbot|amazonbot|youbot/i.test(userAgentPre);
     const isBotPre = isAIPre || /googlebot|bingbot|yandex|duckduckbot|slurp|baiduspider|applebot/i.test(userAgentPre);
-    const edgeCache = typeof caches !== 'undefined' ? ((caches as any).default as Cache | undefined) : undefined;
+    const edgeCache = typeof caches !== 'undefined' ? ((caches as unknown as { default?: Cache }).default) : undefined;
     const checkParams = new URLSearchParams(url.search);
     for (const trackingKey of [
         'gclid', 'fbclid', 'gad_source', 'gbraid', 'wbraid',
@@ -151,11 +151,19 @@ export const onRequest: PagesFunction = async (context) => {
     // 3. Enterprise Security & Transport Directives
     headers.set('X-Content-Type-Options', 'nosniff');
     headers.set('X-Frame-Options', 'SAMEORIGIN');
-    headers.set('X-XSS-Protection', '1; mode=block');
+    headers.set('X-XSS-Protection', '0');
+    headers.set('X-Permitted-Cross-Domain-Policies', 'none');
+    headers.set('Cross-Origin-Opener-Policy', 'same-origin-allow-popups');
+    if (!isStaticAsset && !isApiRequest) {
+        headers.set('Cross-Origin-Resource-Policy', 'same-site');
+    }
     headers.set('Referrer-Policy', 'strict-origin-when-cross-origin');
     headers.set('Strict-Transport-Security', 'max-age=63072000; includeSubDomains; preload');
-    headers.set('Content-Security-Policy', "default-src 'self' https: data: 'unsafe-inline' 'unsafe-eval'; img-src 'self' https: data: blob:; font-src 'self' https: data:; connect-src 'self' https: wss:; frame-src 'self' https:;");
-    headers.set('Permissions-Policy', 'accelerometer=(), camera=(), geolocation=(self), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=()');
+    headers.set(
+        'Content-Security-Policy',
+        "default-src 'self' https: data: blob: 'unsafe-inline'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' https: data: blob:; font-src 'self' https: data: https://fonts.gstatic.com; connect-src 'self' https: wss:; media-src 'self' https: data: blob:; worker-src 'self' blob:; frame-src 'self' https:; object-src 'none'; base-uri 'self'; frame-ancestors 'self'; form-action 'self' https://wa.me https://api.web3forms.com; upgrade-insecure-requests;"
+    );
+    headers.set('Permissions-Policy', 'accelerometer=(), camera=(), geolocation=(self), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=(), display-capture=()');
 
 
 
@@ -232,9 +240,20 @@ export const onRequest: PagesFunction = async (context) => {
         : path;
     const canonicalUrl = `https://life-republic.in${normalizedCanonicalPath === '/' ? '/' : normalizedCanonicalPath}`;
 
+    const isPrerenderedPath = PRERENDERED_ROUTES.has(path);
+
     // SEO Hardening Directive & Edge Canonical Signaling
-    if (response.status === 200 && !isApiRoute) {
-        headers.set('X-Robots-Tag', 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1');
+    // Anti-Doorway Policy: only SSR-prerendered curated routes are indexable; dynamic un-prerendered /search* queries are noindex, follow.
+    if (isApiRoute) {
+        headers.set('X-Robots-Tag', 'noindex, nofollow');
+    } else if (response.status === 200) {
+        const isDynamicSearchFallback = !isPrerenderedPath && (path === '/search' || path.startsWith('/search/'));
+        headers.set(
+            'X-Robots-Tag',
+            isDynamicSearchFallback
+                ? 'noindex, follow'
+                : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'
+        );
         if (!isStaticAsset) {
             headers.set(
                 'Link',
@@ -270,8 +289,6 @@ export const onRequest: PagesFunction = async (context) => {
     }
 
     const contentType = headers.get('content-type') || '';
-    const isPrerenderedPath = PRERENDERED_ROUTES.has(path);
-
     // Prevent synthetic Soft 404s for unknown non-prerendered paths
     if (!isStaticAsset && !isApiRequest && contentType.includes('text/html') && response.status === 200 && !isPrerenderedPath && !isValidDynamicSiloPath(path)) {
         return renderNotFoundHtml(path);
@@ -458,6 +475,13 @@ export const onRequest: PagesFunction = async (context) => {
                 element(el) {
                     if (needsDynamicRewrite() && readableSlug) {
                         el.setAttribute('content', dynamicDesc);
+                    }
+                }
+            })
+            .on('meta[name="robots"]', {
+                element(el) {
+                    if (!isPrerenderedPath && (path === '/search' || path.startsWith('/search/'))) {
+                        el.setAttribute('content', 'noindex, follow');
                     }
                 }
             })

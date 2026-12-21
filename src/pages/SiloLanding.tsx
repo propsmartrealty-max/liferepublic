@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { useParams, Link, useLocation } from 'react-router-dom';
 import { extractSiloData } from '../lib/pSEO-engine';
 import { SEO } from '../components/seo/SEO';
@@ -11,6 +11,45 @@ import {
 import { Button } from '../components/ui/Button';
 import { EMICalculator } from '../components/ui/EMICalculator';
 
+const CURATED_LANDMARKS = new Set([
+    'life-republic-vs-megapolis-hinjewadi',
+    'life-republic-vs-godrej-woodsville-hinjewadi',
+    'life-republic-vs-vtp-bellissimo-hinjewadi',
+    'life-republic-vs-kohinoor-coral-hinjewadi',
+    'life-republic-vs-shapoorji-joyville-hinjewadi',
+    'life-republic-vs-kasturi-balmoral-hinjewadi',
+    'life-republic-vs-rohan-nidita-hinjewadi',
+    'pune-metro-line-3-connectivity-life-republic',
+    'pmrda-ring-road-marunji-life-republic',
+    'anisha-global-school-life-republic-campus',
+    'crimson-club-sports-academy-life-republic',
+    '3.5-acre-urban-park-botanical-gardens',
+    'mumbai-pune-expressway-gahunje-exit-connectivity',
+    'walk-to-work-homes-hinjewadi-phase-1-it-park',
+    'it-professionals-housing-hinjewadi-phase-2-tcs-wipro-infosys',
+    'nri-investment-guide-life-republic-pune',
+]);
+const CURATED_INTENTS = ['price', 'floor-plans', 'brochure', 'rera-number', 'possession-date', 'reviews', 'site-visit', 'booking-offers'];
+const CURATED_CORRIDORS = [
+    '2-bhk-flats-in-hinjewadi-kolte-patil-life-republic',
+    '2.5-bhk-flats-in-hinjewadi-echoes',
+    '3-bhk-flats-in-hinjewadi-kolte-patil-life-republic',
+    '4-bhk-flats-in-hinjewadi-kolte-patil-life-republic',
+    'row-houses-in-hinjewadi-24k-espada',
+    'villas-in-hinjewadi-villas',
+    'plots-in-hinjewadi-nora',
+    '2-bhk-flats-in-marunji-duet',
+    '3-bhk-flats-in-marunji-atmos',
+    '2-bhk-flats-in-wakad-aros',
+    '2-bhk-flats-in-hinjewadi-universe',
+    '3-bhk-flats-in-hinjewadi-canvas',
+    '2-bhk-flats-in-hinjewadi-qrious',
+];
+const CURATED_SILO_SLUGS = new Set([
+    ...CURATED_LANDMARKS,
+    ...CURATED_INTENTS.flatMap((i) => CURATED_CORRIDORS.map((c) => `${i}-${c}`)),
+]);
+
 export const SiloLanding: React.FC = () => {
     const { siloSlug } = useParams<{ siloSlug?: string }>();
     const location = useLocation();
@@ -18,8 +57,8 @@ export const SiloLanding: React.FC = () => {
                        new URLSearchParams(location.search).get('query') || 
                        new URLSearchParams(location.search).get('keyword') || '';
     const activeSlug = siloSlug || queryParam || 'kolte-patil-life-republic-township-hinjewadi';
+    const isCuratedIndexable = Boolean(siloSlug && CURATED_SILO_SLUGS.has(siloSlug.toLowerCase()));
     const siloData = extractSiloData(activeSlug);
-    const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
 
     const canonicalPath = siloSlug ? `/search/${siloSlug}` : `/search/${activeSlug}`;
     const currentUrl = `https://life-republic.in${canonicalPath}`;
@@ -124,6 +163,7 @@ export const SiloLanding: React.FC = () => {
                 canonical={canonicalPath}
                 image="/images/projects/walkthrough.jpg"
                 schema={siloSchemas}
+                noindex={!isCuratedIndexable}
                 breadcrumbItems={[
                     { name: 'Home', item: '/' },
                     { name: 'Search', item: '/locations-directory' },
@@ -310,32 +350,24 @@ export const SiloLanding: React.FC = () => {
                                 </p>
 
                                 <div className="space-y-3">
-                                    {siloData.faqs.map((faq, index) => {
-                                        const isOpen = openFaqIndex === index;
-                                        return (
-                                            <div 
-                                                key={index} 
-                                                className="bg-white border border-gray-200 rounded-xl overflow-hidden shadow-sm"
-                                            >
-                                                <button
-                                                    onClick={() => setOpenFaqIndex(isOpen ? null : index)}
-                                                    className="w-full text-left p-4 sm:p-5 flex items-center justify-between gap-4 font-semibold text-sm sm:text-base text-[#202124] hover:bg-gray-50 transition-colors"
-                                                    aria-expanded={isOpen}
-                                                >
-                                                    <span>{faq.question}</span>
-                                                    <ChevronDown 
-                                                        size={18} 
-                                                        className={`text-gray-500 transition-transform flex-shrink-0 ${isOpen ? 'rotate-180' : ''}`} 
-                                                    />
-                                                </button>
-                                                {isOpen && (
-                                                    <div className="px-4 pb-4 sm:px-5 sm:pb-5 text-sm text-[#5F6368] leading-relaxed border-t border-gray-100 pt-3">
-                                                        {faq.answer}
-                                                    </div>
-                                                )}
+                                    {siloData.faqs.map((faq, index) => (
+                                        <details
+                                            key={index}
+                                            open={index === 0}
+                                            className="group bg-white border border-gray-200 rounded-xl overflow-hidden shadow-sm"
+                                        >
+                                            <summary className="w-full cursor-pointer list-none p-4 sm:p-5 flex items-center justify-between gap-4 font-semibold text-sm sm:text-base text-[#202124] hover:bg-gray-50 transition-colors">
+                                                <span>{faq.question}</span>
+                                                <ChevronDown
+                                                    size={18}
+                                                    className="text-gray-500 transition-transform flex-shrink-0 group-open:rotate-180"
+                                                />
+                                            </summary>
+                                            <div className="px-4 pb-4 sm:px-5 sm:pb-5 text-sm text-[#5F6368] leading-relaxed border-t border-gray-100 pt-3 faq-answer">
+                                                {faq.answer}
                                             </div>
-                                        );
-                                    })}
+                                        </details>
+                                    ))}
                                 </div>
                             </div>
 

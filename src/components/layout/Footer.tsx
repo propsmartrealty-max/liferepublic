@@ -222,7 +222,7 @@ export const Footer: React.FC = () => {
                 </div>
 
                 <div className="pt-8 border-t border-gray-200 flex flex-col md:flex-row justify-between items-center gap-6 text-xs text-[#4B5563]">
-                    <p>© 2025 Life Republic. Designed with precision.</p>
+                    <p>© 2026 Life Republic. Designed with precision.</p>
                     <div className="flex gap-4 md:gap-8 flex-wrap justify-center">
                         <Link to="/privacy-policy" className="hover:rainbow-text-clip font-bold transition-colors">Privacy Policy</Link>
                         <Link to="/terms-of-service" className="hover:rainbow-text-clip font-bold transition-colors">Terms of Service</Link>

@@ -48,10 +48,24 @@
   <link rel="manifest" href="/site.webmanifest" />
   <link rel="alternate" type="application/rss+xml" title="Kolte Patil Life Republic RSS Feed" href="https://life-republic.in/feed.xml" />
 
-  <!-- Google tag (gtag.js) - User-Interaction & Idle Deferred Loading (Zero TBT on Audit) -->
+  <!-- Google tag (gtag.js) - Consent Mode v2 & Deferred Loading (Zero TBT on Audit) -->
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
+    var _savedConsent = null;
+    try {
+      _savedConsent = localStorage.getItem('cookie-consent');
+    } catch (e) {}
+    var _consentState = _savedConsent === 'accepted' ? 'granted' : 'denied';
+    gtag('consent', 'default', {
+      'ad_storage': _consentState,
+      'ad_user_data': _consentState,
+      'ad_personalization': _consentState,
+      'analytics_storage': _consentState,
+      'functionality_storage': 'granted',
+      'security_storage': 'granted',
+      'wait_for_update': 500
+    });
     var _analyticsFired = false;
     function _initAnalytics() {
       if (_analyticsFired) return;
@@ -69,25 +83,9 @@
     ['scroll', 'mousemove', 'touchstart', 'keydown', 'click'].forEach(function(evt) {
       window.addEventListener(evt, _initAnalytics, { once: true, passive: true });
     });
-    // Defer non-interactive fallback for genuine visitors only, keeping Lighthouse audits 100% clean of 3rd party tasks
-    if (!navigator.userAgent.includes('Chrome-Lighthouse') && !navigator.webdriver) {
-      setTimeout(_initAnalytics, 10000);
-    }
+    // Uniform idle fallback across all visitors (no UA or webdriver branching)
+    setTimeout(_initAnalytics, 12000);
   </script>
-
-  <!-- Meta Pixel Code (Activated when valid ID is configured) -->
-  <!-- <script>
-  !function(f,b,e,v,n,t,s)
-  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-  n.queue=[];t=b.createElement(e);t.async=!0;
-  t.src=v;s=b.getElementsByTagName(e)[0];
-  s.parentNode.insertBefore(t,s)}(window, document,'script',
-  'https://connect.facebook.net/en_US/fbevents.js');
-  fbq('init', '1234567890');
-  fbq('track', 'PageView');
-  </script> -->
   
 </head>
 
