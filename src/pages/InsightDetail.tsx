@@ -16,7 +16,7 @@ export const InsightDetail: React.FC = () => {
     }
 
     return (
-        <div className="bg-surface min-h-[75vh] pt-4 pb-24">
+        <div className="bg-[#F8F9FA] text-[#202124] min-h-[75vh] pt-8 pb-20">
             <SEO
                 title={article.title}
                 description={article.excerpt}
@@ -35,29 +35,29 @@ export const InsightDetail: React.FC = () => {
                 ]}
             />
 
-            <div className="container mx-auto px-4">
+            <div className="container mx-auto px-4 max-w-7xl">
                 {/* Breadcrumbs */}
-                <div className="flex items-center gap-2 text-xs font-bold tracking-tight font-medium text-[#5F6368] mb-12 overflow-x-auto whitespace-nowrap pb-2">
-                    <Link to="/" className="hover:rainbow-text-clip font-bold transition-colors">Home</Link>
+                <div className="flex items-center gap-2 text-xs font-bold tracking-tight text-[#5F6368] mb-10 overflow-x-auto whitespace-nowrap pb-2">
+                    <Link to="/" className="hover:text-amber-700 transition-colors">Home</Link>
                     <ChevronRight size={12} />
-                    <Link to="/insights" className="hover:rainbow-text-clip font-bold transition-colors">Insights</Link>
+                    <Link to="/insights" className="hover:text-amber-700 transition-colors">Insights</Link>
                     <ChevronRight size={12} />
-                    <span className="text-[#E5C07B]">{article.title}</span>
+                    <span className="text-amber-700">{article.title}</span>
                 </div>
 
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
                     {/* Main Content */}
-                    <div className="lg:col-span-8">
-                        <header className="mb-12">
-                            <span className="rainbow-text-clip font-bold text-xs font-bold tracking-tight font-semibold block mb-4">
+                    <div className="lg:col-span-8 bg-white rounded-3xl p-6 sm:p-10 border border-gray-200 shadow-sm">
+                        <header className="mb-8 border-b border-gray-200 pb-6">
+                            <span className="text-amber-700 text-xs font-bold uppercase tracking-widest block mb-3">
                                 {article.category}
                             </span>
-                            <h1 className="text-4xl md:text-5xl font-sans font-bold text-[#E5C07B] mb-6 leading-tight">
+                            <h1 className="text-3xl md:text-4xl font-sans font-bold text-[#202124] mb-4 leading-tight">
                                 {article.title}
                             </h1>
-                            <div className="flex items-center gap-6 text-sm text-[#202124]">
+                            <div className="flex items-center gap-6 text-sm text-[#5F6368]">
                                 <div className="flex items-center gap-2">
-                                    <Calendar size={16} className="rainbow-text-clip font-bold" />
+                                    <Calendar size={16} className="text-amber-700" />
                                     <span>{new Date(article.publishDate).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}</span>
                                 </div>
                             </div>
@@ -65,15 +65,15 @@ export const InsightDetail: React.FC = () => {
 
                         {/* Article Content */}
                         <article 
-                            className="prose prose-lg prose-headings:font-sans prose-headings:text-[#E5C07B] prose-p:text-[#202124] prose-a:rainbow-text-clip font-bold hover:prose-a:rainbow-text-clip font-bold-dark max-w-none mb-12"
+                            className="prose prose-lg max-w-none prose-headings:font-sans prose-headings:text-[#202124] prose-p:text-[#374151] prose-li:text-[#374151] prose-strong:text-[#111827] prose-a:text-amber-700 prose-a:font-semibold hover:prose-a:underline mb-10"
                             dangerouslySetInnerHTML={{ __html: article.content }}
                         />
 
                         {/* Tags */}
-                        <div className="flex flex-wrap gap-3 mt-12 pt-8 border-t border-white/20">
+                        <div className="flex flex-wrap gap-3 pt-6 border-t border-gray-200">
                             {article.tags.map(tag => (
-                                <div key={tag} className="flex items-center gap-2 px-4 py-2 bg-white border border-white/20 rounded-full text-xs font-bold text-[#5F6368]">
-                                    <Tag size={12} className="rainbow-text-clip font-bold" />
+                                <div key={tag} className="flex items-center gap-2 px-4 py-2 bg-[#F8F9FA] border border-gray-200 rounded-full text-xs font-bold text-[#374151]">
+                                    <Tag size={12} className="text-amber-700" />
                                     {tag}
                                 </div>
                             ))}
@@ -82,13 +82,13 @@ export const InsightDetail: React.FC = () => {
 
                     {/* Sidebar */}
                     <div className="lg:col-span-4">
-                        <div className="sticky top-32 space-y-8">
-                            <div className="bg-white rounded-3xl p-8 shadow-xl border border-gray-200 relative overflow-hidden">
-                                <div className="absolute top-0 right-0 w-32 h-32 bg-accent/5 rounded-bl-[100%] pointer-events-none"></div>
-                                <h3 className="text-2xl font-sans font-bold text-[#202124] mb-2">Interested in {article.title.split('|')[0].trim()}?</h3>
-                                <p className="text-sm text-[#5F6368] mb-6">Schedule a virtual tour or get the latest unit price sheet and MahaRERA details.</p>
+                        <div className="sticky top-28 space-y-6">
+                            <div className="bg-white rounded-3xl p-8 shadow-sm border border-gray-200 relative overflow-hidden">
+                                <div className="absolute top-0 right-0 w-32 h-32 bg-amber-500/10 rounded-bl-[100%] pointer-events-none"></div>
+                                <h2 className="text-2xl font-sans font-bold text-[#202124] mb-2">Interested in {article.title.split('|')[0].trim()}?</h2>
+                                <p className="text-sm text-[#5F6368] mb-6 leading-relaxed">Schedule a virtual tour or receive official floor plans, unit cost sheets, and MahaRERA documents.</p>
                                 <Button 
-                                    className="w-full shadow-lg" 
+                                    className="w-full shadow-md" 
                                     onClick={() => window.dispatchEvent(new CustomEvent('open-enquiry-modal'))}
                                 >
                                     Request Callback

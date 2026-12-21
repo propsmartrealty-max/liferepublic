@@ -56,7 +56,7 @@ export const Footer: React.FC = () => {
                                     href={href}
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="h-12 w-12 rounded-full border border-strong flex items-center justify-center hover:bg-accent hover:border-accent hover:text-[#202124] font-bold transition-all duration-300 group"
+                                    className="h-12 w-12 rounded-full border border-gray-200 flex items-center justify-center hover:bg-amber-500/20 hover:border-amber-600 hover:text-[#202124] font-bold transition-all duration-300 group"
                                     aria-label={label}
                                 >
                                     <Icon size={20} className="text-[#202124] font-bold/60 group-hover:text-[#202124] font-bold transition-colors" />
@@ -147,28 +147,28 @@ export const Footer: React.FC = () => {
                         <h3 className="text-lg font-sans font-bold mb-8 text-[#202124]">Sales Office & Experience Centre</h3>
                         <div className="space-y-6">
                             <div className="flex items-start gap-4 group">
-                                <div className="p-3 rounded-2xl bg-transparent border-2 border-strong group-hover:bg-accent/20 transition-colors">
+                                <div className="p-3 rounded-2xl bg-transparent border-2 border-gray-200 group-hover:bg-amber-500/20 transition-colors">
                                     <MapPin size={20} className="rainbow-text-clip font-bold" />
                                 </div>
                                 <div className="space-y-1">
                                     <p className="text-[#202124] font-medium">Official Sales Office</p>
                                     <p className="text-sm text-gray-700">Life Republic Township, Marunji Road, Hinjewadi, Pune 411057 (Mulshi)</p>
                                     <p className="text-xs font-semibold text-emerald-700 mt-1">Open Daily: 9:00 AM – 7:00 PM</p>
-                                    <Link to="/life-republic-sales-office-hinjewadi" className="inline-block text-xs font-bold text-accent hover:underline mt-1">
+                                    <Link to="/life-republic-sales-office-hinjewadi" className="inline-block text-xs font-bold text-amber-700 hover:underline mt-1">
                                         Book VIP Visit & Directions →
                                     </Link>
                                 </div>
                             </div>
 
                             <div className="flex items-center gap-4 group">
-                                <div className="p-3 rounded-2xl bg-transparent border-2 border-strong group-hover:bg-accent/20 transition-colors">
+                                <div className="p-3 rounded-2xl bg-transparent border-2 border-gray-200 group-hover:bg-amber-500/20 transition-colors">
                                     <Phone size={20} className="rainbow-text-clip font-bold" />
                                 </div>
                                 <div>
                                     <p className="text-[#202124] font-medium">Sales Desk & Site Visits</p>
                                     <button 
                                         onClick={() => setIsEnquiryOpen(true)}
-                                        className="text-sm text-text-muted hover:text-[#202124] font-bold transition-colors cursor-pointer"
+                                        className="text-sm text-[#4B5563] hover:text-[#202124] font-bold transition-colors cursor-pointer"
                                     >
                                         Schedule Free VIP Cab & Visit
                                     </button>
@@ -179,36 +179,36 @@ export const Footer: React.FC = () => {
                 </div>
 
                 {/* Township FAQs */}
-                <div className="border-t border-strong py-12 mt-12">
+                <div className="border-t border-gray-200 py-12 mt-12">
                     <h3 className="text-xl font-bold text-[#202124] tracking-tight mb-8">Frequently Asked Questions: Kolte Patil Life Republic Pune</h3>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-8 text-sm">
                         <div className="space-y-6">
                             <div>
                                 <h4 className="font-bold text-[#202124] mb-2">What is Kolte Patil Life Republic?</h4>
-                                <p className="text-text-muted">Life Republic by Kolte-Patil is a ~390-acre integrated township in Hinjewadi, Pune. It features premium residential clusters (like Canvas, Qrious, Duet, and Echoes), high-street retail, schools, and 50+ world-class amenities designed for a holistic community lifestyle.</p>
+                                <p className="text-[#4B5563] font-normal">Life Republic by Kolte-Patil is a ~390-acre integrated township in Hinjewadi, Pune. It features premium residential clusters (like Canvas, Qrious, Duet, and Echoes), high-street retail, schools, and 50+ world-class amenities designed for a holistic community lifestyle.</p>
                             </div>
                             <div>
                                 <h4 className="font-bold text-[#202124] mb-2">Where is Life Republic located?</h4>
-                                <p className="text-text-muted">The township is strategically located at <a href="https://www.google.com/maps/dir//Life+Republic+Sales+Office+Or+Main+Office,+Survey+No.+74+Hinjawadi+-+Marunji,+Hinjawadi+-+Kasarsai+Rd,+Taluka,+Mulshi,+Maharashtra+411033/@18.6459725,73.7360171,15z/data=!4m8!4m7!1m0!1m5!1m1!1s0x3bc2ba5053b55b4b:0x14d3205e23f3f5f7!2m2!1d73.7093735!2d18.6182576?entry=ttu&g_ep=EgoyMDI2MDkyMy4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer" className="font-bold underline hover:text-accent transition-colors">Survey No. 74, Marunji, Hinjawadi-Marunji-Kasarsai Road, Taluka Mulshi, Pune 411057</a>, just ~4.5 km from the Hinjewadi IT Park Phase 1, offering excellent connectivity to Mumbai-Bengaluru Highway.</p>
+                                <p className="text-[#4B5563] font-normal">The township is strategically located at <a href="https://www.google.com/maps/dir//Life+Republic+Sales+Office+Or+Main+Office,+Survey+No.+74+Hinjawadi+-+Marunji,+Hinjawadi+-+Kasarsai+Rd,+Taluka,+Mulshi,+Maharashtra+411033/@18.6459725,73.7360171,15z/data=!4m8!4m7!1m0!1m5!1m1!1s0x3bc2ba5053b55b4b:0x14d3205e23f3f5f7!2m2!1d73.7093735!2d18.6182576?entry=ttu&g_ep=EgoyMDI2MDkyMy4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer" className="font-bold underline text-[#202124] hover:text-amber-700 transition-colors">Survey No. 74, Marunji, Hinjawadi-Marunji-Kasarsai Road, Taluka Mulshi, Pune 411057</a>, just ~4.5 km from the Hinjewadi IT Park Phase 1, offering excellent connectivity to Mumbai-Bengaluru Highway.</p>
                             </div>
                         </div>
                         <div className="space-y-6">
                             <div>
                                 <h4 className="font-bold text-[#202124] mb-2">What are the configurations and price range?</h4>
-                                <p className="text-text-muted">Life Republic offers smart 2 & 3 BHKs (Universe, Echoes, Duet) starting from ₹78 Lakhs*, to Ultra-Luxury 3 & 4 BHKs (Canvas) and Row Houses (24K Espada) up to ₹3.40 Cr*, catering to IT professionals and luxury home buyers.</p>
+                                <p className="text-[#4B5563] font-normal">Life Republic offers smart 2 & 3 BHKs (Universe, Echoes, Duet) starting from ₹78 Lakhs*, to Ultra-Luxury 3 & 4 BHKs (Canvas) and Row Houses (24K Espada) up to ₹3.40 Cr*, catering to IT professionals and luxury home buyers.</p>
                             </div>
                             <div>
                                 <h4 className="font-bold text-[#202124] mb-2">Are the projects MahaRERA registered?</h4>
-                                <p className="text-text-muted">Yes, all active clusters within the Life Republic township are fully registered under MahaRERA. Specific numbers (e.g., P52100077008 for Canvas) are listed below for verification.</p>
+                                <p className="text-[#4B5563] font-normal">Yes, all active clusters within the Life Republic township are fully registered under MahaRERA. Specific numbers (e.g., P52100077008 for Canvas) are listed below for verification.</p>
                             </div>
                         </div>
                     </div>
                 </div>
 
                 {/* RERA Numbers Section */}
-                <div className="border-t border-strong py-8">
+                <div className="border-t border-gray-200 py-8">
                     <h3 className="text-sm font-bold text-[#202124] tracking-tight font-medium mb-4">RERA Registration Numbers</h3>
-                    <div className="flex flex-wrap gap-x-6 gap-y-2 text-[10px] text-text-muted hover:text-[#202124]">
+                    <div className="flex flex-wrap gap-x-6 gap-y-2 text-[10px] text-[#4B5563] hover:text-[#202124]">
                         {RERA_REGISTRY.map((item: { title: string, rera: string }, index: number) => (
                             <span key={index} className="flex items-center gap-1">
                                 <span className="text-[#202124]">{item.title}:</span>
@@ -216,12 +216,12 @@ export const Footer: React.FC = () => {
                             </span>
                         ))}
                     </div>
-                    <p className="text-[10px] text-text-muted mt-4 italic">
-                        The projects have been registered via MahaRERA registration numbers and are available on the <a href="https://maharera.maharashtra.gov.in/" target="_blank" rel="noopener noreferrer" className="text-text-muted hover:text-[#202124] hover:rainbow-text-clip font-bold underline">MahaRERA Maharashtra Official Portal</a> under registered projects.
+                    <p className="text-[10px] text-[#4B5563] mt-4 italic">
+                        The projects have been registered via MahaRERA registration numbers and are available on the <a href="https://maharera.maharashtra.gov.in/" target="_blank" rel="noopener noreferrer" className="text-[#202124] hover:rainbow-text-clip font-bold underline">MahaRERA Maharashtra Official Portal</a> under registered projects.
                     </p>
                 </div>
 
-                <div className="pt-8 border-t border-strong flex flex-col md:flex-row justify-between items-center gap-6 text-xs text-text-muted">
+                <div className="pt-8 border-t border-gray-200 flex flex-col md:flex-row justify-between items-center gap-6 text-xs text-[#4B5563]">
                     <p>© 2025 Life Republic. Designed with precision.</p>
                     <div className="flex gap-4 md:gap-8 flex-wrap justify-center">
                         <Link to="/privacy-policy" className="hover:rainbow-text-clip font-bold transition-colors">Privacy Policy</Link>
@@ -235,7 +235,7 @@ export const Footer: React.FC = () => {
                 
                 
                 {/* Massive SEO Silo - Compacted with Accessible Touch Targets */}
-                <div className="border-t border-strong pt-6 pb-2 mt-8 text-xs text-text-muted">
+                <div className="border-t border-gray-200 pt-6 pb-2 mt-8 text-xs text-[#4B5563]">
                     <div className="flex flex-col gap-6">
                         <div>
                             <span className="font-bold text-[#202124] mr-2 uppercase tracking-widest block sm:inline mb-2 sm:mb-0">Configurations:</span>
@@ -282,7 +282,7 @@ export const Footer: React.FC = () => {
                 {/* Kolte Patil Life Republic Entire Keyword Ecosystem & Search Matrix */}
                 <KeywordEcosystem />
 
-                <div className="mt-8 pt-8 border-t border-strong text-xs text-gray-600 text-center leading-relaxed space-y-3">
+                <div className="mt-8 pt-8 border-t border-gray-200 text-xs text-gray-600 text-center leading-relaxed space-y-3">
                     <p>
                         <strong>Regulatory & Brand Disclosure:</strong> This website is an informational and marketing portal managed by an Authorized Channel Partner for Kolte-Patil Developers Ltd. promoting Life Republic Township, Hinjewadi, Pune. It does not constitute an offer or solicitation. The developer's official website is <a href="https://www.koltepatil.com" target="_blank" rel="noopener noreferrer" className="underline font-medium text-gray-700">koltepatil.com</a>.
                     </p>

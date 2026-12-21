@@ -76,6 +76,7 @@ export const Testimonials: React.FC = () => {
                 "lowPrice": "7800000",
                 "highPrice": "35000000",
                 "offerCount": "16",
+                "priceValidUntil": "2027-12-31",
                 "availability": "https://schema.org/InStock"
             },
             "aggregateRating": {

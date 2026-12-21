@@ -86,8 +86,8 @@ async function generateSitemaps() {
     console.log('Generating High-Authority Accurate pSEO Matrix...');
     const urlSet = new Set();
 
-    // 1. Township-Level Core Intent × Accurate Config × West Pune Corridor
-    for (const entity of ['kolte-patil-life-republic', 'life-republic-township']) {
+    // 1. Township-Level Core Intent × Accurate Config × West Pune Corridor (canonical single brand entity to eliminate duplicate silos)
+    for (const entity of ['kolte-patil-life-republic']) {
         const configs = ENTITY_CONFIGS[entity];
         for (const intent of pSEOMatrix.intents) {
             for (const config of configs) {

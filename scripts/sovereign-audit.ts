@@ -563,6 +563,10 @@ walkAllFiles(DIST_DIR, (filepath) => {
         console.error(`❌ [Anomaly: MarkdownRender] dist/${rel} leaked unrendered ### Markdown inside SSR HTML`);
         errorCount++;
     }
+    if (/\b(?:bg-surface|text-text-muted|border-strong|border-border-strong)\b/.test(html)) {
+        console.error(`❌ [Anomaly: StyleContrast] Undefined legacy CSS utility class found in dist/${rel}`);
+        errorCount++;
+    }
     // Check Product Rich Result completeness whenever review/aggregateRating is present
     const ldMatches = [...html.matchAll(/<script\s+[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)];
     for (const m of ldMatches) {
@@ -574,6 +578,16 @@ walkAllFiles(DIST_DIR, (filepath) => {
                     if (!item.offers || !item.image) {
                         console.error(`❌ [Anomaly: RichResults] Product schema missing offers/image in dist/${rel}`);
                         errorCount++;
+                    }
+                    if (item.offers && item.offers['@type'] === 'AggregateOffer') {
+                        if (item.offers.price !== undefined) {
+                            console.error(`❌ [Anomaly: RichResults] AggregateOffer has invalid price property in dist/${rel}`);
+                            errorCount++;
+                        }
+                        if (!item.offers.priceValidUntil) {
+                            console.error(`❌ [Anomaly: RichResults] AggregateOffer missing priceValidUntil in dist/${rel}`);
+                            errorCount++;
+                        }
                     }
                 }
             }

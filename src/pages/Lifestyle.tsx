@@ -55,7 +55,7 @@ const VolumeItem = ({ vol, idx }: { vol: any, idx: number }) => {
             </div>
             <div className="lg:w-1/2 space-y-16">
                 <div className="flex items-center gap-4">
-                    <div className="p-8 bg-white rainbow-text-clip font-bold rounded-[24px] shadow-[0_30px_60px_-15px_rgba(0,0,0,0.5)] border border-border-strong group-hover:rotate-12 transition-transform">
+                    <div className="p-8 bg-white rainbow-text-clip font-bold rounded-[24px] shadow-[0_30px_60px_-15px_rgba(0,0,0,0.5)] border border-gray-200 group-hover:rotate-12 transition-transform">
                         <vol.icon size={48} strokeWidth={1.5} />
                     </div>
                     <div>
@@ -106,13 +106,13 @@ export const Lifestyle: React.FC = () => {
                         <h1 className="text-4xl md:text-6xl lg:text-7xl font-sans font-bold text-[#202124] mb-4 tracking-tighter leading-[0.95]">
                             Township Lifestyle at <br /> <span className="italic rainbow-text-clip font-bold">Kolte Patil Life Republic, Hinjewadi</span>
                         </h1>
-                        <p className="text-3xl md:text-4xl text-text-muted max-w-6xl mx-auto leading-relaxed font-medium italic">
+                        <p className="text-3xl md:text-4xl text-[#5F6368] max-w-6xl mx-auto leading-relaxed font-medium italic">
                             Synthesizing nature, schools, retail avenues, and community parks into a seamless 390-acre resident experience in Hinjewadi, Pune.
                         </p>
                     </motion.div>
                 </div>
                 
-                <div className="absolute bottom-24 left-24 hidden lg:flex items-center gap-8 text-text-muted">
+                <div className="absolute bottom-24 left-24 hidden lg:flex items-center gap-8 text-[#5F6368]">
                     <div className="flex items-center gap-3"><Zap size={24} className="rainbow-text-clip font-bold" /><span className="text-[11px] font-bold tracking-tight font-semibold">Atmosphere Sync Active</span></div>
                     <div className="flex items-center gap-3"><Globe size={24} /><span className="text-[11px] font-bold tracking-tight font-semibold">390-Acre structural mesh</span></div>
                 </div>
@@ -149,11 +149,11 @@ export const Lifestyle: React.FC = () => {
                                 { label: 'Infrastructure', val: '2026', icon: Zap, color: 'text-orange-400' }
                             ].map((stat, i) => (
                                 <motion.div key={i} initial={{ opacity: 0, y: 50 }} whileInView={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.15 }} className="space-y-12 group/stat">
-                                    <div className="w-24 h-24 bg-surface border border-border-strong rounded-[24px] flex items-center justify-center text-text-muted mx-auto group-hover/stat:bg-accent group-hover/stat:text-[#202124] group-hover/stat:rotate-12 transition-all shadow-2xl">
+                                    <div className="w-24 h-24 bg-[#F8F9FA] border border-gray-200 rounded-[24px] flex items-center justify-center text-[#5F6368] mx-auto group-hover/stat:bg-amber-500 group-hover/stat:text-[#202124] group-hover/stat:rotate-12 transition-all shadow-2xl">
                                         <stat.icon size={48} strokeWidth={1} />
                                     </div>
                                     <div className={`text-4xl md:text-5xl lg:text-5xl font-sans font-bold tracking-tighter group-hover/stat:scale-110 transition-transform ${stat.color}`}>{stat.val}</div>
-                                    <div className="text-[14px] font-bold text-text-muted tracking-tight font-semibold">{stat.label}</div>
+                                    <div className="text-[14px] font-bold text-[#5F6368] tracking-tight font-semibold">{stat.label}</div>
                                 </motion.div>
                             ))}
                         </div>

@@ -124,8 +124,8 @@ export const HyperLocalLanding: React.FC = () => {
                 'priceCurrency': 'INR',
                 'lowPrice': '7800000',
                 'highPrice': '35000000',
-                'price': '7800000',
                 'offerCount': projects.length || 3,
+                'priceValidUntil': '2027-12-31',
                 'availability': 'https://schema.org/InStock'
             }
         }

@@ -330,22 +330,51 @@ export const onRequest: PagesFunction = async (context) => {
             .replace(/\brera\b/gi, 'RERA')
             .replace(/\b\w/g, (c) => c.toUpperCase());
 
-        const dynamicTitle = readableSlug
-            ? `${readableSlug} | Kolte Patil Life Republic`.slice(0, 62)
+        const baseTitle = readableSlug
+            ? `${readableSlug} | Kolte Patil Life Republic`
             : 'Kolte Patil Life Republic Hinjewadi | Flats, Villas & Prices';
+        const dynamicTitle = baseTitle.length <= 62
+            ? baseTitle
+            : `${readableSlug} | Life Republic`.length <= 62
+                ? `${readableSlug} | Life Republic`
+                : `${readableSlug.slice(0, 44).replace(/\s+\S*$/, '').trim()} | Life Republic`;
         const dynamicDesc = readableSlug
             ? `Explore ${readableSlug} at Kolte Patil Life Republic 390-acre township in Hinjewadi, Pune. View verified pricing, floor plans, amenities & MahaRERA details.`
             : 'Explore Kolte Patil Life Republic, 390-acre township in Hinjewadi Pune. Check 2, 3 & 4 BHK flats, villas from ₹78L*, floor plans, brochure & MahaRERA details.';
 
-        const dynamicSchemaJson = JSON.stringify({
-            '@context': 'https://schema.org',
-            '@type': 'WebPage',
-            name: dynamicTitle,
-            description: dynamicDesc,
-            url: canonicalUrl,
-            isPartOf: { '@id': 'https://life-republic.in/#website' },
-            about: { '@id': 'https://life-republic.in/#organization' },
-        });
+        const dynamicSchemaJson = JSON.stringify([
+            {
+                '@context': 'https://schema.org',
+                '@type': 'WebPage',
+                name: dynamicTitle,
+                description: dynamicDesc,
+                url: canonicalUrl,
+                isPartOf: { '@id': 'https://life-republic.in/#website' },
+                about: { '@id': 'https://life-republic.in/#organization' },
+            },
+            {
+                '@context': 'https://schema.org',
+                '@type': 'FAQPage',
+                mainEntity: [
+                    {
+                        '@type': 'Question',
+                        name: `What is the price range and configuration for ${readableSlug || 'Kolte Patil Life Republic'}?`,
+                        acceptedAnswer: {
+                            '@type': 'Answer',
+                            text: 'Residences at Kolte Patil Life Republic Hinjewadi start from ₹78 Lakhs* for smart 2 BHK homes (Duet, Echoes, Arezo) up to ₹3.50 Cr* for 3 & 4 BHK sky residences (Canvas, Atmos), 24K Espada row villas, and Nora bungalow plots.'
+                        }
+                    },
+                    {
+                        '@type': 'Question',
+                        name: `What are the official MahaRERA numbers across Kolte Patil Life Republic sectors?`,
+                        acceptedAnswer: {
+                            '@type': 'Answer',
+                            text: 'Key MahaRERA registrations include Echoes PM1261012502409, Canvas P52100077008, Duet P52100079424, Qrious P52100079623, Atmos P52100051765, Aros P52100047921, Universe P52100027629, Nora Plots P52100022278, and 24K Espada P52100002646.'
+                        }
+                    }
+                ]
+            }
+        ]);
         const edgeMeta = `
             <meta name="cf-edge-optimized" content="true" />
             <meta name="cf-edge-location" content="${city}, ${country}" />
@@ -360,19 +389,38 @@ export const onRequest: PagesFunction = async (context) => {
         let hasCanonicalTag = false;
         const needsDynamicRewrite = () => isSpaFallback || (path !== '/' && !hasSsrCanonical);
 
-        const fallbackMainHtml = `<main class="flex-grow pt-28 pb-16 px-4 max-w-5xl mx-auto text-[#202124]" aria-label="${readableSlug}">
-            <article class="bg-white rounded-3xl p-8 border border-gray-200 shadow-sm space-y-5">
-                <p class="text-xs font-bold uppercase tracking-widest text-amber-700">Kolte Patil Life Republic · Hinjewadi Township Corridor</p>
+        const fallbackMainHtml = `<main class="flex-grow pt-28 pb-16 px-4 max-w-6xl mx-auto text-[#202124]" aria-label="${readableSlug}">
+            <article class="bg-white rounded-3xl p-6 sm:p-10 border border-gray-200 shadow-sm space-y-6">
+                <p class="text-xs font-bold uppercase tracking-widest text-amber-700">Kolte Patil Life Republic · Hinjewadi Township Corridor (MahaRERA Verified)</p>
                 <h1 class="text-3xl sm:text-4xl font-bold text-gray-900">${readableSlug} — Kolte Patil Life Republic Hinjewadi, Pune</h1>
-                <p class="text-base text-gray-700 leading-relaxed">${dynamicDesc} Located along Marunji Road 4.5 km from Rajiv Gandhi Infotech Park Phase 1, Kolte Patil Life Republic spans 390+ acres with operational Crimson Anisha Global School, 3.5-acre Central Urban Park, and 150-ft Spine Road.</p>
+                <p class="text-base text-gray-700 leading-relaxed">${dynamicDesc} Situated at Survey No. 74, Marunji–Hinjewadi just 4.5 km from Rajiv Gandhi Infotech Park Phase 1, the 390+ acre integrated township combines 16 residential sectors with operational Crimson Anisha Global School, a 3.5-acre Central Urban Park, captive fire station, and direct 150-ft Spine Road access to Pune Metro Line 3.</p>
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-sm bg-gray-50 p-4 rounded-xl border border-gray-200">
-                    <div><strong>Price Range:</strong> ₹78 Lakhs* – ₹3.40 Cr*</div>
-                    <div><strong>Key Configurations:</strong> 2, 2.5, 3 &amp; 4 BHK, Row Houses &amp; Plots</div>
-                    <div><strong>MahaRERA IDs:</strong> PM1261012502409 · P52100079424 · P52100077008</div>
+                    <div><strong>Price Range:</strong> ₹78 Lakhs* – ₹3.50 Cr*</div>
+                    <div><strong>Configurations:</strong> 2, 2.5, 3, 3.5 &amp; 4 BHK, Row Houses &amp; Plots</div>
+                    <div><strong>Authorized Agent RERA:</strong> A0321262401295</div>
                 </div>
+                <section class="overflow-x-auto rounded-xl border border-gray-200">
+                    <table class="w-full text-left text-sm border-collapse">
+                        <thead><tr class="bg-gray-100 text-gray-900"><th class="p-3">Sector Cluster</th><th class="p-3">Typology</th><th class="p-3">Starting Price</th><th class="p-3">MahaRERA ID</th><th class="p-3">Possession</th></tr></thead>
+                        <tbody class="divide-y divide-gray-200">
+                            <tr><td class="p-3 font-semibold"><a href="/projects/kolte-patil-life-republic-echoes-new-launch-2-2-5-bhk-hinjewadi" class="underline">Echoes (R31)</a></td><td class="p-3">2 &amp; 2.5 BHK</td><td class="p-3">₹85 Lakhs*</td><td class="p-3">PM1261012502409</td><td class="p-3">Dec 2030</td></tr>
+                            <tr><td class="p-3 font-semibold"><a href="/projects/kolte-patil-life-republic-duet-premium-2-bhk-flats-hinjewadi" class="underline">Duet (R34)</a></td><td class="p-3">2 BHK Eterna/Infinite</td><td class="p-3">₹79 Lakhs*</td><td class="p-3">P52100079424</td><td class="p-3">Dec 2030</td></tr>
+                            <tr><td class="p-3 font-semibold"><a href="/projects/kolte-patil-life-republic-qrious-smart-2-3-bhk-homes-hinjewadi" class="underline">Qrious (R14)</a></td><td class="p-3">Smart 2 &amp; 3 BHK</td><td class="p-3">₹89 Lakhs*</td><td class="p-3">P52100079623</td><td class="p-3">Dec 2028</td></tr>
+                            <tr><td class="p-3 font-semibold"><a href="/projects/kolte-patil-life-republic-atmos-modern-2-3-bhk-flats-hinjewadi" class="underline">Atmos (R22)</a></td><td class="p-3">Modern 2 &amp; 3 BHK</td><td class="p-3">₹92L* – ₹1.15Cr*</td><td class="p-3">P52100051765</td><td class="p-3">Dec 2028</td></tr>
+                            <tr><td class="p-3 font-semibold"><a href="/projects/kolte-patil-life-republic-aros-premium-2-3-bhk-flats-hinjewadi" class="underline">Aros (R13)</a></td><td class="p-3">Parkside 2 &amp; 3 BHK</td><td class="p-3">₹92 Lakhs*</td><td class="p-3">P52100047921</td><td class="p-3">June 2028</td></tr>
+                            <tr><td class="p-3 font-semibold"><a href="/projects/kolte-patil-life-republic-canvas-luxury-3-4-bhk-flats-hinjewadi" class="underline">Canvas (R5)</a></td><td class="p-3">3, 3.5 &amp; 4 BHK</td><td class="p-3">₹1.59 Cr*</td><td class="p-3">P52100077008</td><td class="p-3">Dec 2030</td></tr>
+                            <tr><td class="p-3 font-semibold"><a href="/projects/kolte-patil-life-republic-24k-espada-ultra-luxury-row-houses-hinjewadi" class="underline">24K Espada (R31)</a></td><td class="p-3">4 &amp; 5 BHK Row Villas</td><td class="p-3">₹3.40 Cr*</td><td class="p-3">P52100002646</td><td class="p-3">Dec 2027</td></tr>
+                            <tr><td class="p-3 font-semibold"><a href="/projects/kolte-patil-life-republic-nora-bungalow-plots-hinjewadi" class="underline">Nora (R17B)</a></td><td class="p-3">NA Bungalow Plots</td><td class="p-3">₹1.80 Cr*</td><td class="p-3">P52100022278</td><td class="p-3">Infrastructure Ready</td></tr>
+                        </tbody>
+                    </table>
+                </section>
                 <nav class="flex flex-wrap gap-3 text-sm pt-2" aria-label="Township exploration links">
                     <a href="/" class="underline font-semibold">Township Home</a>
                     <a href="/projects" class="underline font-semibold">All 16 Clusters</a>
+                    <a href="/artifacts" class="underline font-semibold">26 Spec Artifacts</a>
+                    <a href="/faqs" class="underline font-semibold">110+ Cluster FAQs</a>
+                    <a href="/media-center" class="underline font-semibold">24 Sector Blogs</a>
+                    <a href="/market-reports" class="underline font-semibold">14 Market Reports</a>
                     <a href="/2-bhk-flats-in-hinjewadi" class="underline font-semibold">2 BHK Flats Hinjewadi</a>
                     <a href="/3-bhk-flats-in-hinjewadi" class="underline font-semibold">3 BHK Flats Hinjewadi</a>
                     <a href="/township-guide" class="underline font-semibold">390-Acre Guide</a>
