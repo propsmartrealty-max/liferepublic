@@ -146,8 +146,12 @@ export const onRequest: PagesFunction = async (context) => {
         routeTag = `lr-clusters, lr-cluster-${cluster}, lr-projects`;
     } else if (path.startsWith('/search/')) {
         routeTag = 'lr-pseo, lr-search';
-    } else if (path.startsWith('/insights/') || path.startsWith('/market-reports/')) {
+    } else if (path.startsWith('/insights/') || path.startsWith('/market-reports/') || path.startsWith('/media-center/')) {
         routeTag = 'lr-insights, lr-editorial';
+    } else if (path === '/artifacts' || path.startsWith('/artifacts/')) {
+        routeTag = 'lr-artifacts, lr-editorial';
+    } else if (path === '/faqs' || path.startsWith('/faqs/')) {
+        routeTag = 'lr-faqs, lr-editorial';
     } else if (path === '/amenities' || path === '/connectivity' || path === '/location') {
         routeTag = 'lr-township, lr-core';
     }

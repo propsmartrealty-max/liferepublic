@@ -5,6 +5,10 @@ import { EcosystemDirectory } from '../components/seo/EcosystemDirectory';
 import { projectsRegistry as projects } from '../data/projects';
 import { ID_TO_SLUG } from '../data/slug-registry';
 import { supabase } from '../lib/supabase';
+import { RESEARCH_ARTIFACTS } from '../data/artifacts';
+import { FAQ_TOPICS } from '../data/faq-encyclopedia';
+import localBlogs from '../data/blogs.json';
+import { INSIGHTS_DATA } from '../data/market-reports';
 
 const pseoRegistry: Record<string, { title: string }> = {
     'flats-in-hinjewadi-phase-1': { title: 'Premium Flats in Hinjewadi Phase 1 | Life Republic' },
@@ -106,8 +110,15 @@ export const HTMLSitemap: React.FC = () => {
                     <div>
                         <h2 className="text-xl font-bold text-[#202124] border-b border-white/20 pb-2 mb-4 tracking-tight font-medium text-[10px]">Media Center</h2>
                         <ul className="space-y-3">
-                            <li><Link to="/media-center" className="text-gray-600 hover:rainbow-text-clip font-bold transition-colors font-medium">Latest News & Press</Link></li>
-                            {posts.map(post => (
+                            <li><Link to="/media-center" className="text-gray-600 hover:rainbow-text-clip font-bold transition-colors font-medium">Latest News &amp; 24 Township Blogs</Link></li>
+                            {(localBlogs as any[]).map(post => (
+                                <li key={post.slug}>
+                                    <Link to={`/media-center/${post.slug}`} className="text-gray-600 hover:rainbow-text-clip font-bold transition-colors text-xs font-medium line-clamp-1">
+                                        {post.title}
+                                    </Link>
+                                </li>
+                            ))}
+                            {posts.filter(p => !(localBlogs as any[]).some(lb => lb.slug === p.slug)).map(post => (
                                 <li key={post.slug}>
                                     <Link to={`/media-center/${post.slug}`} className="text-gray-600 hover:rainbow-text-clip font-bold transition-colors text-xs font-medium line-clamp-1">
                                         {post.title}
@@ -125,6 +136,72 @@ export const HTMLSitemap: React.FC = () => {
                             <li><Link to="/terms-of-service" className="text-gray-600 hover:rainbow-text-clip font-bold transition-colors font-medium">Terms of Service</Link></li>
                             <li><Link to="/disclaimer" className="text-gray-600 hover:rainbow-text-clip font-bold transition-colors font-medium">Disclaimer</Link></li>
                         </ul>
+                    </div>
+
+                    {/* Research Artifacts (26 Spec & Matrix Pages) */}
+                    <div className="md:col-span-2 lg:col-span-3">
+                        <h2 className="text-xl font-bold text-[#202124] border-b border-gray-200 pb-2 mb-4 mt-8 tracking-tight">
+                            Technical Artifacts &amp; Project Dossiers ({RESEARCH_ARTIFACTS.length})
+                        </h2>
+                        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3">
+                            <Link to="/artifacts" className="text-xs text-amber-700 font-bold hover:underline block">
+                                All Research Artifacts Hub
+                            </Link>
+                            {RESEARCH_ARTIFACTS.map((artifact) => (
+                                <Link
+                                    key={artifact.slug}
+                                    to={`/artifacts/${artifact.slug}`}
+                                    className="text-xs text-[#5F6368] hover:text-[#202124] transition-colors block truncate font-medium"
+                                    title={artifact.title}
+                                >
+                                    {artifact.shortTitle}
+                                </Link>
+                            ))}
+                        </div>
+                    </div>
+
+                    {/* Dedicated FAQ Knowledge Pages (22 Pages) */}
+                    <div className="md:col-span-2 lg:col-span-3">
+                        <h2 className="text-xl font-bold text-[#202124] border-b border-gray-200 pb-2 mb-4 mt-8 tracking-tight">
+                            16-Project &amp; Township FAQ Guides ({FAQ_TOPICS.length})
+                        </h2>
+                        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3">
+                            <Link to="/faqs" className="text-xs text-amber-700 font-bold hover:underline block">
+                                Master FAQ Encyclopedia (110+ Q&amp;As)
+                            </Link>
+                            {FAQ_TOPICS.map((topic) => (
+                                <Link
+                                    key={topic.slug}
+                                    to={`/faqs/${topic.slug}`}
+                                    className="text-xs text-[#5F6368] hover:text-[#202124] transition-colors block truncate font-medium"
+                                    title={topic.title}
+                                >
+                                    {topic.shortLabel}
+                                </Link>
+                            ))}
+                        </div>
+                    </div>
+
+                    {/* Market Research Reports (14 Studies) */}
+                    <div className="md:col-span-2 lg:col-span-3">
+                        <h2 className="text-xl font-bold text-[#202124] border-b border-gray-200 pb-2 mb-4 mt-8 tracking-tight">
+                            Market Research Reports ({INSIGHTS_DATA.length})
+                        </h2>
+                        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3">
+                            <Link to="/market-reports" className="text-xs text-amber-700 font-bold hover:underline block">
+                                All Market Research Reports
+                            </Link>
+                            {INSIGHTS_DATA.map((rep) => (
+                                <Link
+                                    key={rep.slug}
+                                    to={`/market-reports/${rep.slug}`}
+                                    className="text-xs text-[#5F6368] hover:text-[#202124] transition-colors block truncate font-medium"
+                                    title={rep.title}
+                                >
+                                    {rep.title}
+                                </Link>
+                            ))}
+                        </div>
                     </div>
 
                     {/* Popular Location Searches (SEO Silo) */}

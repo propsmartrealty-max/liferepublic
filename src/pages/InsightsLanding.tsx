@@ -3,59 +3,64 @@ import { Link } from 'react-router-dom';
 import { seoClusters } from '../data/seo-clusters';
 import { ArrowRight } from 'lucide-react';
 import { SEO } from '../components/seo/SEO';
+import { EcosystemDirectory } from '../components/seo/EcosystemDirectory';
 
 export const InsightsLanding: React.FC = () => {
     const categories = [
         { title: 'Configurations', data: seoClusters.configurations },
         { title: 'Top Locations', data: seoClusters.locations },
-        { title: 'Market Themes', data: seoClusters.themes }
+        { title: 'Market Themes', data: seoClusters.themes },
     ];
 
     return (
-        <div className="bg-surface min-h-[75vh] pt-4 pb-24">
+        <div className="bg-[#08090C] min-h-[75vh] pt-8 pb-20 text-white">
             <SEO
-                title="Pune Real Estate Insights & Market Trends | Life Republic"
-                description="Explore the latest trends, configuration details, and location highlights for premium real estate in Pune West, Hinjewadi, and Mahalunge."
+                title="Pune Real Estate Insights & Cluster Guides | Kolte Patil Life Republic"
+                description="Explore configuration breakdowns, Hinjewadi–Marunji location analyses, Metro Line 3 impact, and investment insights across all 16 Kolte Patil Life Republic sectors."
                 canonical="/insights"
                 breadcrumbItems={[
                     { name: 'Home', item: '/' },
-                    { name: 'Insights', item: '/insights' }
+                    { name: 'Insights', item: '/insights' },
                 ]}
             />
 
-            <div className="container mx-auto px-4">
-                <div className="max-w-4xl mx-auto text-center mb-8">
-                    <span className="rainbow-text-clip font-bold text-sm font-bold tracking-tight font-semibold block mb-4">Market Knowledge Hub</span>
-                    <h1 className="text-4xl md:text-5xl lg:text-5xl font-sans font-bold text-[#E5C07B] mb-6">Pune Real Estate Insights</h1>
-                    <p className="text-lg text-gray-300 leading-relaxed">
-                        Deep dive into the trends, micro-markets, and premium lifestyle offerings shaping the future of Hinjewadi, Mahalunge, and Baner.
+            <div className="container mx-auto px-4 max-w-7xl">
+                <div className="max-w-4xl mx-auto text-center mb-14 pt-6">
+                    <span className="text-[#E5C07B] text-xs font-bold uppercase tracking-widest block mb-3">
+                        Market Knowledge Hub
+                    </span>
+                    <h1 className="text-4xl md:text-5xl font-sans font-bold text-white mb-5">
+                        Kolte Patil Life Republic &amp; Hinjewadi Insights
+                    </h1>
+                    <p className="text-base sm:text-lg text-gray-300 leading-relaxed">
+                        Deep dives into residential configurations, micro-market price momentum, Metro Line 3 transit gains, and all 16 sectors across West Pune&apos;s 390-acre township.
                     </p>
                 </div>
 
-                <div className="space-y-24">
+                <div className="space-y-16">
                     {categories.map((category) => (
                         <div key={category.title}>
-                            <h2 className="text-3xl font-sans font-bold text-[#E5C07B] mb-8 pb-4 border-b border-white/20">
+                            <h2 className="text-2xl sm:text-3xl font-sans font-bold text-[#E5C07B] mb-6 pb-3 border-b border-white/15">
                                 {category.title}
                             </h2>
                             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                                 {category.data.map((item) => (
-                                    <Link 
-                                        key={item.slug} 
+                                    <Link
+                                        key={item.slug}
                                         to={`/insights/${item.slug}`}
-                                        className="group bg-[#151822] border border-white/20 rounded-2xl p-8 shadow-sm hover:shadow-xl transition-all duration-300 border border-white/20 flex flex-col justify-between"
+                                        className="group bg-[#12151C] border border-white/15 hover:border-[#E5C07B]/50 rounded-2xl p-6 shadow-sm transition-all duration-300 flex flex-col justify-between"
                                     >
                                         <div>
-                                            <h3 className="text-xl font-bold text-[#E5C07B] mb-3 group-hover:rainbow-text-clip font-bold transition-colors">
+                                            <h3 className="text-lg font-bold text-white mb-2.5 group-hover:text-[#E5C07B] transition-colors">
                                                 {item.name}
                                             </h3>
-                                            <p className="text-sm text-[#202124] line-clamp-2">
-                                                Explore premium opportunities and deep market analysis for {item.name.toLowerCase()} in the thriving Pune West corridor.
+                                            <p className="text-sm text-gray-300 line-clamp-2 leading-relaxed">
+                                                Explore verified MahaRERA sectors, pricing tiers, carpet ranges, and ROI analysis for {item.name.toLowerCase()}.
                                             </p>
                                         </div>
-                                        <div className="mt-6 flex items-center gap-2 text-sm font-bold rainbow-text-clip font-bold tracking-tight font-medium">
-                                            Read More
-                                            <ArrowRight size={16} className="transform group-hover:translate-x-2 transition-transform" />
+                                        <div className="mt-5 flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#E5C07B]">
+                                            Read Guide
+                                            <ArrowRight size={14} className="transform group-hover:translate-x-1 transition-transform" />
                                         </div>
                                     </Link>
                                 ))}
@@ -63,6 +68,14 @@ export const InsightsLanding: React.FC = () => {
                         </div>
                     ))}
                 </div>
+            </div>
+
+            <div className="mt-16">
+                <EcosystemDirectory
+                    theme="dark"
+                    heading="Explore All 16 Kolte Patil Life Republic Sectors"
+                    subheading="Navigate from thematic insights directly to dedicated project floor plans, specification artifacts, and verified FAQs."
+                />
             </div>
         </div>
     );

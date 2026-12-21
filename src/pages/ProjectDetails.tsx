@@ -8,8 +8,9 @@ import { ID_TO_SLUG, getProjectSlug } from '../data/slug-registry';
 import { SEO } from '../components/seo/SEO';
 import { ProjectDeepDiveContent } from '../components/seo/ProjectDeepDiveContent';
 import { getMobileHeroPath } from '../lib/mobile-hero';
+import { ALL_ECOSYSTEM_PROJECTS } from '../data/ecosystem-content';
 import { RERA_REGISTRY } from '../data/rera';
-import { generateClusterProductSchema } from '../utils/schemaGenerator';
+import { generateClusterProductSchema, generateFAQSchema } from '../utils/schemaGenerator';
 import { buildProjectImageAlt, buildAmenityImageAlt } from '../lib/image-seo';
 import { CheckCircle, Download, Calendar, Layers, ShieldCheck, ChevronLeft, ChevronRight, X, ZoomIn } from 'lucide-react';
 
@@ -224,6 +225,13 @@ const ProjectDetails: React.FC = () => {
 
     const canonicalSlug = getProjectSlug(project.id, project.slug) || project.slug;
     const clusterSchema = generateClusterProductSchema(project);
+    const clusterProfile = ALL_ECOSYSTEM_PROJECTS.find(
+        (p) => p.slug === canonicalSlug || p.id === project.id || canonicalSlug.includes(p.id)
+    );
+    const projectSchemas: Record<string, unknown>[] = [
+        ...(clusterSchema ? [clusterSchema as Record<string, unknown>] : []),
+        ...(clusterProfile?.faqs?.length ? [generateFAQSchema(clusterProfile.faqs)] : []),
+    ];
 
     const rawName = project.name || project.title?.split('|')[0]?.trim() || 'Residences';
     const cleanName = rawName.toLowerCase().includes('kolte patil') ? rawName : `Kolte Patil ${rawName}`;
@@ -239,7 +247,7 @@ const ProjectDetails: React.FC = () => {
                 title={clusterTitle}
                 description={clusterDesc}
                 canonical={`/projects/${canonicalSlug}`}
-                schema={clusterSchema}
+                schema={projectSchemas}
                 image={project.image}
                 imageAlt={buildProjectImageAlt(project, 'hero')}
             />

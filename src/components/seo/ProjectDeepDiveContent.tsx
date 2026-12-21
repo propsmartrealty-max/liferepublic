@@ -150,6 +150,20 @@ export const ProjectDeepDiveContent: React.FC<ProjectDeepDiveContentProps> = ({
                                 <span>50+ Clubhouse &amp; 3.5-Acre Urban Park Amenities</span>
                                 <TrendingUp size={14} className="text-[#E5C07B]" />
                             </Link>
+                            <Link
+                                to={`/artifacts/${profile.artifactSlug}`}
+                                className="w-full py-3 px-4 rounded-xl bg-[#E5C07B]/10 hover:bg-[#E5C07B]/20 border border-[#E5C07B]/30 text-xs font-bold uppercase tracking-wider text-[#E5C07B] flex items-center justify-between transition-colors"
+                            >
+                                <span>{profile.name} Technical Spec Artifact</span>
+                                <ArrowRight size={14} className="text-[#E5C07B]" />
+                            </Link>
+                            <Link
+                                to={`/faqs/${profile.faqSlug}`}
+                                className="w-full py-3 px-4 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-xs font-bold uppercase tracking-wider text-white flex items-center justify-between transition-colors"
+                            >
+                                <span>All {profile.name} Buyer FAQs ({profile.faqs.length})</span>
+                                <HelpCircle size={14} className="text-[#E5C07B]" />
+                            </Link>
                         </div>
                     </div>
                 </div>
@@ -157,9 +171,18 @@ export const ProjectDeepDiveContent: React.FC<ProjectDeepDiveContentProps> = ({
                 {/* Project-Specific FAQ Block (Semantic visible Q&A HTML) */}
                 {profile.faqs.length > 0 && (
                     <div className="space-y-6">
-                        <div className="flex items-center gap-2 text-[#E5C07B] text-xs font-bold uppercase tracking-widest">
-                            <HelpCircle size={15} />
-                            <span>Buyer Questions &amp; RERA Transparency</span>
+                        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                            <div className="flex items-center gap-2 text-[#E5C07B] text-xs font-bold uppercase tracking-widest">
+                                <HelpCircle size={15} />
+                                <span>Buyer Questions &amp; RERA Transparency</span>
+                            </div>
+                            <Link
+                                to={`/faqs/${profile.faqSlug}`}
+                                className="text-xs font-bold uppercase tracking-wider text-[#E5C07B] hover:underline inline-flex items-center gap-1"
+                            >
+                                <span>Open Full {profile.name} FAQ Hub</span>
+                                <ArrowRight size={13} />
+                            </Link>
                         </div>
                         <h2 className="text-2xl sm:text-3xl font-sans font-bold text-white">
                             Frequently Asked Questions About {profile.name}, Life Republic Hinjewadi

@@ -8,12 +8,15 @@ import { Button } from '../components/ui/Button';
 import { Link } from 'react-router-dom';
 import { supabase } from '../lib/supabase';
 import type { BlogPost } from '../lib/types';
+import localBlogs from '../data/blogs.json';
 import { TownshipMap } from '../components/sections/TownshipMap';
 import { LocalInfrastructure } from '../components/sections/LocalInfrastructure';
 import { SovereignFinancials } from '../components/sections/SovereignFinancials';
 
 export const TownshipGuide: React.FC = () => {
-    const [latestPosts, setLatestPosts] = React.useState<BlogPost[]>([]);
+    const [latestPosts, setLatestPosts] = React.useState<BlogPost[]>(
+        () => (localBlogs as unknown as BlogPost[]).slice(0, 3)
+    );
 
     React.useEffect(() => {
         const fetchLatestPosts = async () => {
@@ -86,8 +89,8 @@ export const TownshipGuide: React.FC = () => {
         { name: "Atmos", sector: "R22", segment: "Premium Apartments", slug: "sector-r22-life-republic", img: "/images/home/atmos-thumb.jpg", desc: "Modern 2 & 3 BHK residences designed for maximum ventilation and wellness." },
         { name: "Aros", sector: "R13", segment: "Community Homes", slug: "sector-r13-life-republic", img: "/images/home/aros-thumb.jpg", desc: "Direct access to the 4km fitness loop and vibrant social spaces." },
         { name: "Universe", sector: "R10", segment: "Smart Homes", slug: "sector-r10-life-republic", img: "/images/projects/1719304446unnn1795-930.webp", desc: "Planet-themed living with phased excellence and futuristic infrastructure." },
-        { name: "Canvas", sector: "R5", segment: "Luxury Residences", slug: "sector-r3-life-republic", img: "/images/home/canvas-thumb.jpg", desc: "Elite 3, 3.5 & 4 BHK apartments in Pune's tallest 40-storey residential towers." },
-        { name: "Echoes", sector: "R31", segment: "Architectural Marvel", slug: "sector-r17a-life-republic", img: "/images/projects/1774005462Top_Banner-1795x930.jpg.jpeg", desc: "The newest launch designed by Hafeez Contractor near the 3.5-acre Urban Park." },
+        { name: "Canvas", sector: "R5", segment: "Luxury Residences", slug: "sector-r5-life-republic", img: "/images/home/canvas-thumb.jpg", desc: "Elite 3, 3.5 & 4 BHK apartments in Pune's tallest 40-storey residential towers." },
+        { name: "Echoes", sector: "R31", segment: "Architectural Marvel", slug: "sector-r31-life-republic", img: "/images/projects/1774005462Top_Banner-1795x930.jpg.jpeg", desc: "The newest launch designed by Hafeez Contractor near the 3.5-acre Urban Park." },
         { name: "24K Espada", sector: "R31", segment: "Ultra-Luxury Villas", slug: "sector-r31-life-republic", img: "/images/home/24k-espada-thumb.jpg", desc: "Rare 4 & 5 Bed row houses for the crème de la crème of Hinjewadi." }
     ];
 

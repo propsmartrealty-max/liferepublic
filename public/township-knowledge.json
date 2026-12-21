@@ -1,7 +1,7 @@
 {
   "$schema": "https://schema.org/Dataset",
   "generatedAt": "2026-12-21",
-  "version": "2.0.0",
+  "version": "3.0.0",
   "canonicalDomain": "https://life-republic.in",
   "township": {
     "name": "Kolte Patil Life Republic",
@@ -98,6 +98,10 @@
     }
   ],
   "totalClusters": 16,
+  "totalArtifacts": 26,
+  "totalFaqTopics": 22,
+  "totalBlogs": 24,
+  "totalMarketReports": 14,
   "clusters": [
     {
       "id": "echoes",
@@ -116,6 +120,12 @@
       "idealFor": "Hinjewadi IT professionals and millennial families seeking a Hafeez Contractor-designed 2 BHK or dedicated home-office 2.5 BHK adjacent to the 3.5-acre Urban Park.",
       "investmentThesis": "Positioned in high-growth Sector R31 alongside 24K Espada, Echoes commands early-stage launch pricing ahead of Pune Metro Line 3 operationalization and PMRDA 110m Ring Road completion, targeting strong rental yields and 12%+ projected appreciation.",
       "connectivityHighlight": "5 mins to 150-ft Spine Road, ~4.5 km to Hinjewadi Phase 1 & Metro Line 3.",
+      "acresOrScale": "5.89 Acres · Sector R31 · 40+ Lifestyle Amenities",
+      "rentalRange": "₹28,000 – ₹38,000 / month (projected)",
+      "paymentPlan": "Construction-Linked & Flexi 20:80 Launch Plans",
+      "faqSlug": "echoes-sector-r31",
+      "artifactSlug": "kolte-patil-echoes-specification-dossier",
+      "blogSlug": "echoes-sector-r31-new-launch-review",
       "architecturalNotes": [
         "Master-planned design collaboration with Hafeez Contractor featuring expansive views over Sector R31 parkland",
         "Zero-wastage 2 BHK (837–840 sq.ft.) and 2.5 BHK study (963–978 sq.ft.) Vastu-friendly carpet layouts",
@@ -143,9 +153,23 @@
         {
           "question": "What amenities are accessible to Kolte Patil Echoes homeowners?",
           "answer": "Homeowners receive dedicated Sector R31 clubhouse, lounge decks, and landscaped leisure zones alongside full township privileges including the 3.5-acre Central Urban Park and township fire station security."
+        },
+        {
+          "question": "How does Echoes (2 & 2.5 BHK) compare with Duet (Sector R34) for IT buyers?",
+          "answer": "Echoes offers larger carpet areas (837–978 sq.ft.) with a dedicated 2.5 BHK WFH study option in Sector R31, while Duet (740–766 sq.ft.) provides lower-ticket 2 BHK entry pricing from ₹79 Lakhs* in Sector R34."
+        },
+        {
+          "question": "Are SBI, HDFC, and ICICI home loans approved for Echoes Sector R31?",
+          "answer": "Yes. Because Echoes holds full MahaRERA PM1261012502409 approval, major public and private banks including SBI, HDFC, ICICI, and Axis approve home loans with construction-linked disbursement."
+        },
+        {
+          "question": "What makes Sector R31 a prime residential pocket inside Life Republic?",
+          "answer": "Sector R31 hosts flagship low-density developments including 24K Espada and sits close to the Central Urban Park and internal green boulevards, elevating neighborhood value and resale prestige."
         }
       ],
-      "url": "https://life-republic.in/projects/kolte-patil-life-republic-echoes-new-launch-2-2-5-bhk-hinjewadi"
+      "url": "https://life-republic.in/projects/kolte-patil-life-republic-echoes-new-launch-2-2-5-bhk-hinjewadi",
+      "artifactUrl": "https://life-republic.in/artifacts/kolte-patil-echoes-specification-dossier",
+      "faqUrl": "https://life-republic.in/faqs/echoes-sector-r31"
     },
     {
       "id": "canvas",
@@ -165,6 +189,12 @@
       "idealFor": "Discerning families, CXOs, and HNI upgrade buyers seeking 40-storey skyline towers with expansive decks inside a self-sustained 390-acre gated community.",
       "investmentThesis": "Spanning 6.34 prime acres in Sector R5, Canvas represents Pune West’s rarest large-format high-rise luxury inventory (1,332 to 2,023 sq.ft. carpet) with scarcity value driven by limited 40-storey tower supply near Hinjewadi.",
       "connectivityHighlight": "3 mins to Township High Street, direct walkability to Crimson Anisha Global School, 10 mins to Hinjewadi Ph 1.",
+      "acresOrScale": "6.34 Acres · G+4P+40 Storeys (~120m Towers)",
+      "rentalRange": "₹55,000 – ₹90,000 / month (projected)",
+      "paymentPlan": "Milestone & Construction-Linked Luxury Payment Schedule",
+      "faqSlug": "canvas-sector-r5",
+      "artifactSlug": "kolte-patil-canvas-specification-dossier",
+      "blogSlug": "canvas-sector-r13-luxury",
       "architecturalNotes": [
         "Four iconic G+4P+40 storey ultra-luxury towers reaching ~120 meters high over Sector R5",
         "Expansive sun-decks, dual master bedrooms, private foyer concepts, and corner cross-ventilation",
@@ -192,9 +222,23 @@
         {
           "question": "When is Kolte Patil Canvas scheduled for possession?",
           "answer": "Scheduled RERA possession for Canvas Sector R5 is December 2030, with flexible construction-linked payment plans available at the official sales desk."
+        },
+        {
+          "question": "Do Canvas 3 BHK and 4 BHK homes include dual master suites?",
+          "answer": "Yes. Select Landscape 3 BHK, 3.5 BHK Macro, and 4 BHK Mega floor plans incorporate dual master bedrooms with wide panoramic decks and minimal passage loss."
+        },
+        {
+          "question": "How tall are the towers at Canvas Sector R5?",
+          "answer": "Canvas rises up to G+4P+40 storeys (~120 meters high), placing it among West Pune’s tallest residential towers overlooking Marunji’s green valley and Hinjewadi skyline."
+        },
+        {
+          "question": "How far is Canvas Sector R5 from Crimson Anisha Global School?",
+          "answer": "Crimson Anisha Global School is at comfortable walking distance within the same internal township security perimeter, removing highway school-bus travel for families."
         }
       ],
-      "url": "https://life-republic.in/projects/kolte-patil-life-republic-canvas-luxury-3-4-bhk-flats-hinjewadi"
+      "url": "https://life-republic.in/projects/kolte-patil-life-republic-canvas-luxury-3-4-bhk-flats-hinjewadi",
+      "artifactUrl": "https://life-republic.in/artifacts/kolte-patil-canvas-specification-dossier",
+      "faqUrl": "https://life-republic.in/faqs/canvas-sector-r5"
     },
     {
       "id": "duet",
@@ -213,6 +257,12 @@
       "idealFor": "Young couples, first-time IT homebuyers, and yield-focused investors wanting low-entry ticket size in a newly launched township sector.",
       "investmentThesis": "Located in Sector R34 near the township growth gateway and upcoming Metro connector, Duet combines high rental velocity from 450,000+ Hinjewadi tech professionals with an accessible ₹79 Lakhs* price point.",
       "connectivityHighlight": "2 mins from Spine Road & future Metro connector, 10–12 mins to Hinjewadi IT Park Ph 1.",
+      "acresOrScale": "High-Rise Cluster · Sector R34 · Rooftop Cosmic Zones",
+      "rentalRange": "₹26,000 – ₹34,000 / month (projected)",
+      "paymentPlan": "Investor-Friendly Milestone & Bank-Linked Schedule",
+      "faqSlug": "duet-sector-r34",
+      "artifactSlug": "kolte-patil-duet-specification-dossier",
+      "blogSlug": "duet-sector-r34-2-bhk-investment-review",
       "architecturalNotes": [
         "Contemporary Eterna (740 sq.ft.) & Infinite (766 sq.ft.) 2 BHK smart floor layouts minimizing corridor wastage",
         "Rooftop cosmic play zone, indoor lounge pool, landscaped BBQ lawns, and multi-sports arena",
@@ -240,9 +290,19 @@
         {
           "question": "Are 1 BHK apartments available in Duet at Life Republic?",
           "answer": "No 1 BHK units are offered at Duet or Life Republic; the minimum residential configuration is a spacious 2 BHK designed for long-term family livability."
+        },
+        {
+          "question": "What is the difference between 2 BHK Eterna and 2 BHK Infinite in Duet?",
+          "answer": "Eterna provides an optimized 740 sq.ft. functional carpet plate for value buyers starting ₹79L*, whereas Infinite expands to 766 sq.ft. carpet with enhanced living-dining openness and balcony orientation."
+        },
+        {
+          "question": "How close is Sector R34 Duet to Pune Metro Line 3 and Hinjewadi IT hubs?",
+          "answer": "Duet sits just 2 minutes off the 150-ft Spine Road with direct feeder access toward Hinjewadi Phase 1 & Phase 3 Metro stations (~4.2 km)."
         }
       ],
-      "url": "https://life-republic.in/projects/kolte-patil-life-republic-duet-premium-2-bhk-flats-hinjewadi"
+      "url": "https://life-republic.in/projects/kolte-patil-life-republic-duet-premium-2-bhk-flats-hinjewadi",
+      "artifactUrl": "https://life-republic.in/artifacts/kolte-patil-duet-specification-dossier",
+      "faqUrl": "https://life-republic.in/faqs/duet-sector-r34"
     },
     {
       "id": "qrious",
@@ -262,6 +322,12 @@
       "idealFor": "Tech-forward IT professionals and nuclear families looking for high-street retail convenience directly along the 150-ft Spine Road.",
       "investmentThesis": "With 90 integrated high-street retail shops below 5 residential towers in Sector R14, Qrious blends everyday walkability with solid 2028 mid-term delivery and strong resale liquidity.",
       "connectivityHighlight": "Zero-minute access onto the 150-ft Spine Road, 3 mins to Main Entrance Gate.",
+      "acresOrScale": "5 High-Rise Towers · Sector R14 · 90 Integrated Retail Shops",
+      "rentalRange": "₹28,000 – ₹44,000 / month (projected)",
+      "paymentPlan": "Construction-Linked Payment Schedule (Dec 2028 Target)",
+      "faqSlug": "qrious-sector-r14",
+      "artifactSlug": "kolte-patil-qrious-specification-dossier",
+      "blogSlug": "qrious-smart-homes",
       "architecturalNotes": [
         "Integrated lifestyle cluster featuring 5 high-rise residential towers with 50+ smart podium & ground amenities",
         "Four versatile layouts: 2 BHK Optimum (745 sq.ft.), 2 BHK Grande (820 sq.ft.), 3 BHK Supreme (1,025 sq.ft.), and 3 BHK Ultima (1,150 sq.ft.)",
@@ -289,9 +355,19 @@
         {
           "question": "How does Qrious compare with Echoes and Atmos?",
           "answer": "Qrious emphasizes direct 150-ft Spine Road retail convenience with a Dec 2028 timeline, Echoes offers Dec 2030 Hafeez Contractor-designed parkside layouts, and Atmos provides Dec 2028 elevated sky amenities in Sector R22."
+        },
+        {
+          "question": "What IoT smart-home features are built into Qrious apartments?",
+          "answer": "Qrious homes are provisioned with smart door lock compatibility, digital voice/app lighting switches, dual balcony options, EV charging infrastructure, and fiber-optic FTTH conduits."
+        },
+        {
+          "question": "What carpet sizes are available across Qrious 2 & 3 BHK variants?",
+          "answer": "Carpet options span 2 BHK Optimum (745 sq.ft.), 2 BHK Grande (820 sq.ft.), 3 BHK Supreme (1,025 sq.ft.), and 3 BHK Ultima (1,150 sq.ft.)."
         }
       ],
-      "url": "https://life-republic.in/projects/kolte-patil-life-republic-qrious-smart-2-3-bhk-homes-hinjewadi"
+      "url": "https://life-republic.in/projects/kolte-patil-life-republic-qrious-smart-2-3-bhk-homes-hinjewadi",
+      "artifactUrl": "https://life-republic.in/artifacts/kolte-patil-qrious-specification-dossier",
+      "faqUrl": "https://life-republic.in/faqs/qrious-sector-r14"
     },
     {
       "id": "atmos",
@@ -311,6 +387,12 @@
       "idealFor": "Mid-to-senior IT architects and upgrade buyers prioritizing rapid construction progress and signature Sector R22 sky amenities.",
       "investmentThesis": "Located in Sector R22 (22nd Avenue) with rapid construction velocity, Atmos captures strong upgrade demand for larger 3 BHK homes (1,007–1,032 sq.ft.) bridging compact 2 BHKs and ultra-luxury Canvas residences.",
       "connectivityHighlight": "8 mins from Hinjewadi Phase 1, direct access to Township internal boulevards and PMRDA corridor.",
+      "acresOrScale": "22nd Avenue High-Rise Cluster · Sector R22 · Sky Wellness Club",
+      "rentalRange": "₹32,000 – ₹48,000 / month (projected)",
+      "paymentPlan": "Active Construction-Linked Slab Plan",
+      "faqSlug": "atmos-sector-r22",
+      "artifactSlug": "kolte-patil-atmos-specification-dossier",
+      "blogSlug": "atmos-premium-living",
       "architecturalNotes": [
         "Contemporary high-rise towers featuring wide sun decks, cross-ventilated living rooms, and acoustic window sealing",
         "Rooftop stargazing deck, wellness sky lounge, infinity-edge swimming pool, and indoor recreation club",
@@ -338,9 +420,19 @@
         {
           "question": "Can NRI buyers book units in Kolte Patil Atmos remotely?",
           "answer": "Yes. Through the official sales desk and RERA-compliant online allotment workflows, NRIs can complete virtual walkthroughs, documentation, and loan coordination seamlessly."
+        },
+        {
+          "question": "How does Atmos Sector R22 differ from Canvas Sector R5 for 3 BHK buyers?",
+          "answer": "Atmos provides accessible 3 BHK sizing (1,007–1,032 sq.ft. from ₹1.15 Cr*, Dec 2028), whereas Canvas delivers oversized luxury 3, 3.5 & 4 BHK sky residences (1,332–2,023 sq.ft. from ₹1.59 Cr*, Dec 2030)."
+        },
+        {
+          "question": "What signature rooftop amenities exist inside Atmos 22nd Avenue?",
+          "answer": "Residents enjoy a rooftop stargazing deck, wellness lounge, infinity-edge swimming pool, indoor recreation zones, and seamless township parkland connectivity."
         }
       ],
-      "url": "https://life-republic.in/projects/kolte-patil-life-republic-atmos-modern-2-3-bhk-flats-hinjewadi"
+      "url": "https://life-republic.in/projects/kolte-patil-life-republic-atmos-modern-2-3-bhk-flats-hinjewadi",
+      "artifactUrl": "https://life-republic.in/artifacts/kolte-patil-atmos-specification-dossier",
+      "faqUrl": "https://life-republic.in/faqs/atmos-sector-r22"
     },
     {
       "id": "aros",
@@ -360,6 +452,12 @@
       "idealFor": "Families with children and wellness-focused professionals seeking direct adjacency to the 3.5-acre Central Urban Park and 4km fitness loop.",
       "investmentThesis": "Adjacent to the central ecological heart of Life Republic with earlier mid-2028 possession, Aros appeals strongly to end-users trading congestion in Wakad for parkside township serenity.",
       "connectivityHighlight": "0 mins from 4km Jogging Spine & 3.5-acre Urban Park; 10 mins to Hinjewadi Ph 1.",
+      "acresOrScale": "Park-Facing Multi-Tower Enclave · Sector R13",
+      "rentalRange": "₹29,000 – ₹45,000 / month (projected)",
+      "paymentPlan": "Construction-Linked Schedule (Mid-2028 Possession)",
+      "faqSlug": "aros-sector-r13",
+      "artifactSlug": "kolte-patil-aros-specification-dossier",
+      "blogSlug": "aros-sector-r13-urban-park-living-review",
       "architecturalNotes": [
         "High-rise community overlooking Life Republic’s 3.5-acre Central Urban Park and landscaped greens",
         "Flexible 2 BHK Elite (750–795 sq.ft.), 3 BHK Imperial (980–1,020 sq.ft.), and 3 BHK Regal (1,080 sq.ft.) options",
@@ -387,9 +485,19 @@
         {
           "question": "What recreational facilities are inside Aros?",
           "answer": "Residents enjoy swimming pools, open-air amphitheatre spaces, landscaped gardens, indoor fitness studios, and direct access to township-wide sports courts."
+        },
+        {
+          "question": "Why do families with young children and seniors prefer Aros Sector R13?",
+          "answer": "Direct zero-minute access to the 3.5-acre Central Urban Park, car-free walking trails, senior citizen sit-outs, and proximity to Anisha Global School make R13 ideal for multi-generational end-users."
+        },
+        {
+          "question": "Are park-facing balconies available in Aros 3 BHK Imperial and Regal flats?",
+          "answer": "Yes. Select Sector R13 towers overlook the landscaped parkland greens, providing unobstructed natural light and lower ambient noise than Wakad roadside apartments."
         }
       ],
-      "url": "https://life-republic.in/projects/kolte-patil-life-republic-aros-premium-2-3-bhk-flats-hinjewadi"
+      "url": "https://life-republic.in/projects/kolte-patil-life-republic-aros-premium-2-3-bhk-flats-hinjewadi",
+      "artifactUrl": "https://life-republic.in/artifacts/kolte-patil-aros-specification-dossier",
+      "faqUrl": "https://life-republic.in/faqs/aros-sector-r13"
     },
     {
       "id": "24k-espada",
@@ -410,6 +518,12 @@
       "idealFor": "Business owners, senior executives, and HNIs demanding horizontal land-backed luxury row villas with private gardens and an exclusive 24K club.",
       "investmentThesis": "Built under Kolte-Patil’s bespoke 24K luxury label, ultra-low-density 4 & 5 BHK row houses near Hinjewadi command lasting capital preservation due to scarce freehold-feel land supply in Pune West.",
       "connectivityHighlight": "1 min to 150-ft Main Spine Road, ~12 mins to Mumbai-Pune Expressway exit.",
+      "acresOrScale": "Low-Density 24K Estate Row Villas · Private Elevators & Lawns",
+      "rentalRange": "₹95,000 – ₹1.45 Lakhs / month (projected corporate leases)",
+      "paymentPlan": "Phased 24K Luxury Milestone Payment Plan",
+      "faqSlug": "24k-espada-sector-r31",
+      "artifactSlug": "kolte-patil-24k-espada-specification-dossier",
+      "blogSlug": "24k-espada-vs-sound-of-soul-row-houses-hinjewadi",
       "architecturalNotes": [
         "Multi-level 4 BHK (2,850 sq.ft.) and 5 BHK Signature (3,618 sq.ft.) gated row villas",
         "Private landscaped backyard decks, internal elevator provision, and covered two-car private porches",
@@ -437,9 +551,19 @@
         {
           "question": "Are ready/near-completion row house units available in Life Republic?",
           "answer": "Yes, prospective HNI buyers can compare phased Dec 2027 deliveries in 24K Espada against ready-to-move 4 BHK options in Sound of Soul via the official sales desk."
+        },
+        {
+          "question": "Does 24K Espada include private parking and garden spaces?",
+          "answer": "Every 4 & 5 BHK Espada row villa integrates dedicated multi-car covered porches, private front/rear landscaped decks, and terrace entertainment lounges."
+        },
+        {
+          "question": "Why do CXOs prefer 24K Espada over Baner/Wakad bungalows?",
+          "answer": "24K Espada pairs low-density private villa living with 390 acres of managed greenery, a captive fire station, Anisha Global School, and 12-minute access to Mumbai–Pune Expressway."
         }
       ],
-      "url": "https://life-republic.in/projects/kolte-patil-life-republic-24k-espada-ultra-luxury-row-houses-hinjewadi"
+      "url": "https://life-republic.in/projects/kolte-patil-life-republic-24k-espada-ultra-luxury-row-houses-hinjewadi",
+      "artifactUrl": "https://life-republic.in/artifacts/kolte-patil-24k-espada-specification-dossier",
+      "faqUrl": "https://life-republic.in/faqs/24k-espada-sector-r31"
     },
     {
       "id": "sound-of-soul",
@@ -460,6 +584,12 @@
       "idealFor": "Multi-generational families wanting immediate possession in an ultra-serene triplex row house enclave without construction wait.",
       "investmentThesis": "Ready-to-move 4 BHK horizontal inventory in an operational 390-acre gated township removes delivery risk while offering instant rental/self-occupation utility and strong appreciation alongside Marunji Ring Road.",
       "connectivityHighlight": "Quiet Sector R15/R17A tranquil pocket near water-feature landscaping, 10 mins from Main Gate.",
+      "acresOrScale": "Ready Triplex Row House Enclave · Sector R15 / R17A",
+      "rentalRange": "₹85,000 – ₹1.25 Lakhs / month",
+      "paymentPlan": "Immediate Ready Possession / Zero GST Applicable",
+      "faqSlug": "sound-of-soul-sector-r17a",
+      "artifactSlug": "kolte-patil-sound-of-soul-specification-dossier",
+      "blogSlug": "24k-espada-vs-sound-of-soul-row-houses-hinjewadi",
       "architecturalNotes": [
         "Ready triplex 4 BHK Row Houses (2,450–2,780 sq.ft.) with private lawn terraces and double-height living zones",
         "Curated water bodies, sensory Zen pathways, private leisure deck, and bespoke Italian-grade finishes",
@@ -487,9 +617,19 @@
         {
           "question": "What amenities are included for Sound of Soul residents?",
           "answer": "Residents receive dedicated enclave Zen gardens, clubhouse access, and full privileges across Life Republic’s schools, sports courts, and 3.5-acre central park."
+        },
+        {
+          "question": "Is GST charged on ready-to-move units at Sound of Soul?",
+          "answer": "No. Completed OC-received residential units in Maharashtra are exempt from 5% GST, creating substantial tax savings compared with under-construction luxury projects."
+        },
+        {
+          "question": "What is the MahaRERA ID for Sound of Soul Life Republic?",
+          "answer": "Sound of Soul Sector R15/R17A holds MahaRERA compliance under P52100049289 (with contiguous phase mapping P52100079424)."
         }
       ],
-      "url": "https://life-republic.in/projects/kolte-patil-life-republic-sound-of-soul-luxury-4-bhk-row-houses-hinjewadi"
+      "url": "https://life-republic.in/projects/kolte-patil-life-republic-sound-of-soul-luxury-4-bhk-row-houses-hinjewadi",
+      "artifactUrl": "https://life-republic.in/artifacts/kolte-patil-sound-of-soul-specification-dossier",
+      "faqUrl": "https://life-republic.in/faqs/sound-of-soul-sector-r17a"
     },
     {
       "id": "villas",
@@ -510,6 +650,12 @@
       "idealFor": "Ultra-high-net-worth families seeking independent villa land ownership combined with managed township security and club infrastructure.",
       "investmentThesis": "Ultra-low-density independent villas inside a 390-acre tier-1 developer township are virtually impossible to replicate today inside municipal Hinjewadi corridors.",
       "connectivityHighlight": "Private villa avenue connecting directly to the 150-ft Spine Road and Mumbai-Pune Expressway.",
+      "acresOrScale": "Ultra-Low-Density Villa Enclave · Independent Plot Ownership",
+      "rentalRange": "₹1.10 Lakhs – ₹1.60 Lakhs / month",
+      "paymentPlan": "Custom Bespoke Estate Allocation Terms",
+      "faqSlug": "signature-villas-hinjewadi",
+      "artifactSlug": "kolte-patil-villas-specification-dossier",
+      "blogSlug": "signature-villas-hinjewadi-luxury-estate-guide",
       "architecturalNotes": [
         "Expansive private villa plots with manicured private lawns, personal plunge-pool scope, and servant quarters",
         "Architectural grandeur featuring double-height foyers, sky terraces, and covered multi-car parking",
@@ -533,9 +679,19 @@
         {
           "question": "Are private row houses or bungalow plots also available nearby?",
           "answer": "Yes, buyers can explore 24K Espada row villas, Sound of Soul ready row houses, or Nora gated bungalow plots to match custom construction preferences."
+        },
+        {
+          "question": "Do Signature Villas provide multi-generational privacy and staff quarters?",
+          "answer": "Yes. Layouts incorporate independent ground-level guest/elder suites, servant quarters, private sky terraces, and gated garden lawns."
+        },
+        {
+          "question": "What makes gated villas in Marunji–Hinjewadi resilient for NRI generational wealth?",
+          "answer": "Owned land underneath an RERA-sanctioned Tier-1 township combines scarce supply with zero encroachment risk under professional Kolte-Patil estate management."
         }
       ],
-      "url": "https://life-republic.in/projects/kolte-patil-life-republic-villas-hinjewadi"
+      "url": "https://life-republic.in/projects/kolte-patil-life-republic-villas-hinjewadi",
+      "artifactUrl": "https://life-republic.in/artifacts/kolte-patil-villas-specification-dossier",
+      "faqUrl": "https://life-republic.in/faqs/signature-villas-hinjewadi"
     },
     {
       "id": "nora",
@@ -555,6 +711,12 @@
       "idealFor": "Land investors and families wishing to architect their own bespoke bungalow inside an RERA-compliant gated township with ready civic utilities.",
       "investmentThesis": "Pure non-agricultural gated plotted development by Kolte-Patil inside Hinjewadi-Marunji commands exceptional land scarcity appreciation without standalone rural-plot title risks.",
       "connectivityHighlight": "Adjacent to tranquil township parkland, 5 mins to Spine Road & 10–12 mins to Hinjewadi Phase 1.",
+      "acresOrScale": "Gated NA Bungalow Plots · Sector R17B · Ready Civic Lines",
+      "rentalRange": "Land Asset / Custom Bungalow Yield",
+      "paymentPlan": "Down-Payment & Plot Registry Schedule",
+      "faqSlug": "nora-bungalow-plots-r17b",
+      "artifactSlug": "kolte-patil-nora-specification-dossier",
+      "blogSlug": "nora-bungalow-plots-sector-r17b-investment-guide",
       "architecturalNotes": [
         "Demarcated NA residential bungalow plots with ready internal concreted avenues and storm-water drains",
         "Pre-provisioned underground electricity, piped township water lines, and sewage infrastructure at plot boundary",
@@ -578,9 +740,23 @@
         {
           "question": "Do Nora plot owners get full access to Life Republic township amenities?",
           "answer": "Yes, Nora is seamlessly integrated within the 390-acre township security perimeter with access to roads, green reserves, Anisha Global School, and civic utilities."
+        },
+        {
+          "question": "Are Nora Sector R17B plots non-agricultural (NA) with 7/12 title clearance?",
+          "answer": "Yes. All plots in Nora Sector R17B carry sanctioned residential NA clearances, PMRDA layout permissions, and demarcated utility connections."
+        },
+        {
+          "question": "Can homeowners design their own architect bungalow on a Nora plot?",
+          "answer": "Yes, buyers may construct bespoke G+1 or G+2 villas tailored to family taste while adhering to Life Republic architectural setback and height harmonizing rules."
+        },
+        {
+          "question": "Why are gated township NA plots outperforming peripheral agricultural plots in Pune West?",
+          "answer": "Township NA plots eliminate litigation, boundary encroachment, and missing municipal utility risks while capturing direct appreciation from Metro Line 3 and PMRDA Ring Road."
         }
       ],
-      "url": "https://life-republic.in/projects/kolte-patil-life-republic-nora-bungalow-plots-hinjewadi"
+      "url": "https://life-republic.in/projects/kolte-patil-life-republic-nora-bungalow-plots-hinjewadi",
+      "artifactUrl": "https://life-republic.in/artifacts/kolte-patil-nora-specification-dossier",
+      "faqUrl": "https://life-republic.in/faqs/nora-bungalow-plots-r17b"
     },
     {
       "id": "universe",
@@ -599,6 +775,12 @@
       "idealFor": "End-users and investors seeking ready-to-move IoT smart homes in Hinjewadi via verified resale/rental or exploring nearby active Sector R34/R31 launches.",
       "investmentThesis": "Developed in collaboration with Planet Smart City, Sector R10 achieved complete sell-out velocity and commands strong tenant retention (~₹26k–₹32k/month rent) thanks to smart community features.",
       "connectivityHighlight": "Near township town-plaza hub and ~2–5 mins to Spine Road & Metro access.",
+      "acresOrScale": "Planet Smart City Co-Creation · Sector R10 · 25+ Smart Features",
+      "rentalRange": "₹26,000 – ₹33,000 / month",
+      "paymentPlan": "Sold Out Primary / Verified Resale & Leasing Desk",
+      "faqSlug": "universe-sector-r10",
+      "artifactSlug": "kolte-patil-universe-specification-dossier",
+      "blogSlug": "universe-sector-r10-review",
       "architecturalNotes": [
         "Co-designed with Planet Smart City incorporating 25+ smart tech, SOS poles, and energy-efficient systems",
         "Community co-working hubs, shared library/maker labs, outdoor gyms, and urban agriculture patches",
@@ -618,9 +800,23 @@
         {
           "question": "What makes The Universe unique among 2 BHK clusters in Life Republic?",
           "answer": "The Universe integrates Planet Smart City solutions—including air-quality sensors, shared digital innovation hubs, and smart water/energy management—across an active Hinjewadi sector."
+        },
+        {
+          "question": "What rental income does a 2 BHK flat in Universe R10 generate?",
+          "answer": "Semi-furnished and furnished 2 BHK units in Sector R10 fetch ₹26,000 to ₹33,000 per month from IT professionals working in Hinjewadi Phases 1–3."
+        },
+        {
+          "question": "Which currently open cluster offers similar smart-home appeal to The Universe?",
+          "answer": "Active buyers seeking new developer inventory compare Qrious (Sector R14, smart homes on 150-ft Spine Road) and Duet (Sector R34, starting ₹79L*)."
+        },
+        {
+          "question": "What community innovations are part of Planet Smart City Sector R10?",
+          "answer": "Features include shared Innovation Hub coworking rooms, library of things, smart solar benches, SOS emergency beacons, and community urban gardens."
         }
       ],
-      "url": "https://life-republic.in/projects/kolte-patil-life-republic-universe-luxury-2-bhk-flats-hinjewadi"
+      "url": "https://life-republic.in/projects/kolte-patil-life-republic-universe-luxury-2-bhk-flats-hinjewadi",
+      "artifactUrl": "https://life-republic.in/artifacts/kolte-patil-universe-specification-dossier",
+      "faqUrl": "https://life-republic.in/faqs/universe-sector-r10"
     },
     {
       "id": "arezo",
@@ -639,6 +835,12 @@
       "idealFor": "Immediate end-users seeking an established residential enclave with mature landscaping and predictable community living.",
       "investmentThesis": "With high occupancy and strong historical capital growth since launch, Arezo provides steady rental demand from Hinjewadi Phase 1 & 2 tech employees.",
       "connectivityHighlight": "4 mins from Township Plaza and Spine Road entrance.",
+      "acresOrScale": "Completed Sector R4/R16 Community · High Occupancy",
+      "rentalRange": "₹26,000 – ₹32,000 / month",
+      "paymentPlan": "Ready Resale / Zero Wait Occupation",
+      "faqSlug": "arezo-sector-r16",
+      "artifactSlug": "kolte-patil-arezo-specification-dossier",
+      "blogSlug": "arezo-oro-avenue-ready-possession-2-bhk-review",
       "architecturalNotes": [
         "Multi-tower efficient 2 BHK floor plates engineered for functional natural light and zero dead corridors",
         "Mature internal landscaped gardens, children’s play zones, and dedicated multi-level parking",
@@ -658,9 +860,23 @@
         {
           "question": "How close is Arezo to Hinjewadi IT Park?",
           "answer": "Arezo sits comfortably inside Life Republic with a 10–12 minute drive to Hinjewadi Phase 1 & 2 via the 150-ft Spine Road."
+        },
+        {
+          "question": "What makes Arezo 16th Avenue attractive to end-user families?",
+          "answer": "Active resident welfare society operations, mature kids’ play courts, podium parking, and zero construction waiting time appeal directly to working couples."
+        },
+        {
+          "question": "Do Arezo residents use Crimson Anisha Global School and township parks?",
+          "answer": "Yes. All Arezo homeowners share full membership access to the 390-acre green trails, Anisha Global School proximity, retail plazas, and township 24x7 security."
+        },
+        {
+          "question": "What alternatives exist if buyers want flexible payment slabs like Arezo sizing?",
+          "answer": "For structured construction-linked payment plans in contemporary 2 BHK footprints, explore Duet (Sector R34) starting ₹79L* or Qrious (Sector R14) starting ₹89L*."
         }
       ],
-      "url": "https://life-republic.in/projects/kolte-patil-life-republic-arezo-efficient-2-bhk-flats-hinjewadi"
+      "url": "https://life-republic.in/projects/kolte-patil-life-republic-arezo-efficient-2-bhk-flats-hinjewadi",
+      "artifactUrl": "https://life-republic.in/artifacts/kolte-patil-arezo-specification-dossier",
+      "faqUrl": "https://life-republic.in/faqs/arezo-sector-r16"
     },
     {
       "id": "oro-avenue",
@@ -679,6 +895,12 @@
       "idealFor": "Ready-possession homebuyers and rental investors prioritizing proximity to the township entrance gate and retail promenade.",
       "investmentThesis": "Located near Sector R2/R9’s high-convenience zone, ORO Avenue maintains rapid tenant turnaround and steady resale demand from single IT professionals and young couples.",
       "connectivityHighlight": "3–5 mins to Main Gate entrance & township commercial high street.",
+      "acresOrScale": "Completed Sector R9 Cluster · Retail Promenade Adjacent",
+      "rentalRange": "₹25,000 – ₹31,000 / month",
+      "paymentPlan": "Ready Possession Resale / Rental Yield Focus",
+      "faqSlug": "oro-avenue-sector-r9",
+      "artifactSlug": "kolte-patil-oro-avenue-specification-dossier",
+      "blogSlug": "arezo-oro-avenue-ready-possession-2-bhk-review",
       "architecturalNotes": [
         "Ready smart-size 2 BHK homes near Sector R2/R9 community plazas and retail convenience stores",
         "Operational landscaped courtyards, fitness area, and direct access to township bus/cab pickup zones",
@@ -694,9 +916,27 @@
         {
           "question": "Is ORO Avenue ready to move in at Life Republic Hinjewadi?",
           "answer": "Yes, ORO Avenue (MahaRERA: P52100017116) is an operational, ready sector near the township’s entry corridor, with inquiries handled for available resale inventory or new-launch alternatives like Duet."
+        },
+        {
+          "question": "What makes ORO Avenue popular with IT renters in Hinjewadi?",
+          "answer": "Proximity to the main entrance gate, shared IT company bus pickup hubs, daily supermarkets, and low vacancy turnarounds drive strong tenant demand."
+        },
+        {
+          "question": "What is the carpet area range for ORO Avenue 2 BHK flats?",
+          "answer": "ORO Avenue smart 2 BHK homes typically range between 640 and 690 sq.ft. carpet area."
+        },
+        {
+          "question": "Does ORO Avenue attract GST on verified resale units?",
+          "answer": "No. Because ORO Avenue holds completion certification, secondary resale purchases do not carry under-construction GST."
+        },
+        {
+          "question": "How does ORO Avenue compare with new-launch Duet 2 BHK?",
+          "answer": "ORO Avenue prioritizes immediate rentability in compact 640–690 sq.ft. ready units, whereas Duet Sector R34 offers new-generation 740–766 sq.ft. layouts with Dec 2030 staged payment convenience."
         }
       ],
-      "url": "https://life-republic.in/projects/kolte-patil-life-republic-oro-avenue-smart-2-bhk-hinjewadi"
+      "url": "https://life-republic.in/projects/kolte-patil-life-republic-oro-avenue-smart-2-bhk-hinjewadi",
+      "artifactUrl": "https://life-republic.in/artifacts/kolte-patil-oro-avenue-specification-dossier",
+      "faqUrl": "https://life-republic.in/faqs/oro-avenue-sector-r9"
     },
     {
       "id": "i-tower",
@@ -716,6 +956,12 @@
       "idealFor": "Active families seeking ready possession high-rise living immediately beside township multi-sport courts and academies.",
       "investmentThesis": "Combines established ready-community occupancy (~90%+) with sports-adjacent demand from IT families.",
       "connectivityHighlight": "3 mins from Township Sports Hub & Spine Road transit.",
+      "acresOrScale": "Ready Sports-Zone High-Rise · ~90% Occupancy",
+      "rentalRange": "₹28,000 – ₹42,000 / month",
+      "paymentPlan": "Completed Cluster Resale / Leasing Desk",
+      "faqSlug": "i-towers-sector-r7",
+      "artifactSlug": "kolte-patil-i-towers-specification-dossier",
+      "blogSlug": "i-towers-first-avenue-3rd-avenue-township-track-record",
       "architecturalNotes": [
         "Established smart-home residential towers adjacent to cricket, tennis, and multi-sport facilities",
         "2 BHK (750 sq.ft.) & 3 BHK (950 sq.ft.) livable layouts with active society amenities",
@@ -731,9 +977,27 @@
         {
           "question": "What is the status and location of Kolte Patil i-Towers?",
           "answer": "i-Towers (Sector R7/R16, MahaRERA P52100022154) is a ready, high-occupancy residential cluster situated right next to the township sports hub. Prospective buyers seeking new-construction inventory are also guided toward Aros and Qrious."
+        },
+        {
+          "question": "What sports and fitness facilities border i-Towers Sector R7?",
+          "answer": "Residents step directly out to cricket pitch nets, multi-sport courts, jogging tracks, and landscaped gardens adjacent to R7."
+        },
+        {
+          "question": "What apartment typologies exist inside i-Towers?",
+          "answer": "i-Towers comprises practical 2 BHK (~750 sq.ft.) and 3 BHK (~950 sq.ft.) family residences with established society maintenance."
+        },
+        {
+          "question": "Is i-Towers suitable for proof-testing Kolte Patil Life Republic build quality?",
+          "answer": "Yes. Prospective new-launch buyers routinely walk i-Towers alongside First Avenue to inspect live community maintenance, greenery growth, and resident satisfaction firsthand."
+        },
+        {
+          "question": "What new launches compare most closely to i-Towers 2 & 3 BHK plans?",
+          "answer": "Compare i-Towers directly against Sector R13 Aros (park-facing, ₹92L*+) and Sector R14 Qrious (retail spine, ₹89L*+)."
         }
       ],
-      "url": "https://life-republic.in/projects/kolte-patil-life-republic-i-towers-smart-homes-hinjewadi"
+      "url": "https://life-republic.in/projects/kolte-patil-life-republic-i-towers-smart-homes-hinjewadi",
+      "artifactUrl": "https://life-republic.in/artifacts/kolte-patil-i-towers-specification-dossier",
+      "faqUrl": "https://life-republic.in/faqs/i-towers-sector-r7"
     },
     {
       "id": "first-avenue",
@@ -753,6 +1017,12 @@
       "idealFor": "Buyers prioritizing mature 10-year trees, operational neighborhood shops, and immediate Main Gate connectivity.",
       "investmentThesis": "First Avenue serves as the flagship legacy benchmark of Life Republic, showcasing 10+ years of maintenance standards and sustained capital appreciation since township inception.",
       "connectivityHighlight": "Immediate proximity to Main Entrance Gate & 150-ft Spine Road.",
+      "acresOrScale": "Pioneer Township Sector R1 · Mature 10-Year Greens",
+      "rentalRange": "₹27,000 – ₹41,000 / month",
+      "paymentPlan": "Completed Primary Sector / Secondary Resale Only",
+      "faqSlug": "first-avenue-sector-r1",
+      "artifactSlug": "kolte-patil-first-avenue-specification-dossier",
+      "blogSlug": "i-towers-first-avenue-3rd-avenue-township-track-record",
       "architecturalNotes": [
         "Pioneer residential avenue featuring mature shade trees, landscaped podiums, and established community life",
         "Walking distance to township main-gate retail, medical pharmacies, and transport stands",
@@ -768,9 +1038,27 @@
         {
           "question": "Why does First Avenue matter when evaluating new launches at Life Republic?",
           "answer": "Visiting Sector R1 (First Avenue) lets homebuyers inspect 10-year-old completed buildings, tree canopies, and active community management firsthand before booking new launches like Echoes, Canvas, or Duet."
+        },
+        {
+          "question": "Where is First Avenue situated inside Kolte Patil Life Republic?",
+          "answer": "First Avenue occupies Sector R1 immediately adjacent to the main Marunji entrance gate and high-street retail boulevard."
+        },
+        {
+          "question": "Are developer units still available for primary booking in First Avenue?",
+          "answer": "First Avenue (MahaRERA: P52100002646) is 100% delivered and occupied; buyers interested in Sector R1 explore secondary market resale or book new developer clusters."
+        },
+        {
+          "question": "How has property value in First Avenue appreciated over time?",
+          "answer": "Early Sector R1 homeowners have experienced steady multi-cycle appreciation backed by operational campus schools, roads, and high occupancy (~95%)."
+        },
+        {
+          "question": "What active clusters replicate First Avenue’s spacious 2 & 3 BHK family vibe?",
+          "answer": "Aros (Sector R13), Atmos (Sector R22), and Qrious (Sector R14) bring updated 2026–2030 sky amenities to that proven township community model."
         }
       ],
-      "url": "https://life-republic.in/projects/kolte-patil-life-republic-first-avenue-premium-2-3-bhk-hinjewadi"
+      "url": "https://life-republic.in/projects/kolte-patil-life-republic-first-avenue-premium-2-3-bhk-hinjewadi",
+      "artifactUrl": "https://life-republic.in/artifacts/kolte-patil-first-avenue-specification-dossier",
+      "faqUrl": "https://life-republic.in/faqs/first-avenue-sector-r1"
     },
     {
       "id": "3rd-avenue",
@@ -790,6 +1078,12 @@
       "idealFor": "Buyers looking into established Sector R3 community residences near Anisha Global School and township commercial plazas.",
       "investmentThesis": "Demonstrates high long-term resident stickiness along Life Republic’s central educational and commercial boulevard, supporting strong resale valuations.",
       "connectivityHighlight": "1 min from Town Plaza and walkable to Crimson Anisha Global School.",
+      "acresOrScale": "Completed Sector R3 Boulevard · Walkable to Global School",
+      "rentalRange": "₹28,000 – ₹42,000 / month",
+      "paymentPlan": "Completed Cluster / Secondary Market Only",
+      "faqSlug": "3rd-avenue-sector-r3",
+      "artifactSlug": "kolte-patil-3rd-avenue-specification-dossier",
+      "blogSlug": "i-towers-first-avenue-3rd-avenue-township-track-record",
       "architecturalNotes": [
         "Well-settled Sector R3 residential cluster integrated along commercial lifestyle avenues",
         "Direct pedestrian access to Crimson Anisha Global School and internal shuttle zones",
@@ -805,9 +1099,573 @@
         {
           "question": "What is the status of 3rd Avenue Sector R3 in Life Republic?",
           "answer": "3rd Avenue (Sector R3, MahaRERA P52100016987) is a completed, occupied community near the school and commercial zone. Contact the sales desk for active new-launch clusters (Echoes, Duet, Qrious, Canvas, Atmos) or verified resale assistance."
+        },
+        {
+          "question": "How close is 3rd Avenue Sector R3 to Crimson Anisha Global School?",
+          "answer": "Sector R3 borders the campus education belt, giving resident children a safe 2–4 minute internal walk to Crimson Anisha Global School."
+        },
+        {
+          "question": "What configurations were delivered in 3rd Avenue Life Republic?",
+          "answer": "Sector R3 delivered spacious 2 BHK (780+ sq.ft.) and 3 BHK (1,040 sq.ft.) family apartments along the main town plaza."
+        },
+        {
+          "question": "Is Sector R3 convenient for everyday grocery and medical needs?",
+          "answer": "Yes. Commercial lifestyle shops, pharmacy clinics, banks, and dining options sit steps away along the central boulevard."
+        },
+        {
+          "question": "Which under-construction sector sits closest to Sector R3 amenities?",
+          "answer": "Canvas (Sector R5) and Aros (Sector R13) sit directly nearby, sharing the same walkable proximity to Anisha Global School and central parks."
         }
       ],
-      "url": "https://life-republic.in/projects/kolte-patil-life-republic-3rd-avenue"
+      "url": "https://life-republic.in/projects/kolte-patil-life-republic-3rd-avenue",
+      "artifactUrl": "https://life-republic.in/artifacts/kolte-patil-3rd-avenue-specification-dossier",
+      "faqUrl": "https://life-republic.in/faqs/3rd-avenue-sector-r3"
+    }
+  ],
+  "artifacts": [
+    {
+      "slug": "kolte-patil-life-republic-master-plan-390-acre-sector-map",
+      "title": "Kolte Patil Life Republic 390-Acre Master Plan & All 16 Sectors Blueprint Artifact",
+      "category": "Master Plan & Pricing",
+      "url": "https://life-republic.in/artifacts/kolte-patil-life-republic-master-plan-390-acre-sector-map"
+    },
+    {
+      "slug": "kolte-patil-life-republic-all-16-projects-price-carpet-matrix-2026",
+      "title": "Kolte Patil Life Republic 2026 Price List & Carpet Area Matrix (All 16 Projects)",
+      "category": "Master Plan & Pricing",
+      "url": "https://life-republic.in/artifacts/kolte-patil-life-republic-all-16-projects-price-carpet-matrix-2026"
+    },
+    {
+      "slug": "kolte-patil-life-republic-maharera-compliance-title-registry",
+      "title": "Kolte Patil Life Republic Complete MahaRERA Registration & Legal Title Artifact",
+      "category": "MahaRERA & Legal",
+      "url": "https://life-republic.in/artifacts/kolte-patil-life-republic-maharera-compliance-title-registry"
+    },
+    {
+      "slug": "kolte-patil-life-republic-2-bhk-carpet-floor-plan-comparison",
+      "title": "2 BHK & 2.5 BHK Floor Plan & Carpet Comparison Dossier (Echoes vs Duet vs Qrious vs Aros)",
+      "category": "Floor Plans & Specs",
+      "url": "https://life-republic.in/artifacts/kolte-patil-life-republic-2-bhk-carpet-floor-plan-comparison"
+    },
+    {
+      "slug": "kolte-patil-life-republic-3-4-bhk-luxury-floor-plan-dossier",
+      "title": "3, 3.5 & 4 BHK High-Rise Luxury Dossier (Canvas R5 vs Atmos R22 vs Aros R13 vs Qrious R14)",
+      "category": "Floor Plans & Specs",
+      "url": "https://life-republic.in/artifacts/kolte-patil-life-republic-3-4-bhk-luxury-floor-plan-dossier"
+    },
+    {
+      "slug": "kolte-patil-life-republic-row-houses-villas-nora-plots-spec-sheet",
+      "title": "Row Houses, Signature Villas & Nora Bungalow Plots Horizontal Estates Artifact",
+      "category": "Floor Plans & Specs",
+      "url": "https://life-republic.in/artifacts/kolte-patil-life-republic-row-houses-villas-nora-plots-spec-sheet"
+    },
+    {
+      "slug": "kolte-patil-life-republic-pune-metro-line-3-ring-road-transit-artifact",
+      "title": "Pune Metro Line 3, PMRDA 110m Ring Road & 150-ft Spine Transit Connectivity Artifact",
+      "category": "ROI, Transit & NRI",
+      "url": "https://life-republic.in/artifacts/kolte-patil-life-republic-pune-metro-line-3-ring-road-transit-artifact"
+    },
+    {
+      "slug": "kolte-patil-life-republic-rental-yield-capital-appreciation-model",
+      "title": "Rental Yield, Tenant Velocity & 10-Year Appreciation Financial Model (Hinjewadi)",
+      "category": "ROI, Transit & NRI",
+      "url": "https://life-republic.in/artifacts/kolte-patil-life-republic-rental-yield-capital-appreciation-model"
+    },
+    {
+      "slug": "kolte-patil-life-republic-nri-fema-home-loan-tax-checklist",
+      "title": "NRI & OCI FEMA Property Acquisition, Power of Attorney & Repatriation Artifact",
+      "category": "ROI, Transit & NRI",
+      "url": "https://life-republic.in/artifacts/kolte-patil-life-republic-nri-fema-home-loan-tax-checklist"
+    },
+    {
+      "slug": "kolte-patil-life-republic-possession-construction-milestone-tracker",
+      "title": "All 16 Sectors Possession Timeline & Construction Phase Tracker (2025–2030)",
+      "category": "Master Plan & Pricing",
+      "url": "https://life-republic.in/artifacts/kolte-patil-life-republic-possession-construction-milestone-tracker"
+    },
+    {
+      "slug": "kolte-patil-echoes-specification-dossier",
+      "title": "Kolte Patil Echoes (Sector R31) Technical Specification, Carpet Matrix & MahaRERA Artifact",
+      "category": "Project Dossiers",
+      "url": "https://life-republic.in/artifacts/kolte-patil-echoes-specification-dossier"
+    },
+    {
+      "slug": "kolte-patil-canvas-specification-dossier",
+      "title": "Kolte Patil Canvas (Sector R5) Technical Specification, Carpet Matrix & MahaRERA Artifact",
+      "category": "Project Dossiers",
+      "url": "https://life-republic.in/artifacts/kolte-patil-canvas-specification-dossier"
+    },
+    {
+      "slug": "kolte-patil-duet-specification-dossier",
+      "title": "Kolte Patil Duet (Sector R34) Technical Specification, Carpet Matrix & MahaRERA Artifact",
+      "category": "Project Dossiers",
+      "url": "https://life-republic.in/artifacts/kolte-patil-duet-specification-dossier"
+    },
+    {
+      "slug": "kolte-patil-qrious-specification-dossier",
+      "title": "Kolte Patil Qrious (Sector R14) Technical Specification, Carpet Matrix & MahaRERA Artifact",
+      "category": "Project Dossiers",
+      "url": "https://life-republic.in/artifacts/kolte-patil-qrious-specification-dossier"
+    },
+    {
+      "slug": "kolte-patil-atmos-specification-dossier",
+      "title": "Kolte Patil Atmos (Sector R22) Technical Specification, Carpet Matrix & MahaRERA Artifact",
+      "category": "Project Dossiers",
+      "url": "https://life-republic.in/artifacts/kolte-patil-atmos-specification-dossier"
+    },
+    {
+      "slug": "kolte-patil-aros-specification-dossier",
+      "title": "Kolte Patil Aros (Sector R13) Technical Specification, Carpet Matrix & MahaRERA Artifact",
+      "category": "Project Dossiers",
+      "url": "https://life-republic.in/artifacts/kolte-patil-aros-specification-dossier"
+    },
+    {
+      "slug": "kolte-patil-24k-espada-specification-dossier",
+      "title": "Kolte Patil 24K Espada (Sector R24 / R31) Technical Specification, Carpet Matrix & MahaRERA Artifact",
+      "category": "Project Dossiers",
+      "url": "https://life-republic.in/artifacts/kolte-patil-24k-espada-specification-dossier"
+    },
+    {
+      "slug": "kolte-patil-sound-of-soul-specification-dossier",
+      "title": "Kolte Patil Sound of Soul (Sector R15 / R17A) Technical Specification, Carpet Matrix & MahaRERA Artifact",
+      "category": "Project Dossiers",
+      "url": "https://life-republic.in/artifacts/kolte-patil-sound-of-soul-specification-dossier"
+    },
+    {
+      "slug": "kolte-patil-villas-specification-dossier",
+      "title": "Kolte Patil Signature Villas (Sector R24 Enclave) Technical Specification, Carpet Matrix & MahaRERA Artifact",
+      "category": "Project Dossiers",
+      "url": "https://life-republic.in/artifacts/kolte-patil-villas-specification-dossier"
+    },
+    {
+      "slug": "kolte-patil-nora-specification-dossier",
+      "title": "Kolte Patil Nora Bungalow Plots (Sector R17B) Technical Specification, Carpet Matrix & MahaRERA Artifact",
+      "category": "Project Dossiers",
+      "url": "https://life-republic.in/artifacts/kolte-patil-nora-specification-dossier"
+    },
+    {
+      "slug": "kolte-patil-universe-specification-dossier",
+      "title": "Kolte Patil The Universe (Sector R10) Technical Specification, Carpet Matrix & MahaRERA Artifact",
+      "category": "Project Dossiers",
+      "url": "https://life-republic.in/artifacts/kolte-patil-universe-specification-dossier"
+    },
+    {
+      "slug": "kolte-patil-arezo-specification-dossier",
+      "title": "Kolte Patil Arezo (Sector R4 / R16) Technical Specification, Carpet Matrix & MahaRERA Artifact",
+      "category": "Project Dossiers",
+      "url": "https://life-republic.in/artifacts/kolte-patil-arezo-specification-dossier"
+    },
+    {
+      "slug": "kolte-patil-oro-avenue-specification-dossier",
+      "title": "Kolte Patil ORO Avenue (Sector R2 / R9) Technical Specification, Carpet Matrix & MahaRERA Artifact",
+      "category": "Project Dossiers",
+      "url": "https://life-republic.in/artifacts/kolte-patil-oro-avenue-specification-dossier"
+    },
+    {
+      "slug": "kolte-patil-i-towers-specification-dossier",
+      "title": "Kolte Patil i-Towers (Sector R7 / R16) Technical Specification, Carpet Matrix & MahaRERA Artifact",
+      "category": "Project Dossiers",
+      "url": "https://life-republic.in/artifacts/kolte-patil-i-towers-specification-dossier"
+    },
+    {
+      "slug": "kolte-patil-first-avenue-specification-dossier",
+      "title": "Kolte Patil First Avenue (Sector R1) Technical Specification, Carpet Matrix & MahaRERA Artifact",
+      "category": "Project Dossiers",
+      "url": "https://life-republic.in/artifacts/kolte-patil-first-avenue-specification-dossier"
+    },
+    {
+      "slug": "kolte-patil-3rd-avenue-specification-dossier",
+      "title": "Kolte Patil 3rd Avenue (Sector R3) Technical Specification, Carpet Matrix & MahaRERA Artifact",
+      "category": "Project Dossiers",
+      "url": "https://life-republic.in/artifacts/kolte-patil-3rd-avenue-specification-dossier"
+    }
+  ],
+  "faqTopics": [
+    {
+      "slug": "echoes-sector-r31",
+      "title": "Kolte Patil Echoes (Sector R31) FAQs: Price, Floor Plans, Possession & MahaRERA",
+      "category": "Residential Clusters",
+      "questionCount": 7,
+      "url": "https://life-republic.in/faqs/echoes-sector-r31"
+    },
+    {
+      "slug": "canvas-sector-r5",
+      "title": "Kolte Patil Canvas (Sector R5) FAQs: Price, Floor Plans, Possession & MahaRERA",
+      "category": "Residential Clusters",
+      "questionCount": 7,
+      "url": "https://life-republic.in/faqs/canvas-sector-r5"
+    },
+    {
+      "slug": "duet-sector-r34",
+      "title": "Kolte Patil Duet (Sector R34) FAQs: Price, Floor Plans, Possession & MahaRERA",
+      "category": "Residential Clusters",
+      "questionCount": 6,
+      "url": "https://life-republic.in/faqs/duet-sector-r34"
+    },
+    {
+      "slug": "qrious-sector-r14",
+      "title": "Kolte Patil Qrious (Sector R14) FAQs: Price, Floor Plans, Possession & MahaRERA",
+      "category": "Residential Clusters",
+      "questionCount": 6,
+      "url": "https://life-republic.in/faqs/qrious-sector-r14"
+    },
+    {
+      "slug": "atmos-sector-r22",
+      "title": "Kolte Patil Atmos (Sector R22) FAQs: Price, Floor Plans, Possession & MahaRERA",
+      "category": "Residential Clusters",
+      "questionCount": 6,
+      "url": "https://life-republic.in/faqs/atmos-sector-r22"
+    },
+    {
+      "slug": "aros-sector-r13",
+      "title": "Kolte Patil Aros (Sector R13) FAQs: Price, Floor Plans, Possession & MahaRERA",
+      "category": "Residential Clusters",
+      "questionCount": 6,
+      "url": "https://life-republic.in/faqs/aros-sector-r13"
+    },
+    {
+      "slug": "24k-espada-sector-r31",
+      "title": "Kolte Patil 24K Espada (Sector R24 / R31) FAQs: Price, Floor Plans, Possession & MahaRERA",
+      "category": "Villas & Plots",
+      "questionCount": 6,
+      "url": "https://life-republic.in/faqs/24k-espada-sector-r31"
+    },
+    {
+      "slug": "sound-of-soul-sector-r17a",
+      "title": "Kolte Patil Sound of Soul (Sector R15 / R17A) FAQs: Price, Floor Plans, Possession & MahaRERA",
+      "category": "Villas & Plots",
+      "questionCount": 6,
+      "url": "https://life-republic.in/faqs/sound-of-soul-sector-r17a"
+    },
+    {
+      "slug": "signature-villas-hinjewadi",
+      "title": "Kolte Patil Signature Villas (Sector R24 Enclave) FAQs: Price, Floor Plans, Possession & MahaRERA",
+      "category": "Villas & Plots",
+      "questionCount": 5,
+      "url": "https://life-republic.in/faqs/signature-villas-hinjewadi"
+    },
+    {
+      "slug": "nora-bungalow-plots-r17b",
+      "title": "Kolte Patil Nora Bungalow Plots (Sector R17B) FAQs: Price, Floor Plans, Possession & MahaRERA",
+      "category": "Villas & Plots",
+      "questionCount": 6,
+      "url": "https://life-republic.in/faqs/nora-bungalow-plots-r17b"
+    },
+    {
+      "slug": "universe-sector-r10",
+      "title": "Kolte Patil The Universe (Sector R10) FAQs: Price, Floor Plans, Possession & MahaRERA",
+      "category": "Ready & Resale",
+      "questionCount": 5,
+      "url": "https://life-republic.in/faqs/universe-sector-r10"
+    },
+    {
+      "slug": "arezo-sector-r16",
+      "title": "Kolte Patil Arezo (Sector R4 / R16) FAQs: Price, Floor Plans, Possession & MahaRERA",
+      "category": "Ready & Resale",
+      "questionCount": 5,
+      "url": "https://life-republic.in/faqs/arezo-sector-r16"
+    },
+    {
+      "slug": "oro-avenue-sector-r9",
+      "title": "Kolte Patil ORO Avenue (Sector R2 / R9) FAQs: Price, Floor Plans, Possession & MahaRERA",
+      "category": "Ready & Resale",
+      "questionCount": 5,
+      "url": "https://life-republic.in/faqs/oro-avenue-sector-r9"
+    },
+    {
+      "slug": "i-towers-sector-r7",
+      "title": "Kolte Patil i-Towers (Sector R7 / R16) FAQs: Price, Floor Plans, Possession & MahaRERA",
+      "category": "Ready & Resale",
+      "questionCount": 5,
+      "url": "https://life-republic.in/faqs/i-towers-sector-r7"
+    },
+    {
+      "slug": "first-avenue-sector-r1",
+      "title": "Kolte Patil First Avenue (Sector R1) FAQs: Price, Floor Plans, Possession & MahaRERA",
+      "category": "Ready & Resale",
+      "questionCount": 5,
+      "url": "https://life-republic.in/faqs/first-avenue-sector-r1"
+    },
+    {
+      "slug": "3rd-avenue-sector-r3",
+      "title": "Kolte Patil 3rd Avenue (Sector R3) FAQs: Price, Floor Plans, Possession & MahaRERA",
+      "category": "Ready & Resale",
+      "questionCount": 5,
+      "url": "https://life-republic.in/faqs/3rd-avenue-sector-r3"
+    },
+    {
+      "slug": "maharera-numbers-and-legal-approvals",
+      "title": "Kolte Patil Life Republic MahaRERA Registration Numbers & Legal Approvals FAQ",
+      "category": "Township Pillars",
+      "questionCount": 6,
+      "url": "https://life-republic.in/faqs/maharera-numbers-and-legal-approvals"
+    },
+    {
+      "slug": "price-list-payment-plans-stamp-duty",
+      "title": "Kolte Patil Life Republic Price List, Payment Plans, GST & Stamp Duty FAQs (2026)",
+      "category": "Township Pillars",
+      "questionCount": 6,
+      "url": "https://life-republic.in/faqs/price-list-payment-plans-stamp-duty"
+    },
+    {
+      "slug": "pune-metro-line-3-and-spine-road-connectivity",
+      "title": "Pune Metro Line 3, 150-ft Spine Road & Hinjewadi Commute FAQs",
+      "category": "Township Pillars",
+      "questionCount": 5,
+      "url": "https://life-republic.in/faqs/pune-metro-line-3-and-spine-road-connectivity"
+    },
+    {
+      "slug": "anisha-global-school-clubhouses-and-amenities",
+      "title": "Anisha Global School, Fire Station, Clubhouses & 3.5-Acre Park FAQs",
+      "category": "Township Pillars",
+      "questionCount": 5,
+      "url": "https://life-republic.in/faqs/anisha-global-school-clubhouses-and-amenities"
+    },
+    {
+      "slug": "nri-fema-home-loans-and-repatriation",
+      "title": "NRI & OCI Home Buying, FEMA Rules, Power of Attorney & Repatriation FAQs",
+      "category": "Township Pillars",
+      "questionCount": 5,
+      "url": "https://life-republic.in/faqs/nri-fema-home-loans-and-repatriation"
+    },
+    {
+      "slug": "resale-rental-yields-and-roi-hinjewadi",
+      "title": "Rental Yields, Tenant Demand, Capital Appreciation & Resale FAQs (Life Republic)",
+      "category": "Township Pillars",
+      "questionCount": 5,
+      "url": "https://life-republic.in/faqs/resale-rental-yields-and-roi-hinjewadi"
+    }
+  ],
+  "blogs": [
+    {
+      "slug": "pune-metro-line-3-hinjewadi-connectivity-impact",
+      "title": "Pune Metro Line 3 Hinjewadi to Shivajinagar: Station Routes & Life Republic Impact (2026)",
+      "category": "Infrastructure",
+      "url": "https://life-republic.in/media-center/pune-metro-line-3-hinjewadi-connectivity-impact"
+    },
+    {
+      "slug": "kolte-patil-life-republic-price-trends-2026",
+      "title": "Kolte Patil Life Republic Price Trends 2026: Sector-by-Sector Analysis (Atmos, Aros, Echoes, Canvas)",
+      "category": "Investment",
+      "url": "https://life-republic.in/media-center/kolte-patil-life-republic-price-trends-2026"
+    },
+    {
+      "slug": "pmrda-ring-road-marunji-hinjewadi-impact",
+      "title": "PMRDA 110-Meter Ring Road & Marunji Growth Corridor: 2026 Infrastructure Update",
+      "category": "Infrastructure",
+      "url": "https://life-republic.in/media-center/pmrda-ring-road-marunji-hinjewadi-impact"
+    },
+    {
+      "slug": "echoes-sector-r31-new-launch-review",
+      "title": "Life Republic Echoes (Sector R31): 2 & 2.5 BHK New Launch Review, Floor Plans & MahaRERA Status",
+      "category": "Project Review",
+      "url": "https://life-republic.in/media-center/echoes-sector-r31-new-launch-review"
+    },
+    {
+      "slug": "top-townships-in-pune-2026",
+      "title": "Top Integrated Townships in Pune (2026): Why Kolte Patil Life Republic Ranks #1 in West Pune",
+      "category": "Lifestyle",
+      "url": "https://life-republic.in/media-center/top-townships-in-pune-2026"
+    },
+    {
+      "slug": "future-of-west-pune-real-estate",
+      "title": "The Future of West Pune Real Estate: Why Hinjewadi-Marunji Delivers Top Appreciation",
+      "category": "Investment",
+      "url": "https://life-republic.in/media-center/future-of-west-pune-real-estate"
+    },
+    {
+      "slug": "luxury-living-west-pune-guide",
+      "title": "Luxury Living in West Pune: Guide to Canvas 40-Storey Towers, 24K Espada & Villas",
+      "category": "Luxury",
+      "url": "https://life-republic.in/media-center/luxury-living-west-pune-guide"
+    },
+    {
+      "slug": "it-professionals-housing-hinjewadi",
+      "title": "Top 5 Reasons IT Professionals Choose Kolte Patil Life Republic Near Infotech Park",
+      "category": "Lifestyle",
+      "url": "https://life-republic.in/media-center/it-professionals-housing-hinjewadi"
+    },
+    {
+      "slug": "universe-sector-r10-review",
+      "title": "Life Republic The Universe (Sector R10): Planet Smart City 2 BHK Review & Rental ROI",
+      "category": "Project Review",
+      "url": "https://life-republic.in/media-center/universe-sector-r10-review"
+    },
+    {
+      "slug": "canvas-sector-r13-luxury",
+      "title": "Life Republic Canvas (Sector R5): Inside Pune West's 40-Storey Skyline Luxury Towers",
+      "category": "Luxury",
+      "url": "https://life-republic.in/media-center/canvas-sector-r13-luxury"
+    },
+    {
+      "slug": "qrious-smart-homes",
+      "title": "Qrious Smart Homes (Sector R14): 2 & 3 BHK Spine-Road Towers Review & Floor Plans",
+      "category": "Smart Living",
+      "url": "https://life-republic.in/media-center/qrious-smart-homes"
+    },
+    {
+      "slug": "atmos-premium-living",
+      "title": "Atmos (Sector R22): Modern 2 & 3 BHK High-Rise Review, Construction Velocity & Sky Club",
+      "category": "Investment",
+      "url": "https://life-republic.in/media-center/atmos-premium-living"
+    },
+    {
+      "slug": "duet-sector-r34-2-bhk-investment-review",
+      "title": "Kolte Patil Duet (Sector R34): Complete Review of 2 BHK Eterna & Infinite Smart Flats",
+      "category": "Project Review",
+      "url": "https://life-republic.in/media-center/duet-sector-r34-2-bhk-investment-review"
+    },
+    {
+      "slug": "aros-sector-r13-urban-park-living-review",
+      "title": "Kolte Patil Aros (Sector R13): Park-Facing 2 & 3 BHK Living Next to 3.5-Acre Central Park",
+      "category": "Project Review",
+      "url": "https://life-republic.in/media-center/aros-sector-r13-urban-park-living-review"
+    },
+    {
+      "slug": "24k-espada-vs-sound-of-soul-row-houses-hinjewadi",
+      "title": "Kolte Patil 24K Espada vs Sound of Soul: Which Row House in Life Republic Should You Buy?",
+      "category": "Luxury",
+      "url": "https://life-republic.in/media-center/24k-espada-vs-sound-of-soul-row-houses-hinjewadi"
+    },
+    {
+      "slug": "nora-bungalow-plots-sector-r17b-investment-guide",
+      "title": "Kolte Patil Nora Bungalow Plots (Sector R17B): Complete NA Land Ownership & Appreciation Guide",
+      "category": "Investment",
+      "url": "https://life-republic.in/media-center/nora-bungalow-plots-sector-r17b-investment-guide"
+    },
+    {
+      "slug": "signature-villas-hinjewadi-luxury-estate-guide",
+      "title": "Signature Independent Luxury Villas at Kolte Patil Life Republic Hinjewadi: Estate Guide",
+      "category": "Luxury",
+      "url": "https://life-republic.in/media-center/signature-villas-hinjewadi-luxury-estate-guide"
+    },
+    {
+      "slug": "arezo-oro-avenue-ready-possession-2-bhk-review",
+      "title": "Arezo (R16) & ORO Avenue (R9): Ready-to-Move 2 BHK Rental Yield & Resale Review",
+      "category": "Investment",
+      "url": "https://life-republic.in/media-center/arezo-oro-avenue-ready-possession-2-bhk-review"
+    },
+    {
+      "slug": "i-towers-first-avenue-3rd-avenue-township-track-record",
+      "title": "First Avenue (R1), 3rd Avenue (R3) & i-Towers (R7): Proof of Kolte Patil's 10-Year Delivery Quality",
+      "category": "Project Review",
+      "url": "https://life-republic.in/media-center/i-towers-first-avenue-3rd-avenue-township-track-record"
+    },
+    {
+      "slug": "crimson-anisha-global-school-life-republic-campus",
+      "title": "Crimson Anisha Global School Inside Life Republic: Safe Walk-to-School Family Living Guide",
+      "category": "Lifestyle",
+      "url": "https://life-republic.in/media-center/crimson-anisha-global-school-life-republic-campus"
+    },
+    {
+      "slug": "life-republic-captive-fire-station-esg-sustainability",
+      "title": "Inside Life Republic's Captive Fire Station, Zero-Discharge STP & 750 kW Solar Sustainability Grid",
+      "category": "Infrastructure",
+      "url": "https://life-republic.in/media-center/life-republic-captive-fire-station-esg-sustainability"
+    },
+    {
+      "slug": "hafeez-contractor-master-plan-architecture-life-republic",
+      "title": "Ar. Hafeez Contractor's Architectural Vision Behind Life Republic's 390-Acre Master Plan",
+      "category": "Lifestyle",
+      "url": "https://life-republic.in/media-center/hafeez-contractor-master-plan-architecture-life-republic"
+    },
+    {
+      "slug": "nri-property-investment-playbook-life-republic-2026",
+      "title": "2026 NRI & OCI Property Buying Playbook for Kolte Patil Life Republic Hinjewadi",
+      "category": "Investment",
+      "url": "https://life-republic.in/media-center/nri-property-investment-playbook-life-republic-2026"
+    },
+    {
+      "slug": "stamp-duty-gst-and-payment-plans-life-republic-2026",
+      "title": "Maharashtra Stamp Duty, Registration, GST & Payment Plan Guide for Life Republic Buyers (2026)",
+      "category": "Investment",
+      "url": "https://life-republic.in/media-center/stamp-duty-gst-and-payment-plans-life-republic-2026"
+    }
+  ],
+  "marketReports": [
+    {
+      "slug": "pune-real-estate-market-report-2026-hinjewadi",
+      "title": "Pune Real Estate Market Report 2026: Why Hinjewadi is the Undisputed Leader",
+      "category": "Market Analysis",
+      "url": "https://life-republic.in/market-reports/pune-real-estate-market-report-2026-hinjewadi"
+    },
+    {
+      "slug": "pune-metro-line-3-impact-property-prices-hinjewadi",
+      "title": "The Pune Metro Line 3 Effect: How Rapid Transit Drives Hinjewadi Property Valuations",
+      "category": "Infrastructure",
+      "url": "https://life-republic.in/market-reports/pune-metro-line-3-impact-property-prices-hinjewadi"
+    },
+    {
+      "slug": "nri-investment-pune-real-estate-hinjewadi",
+      "title": "Why Non-Resident Indians (NRIs) Prefer Integrated Townships in Hinjewadi Pune",
+      "category": "NRI Investment",
+      "url": "https://life-republic.in/market-reports/nri-investment-pune-real-estate-hinjewadi"
+    },
+    {
+      "slug": "2-bhk-vs-3-bhk-flats-hinjewadi-price-trends-roi",
+      "title": "2 BHK vs 3 BHK in Hinjewadi: Price Trends, Rental Yields & Buyer Analysis (2026)",
+      "category": "Buyer Guide",
+      "url": "https://life-republic.in/market-reports/2-bhk-vs-3-bhk-flats-hinjewadi-price-trends-roi"
+    },
+    {
+      "slug": "150ft-spine-road-marunji-hinjewadi-infrastructure-advantage",
+      "title": "The 150-ft Spine Road Advantage: Why Marunji–Life Republic Outperforms Congested Wakad",
+      "category": "Infrastructure",
+      "url": "https://life-republic.in/market-reports/150ft-spine-road-marunji-hinjewadi-infrastructure-advantage"
+    },
+    {
+      "slug": "kolte-patil-echoes-vs-duet-vs-qrious-vs-atmos-vs-aros-comparison",
+      "title": "Echoes vs Duet vs Qrious vs Atmos vs Aros: Complete 2026 Active Cluster Comparison Study",
+      "category": "Market Analysis",
+      "url": "https://life-republic.in/market-reports/kolte-patil-echoes-vs-duet-vs-qrious-vs-atmos-vs-aros-comparison"
+    },
+    {
+      "slug": "kolte-patil-canvas-sector-r5-luxury-high-rise-report-2026",
+      "title": "Kolte Patil Canvas Sector R5 Market Study: Evaluating Pune West 40-Storey Luxury Supply",
+      "category": "Market Analysis",
+      "url": "https://life-republic.in/market-reports/kolte-patil-canvas-sector-r5-luxury-high-rise-report-2026"
+    },
+    {
+      "slug": "life-republic-row-houses-villas-nora-plots-market-study",
+      "title": "Horizontal Estates in Hinjewadi: 24K Espada, Sound of Soul, Signature Villas & Nora Plots Study",
+      "category": "Buyer Guide",
+      "url": "https://life-republic.in/market-reports/life-republic-row-houses-villas-nora-plots-market-study"
+    },
+    {
+      "slug": "kolte-patil-life-republic-complete-maharera-audit-2026",
+      "title": "Complete MahaRERA Audit & Possession Registry Across All 16 Life Republic Sectors",
+      "category": "Legal & RERA",
+      "url": "https://life-republic.in/market-reports/kolte-patil-life-republic-complete-maharera-audit-2026"
+    },
+    {
+      "slug": "life-republic-vs-megapolis-blue-ridge-godrej-vtp-benchmark-study",
+      "title": "390-Acre Benchmark: Kolte Patil Life Republic vs Megapolis, Blue Ridge, Godrej & VTP Hinjewadi",
+      "category": "Market Analysis",
+      "url": "https://life-republic.in/market-reports/life-republic-vs-megapolis-blue-ridge-godrej-vtp-benchmark-study"
+    },
+    {
+      "slug": "ready-possession-vs-new-launch-kolte-patil-life-republic-roi",
+      "title": "Ready Possession vs New Launch in Kolte Patil Life Republic: GST, Rental Cashflow & Appreciation Math",
+      "category": "Buyer Guide",
+      "url": "https://life-republic.in/market-reports/ready-possession-vs-new-launch-kolte-patil-life-republic-roi"
+    },
+    {
+      "slug": "social-infrastructure-anisha-global-school-fire-station-report",
+      "title": "How Operational Social Infrastructure (Global School, Parks & Fire Station) Drives Township Appreciation",
+      "category": "Infrastructure",
+      "url": "https://life-republic.in/market-reports/social-infrastructure-anisha-global-school-fire-station-report"
+    },
+    {
+      "slug": "resale-liquidity-universe-first-avenue-oro-arezo-itowers",
+      "title": "Secondary Market & Rental Demand Report: First Avenue, 3rd Avenue, i-Towers, ORO & The Universe",
+      "category": "Market Analysis",
+      "url": "https://life-republic.in/market-reports/resale-liquidity-universe-first-avenue-oro-arezo-itowers"
+    },
+    {
+      "slug": "home-loan-stamp-duty-section54-tax-guide-hinjewadi-2026",
+      "title": "Maharashtra Stamp Duty, Home Loan APF, GST & Section 54 Capital Gains Guide for Pune Buyers (2026)",
+      "category": "Buyer Guide",
+      "url": "https://life-republic.in/market-reports/home-loan-stamp-duty-section54-tax-guide-hinjewadi-2026"
     }
   ],
   "amenities": [
@@ -930,6 +1788,30 @@
       "url": "https://life-republic.in/plots-in-hinjewadi"
     },
     {
+      "label": "Research Artifacts & Spec Sheets",
+      "path": "/artifacts",
+      "badge": "26 Dossiers",
+      "url": "https://life-republic.in/artifacts"
+    },
+    {
+      "label": "16-Cluster FAQ Knowledgebase",
+      "path": "/faqs",
+      "badge": "110+ Verified Q&As",
+      "url": "https://life-republic.in/faqs"
+    },
+    {
+      "label": "Media Center & Township Blogs",
+      "path": "/media-center",
+      "badge": "24 Editorial Guides",
+      "url": "https://life-republic.in/media-center"
+    },
+    {
+      "label": "Pune Market Research Reports",
+      "path": "/market-reports",
+      "badge": "14 Data Studies",
+      "url": "https://life-republic.in/market-reports"
+    },
+    {
       "label": "50+ Township Amenities",
       "path": "/amenities",
       "badge": "School & Clubs",
@@ -984,16 +1866,16 @@
       "url": "https://life-republic.in/nri-corner"
     },
     {
-      "label": "Pune Market Reports 2026",
-      "path": "/market-reports",
-      "badge": "Research Data",
-      "url": "https://life-republic.in/market-reports"
-    },
-    {
       "label": "Resident Reviews (4.8★)",
       "path": "/testimonials",
       "badge": "Verified Stories",
       "url": "https://life-republic.in/testimonials"
+    },
+    {
+      "label": "Long-Tail Hinjewadi Insights",
+      "path": "/insights",
+      "badge": "Topic Guides",
+      "url": "https://life-republic.in/insights"
     },
     {
       "label": "Official Sales Office & Visit",

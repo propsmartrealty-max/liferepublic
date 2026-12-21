@@ -1,27 +1,24 @@
-import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { ChevronDown, HelpCircle } from 'lucide-react';
-
+import React from 'react';
+import { Link } from 'react-router-dom';
+import { ArrowRight, ChevronDown, HelpCircle } from 'lucide-react';
 import seoFaqs from '../../data/seo-faqs.json';
 
 const faqs = seoFaqs;
 
 const faqSchema = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": faqs.map(faq => ({
-        "@type": "Question",
-        "name": faq.question,
-        "acceptedAnswer": {
-            "@type": "Answer",
-            "text": faq.answer
-        }
-    }))
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    'mainEntity': faqs.map((faq) => ({
+        '@type': 'Question',
+        'name': faq.question,
+        'acceptedAnswer': {
+            '@type': 'Answer',
+            'text': faq.answer,
+        },
+    })),
 };
 
 export const FAQ: React.FC = () => {
-    const [activeIndex, setActiveIndex] = useState<number | null>(null);
-
     return (
         <section className="py-20 bg-white">
             <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
@@ -31,40 +28,33 @@ export const FAQ: React.FC = () => {
                         <HelpCircle size={24} />
                     </div>
                     <h2 className="text-4xl font-sans font-bold mb-4 text-[#202124]">Frequently Asked Questions</h2>
-                    <p className="text-gray-600">
-                        Common queries about Life Republic Township, Pricing, and Possession.
+                    <p className="text-gray-600 mb-4">
+                        Common queries about Life Republic Township, All 16 Internal Clusters, Pricing, and MahaRERA Possession.
                     </p>
+                    <Link
+                        to="/faqs"
+                        className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-amber-700 hover:underline"
+                    >
+                        <span>Explore All 110+ Cluster &amp; Township FAQs</span>
+                        <ArrowRight size={14} />
+                    </Link>
                 </div>
 
                 <div className="space-y-4">
                     {faqs.map((faq, index) => (
-                        <div key={index} className="border border-white/20 rounded-xl overflow-hidden hover:border-accent/30 transition-colors bg-[#F8F9FA]/50">
-                            <button
-                                onClick={() => setActiveIndex(activeIndex === index ? null : index)}
-                                className="w-full flex items-center justify-between p-6 text-left focus:outline-none"
-                            >
-                                <span className={`font-semibold text-lg ${activeIndex === index ? 'rainbow-text-clip font-bold' : 'text-[#202124]'}`}>
-                                    {faq.question}
-                                </span>
-                                <ChevronDown
-                                    className={`text-[#5F6368] transition-transform duration-300 ${activeIndex === index ? 'rotate-180 rainbow-text-clip font-bold' : ''}`}
-                                />
-                            </button>
-                            <AnimatePresence>
-                                {activeIndex === index && (
-                                    <motion.div
-                                        initial={{ height: 0, opacity: 0 }}
-                                        animate={{ height: 'auto', opacity: 1 }}
-                                        exit={{ height: 0, opacity: 0 }}
-                                        transition={{ duration: 0.3 }}
-                                    >
-                                        <div className="px-6 pb-6 text-gray-600 leading-relaxed border-t border-white/20 pt-4">
-                                            {faq.answer}
-                                        </div>
-                                    </motion.div>
-                                )}
-                            </AnimatePresence>
-                        </div>
+                        <details
+                            key={index}
+                            open={index < 2}
+                            className="group border border-gray-200 rounded-xl overflow-hidden hover:border-amber-600/40 transition-colors bg-[#F8F9FA]/70"
+                        >
+                            <summary className="w-full flex items-center justify-between gap-4 p-6 text-left cursor-pointer list-none font-semibold text-lg text-[#202124]">
+                                <span>{faq.question}</span>
+                                <ChevronDown className="text-[#5F6368] shrink-0 transition-transform duration-300 group-open:rotate-180" />
+                            </summary>
+                            <div className="faq-answer px-6 pb-6 text-gray-700 leading-relaxed border-t border-gray-200 pt-4 text-sm sm:text-base">
+                                {faq.answer}
+                            </div>
+                        </details>
                     ))}
                 </div>
             </div>

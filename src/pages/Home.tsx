@@ -770,13 +770,31 @@ export const Home: React.FC = () => {
                     </div>
                 </div>
 
-                <div className="mt-12 text-center">
+                <div className="mt-12 flex flex-wrap items-center justify-center gap-3">
                     <Link
                         to="/township-guide"
-                        className="inline-flex items-center gap-2 px-8 py-4 rounded-xl bg-[#E5C07B] text-black font-bold text-sm hover:bg-amber-300 transition-all shadow-lg"
+                        className="inline-flex items-center gap-2 px-7 py-4 rounded-xl bg-[#E5C07B] text-black font-bold text-sm hover:bg-amber-300 transition-all shadow-lg"
                     >
                         <span>Explore the Full 390-Acre Master Township Monograph</span>
                         <ArrowRight size={16} />
+                    </Link>
+                    <Link
+                        to="/artifacts"
+                        className="inline-flex items-center gap-2 px-6 py-4 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-sm border border-white/15 transition-all"
+                    >
+                        <span>26 Spec Artifacts</span>
+                    </Link>
+                    <Link
+                        to="/media-center"
+                        className="inline-flex items-center gap-2 px-6 py-4 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-sm border border-white/15 transition-all"
+                    >
+                        <span>24 Sector Blogs</span>
+                    </Link>
+                    <Link
+                        to="/market-reports"
+                        className="inline-flex items-center gap-2 px-6 py-4 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-sm border border-white/15 transition-all"
+                    >
+                        <span>14 Valuation Reports</span>
                     </Link>
                 </div>
             </section>
@@ -791,44 +809,38 @@ export const Home: React.FC = () => {
                     <h2 className="text-3xl sm:text-4xl md:text-5xl font-sans font-bold text-white tracking-tight">
                         Frequently Asked Questions
                     </h2>
-                    <p className="text-gray-400 mt-4 text-base">
+                    <p className="text-gray-300 mt-4 text-base">
                         Get clear answers regarding township layout, pricing, RERA numbers, possession schedules, and site visits.
                     </p>
+                    <div className="mt-4">
+                        <Link
+                            to="/faqs"
+                            className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#E5C07B] hover:underline"
+                        >
+                            <span>Open All 110+ Cluster &amp; RERA FAQs</span>
+                            <ArrowRight size={14} />
+                        </Link>
+                    </div>
                 </div>
 
                 <div className="space-y-4">
                     {HOME_FAQS.map((faq, idx) => (
-                        <div
+                        <details
                             key={idx}
-                            className="border border-white/10 rounded-2xl overflow-hidden bg-[#121212] transition-colors"
+                            open={idx < 2}
+                            className="group border border-white/15 rounded-2xl overflow-hidden bg-[#121212] transition-colors"
                         >
-                            <button
-                                onClick={() => setOpenFaq(openFaq === idx ? null : idx)}
-                                className="w-full flex items-center justify-between p-6 text-left focus:outline-none"
-                            >
-                                <span className="font-semibold text-base sm:text-lg text-white">
-                                    {faq.question}
-                                </span>
+                            <summary className="w-full flex items-center justify-between p-6 text-left cursor-pointer list-none font-semibold text-base sm:text-lg text-white">
+                                <span>{faq.question}</span>
                                 <ChevronDown
                                     size={20}
-                                    className={`text-[#E5C07B] transition-transform duration-300 shrink-0 ml-4 ${openFaq === idx ? 'rotate-180' : ''}`}
+                                    className="text-[#E5C07B] transition-transform duration-300 shrink-0 ml-4 group-open:rotate-180"
                                 />
-                            </button>
-                            <AnimatePresence>
-                                {openFaq === idx && (
-                                    <motion.div
-                                        initial={{ height: 0, opacity: 0 }}
-                                        animate={{ height: 'auto', opacity: 1 }}
-                                        exit={{ height: 0, opacity: 0 }}
-                                        transition={{ duration: 0.3 }}
-                                    >
-                                        <div className="px-6 pb-6 text-gray-400 text-sm sm:text-base leading-relaxed border-t border-white/10 pt-4">
-                                            {faq.answer}
-                                        </div>
-                                    </motion.div>
-                                )}
-                            </AnimatePresence>
-                        </div>
+                            </summary>
+                            <div className="faq-answer px-6 pb-6 text-gray-300 text-sm sm:text-base leading-relaxed border-t border-white/10 pt-4">
+                                {faq.answer}
+                            </div>
+                        </details>
                     ))}
                 </div>
             </section>

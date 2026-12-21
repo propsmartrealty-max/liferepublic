@@ -35,6 +35,10 @@ const HTMLSitemap = lazy(() => import('./pages/HTMLSitemap'));
 const InsightsLanding = lazy(() => import('./pages/InsightsLanding').then((m: any) => ({ default: m.InsightsLanding || m.default })));
 const InsightDetail = lazy(() => import('./pages/InsightDetail').then((m: any) => ({ default: m.InsightDetail || m.default })));
 const SiloLanding = lazy(() => import('./pages/SiloLanding').then((m: any) => ({ default: m.SiloLanding || m.default })));
+const FAQHub = lazy(() => import('./pages/FAQHub').then((m: any) => ({ default: m.FAQHub || m.default })));
+const ProjectFAQDetail = lazy(() => import('./pages/ProjectFAQDetail').then((m: any) => ({ default: m.ProjectFAQDetail || m.default })));
+const ArtifactsHub = lazy(() => import('./pages/ArtifactsHub').then((m: any) => ({ default: m.ArtifactsHub || m.default })));
+const ArtifactDetail = lazy(() => import('./pages/ArtifactDetail').then((m: any) => ({ default: m.ArtifactDetail || m.default })));
 const PrivacyPolicy = lazy(() => import('./pages/legal/PrivacyPolicy').then((m: any) => ({ default: m.PrivacyPolicy || m.default })));
 const TermsOfService = lazy(() => import('./pages/legal/TermsOfService').then((m: any) => ({ default: m.TermsOfService || m.default })));
 const Disclaimer = lazy(() => import('./pages/legal/Disclaimer').then((m: any) => ({ default: m.Disclaimer || m.default })));
@@ -313,6 +317,30 @@ function App() {
           <Route path="/disclaimer" element={
             <Layout ariaLabel="Legal Disclaimer">
               <Disclaimer />
+            </Layout>
+          } />
+
+          {/* FAQ Encyclopedia & Cluster FAQs */}
+          <Route path="/faqs" element={
+            <Layout ariaLabel="Kolte Patil Life Republic FAQ Encyclopedia">
+              <FAQHub />
+            </Layout>
+          } />
+          <Route path="/faqs/:slug" element={
+            <Layout ariaLabel="Kolte Patil Life Republic Cluster FAQs">
+              <ProjectFAQDetail />
+            </Layout>
+          } />
+
+          {/* Research Artifacts & Technical Dossiers */}
+          <Route path="/artifacts" element={
+            <Layout ariaLabel="Kolte Patil Life Republic Research Artifacts">
+              <ArtifactsHub />
+            </Layout>
+          } />
+          <Route path="/artifacts/:slug" element={
+            <Layout ariaLabel="Kolte Patil Life Republic Specification Dossier">
+              <ArtifactDetail />
             </Layout>
           } />
 

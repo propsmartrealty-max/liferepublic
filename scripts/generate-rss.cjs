@@ -27,45 +27,68 @@ function generateRss() {
 
     const items = [];
 
-    // Add blogs
-    blogs.forEach(blog => {
+    // Canonical /media-center/<slug> blog entries
+    blogs.forEach((blog) => {
+        const canonicalBlogUrl = `${DOMAIN}/media-center/${blog.slug}`;
         items.push({
             title: blog.title,
-            link: `${DOMAIN}/insights/${blog.slug}`,
+            link: canonicalBlogUrl,
             description: blog.excerpt,
-            pubDate: new Date(blog.date || '2024-06-01').toUTCString(),
-            guid: `${DOMAIN}/insights/${blog.slug}`,
+            pubDate: new Date(blog.date || '2026-12-20').toUTCString(),
+            guid: canonicalBlogUrl,
             category: blog.category || 'Real Estate'
         });
     });
 
-    // Add key sector launches
-    sectors.forEach(sector => {
+    // Canonical sector/project links + Artifact & FAQ hubs
+    sectors.forEach((sector) => {
+        const targetPath = (sector.slug || '').startsWith('kolte-patil-')
+            ? `/projects/${sector.slug}`
+            : `/location/${sector.slug}`;
+        const url = `${DOMAIN}${targetPath}`;
         items.push({
-            title: `${sector.name} - Luxury Residences at Life Republic Hinjewadi`,
-            link: `${DOMAIN}/projects/${sector.id}`,
-            description: `${sector.usp || sector.branding || ''} | Segment: ${sector.segment || 'Premium'}. Status: ${sector.rera_possession || 'Ready to Move'}.`,
+            title: `${sector.name} - Luxury Residences at Kolte Patil Life Republic Hinjewadi`,
+            link: url,
+            description: `${sector.usp || sector.branding || ''} | Segment: ${sector.segment || 'Premium'}. Status: ${sector.rera_possession || 'MahaRERA Approved'}.`,
             pubDate: new Date().toUTCString(),
-            guid: `${DOMAIN}/projects/${sector.id}`,
+            guid: url,
             category: 'Project Launch'
         });
+    });
+
+    items.push({
+        title: 'Kolte Patil Life Republic Research Artifacts & 26 Spec Dossiers (2026)',
+        link: `${DOMAIN}/artifacts`,
+        description: 'Complete library of 26 verified technical specification sheets, 390-acre master maps, 2026 price ledgers, MahaRERA tables, and carpet comparisons.',
+        pubDate: new Date().toUTCString(),
+        guid: `${DOMAIN}/artifacts`,
+        category: 'Research Artifacts'
+    });
+
+    items.push({
+        title: 'Kolte Patil Life Republic 110+ Project & MahaRERA FAQ Encyclopedia',
+        link: `${DOMAIN}/faqs`,
+        description: '22 dedicated buyer FAQ guides covering all 16 Life Republic internal projects, Pune Metro Line 3, pricing, GST, stamp duty, and NRI FEMA rules.',
+        pubDate: new Date().toUTCString(),
+        guid: `${DOMAIN}/faqs`,
+        category: 'Buyer FAQs'
     });
 
     const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
   <channel>
-    <title>Kolte Patil Life Republic Hinjewadi Pune | Updates &amp; Market Insights</title>
+    <title>Kolte Patil Life Republic Hinjewadi Pune | Blogs, Artifacts &amp; Project Updates</title>
     <link>${DOMAIN}/</link>
-    <description>Official updates, new residential sector launches, floor plans, RERA approvals, and market intelligence for Kolte Patil Life Republic Hinjewadi Pune.</description>
+    <description>Official updates, 24 sector blogs, 26 technical artifacts, 110+ FAQs, floor plans, RERA approvals, and market reports for Kolte Patil Life Republic Hinjewadi Pune.</description>
     <language>en-IN</language>
     <lastBuildDate>${new Date().toUTCString()}</lastBuildDate>
     <atom:link href="${DOMAIN}/feed.xml" rel="self" type="application/rss+xml"/>
     <image>
-      <url>${DOMAIN}/images/brand/logo.webp</url>
+      <url>${DOMAIN}/logo.webp</url>
       <title>Kolte Patil Life Republic</title>
       <link>${DOMAIN}/</link>
     </image>
-${items.map(item => `    <item>
+${items.map((item) => `    <item>
       <title>${escapeXml(item.title)}</title>
       <link>${item.link}</link>
       <guid isPermaLink="true">${item.guid}</guid>

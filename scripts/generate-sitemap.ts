@@ -5,6 +5,8 @@ import { ID_TO_SLUG } from '../src/data/slug-registry';
 import { projectsRegistry } from '../src/data/projects';
 import { generateLongTailKeywords } from '../src/data/seo-clusters';
 import { INSIGHTS_DATA } from '../src/data/market-reports';
+import { RESEARCH_ARTIFACTS } from '../src/data/artifacts';
+import { FAQ_TOPICS } from '../src/data/faq-encyclopedia';
 
 const DOMAIN = 'https://life-republic.in';
 const PUBLIC_DIR = path.resolve(process.cwd(), 'public');
@@ -37,6 +39,8 @@ const staticRoutes = [
     '/market-reports',
     '/locations-directory',
     '/insights',
+    '/artifacts',
+    '/faqs',
     '/sitemap',
     '/township-guide',
     // BHK & Property Type Landing Pages
@@ -96,8 +100,10 @@ const sectorRoutes = [
     ...(sectorsData.localities || []).map((l: any) => `/location/${l.slug}`),
 ];
 
-// Market Reports routes (synced with INSIGHTS_DATA)
+// Market Reports, Artifacts & FAQ Topic routes
 const marketReportRoutes = INSIGHTS_DATA.map(item => `/market-reports/${item.slug}`);
+const artifactRoutes = RESEARCH_ARTIFACTS.map(item => `/artifacts/${item.slug}`);
+const faqRoutes = FAQ_TOPICS.map(item => `/faqs/${item.slug}`);
 
 async function generateSitemap() {
     console.log('🗺️  Generating Canonical Master Sitemap...');
@@ -131,6 +137,8 @@ async function generateSitemap() {
         ...projectRoutes,
         ...blogRoutes,
         ...marketReportRoutes,
+        ...artifactRoutes,
+        ...faqRoutes,
         ...insightRoutes
     ]));
 
@@ -228,7 +236,14 @@ ${allRoutes.map(route => {
     } else if (route.startsWith('/location/')) {
         priority = '0.9';
         changefreq = 'weekly';
-    } else if (route.startsWith('/media-center/') || route.startsWith('/market-reports/')) {
+    } else if (
+        route.startsWith('/media-center/') ||
+        route.startsWith('/market-reports/') ||
+        route.startsWith('/artifacts/') ||
+        route.startsWith('/faqs/') ||
+        route === '/artifacts' ||
+        route === '/faqs'
+    ) {
         priority = '0.85';
         changefreq = 'weekly';
     }

@@ -6,6 +6,8 @@ import { pseoRegistry } from '../src/data/pseo-registry';
 import { getMobileHeroPath } from '../src/lib/mobile-hero';
 import { generateLongTailKeywords } from '../src/data/seo-clusters';
 import { INSIGHTS_DATA } from '../src/data/market-reports';
+import { RESEARCH_ARTIFACTS } from '../src/data/artifacts';
+import { FAQ_TOPICS } from '../src/data/faq-encyclopedia';
 import dotenv from 'dotenv';
 
 dotenv.config();
@@ -22,7 +24,7 @@ const staticRoutes = [
     '/nri-corner', '/testimonials', '/media-center', '/township-intelligence',
     '/nri-investment-guide', '/it-professionals-hinjewadi', '/connectivity',
     '/lifestyle', '/sustainability', '/community-hub', '/market-reports',
-    '/locations-directory', '/insights', '/search',
+    '/locations-directory', '/insights', '/search', '/artifacts', '/faqs',
     '/2-bhk-flats-in-hinjewadi', '/3-bhk-flats-in-hinjewadi', '/4-bhk-flats-in-hinjewadi',
     '/row-houses-in-life-republic', '/luxury-villas-near-hinjewadi',
     '/plots-in-hinjewadi', '/sitemap', '/township-guide'
@@ -43,6 +45,8 @@ const specialLocationRoutes = [
 ];
 
 const marketReportRoutes = INSIGHTS_DATA.map(item => `/market-reports/${item.slug}`);
+const artifactRoutes = RESEARCH_ARTIFACTS.map(item => `/artifacts/${item.slug}`);
+const faqTopicRoutes = FAQ_TOPICS.map(item => `/faqs/${item.slug}`);
 
 async function getDynamicRoutes() {
     const routes: string[] = [];
@@ -129,6 +133,8 @@ async function prerender() {
             ...sectorRoutes,
             ...specialLocationRoutes,
             ...marketReportRoutes,
+            ...artifactRoutes,
+            ...faqTopicRoutes,
             ...dynamicRoutes
         ])
     ];

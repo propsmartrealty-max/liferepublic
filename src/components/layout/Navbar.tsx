@@ -14,7 +14,11 @@ import {
     GraduationCap, 
     Layers, 
     Compass,
-    CheckCircle2
+    CheckCircle2,
+    FileSpreadsheet,
+    HelpCircle,
+    BookOpen,
+    TrendingUp
 } from 'lucide-react';
 import { CLUSTERS } from '../../lib/clusters';
 import { buildProjectImageAlt } from '../../lib/image-seo';
@@ -127,6 +131,30 @@ const TOWNSHIP_HIGHLIGHTS = [
         desc: 'Over 20,000 trees, rainwater harvesting, and zero-discharge STP',
         path: '/sustainability',
         icon: Compass
+    },
+    {
+        title: '26 Research Artifacts & Specs',
+        desc: 'Carpet matrices, MahaRERA tables, master maps & NRI checklists',
+        path: '/artifacts',
+        icon: FileSpreadsheet
+    },
+    {
+        title: '110+ Cluster & RERA FAQs',
+        desc: 'Verified buyer answers across all 16 Life Republic internal projects',
+        path: '/faqs',
+        icon: HelpCircle
+    },
+    {
+        title: '24 Editorial Sector Blogs',
+        desc: 'Deep reviews of Echoes, Canvas, Duet, Qrious, 24K Espada & Nora',
+        path: '/media-center',
+        icon: BookOpen
+    },
+    {
+        title: '14 Market Valuation Reports',
+        desc: 'Pune Metro Line 3 impact, yields & sector ROI comparisons',
+        path: '/market-reports',
+        icon: TrendingUp
     }
 ];
 
@@ -718,6 +746,10 @@ export const Navbar: React.FC = () => {
                                 {/* Standard Nav Links */}
                                 {[
                                     { name: 'Township Guide', path: '/township-guide' },
+                                    { name: 'Spec Artifacts (26)', path: '/artifacts' },
+                                    { name: '110+ Cluster FAQs', path: '/faqs' },
+                                    { name: 'Blogs & Media Center', path: '/media-center' },
+                                    { name: 'Market Reports (14)', path: '/market-reports' },
                                     { name: 'Amenities', path: '/amenities' },
                                     { name: 'Location & IT Park', path: '/location' },
                                     { name: 'Lifestyle & Community', path: '/lifestyle' },

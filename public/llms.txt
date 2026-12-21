@@ -53,9 +53,13 @@ Kolte-Patil Life Republic is a 390+ acre integrated, master-planned gated townsh
 
 ---
 
-## Machine-Readable Data Feeds, Live AI Endpoints & Semantic Catalog
+## Machine-Readable Data Feeds, HTML Knowledge Hubs & Semantic Catalog
 - [Live Multi-Model AI Concierge API (GET/POST)](https://life-republic.in/api/ai-chat)
 - [Semantic Township Search API (GET/POST)](https://life-republic.in/api/search?q=2+BHK)
+- [Research Artifacts Hub — 26 Spec Sheets & Carpet Ledgers](https://life-republic.in/artifacts)
+- [16-Cluster & MahaRERA FAQ Encyclopedia — 110+ Verified Q&As](https://life-republic.in/faqs)
+- [Media Center — 24 Sector Reviews & Township Blogs](https://life-republic.in/media-center)
+- [Pune Market Research Reports — 14 Valuation & Metro Studies](https://life-republic.in/market-reports)
 - [Structured Township Knowledge Graph JSON](https://life-republic.in/township-knowledge.json)
 - [AI Catalog Pointer (ARD 1.0 Spec)](https://life-republic.in/ai-catalog.json)
 - [Well-Known ARD AI Catalog](https://life-republic.in/.well-known/ai-catalog.json)

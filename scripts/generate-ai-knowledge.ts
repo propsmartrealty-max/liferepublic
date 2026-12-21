@@ -6,11 +6,15 @@ import {
     ECOSYSTEM_HUB_LINKS,
 } from '../src/data/ecosystem-content';
 import { AI_MODEL_CATALOG, TOWNSHIP_CORE_FACTS } from '../src/data/ai-knowledge';
+import { RESEARCH_ARTIFACTS } from '../src/data/artifacts';
+import { FAQ_TOPICS } from '../src/data/faq-encyclopedia';
+import { INSIGHTS_DATA } from '../src/data/market-reports';
+import blogs from '../src/data/blogs.json';
 
 const payload = {
     $schema: 'https://schema.org/Dataset',
     generatedAt: new Date().toISOString().split('T')[0],
-    version: '2.0.0',
+    version: '3.0.0',
     canonicalDomain: TOWNSHIP_CORE_FACTS.canonicalDomain,
     township: TOWNSHIP_CORE_FACTS,
     endpoints: {
@@ -24,9 +28,40 @@ const payload = {
     },
     supportedModels: AI_MODEL_CATALOG,
     totalClusters: ALL_ECOSYSTEM_PROJECTS.length,
+    totalArtifacts: RESEARCH_ARTIFACTS.length,
+    totalFaqTopics: FAQ_TOPICS.length,
+    totalBlogs: (blogs as unknown[]).length,
+    totalMarketReports: INSIGHTS_DATA.length,
     clusters: ALL_ECOSYSTEM_PROJECTS.map((project) => ({
         ...project,
         url: `${TOWNSHIP_CORE_FACTS.canonicalDomain}/projects/${project.slug}`,
+        artifactUrl: `${TOWNSHIP_CORE_FACTS.canonicalDomain}/artifacts/${project.artifactSlug}`,
+        faqUrl: `${TOWNSHIP_CORE_FACTS.canonicalDomain}/faqs/${project.faqSlug}`,
+    })),
+    artifacts: RESEARCH_ARTIFACTS.map((a) => ({
+        slug: a.slug,
+        title: a.title,
+        category: a.category,
+        url: `${TOWNSHIP_CORE_FACTS.canonicalDomain}/artifacts/${a.slug}`,
+    })),
+    faqTopics: FAQ_TOPICS.map((f) => ({
+        slug: f.slug,
+        title: f.title,
+        category: f.category,
+        questionCount: f.faqs.length,
+        url: `${TOWNSHIP_CORE_FACTS.canonicalDomain}/faqs/${f.slug}`,
+    })),
+    blogs: (blogs as { slug: string; title: string; category?: string }[]).map((b) => ({
+        slug: b.slug,
+        title: b.title,
+        category: b.category || 'Township Guide',
+        url: `${TOWNSHIP_CORE_FACTS.canonicalDomain}/media-center/${b.slug}`,
+    })),
+    marketReports: INSIGHTS_DATA.map((r) => ({
+        slug: r.slug,
+        title: r.title,
+        category: r.category,
+        url: `${TOWNSHIP_CORE_FACTS.canonicalDomain}/market-reports/${r.slug}`,
     })),
     amenities: TOWNSHIP_AMENITIES_CATALOG,
     hubs: ECOSYSTEM_HUB_LINKS.map((hub) => ({
@@ -39,4 +74,6 @@ const payload = {
 
 const outPath = path.resolve(process.cwd(), 'public/township-knowledge.json');
 fs.writeFileSync(outPath, `${JSON.stringify(payload, null, 2)}\n`, 'utf8');
-console.log(`✅ Generated public/township-knowledge.json (${ALL_ECOSYSTEM_PROJECTS.length} clusters, ${ECOSYSTEM_HUB_LINKS.length} hubs)`);
+console.log(
+    `✅ Generated public/township-knowledge.json (${ALL_ECOSYSTEM_PROJECTS.length} clusters, ${RESEARCH_ARTIFACTS.length} artifacts, ${FAQ_TOPICS.length} FAQ topics, ${(blogs as unknown[]).length} blogs, ${INSIGHTS_DATA.length} reports, ${ECOSYSTEM_HUB_LINKS.length} hubs)`
+);

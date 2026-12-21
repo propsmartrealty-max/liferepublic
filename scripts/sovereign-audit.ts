@@ -492,6 +492,21 @@ if (!fs.existsSync(routeManifestPath)) {
     errorCount++;
 }
 
+for (const requiredHtml of ['artifacts.html', 'faqs.html', 'media-center.html', 'market-reports.html']) {
+    if (!fs.existsSync(path.join(DIST_DIR, requiredHtml))) {
+        console.error(`❌ [Anomaly: Expansion] Required prerendered page missing: dist/${requiredHtml}`);
+        errorCount++;
+    }
+}
+for (const subDir of ['artifacts', 'faqs', 'media-center', 'market-reports']) {
+    const dirPath = path.join(DIST_DIR, subDir);
+    const htmlFiles = fs.existsSync(dirPath) ? fs.readdirSync(dirPath).filter((f) => f.endsWith('.html')) : [];
+    if (htmlFiles.length < 14) {
+        console.error(`❌ [Anomaly: Expansion] Expected >= 14 prerendered HTML pages in dist/${subDir}/, found ${htmlFiles.length}`);
+        errorCount++;
+    }
+}
+
 const rawUrlAnchorRegex = /<a\b[^>]*>\s*https?:\/\/[^<\s]+\s*<\/a>/i;
 walkAllFiles(SRC_DIR, (filepath) => {
     if (!/\.(tsx|jsx)$/i.test(filepath)) return;
@@ -542,6 +557,10 @@ walkAllFiles(DIST_DIR, (filepath) => {
     }
     if (/<main\b[^>]*>\s*<div[^>]*style=["'][^"']*opacity:\s*0\b/i.test(html)) {
         console.error(`❌ [Anomaly: CWV] dist/${rel} renders invisible opacity:0 main wrapper in SSR HTML`);
+        errorCount++;
+    }
+    if ((rel.startsWith('media-center/') || rel.startsWith('market-reports/')) && /<main\b[\s\S]*?(?:<p>|<div[^>]*>)\s*###\s+[A-Za-z]/i.test(html)) {
+        console.error(`❌ [Anomaly: MarkdownRender] dist/${rel} leaked unrendered ### Markdown inside SSR HTML`);
         errorCount++;
     }
     // Check Product Rich Result completeness whenever review/aggregateRating is present
