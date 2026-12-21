@@ -56,14 +56,6 @@ export const Contact: React.FC = () => {
                 ],
                 "opens": "09:00",
                 "closes": "19:00"
-            },
-            "aggregateRating": {
-                "@type": "AggregateRating",
-                "ratingValue": "4.9",
-                "bestRating": "5",
-                "worstRating": "1",
-                "ratingCount": "1840",
-                "reviewCount": "1840"
             }
         },
         {

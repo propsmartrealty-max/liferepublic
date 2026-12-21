@@ -7,6 +7,7 @@ import { generateLongTailKeywords } from '../src/data/seo-clusters';
 import { INSIGHTS_DATA } from '../src/data/market-reports';
 import { RESEARCH_ARTIFACTS } from '../src/data/artifacts';
 import { FAQ_TOPICS } from '../src/data/faq-encyclopedia';
+import { pseoRegistry } from '../src/data/pseo-registry';
 
 const DOMAIN = 'https://life-republic.in';
 const PUBLIC_DIR = path.resolve(process.cwd(), 'public');
@@ -130,10 +131,12 @@ async function generateSitemap() {
     // Resolve Insights Routes
     const insightRoutes = generateLongTailKeywords().map(k => `/insights/${k.slug}`);
 
-    // Deduplicate all routes
+    // Deduplicate all routes (including full pSEO location registry)
+    const pseoRoutes = Object.keys(pseoRegistry).map(slug => `/location/${slug}`);
     const allRoutes = Array.from(new Set([
         ...staticRoutes,
         ...sectorRoutes,
+        ...pseoRoutes,
         ...projectRoutes,
         ...blogRoutes,
         ...marketReportRoutes,

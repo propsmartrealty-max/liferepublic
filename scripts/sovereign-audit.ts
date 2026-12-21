@@ -581,6 +581,43 @@ walkAllFiles(DIST_DIR, (filepath) => {
     }
 });
 
+// Verify every internal link inside dist/*.html resolves to a prerendered route or valid dynamic /search/ token
+const distRouteSet = new Set<string>();
+walkAllFiles(DIST_DIR, (filepath) => {
+    if (!filepath.endsWith('.html')) return;
+    const rel = path.relative(DIST_DIR, filepath);
+    if (rel === 'index.html') distRouteSet.add('/');
+    else if (rel.endsWith('/index.html')) distRouteSet.add('/' + rel.slice(0, -'/index.html'.length));
+    else distRouteSet.add('/' + rel.slice(0, -'.html'.length));
+});
+const searchTokenRe = /(?:hinjewadi|marunji|wakad|punawale|tathawade|baner|balewadi|mahalunge|kasarsai|gahunje|pirangut|ravet|pcmc|pune|it-park|infotech|rajiv-gandhi|phase-1|phase-2|phase-3|infosys|wipro|tcs|cognizant|persistent|tech-mahindra|life-republic|kolte-patil|echoes|duet|atmos|aros|universe|canvas|qrious|24k-espada|espada|sound-of-soul|oro-avenue|i-towers|first-avenue|3rd-avenue|nora|arezo|villas|bhk|row-house|bungalow|villa|plot|duplex|penthouse|commercial|metro|ring-road|school|club|urban-park|expressway|megapolis|godrej|vtp|kohinoor|shapoorji|kasturi|rohan|pride-purple|lodha|sector|avenue|rera|price|floor-plan|brochure|possession|review|site-visit|sample-flat|nri|resale|rent|bhumkar|dange)/i;
+const brokenHrefSamples = new Set<string>();
+walkAllFiles(DIST_DIR, (filepath) => {
+    if (!filepath.endsWith('.html')) return;
+    const rel = path.relative(DIST_DIR, filepath);
+    if (rel === 'template.html' || rel === 'app-shell.html' || rel.startsWith('google')) return;
+    const html = fs.readFileSync(filepath, 'utf8');
+    const hrefs = [...html.matchAll(/href=["'](\/[^"'#?]*)(?:[?#][^"']*)?["']/g)].map((m) => m[1]);
+    for (const h of hrefs) {
+        if (h.startsWith('/assets/') || h.startsWith('/api/') || /\.(png|jpg|jpeg|webp|avif|svg|ico|xml|json|txt|css|js|webmanifest|pdf)$/i.test(h)) continue;
+        const norm = h.length > 1 ? h.replace(/\/+$/, '') : '/';
+        if (norm.startsWith('/search/')) {
+            const slug = norm.slice('/search/'.length);
+            if (!slug || !searchTokenRe.test(slug)) {
+                brokenHrefSamples.add(`${norm} (in dist/${rel})`);
+            }
+            continue;
+        }
+        if (!distRouteSet.has(norm)) {
+            brokenHrefSamples.add(`${norm} (in dist/${rel})`);
+        }
+    }
+});
+if (brokenHrefSamples.size > 0) {
+    console.error(`❌ [Anomaly: BrokenInternalLinks] ${brokenHrefSamples.size} broken internal link(s): ${Array.from(brokenHrefSamples).slice(0, 10).join(', ')}`);
+    errorCount++;
+}
+
 console.log(`\n📊 Sovereign Audit Summary:`);
 console.log(`   Files Scanned: ${fileCount}`);
 console.log(`   Anomalies Detected: ${errorCount}`);

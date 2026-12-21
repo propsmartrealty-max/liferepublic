@@ -89,9 +89,9 @@ export const TownshipGuide: React.FC = () => {
         { name: "Atmos", sector: "R22", segment: "Premium Apartments", slug: "sector-r22-life-republic", img: "/images/home/atmos-thumb.jpg", desc: "Modern 2 & 3 BHK residences designed for maximum ventilation and wellness." },
         { name: "Aros", sector: "R13", segment: "Community Homes", slug: "sector-r13-life-republic", img: "/images/home/aros-thumb.jpg", desc: "Direct access to the 4km fitness loop and vibrant social spaces." },
         { name: "Universe", sector: "R10", segment: "Smart Homes", slug: "sector-r10-life-republic", img: "/images/projects/1719304446unnn1795-930.webp", desc: "Planet-themed living with phased excellence and futuristic infrastructure." },
-        { name: "Canvas", sector: "R5", segment: "Luxury Residences", slug: "sector-r5-life-republic", img: "/images/home/canvas-thumb.jpg", desc: "Elite 3, 3.5 & 4 BHK apartments in Pune's tallest 40-storey residential towers." },
-        { name: "Echoes", sector: "R31", segment: "Architectural Marvel", slug: "sector-r31-life-republic", img: "/images/projects/1774005462Top_Banner-1795x930.jpg.jpeg", desc: "The newest launch designed by Hafeez Contractor near the 3.5-acre Urban Park." },
-        { name: "24K Espada", sector: "R31", segment: "Ultra-Luxury Villas", slug: "sector-r31-life-republic", img: "/images/home/24k-espada-thumb.jpg", desc: "Rare 4 & 5 Bed row houses for the crème de la crème of Hinjewadi." }
+        { name: "Canvas", sector: "R5", segment: "Luxury Residences", slug: "sector-r5-life-republic", projectSlug: "/projects/kolte-patil-life-republic-canvas-luxury-3-4-bhk-flats-hinjewadi", img: "/images/home/canvas-thumb.jpg", desc: "Elite 3, 3.5 & 4 BHK apartments in Pune's tallest 40-storey residential towers." },
+        { name: "Echoes", sector: "R31", segment: "Architectural Marvel", slug: "sector-r17a-life-republic", projectSlug: "/projects/kolte-patil-life-republic-echoes-new-launch-2-2-5-bhk-hinjewadi", img: "/images/projects/1774005462Top_Banner-1795x930.jpg.jpeg", desc: "The newest launch designed by Hafeez Contractor near the 3.5-acre Urban Park." },
+        { name: "24K Espada", sector: "R31", segment: "Ultra-Luxury Villas", slug: "sector-r31-life-republic", projectSlug: "/projects/kolte-patil-life-republic-24k-espada-ultra-luxury-row-houses-hinjewadi", img: "/images/home/24k-espada-thumb.jpg", desc: "Rare 4 & 5 Bed row houses for the crème de la crème of Hinjewadi." }
     ];
 
     return (
@@ -151,7 +151,7 @@ export const TownshipGuide: React.FC = () => {
                             <div key={i} className="bg-black p-6 rounded-2xl border border-white/10 hover:shadow-md transition-shadow">
                                 <div className="rainbow-text-clip font-bold mb-4">{item.icon}</div>
                                 <h4 className="font-bold text-white mb-2">{item.title}</h4>
-                                <p className="text-sm text-[#5F6368]">{item.desc}</p>
+                                <p className="text-sm text-gray-300">{item.desc}</p>
                             </div>
                         ))}
                     </div>
@@ -181,7 +181,7 @@ export const TownshipGuide: React.FC = () => {
                                         <Building2 size={16} />
                                         <span className="text-xs font-bold tracking-tight font-medium">{cluster.segment}</span>
                                     </div>
-                                    <h3 className="text-3xl font-bold text-white mb-4">{cluster.name} — <span className="text-[#5F6368] font-light">{cluster.sector}</span></h3>
+                                    <h3 className="text-3xl font-bold text-white mb-4">{cluster.name} — <span className="text-gray-300 font-light">{cluster.sector}</span></h3>
                                     <p className="text-white/60 mb-6 text-lg">{cluster.desc}</p>
                                     <Link to={`/location/${cluster.slug}`}>
                                         <Button variant="ghost" className="p-0 rainbow-text-clip font-bold hover:bg-transparent group/btn">
@@ -226,7 +226,7 @@ export const TownshipGuide: React.FC = () => {
                                             <td className="p-8">
                                                 <span className="font-mono rainbow-text-clip font-bold font-bold bg-accent/5 px-3 py-1 rounded-md">{row.price}</span>
                                             </td>
-                                            <td className="p-8 text-[#5F6368] text-sm">{row.status}</td>
+                                            <td className="p-8 text-gray-300 text-sm">{row.status}</td>
                                             <td className="p-8">
                                                 <span className="font-medium text-white text-sm italic opacity-80 group-hover:opacity-100">"{row.usp}"</span>
                                             </td>
@@ -242,7 +242,7 @@ export const TownshipGuide: React.FC = () => {
                         <div className="flex flex-col md:flex-row items-center justify-between mb-10 gap-6">
                             <div className="max-w-md">
                                 <h3 className="text-2xl font-sans font-bold text-white mb-2">The Trust Ledger</h3>
-                                <p className="text-sm text-[#5F6368]">MahaRERA registration certificates for all active and proposed clusters within the 390-acre domain.</p>
+                                <p className="text-sm text-gray-300">MahaRERA registration certificates for all active and proposed clusters within the 390-acre domain.</p>
                             </div>
                             <div className="flex items-center gap-3 bg-[#0A0A0A] border border-white/10 px-6 py-3 rounded-2xl shadow-sm border border-white/10">
                                 <Shield className="rainbow-text-clip font-bold" size={20} />

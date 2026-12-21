@@ -64,7 +64,7 @@ export const SectorLinkMesh: React.FC = () => {
                             {relatedSectors.map((sector, i) => (
                                 <motion.div key={sector.id} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.05 }}>
                                     <Link 
-                                        to={`/projects/${sector.slug}`}
+                                        to={sector.slug.startsWith('kolte-patil-') ? `/projects/${sector.slug}` : `/location/${sector.slug}`}
                                         className="group flex items-center justify-between p-8 bg-[#F8F9FA]/50 rounded-[24px] border border-white/20 hover:bg-[#151822] border border-white/20 hover:border-accent hover:shadow-2xl transition-all"
                                     >
                                         <div className="space-y-1">

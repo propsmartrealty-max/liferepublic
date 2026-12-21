@@ -43,14 +43,6 @@ export const SalesOffice: React.FC = () => {
                 "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
                 "opens": "09:00",
                 "closes": "19:00"
-            },
-            "aggregateRating": {
-                "@type": "AggregateRating",
-                "ratingValue": "4.9",
-                "bestRating": "5",
-                "worstRating": "1",
-                "ratingCount": "2150",
-                "reviewCount": "2150"
             }
         },
         {

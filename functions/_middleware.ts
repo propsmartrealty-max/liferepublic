@@ -1,7 +1,23 @@
 import { EDGE_CACHE_VERSION } from './_build-version';
 import { PRERENDERED_ROUTES } from './_route-manifest';
 
-const VALID_SEARCH_TOKEN_RE = /(?:hinjewadi|marunji|wakad|punawale|tathawade|baner|balewadi|mahalunge|kasarsai|gahunje|pirangut|ravet|pcmc|pune|it-park|life-republic|kolte-patil|echoes|duet|atmos|aros|universe|canvas|qrious|24k-espada|espada|sound-of-soul|oro-avenue|i-towers|first-avenue|3rd-avenue|nora|arezo|villas|bhk|row-house|bungalow|villa|plot|duplex|penthouse|commercial|metro|ring-road|school|club|urban-park|expressway|megapolis|godrej|vtp|kohinoor|shapoorji|kasturi|rohan|pride-purple|lodha|sector|avenue|rera|price|floor-plan|brochure|possession|review|site-visit|sample-flat|nri|resale|rent|bhumkar|dange)/i;
+const VALID_SEARCH_TOKEN_RE = /(?:hinjewadi|marunji|wakad|punawale|tathawade|baner|balewadi|mahalunge|kasarsai|gahunje|pirangut|ravet|pcmc|pune|it-park|infotech|rajiv-gandhi|phase-1|phase-2|phase-3|infosys|wipro|tcs|cognizant|persistent|tech-mahindra|life-republic|kolte-patil|echoes|duet|atmos|aros|universe|canvas|qrious|24k-espada|espada|sound-of-soul|oro-avenue|i-towers|first-avenue|3rd-avenue|nora|arezo|villas|bhk|row-house|bungalow|villa|plot|duplex|penthouse|commercial|metro|ring-road|school|club|urban-park|expressway|megapolis|godrej|vtp|kohinoor|shapoorji|kasturi|rohan|pride-purple|lodha|sector|avenue|rera|price|floor-plan|brochure|possession|review|site-visit|sample-flat|nri|resale|rent|bhumkar|dange)/i;
+
+const CANONICAL_EDGE_REDIRECTS: Record<string, string> = {
+    '/connectivity-hub': '/connectivity',
+    '/roi-calculator': '/artifacts/kolte-patil-life-republic-rental-yield-capital-appreciation-model',
+    '/projects/sector-r2-life-republic': '/location/sector-r2-life-republic',
+    '/projects/sector-r17b-life-republic': '/projects/kolte-patil-life-republic-nora-bungalow-plots-hinjewadi',
+    '/sales-office': '/life-republic-sales-office-hinjewadi',
+    '/life-republic-sales-office': '/life-republic-sales-office-hinjewadi',
+    '/4bhk-flats-hinjewadi': '/4-bhk-flats-in-hinjewadi',
+    '/location-highlights': '/location',
+    '/privacy': '/privacy-policy',
+    '/terms': '/terms-of-service',
+    '/reviews': '/testimonials',
+    '/life-republic-reviews': '/testimonials',
+    '/community-forum': '/community-hub',
+};
 
 function isValidDynamicSiloPath(pathname: string): boolean {
     if (pathname === '/search' || pathname === '/search/') return true;
@@ -81,6 +97,12 @@ export const onRequest: PagesFunction = async (context) => {
         // Consolidate short /s/* routes cleanly onto canonical /search/* URLs
         if (path.startsWith('/s/') && path.length > 3) {
             return Response.redirect(`https://life-republic.in/search/${path.slice(3)}${url.search}`, 301);
+        }
+
+        // Edge 301 Consolidation for legacy aliases before static/404 gate
+        const redirectTarget = CANONICAL_EDGE_REDIRECTS[path];
+        if (redirectTarget) {
+            return Response.redirect(`https://life-republic.in${redirectTarget}${url.search}`, 301);
         }
     }
 

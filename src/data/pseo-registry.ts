@@ -309,6 +309,69 @@ export const pseoRegistry: Record<string, LandingConfig> = {
         keywords: 'sector r17b life republic, nora plots hinjewadi, bungalow plots life republic',
         infraScore: 96, rentalYield: '4.5% - 5.2%', commutePhase1: '8 mins',
         highlights: ['100% clear title NA bungalow plots in Sector R17B', 'Build-to-suit architectural freedom adhering to township design code', 'Underground power cables, water supply, and wide internal paved avenues']
+    },
+    'sector-r5-life-republic': {
+        title: 'Canvas Sector R5 Life Republic Hinjewadi | Ultra-Luxury 3 & 4 BHK',
+        description: 'Canvas in Sector R5 at Kolte Patil Life Republic Hinjewadi. Ultra-luxury 3, 3.5 & 4 BHK residences in 40-storey towers walking distance to Crimson Anisha Global School.',
+        keywords: 'sector r5 life republic, canvas sector r5, kolte patil canvas hinjewadi',
+        infraScore: 98, rentalYield: '5.5% - 6.2%', commutePhase1: '8 mins',
+        highlights: ['Iconic 40-storey high-rise towers in Sector R5', 'Expansive 3, 3.5 & 4 BHK layouts up to 1,850 sq.ft.', 'Direct walkability to Anisha Global School & 150-ft Spine Road']
+    },
+    'flats-in-hinjewadi-phase-1': {
+        title: 'Premium Flats in Hinjewadi Phase 1 | Life Republic',
+        description: 'Explore 2, 3 & 4 BHK flats near Hinjewadi Phase 1 IT Park inside Kolte Patil Life Republic 390-acre township in Marunji, Pune.',
+        keywords: 'flats in hinjewadi phase 1, 2 bhk near phase 1 hinjewadi, life republic hinjewadi phase 1',
+        infraScore: 96, rentalYield: '6.2% - 7.1%', commutePhase1: '5 mins',
+        highlights: ['4.5 km from Rajiv Gandhi Infotech Park Phase 1', 'Operational 150-ft Spine Road commute corridor', 'MahaRERA verified clusters starting ₹78 Lakhs*']
+    },
+    'apartments-near-rajiv-gandhi-it-park': {
+        title: 'Apartments Near Rajiv Gandhi IT Park | Life Republic',
+        description: 'Walk-to-work luxury apartments near Rajiv Gandhi IT Park Hinjewadi inside Kolte Patil Life Republic integrated township.',
+        keywords: 'apartments near rajiv gandhi it park, flats near infosys wipro hinjewadi',
+        infraScore: 95, rentalYield: '6.2% - 7.0%', commutePhase1: '6 mins',
+        highlights: ['Seamless access to Infosys, Wipro & TCS campuses', 'Clubhouses, co-working pods & high-speed fiber backbone', 'Multiple 2, 2.5, 3 & 4 BHK floor plans']
+    },
+    'luxury-homes-in-pune-west': {
+        title: 'Luxury Homes in Pune West | Kolte Patil Life Republic',
+        description: 'Discover ultra-luxury 3 & 4 BHK sky residences, 24K Espada row houses & signature villas in Pune West at Kolte Patil Life Republic.',
+        keywords: 'luxury homes in pune west, luxury flats hinjewadi baner wakad, 24k espada',
+        infraScore: 97, rentalYield: '5.2% - 6.0%', commutePhase1: '8 mins',
+        highlights: ['390-acre integrated green master plan', 'Hafeez Contractor design & 24K luxury finishes', '3.5-acre Urban Park & private club privileges']
+    },
+    'ready-possession-flats-in-hinjewadi': {
+        title: 'Ready Possession Flats in Hinjewadi | Life Republic',
+        description: 'OC-received and near-possession 2 & 3 BHK resale and ready flats in Kolte Patil Life Republic Hinjewadi (First Avenue, Arezo, ORO Avenue, i-Towers).',
+        keywords: 'ready possession flats in hinjewadi, ready to move life republic, oc received flats hinjewadi',
+        infraScore: 97, rentalYield: '6.4% - 7.2%', commutePhase1: '6 mins',
+        highlights: ['Zero GST impact on OC-received resale stock', 'Immediate rental yield ₹22,000–₹42,000/month', '20,000+ residents living in a functioning township']
+    },
+    'affordable-housing-hinjewadi': {
+        title: 'Value & Smart 2 BHK Housing in Hinjewadi | Life Republic',
+        description: 'High-value smart 2 BHK apartments in Hinjewadi Pune at Arezo R16, Duet R34, Universe R10 & Qrious R14 inside Kolte Patil Life Republic.',
+        keywords: 'affordable housing hinjewadi, smart 2 bhk life republic, value flats hinjewadi pune',
+        infraScore: 93, rentalYield: '6.5% - 7.2%', commutePhase1: '8 mins',
+        highlights: ['Zero-wastage carpet layouts starting ₹78 Lakhs*', 'Access to 390-acre township school & retail hubs', 'Strong tenant demand from IT engineers']
+    },
+    'gated-community-pune': {
+        title: 'Best Gated Community in Pune West | Life Republic Township',
+        description: 'Experience Pune West’s premier 390-acre integrated gated community with 24/7 security, captive water/solar utility, and Anisha Global School.',
+        keywords: 'gated community pune, integrated township hinjewadi, kolte patil gated township',
+        infraScore: 98, rentalYield: '6.0% - 7.0%', commutePhase1: '6 mins',
+        highlights: ['Multi-tier township perimeter security & fire station', '2.5 MLD water management & 750 kW solar grid', 'Traffic-calmed avenues & 4km jogging loop']
+    },
+    'residential-projects-near-wakad': {
+        title: 'Residential Projects Near Wakad | Kolte Patil Life Republic',
+        description: 'Upgrade from standalone Wakad buildings to the 390-acre Kolte Patil Life Republic township just 10–12 mins via Marunji–Wakad Link Road.',
+        keywords: 'residential projects near wakad, flats near wakad hinjewadi, kolte patil wakad corridor',
+        infraScore: 95, rentalYield: '6.0% - 6.8%', commutePhase1: '7 mins',
+        highlights: ['12 mins from Wakad Phoenix Mall of the Millennium', 'Bigger carpet areas & 70% open landscaped greens', 'Upcoming Metro Line 3 & PMRDA Ring Road upside']
+    },
+    'investment-properties-pune': {
+        title: 'High-ROI Investment Properties in Pune | Life Republic',
+        description: 'Data-backed 2026 investment guide to Kolte Patil Life Republic Hinjewadi: 6.2%–7.2% rental yields, Metro Line 3 catalyst, and MahaRERA clusters.',
+        keywords: 'investment properties pune, hinjewadi real estate roi, kolte patil investment hinjewadi',
+        infraScore: 97, rentalYield: '6.2% - 7.2%', commutePhase1: '6 mins',
+        highlights: ['Backed by 450,000+ Hinjewadi IT Park workforce', 'Dual-engine returns: high rent + 11–14% CAGR', 'Dedicated NRI desk & FEMA repatriation support']
     }
 };
 

@@ -165,16 +165,23 @@
   Content-Type: text/plain; charset=UTF-8
   Access-Control-Allow-Origin: *
 
-# Agentic Resource Discovery (.well-known/ai-catalog.json & .well-known/ard.json)
+# Agentic Resource Discovery (.well-known/ai-catalog.json, .well-known/ard.json, .well-known/llms.txt)
 /.well-known/*
   ! Cache-Control
   ! CDN-Cache-Control
   ! Cloudflare-CDN-Cache-Control
+  ! Cache-Tag
   Cache-Control: public, max-age=300, must-revalidate
   CDN-Cache-Control: public, max-age=300, must-revalidate
   Cloudflare-CDN-Cache-Control: public, max-age=300, must-revalidate
   Cache-Tag: lr-ai, lr-ard
   Access-Control-Allow-Origin: *
+
+/.well-known/*.json
+  ! Content-Type
   Content-Type: application/json; charset=UTF-8
-  Access-Control-Allow-Origin: *
+
+/.well-known/*.txt
+  ! Content-Type
+  Content-Type: text/plain; charset=UTF-8
 

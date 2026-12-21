@@ -124,7 +124,7 @@ export const TownshipIntelligence: React.FC = () => {
                                     <p className="text-[#5F6368] text-sm leading-relaxed mb-6">
                                         Integration with the upcoming Hinjewadi-Shivajinagar Metro Line will reduce commute times toward Wakad, Baner, and Shivajinagar across West Pune.
                                     </p>
-                                    <Link to="/connectivity-hub" className="block">
+                                    <Link to="/connectivity" className="block">
                                         <Button variant="outline" className="w-full border-gray-300 text-[#202124] hover:bg-gray-100">
                                             View Road Network
                                         </Button>

@@ -99,7 +99,7 @@ export const SectorMesh: React.FC = () => {
                                         onMouseEnter={() => setHoveredSectorId(s.id)}
                                         onMouseLeave={() => setHoveredSectorId(null)}
                                     >
-                                        <Link to={`/projects/${s.slug}`} className="flex items-center justify-between group">
+                                        <Link to={s.slug.startsWith('kolte-patil-') ? `/projects/${s.slug}` : `/location/${s.slug}`} className="flex items-center justify-between group">
                                             <div className="flex flex-col">
                                                 <span className="text-[#202124] group-hover:rainbow-text-clip font-bold text-base transition-all tracking-tight leading-none mb-1">{s.name.split('(')[0]}</span>
                                                 <span className="text-[10px] text-[#5F6368] font-semibold tracking-tight">{s.segment}</span>

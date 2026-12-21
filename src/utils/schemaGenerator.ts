@@ -573,6 +573,21 @@ export const generateReviewSchema = () => {
         '@context': 'https://schema.org',
         '@type': 'Product',
         'name': 'Kolte Patil Life Republic Hinjewadi',
+        'description': '390-acre integrated township in Marunji, Hinjewadi, Pune offering 2, 2.5, 3 & 4 BHK apartments, row houses, and bungalow plots.',
+        'image': `${DOMAIN}/hero-new.webp`,
+        'brand': {
+            '@type': 'Brand',
+            'name': 'Kolte-Patil Developers Ltd'
+        },
+        'offers': {
+            '@type': 'AggregateOffer',
+            'priceCurrency': 'INR',
+            'lowPrice': '7800000',
+            'highPrice': '35000000',
+            'offerCount': '16',
+            'priceValidUntil': '2027-12-31',
+            'availability': 'https://schema.org/InStock'
+        },
         'aggregateRating': {
             '@type': 'AggregateRating',
             'ratingValue': '4.8',

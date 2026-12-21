@@ -9,17 +9,7 @@ import { RESEARCH_ARTIFACTS } from '../data/artifacts';
 import { FAQ_TOPICS } from '../data/faq-encyclopedia';
 import localBlogs from '../data/blogs.json';
 import { INSIGHTS_DATA } from '../data/market-reports';
-
-const pseoRegistry: Record<string, { title: string }> = {
-    'flats-in-hinjewadi-phase-1': { title: 'Premium Flats in Hinjewadi Phase 1 | Life Republic' },
-    'apartments-near-rajiv-gandhi-it-park': { title: 'Apartments near Rajiv Gandhi IT Park | Life Republic' },
-    'luxury-homes-in-pune-west': { title: 'Luxury Homes in Pune West | Life Republic' },
-    'ready-possession-flats-in-hinjewadi': { title: 'Ready Possession Flats in Hinjewadi | Life Republic' },
-    'affordable-housing-hinjewadi': { title: 'Affordable Housing in Hinjewadi | Life Republic' },
-    'gated-community-pune': { title: 'Gated Community Pune | Life Republic' },
-    'residential-projects-near-wakad': { title: 'Residential Projects near Wakad | Life Republic' },
-    'investment-properties-pune': { title: 'Investment Properties Pune | Life Republic' }
-};
+import { pseoRegistry } from '../data/pseo-registry';
 
 const pseoSlugs = Object.keys(pseoRegistry);
 

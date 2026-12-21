@@ -204,8 +204,8 @@ export const Home: React.FC = () => {
                 "priceCurrency": "INR",
                 "lowPrice": "7800000",
                 "highPrice": "35000000",
-                "price": "7800000",
                 "offerCount": "16",
+                "priceValidUntil": "2027-12-31",
                 "availability": "https://schema.org/InStock",
                 "validFrom": "2026-01-01"
             },

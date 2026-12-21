@@ -45,14 +45,12 @@ const Disclaimer = lazy(() => import('./pages/legal/Disclaimer').then((m: any) =
 const SalesOffice = lazy(() => import('./pages/SalesOffice').then((m: any) => ({ default: m.SalesOffice || m.default })));
 
 
-// Keep layout components static as they are used on every page
-import { FloatingContact } from './components/ui/FloatingContact';
-import { CommandPalette } from './components/ui/CommandPalette';
-import { CookieConsent } from './components/ui/CookieConsent';
+// Defer lightweight non-critical overlays until after initial homepage hydration
+const CookieConsent = lazy(() => import('./components/ui/CookieConsent').then((m: any) => ({ default: m.CookieConsent })));
+const CustomCursor = lazy(() => import('./components/ui/CustomCursor').then((m: any) => ({ default: m.CustomCursor })));
+
 import { Layout } from './components/layout/Layout';
 import { ScrollToTop } from './components/layout/ScrollToTop';
-import { CustomCursor } from './components/ui/CustomCursor';
-import { ExitIntentOffer } from './components/ui/ExitIntentOffer';
 import { useEffect } from 'react';
 
 export const PageLoader = () => (
@@ -74,8 +72,10 @@ function App() {
   return (
     <>
       <GlobalErrorBoundary>
-      <CustomCursor />
-      <CookieConsent />
+      <Suspense fallback={null}>
+        <CustomCursor />
+        <CookieConsent />
+      </Suspense>
       <ScrollToTop />
       <Suspense fallback={<PageLoader />}>
           <Routes location={location} key={location.pathname}>
@@ -91,6 +91,9 @@ function App() {
               </Layout>
             } />
             <Route path="/projects/sector-r17b-life-republic" element={<Navigate to="/projects/kolte-patil-life-republic-nora-bungalow-plots-hinjewadi" replace />} />
+            <Route path="/projects/sector-r2-life-republic" element={<Navigate to="/location/sector-r2-life-republic" replace />} />
+            <Route path="/roi-calculator" element={<Navigate to="/artifacts/kolte-patil-life-republic-rental-yield-capital-appreciation-model" replace />} />
+            <Route path="/connectivity-hub" element={<Navigate to="/connectivity" replace />} />
             <Route path="/projects/:id" element={
               <Layout ariaLabel="Kolte Patil Life Republic Township Project Monograph">
                 <ProjectDetails />

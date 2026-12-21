@@ -41,8 +41,8 @@ export const SiloLanding: React.FC = () => {
             'priceCurrency': 'INR',
             'lowPrice': siloData.lowPriceNum,
             'highPrice': siloData.highPriceNum,
-            'price': siloData.lowPriceNum,
             'offerCount': 24,
+            'priceValidUntil': '2027-12-31',
             'availability': 'https://schema.org/InStock',
             'seller': {
                 '@type': 'RealEstateAgent',

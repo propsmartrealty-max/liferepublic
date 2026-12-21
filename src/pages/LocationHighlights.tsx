@@ -220,11 +220,11 @@ export const LocationHighlights: React.FC = () => {
                                 Hinjewadi Phase 3 is the fastest-growing real estate cluster in Pune West. Life Republic's 390-acre scale ensures that your asset is not just a home, but a sovereign stake in the city's IT future.
                             </p>
                             <div className="flex flex-col md:flex-row gap-8 justify-center">
-                                <a href="/roi-calculator">
+                                <Link to="/artifacts/kolte-patil-life-republic-rental-yield-capital-appreciation-model">
                                     <button className="bg-black text-white px-16 py-7 rounded-full font-bold text-lg hover:bg-accent hover:text-[#202124] transition-all shadow-2xl flex items-center gap-4">
                                         Synthesize ROI <ArrowUpRight size={24} />
                                     </button>
-                                </a>
+                                </Link>
                                 <a href="/contact">
                                     <button className="bg-transparent border-2 border-gray-300 text-[#202124] px-16 py-7 rounded-full font-bold text-lg hover:bg-gray-100 transition-all">
                                         Secure Site Visit
@@ -246,7 +246,7 @@ export const LocationHighlights: React.FC = () => {
                             Situated at Survey No. 74, Marunji in Hinjewadi, Kolte Patil Life Republic connects IT campuses in Phase 1, Phase 2, and Phase 3 directly with residential sectors along a 150-foot central spine road. Commuters gain predictable access to Wipro Circle, Infosys Phase 2, TCS Sahyadri Park, and the Mumbai–Pune Expressway while avoiding highway congestion inside a self-contained township.
                         </p>
                         <div className="flex flex-wrap gap-3 pt-2">
-                            <Link to="/connectivity-hub" className="text-sm font-semibold text-[#202124] underline hover:text-accent">Connectivity &amp; Commute Times</Link>
+                            <Link to="/connectivity" className="text-sm font-semibold text-[#202124] underline hover:text-accent">Connectivity &amp; Commute Times</Link>
                             <Link to="/it-professionals-hinjewadi" className="text-sm font-semibold text-[#202124] underline hover:text-accent">Walk-to-Work Guide for IT Teams</Link>
                             <Link to="/township-guide" className="text-sm font-semibold text-[#202124] underline hover:text-accent">390-Acre Masterplan Guide</Link>
                         </div>

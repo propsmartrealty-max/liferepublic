@@ -2,12 +2,9 @@ import React, { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import { MessageSquare, Phone } from 'lucide-react';
 import { useLocation } from 'react-router-dom';
-import { EnquiryModal } from './EnquiryModal';
 
 export const FloatingContact: React.FC = () => {
     const [isLive, setIsLive] = useState(false);
-    const [isEnquiryOpen, setIsEnquiryOpen] = useState(false);
-    const [modalContext, setModalContext] = useState("Life Republic");
     const location = useLocation();
 
 
@@ -71,12 +68,6 @@ export const FloatingContact: React.FC = () => {
                     </motion.a>
                 </div>
             </div>
-
-            <EnquiryModal 
-                isOpen={isEnquiryOpen} 
-                onClose={() => setIsEnquiryOpen(false)} 
-                projectName={modalContext}
-            />
         </>
     );
 };
