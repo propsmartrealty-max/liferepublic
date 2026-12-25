@@ -3,8 +3,12 @@ import { Navigation, Map, Zap, Target, BarChart3, Compass, ShieldCheck, Cpu, Net
 import { motion } from 'framer-motion';
 import { ProjectCard } from '../components/ui/ProjectCard';
 import { SEO } from '../components/seo/SEO';
+import { SERPDirectAnswerCard } from '../components/seo/SERPDirectAnswerCard';
+import { EditorialTrustBanner } from '../components/seo/EditorialTrustBanner';
 import { EcosystemDirectory } from '../components/seo/EcosystemDirectory';
 import { generateLocationKeywords } from '../lib/seo-utils';
+import { formatSerpTitle } from '../data/editorial-eeat';
+import { projectsRegistry } from '../data/projects';
 import { api } from '../services/api';
 import type { Project } from '../lib/types';
 
@@ -16,7 +20,7 @@ interface LocationLandingProps {
 }
 
 export const LocationLanding: React.FC<LocationLandingProps> = ({ locationName, distance = '10-15 mins', commuteTime = '15 mins', slug }) => {
-    const [featuredProjects, setFeaturedProjects] = useState<Project[]>([]);
+    const [featuredProjects, setFeaturedProjects] = useState<Project[]>(() => (projectsRegistry as unknown as Project[]).slice(0, 4));
 
     useEffect(() => {
         const loadProjects = async () => {
@@ -32,10 +36,9 @@ export const LocationLanding: React.FC<LocationLandingProps> = ({ locationName, 
         loadProjects();
     }, []);
 
-    // SEO Synthesis v6.5
-    const title = `Premium Residential Flats in ${locationName} | Life Republic 2026 Hub`;
-    const description = `Seeking premium 2 & 3 BHK flats in ${locationName}? Explore Kolte Patil Life Republic. Just ${commuteTime} drive via the 150ft Spine Road. Superior ROI delta and 2026 Metro connectivity.`;
-    const keywords = `${generateLocationKeywords(locationName)}, flats near Hinjewadi Phase 3, life republic vs ${locationName}, Hinjewadi Phase 3 growth 2026`;
+    const title = formatSerpTitle(`Flats Near ${locationName} Pune`, ' | Life Republic Hinjewadi');
+    const description = `Compare 2 & 3 BHK flats near ${locationName} inside 390-acre Kolte Patil Life Republic (${commuteTime} drive). Starting ₹79L* with Crimson Anisha School & Metro Line 3.`;
+    const keywords = `${generateLocationKeywords(locationName)}, flats near Hinjewadi Phase 3, life republic vs ${locationName}, Marunji Pune`;
 
     return (
         <div className="bg-transparent selection:bg-accent selection:text-[#202124]">
@@ -83,79 +86,86 @@ export const LocationLanding: React.FC<LocationLandingProps> = ({ locationName, 
             </section>
 
             {/* Commute Delta Matrix v6.5 */}
-            <section id="matrix" className="py-64 bg-[#F8F9FA]/50 relative overflow-hidden">
-                <div className="absolute top-0 right-0 p-40 opacity-5 pointer-events-none">
-                    <Compass size={400} className="text-[#202124] animate-spin-slow" />
+            <section id="matrix" className="py-20 bg-[#F8F9FA] relative overflow-hidden">
+                <div className="container mx-auto px-4 mb-14 space-y-6">
+                    <SERPDirectAnswerCard
+                        question={`Why Compare ${locationName} Standalone Towers With 390-Acre Life Republic?`}
+                        answer={`Situated ${distance} from ${locationName}, Kolte Patil Life Republic provides a 390-acre integrated gated community with 150-ft Spine Road access, Crimson Anisha Global School, a 3.5-acre Central Urban Park, and 2.5 MLD water management—outperforming narrow standalone plots in ${locationName} for family safety and 6.2%–7.1% 2 BHK tenant demand.`}
+                        facts={[
+                            { label: `Distance to ${locationName}`, value: distance },
+                            { label: 'Starting Price', value: '₹79L* (Duet R34)' },
+                            { label: 'Township Scale', value: '390+ Acres · 16 Sectors' },
+                            { label: 'Gross 2 BHK Yield', value: '6.2% – 7.1% p.a.' },
+                        ]}
+                        primaryCta={{ label: 'Full 16-Cluster Price Matrix', to: '/artifacts/kolte-patil-life-republic-all-16-projects-price-carpet-matrix-2026' }}
+                        theme="light"
+                    />
+                    <EditorialTrustBanner category="Connectivity & Valuation" theme="light" />
                 </div>
-                
                 <div className="container mx-auto px-4 relative z-10">
-                    <div className="grid grid-cols-1 lg:grid-cols-12 gap-32 items-center">
-                        <div className="lg:col-span-5 space-y-16">
-                            <div className="space-y-8">
-                                <div className="inline-flex items-center gap-4 rainbow-text-clip font-bold font-bold mb-4">
-                                    <Cpu size={24} />
-                                    <span className="text-[12px] tracking-tight font-semibold">The Transit Synthesis</span>
+                    <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
+                        <div className="lg:col-span-5 space-y-10">
+                            <div className="space-y-4">
+                                <div className="inline-flex items-center gap-3 text-amber-800 font-bold mb-2">
+                                    <Cpu size={20} />
+                                    <span className="text-xs uppercase tracking-wider">Corridor Transit Comparison</span>
                                 </div>
-                                <h2 className="text-5xl md:text-[4rem] lg:text-[5rem] font-sans font-bold text-[#202124] tracking-tighter leading-[0.85]">The Superior <br /><span className="rainbow-text-clip font-bold italic">Commute Delta.</span></h2>
+                                <h2 className="text-4xl md:text-5xl font-sans font-bold text-[#202124] tracking-tight leading-tight">The Commute &amp; Civic Delta</h2>
                             </div>
-                            <p className="text-2xl md:text-3xl text-[#5F6368] leading-relaxed font-medium italic">
-                                standalone properties in {locationName} often lack dedicated infrastructure. Life Republic residents enjoy the 150ft Spine Road advantage, bypassing all local bottlenecks.
+                            <p className="text-lg md:text-xl text-[#5F6368] leading-relaxed font-medium">
+                                Standalone projects in {locationName} often depend on narrow municipal lanes and external water tankers. Life Republic integrates a 150-ft Spine Road and captive township utilities.
                             </p>
-                            <div className="grid grid-cols-1 gap-8">
+                            <div className="grid grid-cols-1 gap-4">
                                 {[
-                                    { icon: Map, title: "150ft Spine Road", desc: "Private high-velocity artery to Hinjewadi Phase 1 & 2." },
-                                    { icon: Zap, title: "2026 Metro Sync", desc: "Immediate proximity to the upcoming Phase 3 station hub." },
-                                    { icon: ShieldCheck, title: "Managed Infrastructure", desc: "Zero-latency private water and power grids for the 400-acre republic." }
+                                    { icon: Map, title: "150-ft Concrete Spine Road", desc: "Dedicated arterial avenue connecting Marunji directly toward Hinjewadi Phase 1 & 2." },
+                                    { icon: Zap, title: "Metro Line 3 Feeder Corridor", desc: "~5–8 minute feeder reach toward upcoming Phase 1 and Megapolis elevated stations." },
+                                    { icon: ShieldCheck, title: "Managed 390-Acre Infrastructure", desc: "Operational STP, solar lighting grid, fire station, and 70% green open landscape." }
                                 ].map((item, i) => (
-                                    <motion.div 
-                                        key={i} 
-                                        whileHover={{ x: 20 }}
-                                        className="flex gap-8 p-10 bg-[#151822] border border-white/20 rounded-[3.5rem] border border-white/20 shadow-[0_30px_60px_-15px_rgba(0,0,0,0.05)] group hover:border-accent transition-all"
+                                    <div
+                                        key={i}
+                                        className="flex gap-5 p-6 bg-white rounded-3xl border border-gray-200 shadow-sm"
                                     >
-                                        <div className="w-20 h-20 bg-accent/10 rainbow-text-clip font-bold rounded-[2rem] flex items-center justify-center group-hover:bg-accent group-hover:text-[#202124] transition-all shadow-inner">
-                                            <item.icon size={36} strokeWidth={1.5} />
+                                        <div className="w-14 h-14 bg-amber-50 text-amber-800 rounded-2xl flex items-center justify-center shrink-0 border border-amber-200">
+                                            <item.icon size={26} />
                                         </div>
                                         <div>
-                                            <h4 className="font-bold text-[#202124] text-2xl tracking-tight mb-2 italic">{item.title}</h4>
-                                            <p className="text-base text-[#5F6368] font-medium leading-relaxed italic">"{item.desc}"</p>
+                                            <h3 className="font-bold text-[#202124] text-lg mb-1">{item.title}</h3>
+                                            <p className="text-sm text-[#5F6368] leading-relaxed">{item.desc}</p>
                                         </div>
-                                    </motion.div>
+                                    </div>
                                 ))}
                             </div>
                         </div>
-                        
-                        <div className="lg:col-span-7 bg-[#151822] border border-white/20 rounded-[5rem] p-16 md:p-24 shadow-[0_80px_160px_-40px_rgba(0,0,0,0.1)] border border-white/20 relative overflow-hidden group">
-                            <div className="absolute top-0 right-0 w-80 h-80 bg-accent/5 rounded-full -mr-40 -mt-40 blur-[100px] group-hover:scale-150 transition-transform duration-[3s]"></div>
-                            <div className="flex items-center justify-between mb-10">
-                                <h3 className="text-5xl font-sans font-bold text-[#202124] tracking-tighter italic">Sovereign Proximity Analysis</h3>
-                                <div className="flex items-center gap-4 text-[11px] font-bold rainbow-text-clip font-bold tracking-tight font-semibold bg-accent/10 px-8 py-4 rounded-full border border-accent/20">
-                                    <Navigation size={16} className="animate-pulse" /> Live Sync Active
+
+                        <div className="lg:col-span-7 bg-white rounded-3xl p-8 md:p-12 shadow-sm border border-gray-200 relative overflow-hidden">
+                            <div className="flex flex-wrap items-center justify-between gap-4 mb-8">
+                                <h3 className="text-2xl sm:text-3xl font-sans font-bold text-[#202124]">Commute &amp; Liveability Comparison</h3>
+                                <div className="flex items-center gap-2 text-xs font-bold text-amber-800 bg-amber-50 px-4 py-2 rounded-full border border-amber-200">
+                                    <Navigation size={14} /> Audited Corridor Telemetry
                                 </div>
                             </div>
                             <div className="overflow-x-auto">
-                                <table className="w-full text-left">
+                                <table className="w-full text-left border-collapse">
                                     <thead>
-                                        <tr className="border-b border-white/20">
-                                            <th className="pb-12 text-[12px] font-bold tracking-tight font-semibold text-[#5F6368]">Destination Hub</th>
-                                            <th className="pb-12 text-[12px] font-bold tracking-tight font-semibold text-[#5F6368]">Standalone {locationName}</th>
-                                            <th className="pb-12 text-[12px] font-bold tracking-tight font-semibold rainbow-text-clip font-bold">Life Republic Spine</th>
-                                            <th className="pb-12 text-[12px] font-bold tracking-tight font-semibold text-[#5F6368]">Commute Delta</th>
+                                        <tr className="border-b border-gray-200 text-xs uppercase tracking-wider text-[#5F6368]">
+                                            <th className="pb-4 font-bold">Destination Hub</th>
+                                            <th className="pb-4 font-bold">Standalone {locationName}</th>
+                                            <th className="pb-4 font-bold text-amber-800">Life Republic Spine</th>
+                                            <th className="pb-4 font-bold">Advantage</th>
                                         </tr>
                                     </thead>
-                                    <tbody className="divide-y divide-gray-200">
+                                    <tbody className="divide-y divide-gray-200 text-sm">
                                         {[
-                                            { dest: "Hinjewadi Ph 1", fromLoc: "25 mins", fromLR: "10 mins", delta: "60% Faster" },
-                                            { dest: "Metro Ph 3 Station", fromLoc: "15 mins", fromLR: "3 mins", delta: "Direct Corridor" },
-                                            { dest: "Anisha Global School", fromLoc: "20 mins", fromLR: "1 min", delta: "Inside Township" },
-                                            { dest: "Embassy Tech Zone", fromLoc: "30 mins", fromLR: "12 mins", delta: "Low Congestion" }
+                                            { dest: "Hinjewadi Ph 1 IT Park", fromLoc: "20–30 mins", fromLR: "5–10 mins", delta: "Direct Spine Feeder" },
+                                            { dest: "Metro Line 3 Station", fromLoc: "15–20 mins", fromLR: "5–8 mins", delta: "Rapid Feeder Route" },
+                                            { dest: "K–12 Global School", fromLoc: "Off-Campus", fromLR: "Walkable Inside Gates", delta: "No Highway Crossing" },
+                                            { dest: "Open Green & Fire Safety", fromLoc: "Plot Podium Only", fromLR: "3.5-Acre Park + Fire Station", delta: "390-Acre Governance" }
                                         ].map((row, i) => (
-                                            <tr key={i} className="group/row hover:bg-[#F8F9FA]/80 transition-all">
-                                                <td className="py-12 font-sans font-bold text-[#202124] text-4xl tracking-tighter italic">{row.dest}</td>
-                                                <td className="py-12 text-[#5F6368] font-bold text-xl">{row.fromLoc}</td>
-                                                <td className="py-12 text-[#202124] font-bold text-2xl flex items-center gap-4">
-                                                    <div className="w-3 h-3 bg-accent rounded-full animate-pulse shadow-[0_0_15px_var(--accent)]"></div> {row.fromLR}
-                                                </td>
-                                                <td className="py-12 rainbow-text-clip font-bold font-bold italic text-xl tracking-tight">{row.delta}</td>
+                                            <tr key={i} className="hover:bg-[#F8F9FA] transition-colors">
+                                                <td className="py-4 pr-3 font-bold text-[#202124]">{row.dest}</td>
+                                                <td className="py-4 pr-3 text-[#5F6368]">{row.fromLoc}</td>
+                                                <td className="py-4 pr-3 text-[#202124] font-semibold">{row.fromLR}</td>
+                                                <td className="py-4 text-emerald-800 font-bold">{row.delta}</td>
                                             </tr>
                                         ))}
                                     </tbody>
@@ -167,12 +177,12 @@ export const LocationLanding: React.FC<LocationLandingProps> = ({ locationName, 
             </section>
 
             {/* Clusters Grid v6.5 */}
-            <section id="projects" className="py-64 bg-white relative">
+            <section id="projects" className="py-20 bg-white relative">
                 <div className="container mx-auto px-4 text-center">
-                    <motion.div initial={{ opacity: 0, scale: 0.9 }} whileInView={{ opacity: 1, scale: 1 }}>
-                        <span className="text-[11px] font-bold rainbow-text-clip font-bold tracking-tight font-semibold mb-6 block">Personalized Synthesis</span>
-                        <h2 className="text-5xl md:text-[5rem] lg:text-[6rem] font-sans font-bold text-[#202124] mb-32 tracking-tighter leading-none italic">The Sovereign <span className="rainbow-text-clip font-bold">Clusters.</span></h2>
-                    </motion.div>
+                    <div className="mb-12">
+                        <span className="text-xs font-bold uppercase tracking-wider text-amber-800 mb-3 block">Township Portfolio</span>
+                        <h2 className="text-3xl md:text-5xl font-sans font-bold text-[#202124] tracking-tight">Recommended Clusters Near {locationName}</h2>
+                    </div>
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
                         {featuredProjects.map((project) => (
                             <ProjectCard key={project.id} project={project} />

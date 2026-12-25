@@ -20,7 +20,7 @@ const sectorsData = JSON.parse(fs.readFileSync(path.resolve(process.cwd(), 'src/
 
 const staticRoutes = [
     '/', '/projects', '/amenities', '/contact', '/life-republic-sales-office-hinjewadi',
-    '/about', '/privacy-policy', '/terms-of-service', '/disclaimer', '/location',
+    '/about', '/privacy-policy', '/terms-of-service', '/disclaimer', '/editorial-policy', '/location',
     '/nri-corner', '/testimonials', '/media-center', '/township-intelligence',
     '/nri-investment-guide', '/it-professionals-hinjewadi', '/connectivity',
     '/lifestyle', '/sustainability', '/community-hub', '/market-reports',

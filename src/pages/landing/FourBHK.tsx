@@ -5,6 +5,8 @@ import { api } from '../../services/api';
 import { projectsRegistry } from '../../data/projects';
 import { ProjectCard } from '../../components/ui/ProjectCard';
 import { SEO } from '../../components/seo/SEO';
+import { SERPDirectAnswerCard } from '../../components/seo/SERPDirectAnswerCard';
+import { CostSheetClusterMatcher } from '../../components/tools/CostSheetClusterMatcher';
 import { EcosystemDirectory } from '../../components/seo/EcosystemDirectory';
 import { ShieldCheck, TrendingUp, Target, Crown, ArrowUpRight, Landmark, Gem, Zap } from 'lucide-react';
 
@@ -69,7 +71,29 @@ export const FourBHK: React.FC = () => {
 
             {/* Spatial Matrix */}
             <section className="py-16 bg-white relative overflow-hidden">
-                <div className="container mx-auto px-4">
+                <div className="container mx-auto px-4 space-y-12">
+                    <SERPDirectAnswerCard
+                        question="4 BHK Sky Flats vs Row Houses vs Villas Inside Life Republic"
+                        answer="Large families choose between three distinct 4 BHK formats: Canvas (Sector R5) 4 BHK Mega sky flats (2,023 sq.ft., from ₹2.59 Cr*), Sound of Soul ready-to-move 4 BHK row houses (0% GST, ~₹2.90 Cr*), or 24K Espada 4 & 5 BHK ultra-luxury row villas (2,850–3,618 sq.ft., ₹3.40 Cr*–₹3.50 Cr*)."
+                        facts={[
+                            { label: 'Canvas 4 BHK Flat', value: '₹2.59 Cr* (2,023 sq.ft.)' },
+                            { label: 'Sound of Soul Row', value: '₹2.90 Cr* (Ready / 0% GST)' },
+                            { label: '24K Espada Villas', value: '₹3.40 Cr* (Sector R31)' },
+                            { label: 'Signature Villas', value: '₹3.50 Cr* (Independent)' },
+                        ]}
+                        pros={[
+                            'Extreme supply scarcity (<5% of township volume) protects HNI appreciation',
+                            'Sound of Soul ready row houses qualify for 0% GST and immediate possession'
+                        ]}
+                        considerations={[
+                            'Check plot/garden upkeep preferences when comparing sky 4 BHK (Canvas) vs multi-level row villa (Espada)'
+                        ]}
+                        primaryCta={{ label: 'Full 16-Sector Price Artifact', to: '/artifacts/kolte-patil-life-republic-all-16-projects-price-carpet-matrix-2026' }}
+                        theme="light"
+                    />
+                    <CostSheetClusterMatcher defaultConfig="4bhk" theme="light" />
+                </div>
+                <div className="container mx-auto px-4 pt-8">
                     <div className="grid grid-cols-1 lg:grid-cols-12 gap-24 items-start">
                         <div className="lg:col-span-8">
                             <div className="mb-10">

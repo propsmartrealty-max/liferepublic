@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, Building, CheckCircle2, HelpCircle, MapPin, ShieldCheck, TrendingUp } from 'lucide-react';
 import { ALL_ECOSYSTEM_PROJECTS } from '../../data/ecosystem-content';
 import { EcosystemDirectory } from './EcosystemDirectory';
+import { EditorialTrustBanner } from './EditorialTrustBanner';
 
 interface ProjectDeepDiveContentProps {
     projectId: string;
@@ -169,6 +170,7 @@ export const ProjectDeepDiveContent: React.FC<ProjectDeepDiveContentProps> = ({
                 </div>
 
                 {/* Project-Specific FAQ Block (Semantic visible Q&A HTML) */}
+                <EditorialTrustBanner category="Project Specification" theme="dark" />
                 {profile.faqs.length > 0 && (
                     <div className="space-y-6">
                         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
@@ -191,7 +193,7 @@ export const ProjectDeepDiveContent: React.FC<ProjectDeepDiveContentProps> = ({
                             {profile.faqs.map((faq, idx) => (
                                 <div key={idx} className="bg-[#12151C] border border-white/15 rounded-2xl p-6 space-y-2.5">
                                     <h3 className="text-base font-bold text-white leading-snug">{faq.question}</h3>
-                                    <p className="text-sm text-gray-300 leading-relaxed">{faq.answer}</p>
+                                    <p className="faq-answer text-sm text-gray-300 leading-relaxed">{faq.answer}</p>
                                 </div>
                             ))}
                         </div>

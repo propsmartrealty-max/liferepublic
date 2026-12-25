@@ -19,6 +19,9 @@ import {
     PhoneCall
 } from 'lucide-react';
 import { SEO } from '../components/seo/SEO';
+import { SERPDirectAnswerCard } from '../components/seo/SERPDirectAnswerCard';
+import { EditorialTrustBanner } from '../components/seo/EditorialTrustBanner';
+import { CostSheetClusterMatcher } from '../components/tools/CostSheetClusterMatcher';
 import { projectsRegistry } from '../data/projects';
 import { RERA_REGISTRY, RERA_DISCLAIMER } from '../data/rera';
 import { buildProjectImageAlt } from '../lib/image-seo';
@@ -27,7 +30,7 @@ import { getMobileHeroPath } from '../lib/mobile-hero';
 const HOME_FAQS = [
     {
         question: "What is Kolte Patil Life Republic and where is it located?",
-        answer: "Kolte Patil Life Republic is a 390-acre integrated gated township developed by Kolte-Patil Developers Ltd. in Marunji, Hinjewadi, Pune (PIN 411057). Located just 4.5 km from Rajiv Gandhi Infotech Park Phase 1, the township features over 20,000 residents, operational schools, commercial high streets, and 11 distinct residential sectors."
+        answer: "Kolte Patil Life Republic is a 390-acre integrated gated township developed by Kolte-Patil Developers Ltd. in Marunji, Hinjewadi, Pune (PIN 411057). Located just 4.5 km from Rajiv Gandhi Infotech Park Phase 1, the township features over 20,000 residents, operational schools, commercial high streets, and 16 distinct residential sectors."
     },
     {
         question: "Where is the Kolte Patil Life Republic Sales Office and what are its timings?",
@@ -110,10 +113,10 @@ const PRICING_MATRIX = [
         link: "/projects/kolte-patil-life-republic-duet-premium-2-bhk-flats-hinjewadi"
     },
     {
-        typology: "2.5 BHK Study Residences",
-        carpet: "963 - 978 sq.ft.",
+        typology: "2 & 2.5 BHK Smart Residences",
+        carpet: "837 - 978 sq.ft.",
         sectors: "Echoes (Sector R31)",
-        price: "₹85 Lakhs*",
+        price: "₹85 L* (2 BHK) / ₹1.05 Cr* (2.5 BHK)",
         possession: "Dec 2030",
         link: "/projects/kolte-patil-life-republic-echoes-new-launch-2-2-5-bhk-hinjewadi"
     },
@@ -292,9 +295,9 @@ export const Home: React.FC = () => {
     return (
         <div className="w-full bg-[#0a0a0a] text-white selection:bg-[#E5C07B] selection:text-black">
             <SEO
-                title="Kolte Patil Life Republic Hinjewadi | Flats, Villas & Prices"
-                description="Explore Kolte Patil Life Republic, 390-acre township in Hinjewadi Pune. Check 2, 3 & 4 BHK flats, villas from ₹78L*, floor plans, brochure & MahaRERA details."
-                keywords="life republic kolte patil, kolte patil life republic, life republic hinjewadi, life republic pune, kolte patil hinjewadi, flats in hinjewadi, 2 bhk flats in hinjewadi, 3 bhk in hinjewadi, life republic sales office, life republic sales office or main office mulshi"
+                title="Kolte Patil Life Republic Hinjewadi | 2026 Price & Plans"
+                description="Kolte Patil Life Republic Hinjewadi (390 Acres, Marunji). Verified 2026 Price List ₹79L*–₹3.5Cr*, 16 Sectors, 2–4 BHK Floor Plans, MahaRERA & Site Visit."
+                keywords="life republic kolte patil, kolte patil life republic, life republic hinjewadi, life republic marunji, life republic pune, flats in hinjewadi, 2 bhk flats in hinjewadi, 3 bhk in hinjewadi, life republic sales office"
                 canonical="/"
                 image="/hero-new.webp"
                 imageAlt="Kolte Patil Life Republic 390-Acre Integrated Township Master Skyline in Hinjewadi, Pune"
@@ -348,8 +351,8 @@ export const Home: React.FC = () => {
                             <span className="text-xs text-gray-300 uppercase tracking-wider">Happy Residents</span>
                         </div>
                         <div className="bg-white/5 backdrop-blur-md border border-white/10 rounded-xl p-3.5">
-                            <span className="text-2xl font-bold text-[#E5C07B] block">11+</span>
-                            <span className="text-xs text-gray-300 uppercase tracking-wider">Active Sectors</span>
+                            <span className="text-2xl font-bold text-[#E5C07B] block">16</span>
+                            <span className="text-xs text-gray-300 uppercase tracking-wider">Township Sectors</span>
                         </div>
                         <div className="bg-white/5 backdrop-blur-md border border-white/10 rounded-xl p-3.5">
                             <span className="text-2xl font-bold text-[#E5C07B] block">₹78L*</span>
@@ -383,6 +386,36 @@ export const Home: React.FC = () => {
                     </div>
                 </div>
             </header>
+
+            {/* SECTION 1.5: SERP FEATURED SNIPPET & VERIFIED BUYER BRIEF */}
+            <section aria-label="Quick Township Overview" className="pt-12 px-4 md:px-8 max-w-7xl mx-auto">
+                <SERPDirectAnswerCard
+                    question="What Are the 2026 Prices, Configurations & MahaRERA Sectors at Kolte Patil Life Republic Hinjewadi?"
+                    answer="Kolte Patil Life Republic (Survey No. 74, Marunji–Hinjewadi, Pune 411057) is a 390+ acre MahaRERA-approved integrated township across 16 sectors. Residences start at 2 BHK flats from ₹79 Lakhs* in Duet (R34) and ₹85 Lakhs* in Echoes (R31)—zero 1 BHK units exist—scaling through 3 BHK Atmos/Canvas towers (₹1.15 Cr*–₹1.89 Cr*) to 24K Espada row houses (₹3.40 Cr*) and Signature Villas (₹3.50 Cr*)."
+                    facts={[
+                        { label: '2 BHK Starting', value: '₹79L* Duet / ₹78L* Resale' },
+                        { label: '3 & 4 BHK Range', value: '₹1.15 Cr* – ₹2.59 Cr*' },
+                        { label: 'Row Villas / Plots', value: '₹1.80 Cr* – ₹3.50 Cr*' },
+                        { label: '1 BHK Availability', value: 'None (Min. 2 BHK)' },
+                    ]}
+                    pros={[
+                        'Operational 390-acre campus with Crimson Anisha Global School, 3.5-acre park & fire station',
+                        'Multiple RERA timelines: Ready OC resale (0% GST), 2028 (Atmos/Aros), and Dec 2030 launches (Echoes/Duet/Canvas)',
+                        '~4.5 km from Hinjewadi Phase 1 IT Park & direct Spine Road feeder to Metro Line 3'
+                    ]}
+                    considerations={[
+                        'Under-construction sectors (2028–2030) carry 5% GST vs 0% GST on OC-ready resale units',
+                        'Gate-adjacent retail clusters see higher activity than quieter inner park sectors like R13 Aros & R17B Nora'
+                    ]}
+                    primaryCta={{ label: 'View All 16 Sector Specs', to: '/artifacts/kolte-patil-life-republic-all-16-projects-price-carpet-matrix-2026' }}
+                    secondaryCta={{ label: 'MahaRERA Verification Methodology', to: '/editorial-policy' }}
+                    badge="Verified 2026 Township Brief · Hinjewadi & Marunji"
+                    theme="dark"
+                />
+                <div className="mt-6">
+                    <EditorialTrustBanner category="Township Overview" theme="dark" />
+                </div>
+            </section>
 
             {/* SECTION 2: EXECUTIVE SUMMARY & MASTER PLAN NARRATIVE */}
             <section id="master-plan" className="py-20 px-4 md:px-8 max-w-7xl mx-auto border-b border-white/10">
@@ -629,6 +662,10 @@ export const Home: React.FC = () => {
                 <p className="text-xs text-gray-400 mt-4 text-center">
                     *Disclaimer: Prices mentioned are indicative starting quotes, subject to change without prior notice. Government taxes, stamp duty, and registration charges are extra as applicable.
                 </p>
+
+                <div className="mt-10">
+                    <CostSheetClusterMatcher defaultConfig="all" theme="dark" />
+                </div>
             </section>
 
             {/* SECTION 5: STRATEGIC HINJEWADI CONNECTIVITY MATRIX */}
@@ -782,19 +819,19 @@ export const Home: React.FC = () => {
                         to="/artifacts"
                         className="inline-flex items-center gap-2 px-6 py-4 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-sm border border-white/15 transition-all"
                     >
-                        <span>26 Spec Artifacts</span>
+                        <span>29 Spec Artifacts</span>
                     </Link>
                     <Link
                         to="/media-center"
                         className="inline-flex items-center gap-2 px-6 py-4 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-sm border border-white/15 transition-all"
                     >
-                        <span>24 Sector Blogs</span>
+                        <span>26 Sector Blogs</span>
                     </Link>
                     <Link
                         to="/market-reports"
                         className="inline-flex items-center gap-2 px-6 py-4 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-sm border border-white/15 transition-all"
                     >
-                        <span>14 Valuation Reports</span>
+                        <span>15 Valuation Reports</span>
                     </Link>
                 </div>
             </section>

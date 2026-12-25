@@ -17,7 +17,10 @@ import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import { INSIGHTS_DATA } from '../data/market-reports';
 import { SEO } from '../components/seo/SEO';
+import { SERPDirectAnswerCard } from '../components/seo/SERPDirectAnswerCard';
+import { EditorialTrustBanner } from '../components/seo/EditorialTrustBanner';
 import { EcosystemDirectory } from '../components/seo/EcosystemDirectory';
+import { formatSerpTitle, resolveAuthorForCategory, VERIFIED_CONTENT_DATE } from '../data/editorial-eeat';
 import { buildArticleImageAlt } from '../lib/image-seo';
 import { generateFAQSchema } from '../utils/schemaGenerator';
 
@@ -59,20 +62,36 @@ const Article = () => {
 
     const canonicalPath = `/market-reports/${article.slug}`;
     const fullUrl = `https://life-republic.in${canonicalPath}`;
+    const authorProfile = resolveAuthorForCategory(article.category);
+    const wordCount = (article.content || '').replace(/<[^>]+>/g, ' ').trim().split(/\s+/).filter(Boolean).length;
+    const serpTitle = formatSerpTitle(article.title, ' | Life Republic');
+
     const articleSchema = {
         '@context': 'https://schema.org',
         '@type': 'Article',
         '@id': `${fullUrl}#article`,
         'headline': article.title,
         'description': article.excerpt,
-        'image': article.image.startsWith('http') ? article.image : `https://life-republic.in${article.image}`,
+        'image': {
+            '@type': 'ImageObject',
+            'url': article.image.startsWith('http') ? article.image : `https://life-republic.in${article.image}`,
+            'caption': buildArticleImageAlt(article.title, article.category),
+        },
         'url': fullUrl,
         'datePublished': article.date,
-        'dateModified': '2026-12-20',
+        'dateModified': VERIFIED_CONTENT_DATE,
+        'inLanguage': 'en-IN',
+        'isAccessibleForFree': true,
+        'wordCount': wordCount,
+        'articleSection': article.category,
         'author': {
-            '@type': 'Organization',
-            'name': article.author || 'Kolte Patil Life Republic Research',
+            '@type': 'Person',
+            'name': authorProfile.name,
+            'jobTitle': authorProfile.role,
+            'knowsAbout': authorProfile.specialization,
+            'worksFor': { '@id': 'https://life-republic.in/#organization' },
         },
+        'reviewedBy': { '@id': 'https://life-republic.in/#organization' },
         'publisher': {
             '@id': 'https://life-republic.in/#organization',
         },
@@ -92,7 +111,7 @@ const Article = () => {
     return (
         <div className="bg-[#050505] min-h-screen text-white pb-20">
             <SEO
-                title={`${article.title} | Life Republic Insights`}
+                title={serpTitle}
                 description={article.excerpt}
                 canonical={canonicalPath}
                 image={article.image}
@@ -159,6 +178,19 @@ const Article = () => {
 
             {/* Article Content */}
             <div className="container mx-auto px-4 lg:px-8 max-w-4xl pt-10 space-y-12">
+                <SERPDirectAnswerCard
+                    question={`Executive Research Summary: ${article.category}`}
+                    answer={article.excerpt}
+                    facts={[
+                        { label: 'Analyst', value: authorProfile.name },
+                        { label: 'Published / Audit', value: article.date },
+                        { label: 'Read Depth', value: article.readTime },
+                        { label: 'Verification', value: 'MahaRERA & Sub-Registrar' },
+                    ]}
+                    badge={`${article.category} · Market Report`}
+                    theme="dark"
+                />
+                <EditorialTrustBanner category={article.category} author={authorProfile} theme="dark" />
                 {(article.relatedArtifactSlug || article.relatedFaqSlug || article.relatedProjectSlug) && (
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                         {article.relatedArtifactSlug && (

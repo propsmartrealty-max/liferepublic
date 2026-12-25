@@ -3,7 +3,10 @@ import { useParams, Link } from 'react-router-dom';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import { SEO } from '../components/seo/SEO';
+import { SERPDirectAnswerCard } from '../components/seo/SERPDirectAnswerCard';
+import { EditorialTrustBanner } from '../components/seo/EditorialTrustBanner';
 import { EcosystemDirectory } from '../components/seo/EcosystemDirectory';
+import { formatSerpTitle, resolveAuthorForCategory, VERIFIED_CONTENT_DATE } from '../data/editorial-eeat';
 import {
     Calendar,
     ArrowLeft,
@@ -146,20 +149,36 @@ export const BlogPostPage: React.FC = () => {
         ? (post.image.startsWith('http') ? post.image : `https://life-republic.in${post.image}`)
         : 'https://life-republic.in/images/home/master-township.webp';
 
+    const authorProfile = resolveAuthorForCategory(post.category);
+    const wordCount = (post.content || '').replace(/<[^>]+>/g, ' ').trim().split(/\s+/).filter(Boolean).length;
+    const serpTitle = formatSerpTitle(post.title, ' | Life Republic');
+
     const blogPostingSchema = {
         '@context': 'https://schema.org',
         '@type': 'BlogPosting',
         '@id': `${fullUrl}#blogposting`,
         'headline': post.title,
         'description': post.meta_description || post.excerpt || post.title,
-        'image': postImageUrl,
+        'image': {
+            '@type': 'ImageObject',
+            'url': postImageUrl,
+            'caption': buildArticleImageAlt(post.title, post.tags?.[0] || post.category),
+        },
         'url': fullUrl,
         'datePublished': displayDate,
-        'dateModified': displayDate,
+        'dateModified': VERIFIED_CONTENT_DATE,
+        'inLanguage': 'en-IN',
+        'isAccessibleForFree': true,
+        'wordCount': wordCount,
+        'articleSection': post.category || 'Township Guide',
         'author': {
-            '@type': 'Organization',
-            'name': post.author || 'Kolte Patil Life Republic Editorial Desk',
+            '@type': 'Person',
+            'name': authorProfile.name,
+            'jobTitle': authorProfile.role,
+            'knowsAbout': authorProfile.specialization,
+            'worksFor': { '@id': 'https://life-republic.in/#organization' },
         },
+        'reviewedBy': { '@id': 'https://life-republic.in/#organization' },
         'publisher': {
             '@id': 'https://life-republic.in/#organization',
         },
@@ -177,7 +196,7 @@ export const BlogPostPage: React.FC = () => {
     return (
         <div className="bg-white">
             <SEO
-                title={`${post.title} | Kolte Patil Life Republic`}
+                title={serpTitle}
                 description={post.meta_description || post.excerpt || post.content.substring(0, 160)}
                 keywords={post.tags?.join(', ') || 'kolte patil life republic, real estate blog, hinjewadi real estate'}
                 canonical={canonicalPath}
@@ -212,7 +231,7 @@ export const BlogPostPage: React.FC = () => {
                             to="/media-center"
                             className="inline-flex items-center text-[#E5C07B] font-bold hover:underline mb-8 transition-colors text-xs uppercase tracking-wider"
                         >
-                            <ArrowLeft size={15} className="mr-2" /> Back to All 24 Township Blogs
+                            <ArrowLeft size={15} className="mr-2" /> Back to All {(localBlogs as unknown[]).length} Township Blogs
                         </Link>
 
                         <div className="flex flex-wrap items-center gap-5 text-xs font-semibold text-gray-300 mb-5">
@@ -254,6 +273,19 @@ export const BlogPostPage: React.FC = () => {
 
             <article className="relative bg-white -mt-8 rounded-t-[2rem] z-30 border-t border-gray-200">
                 <div className="max-w-4xl mx-auto px-6 py-12 space-y-10">
+                    <SERPDirectAnswerCard
+                        question={`Key Takeaways: ${post.category || 'Kolte Patil Life Republic Guide'}`}
+                        answer={post.meta_description || post.excerpt || post.title}
+                        facts={[
+                            { label: 'Topic Focus', value: post.category || 'Township' },
+                            { label: 'Author Desk', value: authorProfile.name },
+                            { label: 'Reading Scope', value: `${wordCount} Words` },
+                            { label: 'MahaRERA Reg.', value: 'A0321262401295' },
+                        ]}
+                        badge="Editorial Brief · Hinjewadi 2026"
+                        theme="light"
+                    />
+                    <EditorialTrustBanner category={post.category} author={authorProfile} theme="light" />
                     {/* Quick Cross-Navigation Strip for Featured Cluster */}
                     {(post.relatedProjectSlug || post.relatedArtifactSlug || post.relatedFaqSlug) && (
                         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-[#F8F9FA] p-4 rounded-2xl border border-gray-200">

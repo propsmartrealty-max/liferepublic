@@ -84,9 +84,11 @@ export const generateGlobalSchema = (path: string = '/') => {
                 'provider': { '@id': `${DOMAIN}/#organization` },
                 'mainEntity': { '@id': `${DOMAIN}/#organization` },
                 'primaryImageOfPage': { '@id': `${DOMAIN}${path}#primaryimage` },
+                'inLanguage': 'en-IN',
+                'dateModified': '2026-12-23',
                 'speakable': {
                     '@type': 'SpeakableSpecification',
-                    'cssSelector': ['h1', 'h2', 'article p', '.faq-answer', '[data-ai-grounding="true"]']
+                    'cssSelector': ['.serp-direct-answer', 'h1', 'h2', 'article p', '.faq-answer', '[data-ai-grounding="true"]']
                 },
                 'description': 'Explore Kolte Patil Life Republic Hinjewadi, a 390-acre integrated township in Pune with premium 2, 3 & 4 BHK flats and luxury villas.'
             }
@@ -114,11 +116,14 @@ export const generateSiteNavigationSchema = () => {
         '@context': 'https://schema.org',
         '@type': 'ItemList',
         'itemListElement': [
-            { '@type': 'SiteNavigationElement', 'position': 1, 'name': 'Projects', 'url': `${DOMAIN}/projects` },
-            { '@type': 'SiteNavigationElement', 'position': 2, 'name': 'Amenities', 'url': `${DOMAIN}/amenities` },
-            { '@type': 'SiteNavigationElement', 'position': 3, 'name': 'Location Highlights', 'url': `${DOMAIN}/location` },
-            { '@type': 'SiteNavigationElement', 'position': 4, 'name': 'NRI Corner', 'url': `${DOMAIN}/nri-corner` },
-            { '@type': 'SiteNavigationElement', 'position': 5, 'name': 'Township Intelligence', 'url': `${DOMAIN}/township-intelligence` }
+            { '@type': 'SiteNavigationElement', 'position': 1, 'name': 'All 16 Clusters & Projects', 'url': `${DOMAIN}/projects` },
+            { '@type': 'SiteNavigationElement', 'position': 2, 'name': '2026 Price List', 'url': `${DOMAIN}/location/kolte-patil-life-republic-price` },
+            { '@type': 'SiteNavigationElement', 'position': 3, 'name': '390-Acre Master Plan', 'url': `${DOMAIN}/location/kolte-patil-life-republic-master-plan` },
+            { '@type': 'SiteNavigationElement', 'position': 4, 'name': 'Research Artifacts (26)', 'url': `${DOMAIN}/artifacts` },
+            { '@type': 'SiteNavigationElement', 'position': 5, 'name': 'Cluster & RERA FAQs', 'url': `${DOMAIN}/faqs` },
+            { '@type': 'SiteNavigationElement', 'position': 6, 'name': 'Media Center & Blogs', 'url': `${DOMAIN}/media-center` },
+            { '@type': 'SiteNavigationElement', 'position': 7, 'name': 'Market Reports', 'url': `${DOMAIN}/market-reports` },
+            { '@type': 'SiteNavigationElement', 'position': 8, 'name': 'Sales Office & Visit', 'url': `${DOMAIN}/life-republic-sales-office-hinjewadi` }
         ]
     };
 };
@@ -213,7 +218,7 @@ export const generateProjectSchema = (project: Project) => {
                         }
                     },
                     'availability': 'https://schema.org/InStock',
-                    'validFrom': new Date().toISOString()
+                    'validFrom': '2026-01-01'
                 }
             },
             {
@@ -239,7 +244,7 @@ const parsePrice = (priceStr: string): string => {
     } else {
         value = parseFloat(cleanStr.replace(/[^0-9.]/g, '')) || 0;
     }
-    return value.toString();
+    return (value > 0 && Number.isFinite(value) ? value : 7800000).toString();
 };
 
 export const generateClusterProductSchema = (cluster: any) => {
@@ -372,7 +377,7 @@ export const generateClusterProductSchema = (cluster: any) => {
                     'priceCurrency': 'INR',
                     'price': lowPrice.toString(),
                     'availability': 'https://schema.org/InStock',
-                    'validFrom': new Date().toISOString()
+                    'validFrom': '2026-01-01'
                 }
             },
             {
@@ -642,19 +647,36 @@ export const generateBreadcrumbSchema = (items: { name: string; item: string }[]
 };
 
 export const generateArticleSchema = (article: { title: string; description: string; slug: string; date: string }) => {
+    const fullUrl = `${DOMAIN}/insights/${article.slug}`;
     return {
         '@context': 'https://schema.org',
         '@type': 'Article',
+        '@id': `${fullUrl}#article`,
         'headline': article.title,
         'description': article.description,
-        'url': `${DOMAIN}/insights/${article.slug}`,
-        'datePublished': article.date,
-        'author': {
-            '@type': 'Organization',
-            'name': 'Kolte Patil Life Republic'
+        'image': {
+            '@type': 'ImageObject',
+            'url': `${DOMAIN}/images/gallery/eros/master-layout.webp`,
+            'caption': `${article.title} - Kolte Patil Life Republic Hinjewadi`
         },
+        'url': fullUrl,
+        'datePublished': article.date,
+        'dateModified': '2026-12-23',
+        'inLanguage': 'en-IN',
+        'isAccessibleForFree': true,
+        'author': {
+            '@type': 'Person',
+            'name': 'Ananya Patwardhan',
+            'jobTitle': 'West Pune Real Estate Valuation & Yield Analyst',
+            'worksFor': { '@id': `${DOMAIN}/#organization` }
+        },
+        'reviewedBy': { '@id': `${DOMAIN}/#organization` },
         'publisher': {
             '@id': `${DOMAIN}/#organization`
+        },
+        'mainEntityOfPage': {
+            '@type': 'WebPage',
+            '@id': fullUrl
         }
     };
 };

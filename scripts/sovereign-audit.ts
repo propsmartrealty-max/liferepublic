@@ -697,6 +697,24 @@ if (fs.existsSync(keywordEcoPath)) {
     }
 }
 
+const editorialDistPath = path.join(DIST_DIR, 'editorial-policy.html');
+if (!fs.existsSync(editorialDistPath)) {
+    console.error('❌ [Anomaly: EEAT] Missing prerendered dist/editorial-policy.html');
+    errorCount++;
+}
+
+const hyperLocalPath = path.join(SRC_DIR, 'pages', 'HyperLocalLanding.tsx');
+if (fs.existsSync(hyperLocalPath) && fs.readFileSync(hyperLocalPath, 'utf8').includes('has spiked by 18%')) {
+    console.error('❌ [Anomaly: AntiSpam] Generic location boilerplate found in HyperLocalLanding.tsx');
+    errorCount++;
+}
+
+const homePagePath = path.join(SRC_DIR, 'pages', 'Home.tsx');
+if (fs.existsSync(homePagePath) && fs.readFileSync(homePagePath, 'utf8').includes('11 distinct residential sectors')) {
+    console.error('❌ [Anomaly: DataParity] Outdated "11 distinct residential sectors" copy found in Home.tsx');
+    errorCount++;
+}
+
 console.log(`\n📊 Sovereign Audit Summary:`);
 console.log(`   Files Scanned: ${fileCount}`);
 console.log(`   Anomalies Detected: ${errorCount}`);

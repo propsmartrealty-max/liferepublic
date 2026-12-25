@@ -42,6 +42,7 @@ const ArtifactDetail = lazy(() => import('./pages/ArtifactDetail').then((m: any)
 const PrivacyPolicy = lazy(() => import('./pages/legal/PrivacyPolicy').then((m: any) => ({ default: m.PrivacyPolicy || m.default })));
 const TermsOfService = lazy(() => import('./pages/legal/TermsOfService').then((m: any) => ({ default: m.TermsOfService || m.default })));
 const Disclaimer = lazy(() => import('./pages/legal/Disclaimer').then((m: any) => ({ default: m.Disclaimer || m.default })));
+const EditorialPolicy = lazy(() => import('./pages/EditorialPolicy').then((m: any) => ({ default: m.EditorialPolicy || m.default })));
 const SalesOffice = lazy(() => import('./pages/SalesOffice').then((m: any) => ({ default: m.SalesOffice || m.default })));
 
 
@@ -336,6 +337,11 @@ function App() {
           <Route path="/disclaimer" element={
             <Layout ariaLabel="Legal Disclaimer">
               <Disclaimer />
+            </Layout>
+          } />
+          <Route path="/editorial-policy" element={
+            <Layout ariaLabel="Editorial Standards & MahaRERA Verification Methodology">
+              <EditorialPolicy />
             </Layout>
           } />
 

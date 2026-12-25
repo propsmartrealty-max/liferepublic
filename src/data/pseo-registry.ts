@@ -94,32 +94,32 @@ export const pseoRegistry: Record<string, LandingConfig> = {
         highlights: ['Verified pricing from ₹78L to ₹3.5Cr*', 'Flexible payment plans', 'Home loan pre-approved']
     },
     'kolte-patil-life-republic-reviews': {
-        title: 'Kolte Patil Life Republic Reviews 2026 | Resident Feedback',
-        description: 'Genuine reviews and ratings for Kolte Patil Life Republic Hinjewadi from 12,000+ resident families.',
+        title: 'Kolte Patil Life Republic Reviews | 4.9★ Pros & Cons',
+        description: 'Verified reviews for Kolte Patil Life Republic Hinjewadi from 20,000+ residents: construction quality, Anisha School, Spine Road commute & balanced pros/cons.',
         keywords: 'kolte patil life republic reviews, life republic hinjewadi review, life republic pune feedback',
-        infraScore: 96, rentalYield: '5.5% - 6.5%', commutePhase1: '10 mins',
-        highlights: ['4.5★ average resident rating', '12,000+ families living', 'Award-winning township']
+        infraScore: 96, rentalYield: '6.2% - 7.1%', commutePhase1: '5–10 mins',
+        highlights: ['20,000+ residents living across 16 sectors', 'Operational Anisha Global School & Fire Station', 'Proven 90%–95% completed sector occupancy']
     },
     'kolte-patil-life-republic-master-plan': {
-        title: 'Kolte Patil Life Republic Master Plan | 390 Acre Township Map',
-        description: 'Explore the master plan of Kolte Patil Life Republic 390-acre township Hinjewadi with sector details.',
+        title: 'Kolte Patil Life Republic Master Plan | 390-Acre Map',
+        description: 'Explore the 390-acre master plan of Kolte Patil Life Republic Hinjewadi across all 16 residential sectors, 150-ft Spine Road & 3.5-acre Urban Park.',
         keywords: 'life republic master plan, kolte patil hinjewadi master plan, life republic layout plan',
-        infraScore: 97, rentalYield: '5.5% - 7.0%', commutePhase1: '10 mins',
-        highlights: ['390 acres integrated township', '30+ residential sectors', 'Self-sustaining ecosystem']
+        infraScore: 97, rentalYield: '6.2% - 7.1%', commutePhase1: '5–10 mins',
+        highlights: ['390+ acres integrated township', '16 residential sectors (R1 to R34)', '70% open landscaped greens & Urban Park']
     },
     'flats-in-hinjewadi-under-60-lakhs': {
-        title: 'Flats in Hinjewadi Under 60 Lakhs | Life Republic Pune',
-        description: 'Smart 2 BHK apartments in Hinjewadi benchmarked from ₹78 Lakhs* at Kolte Patil Life Republic township (Sold Out Cluster).',
-        keywords: 'flats in hinjewadi under 60 lakhs, cheap flats hinjewadi, budget apartments pune',
-        infraScore: 92, rentalYield: '6.0% - 7.0%', commutePhase1: '10 mins',
-        highlights: ['Starting ₹78 Lakhs* (Sold Out Cluster)', 'Smart 2 BHK layouts', 'Township amenities included']
+        title: 'Budget 2 BHK Benchmark Near Hinjewadi | Life Republic',
+        description: 'No 1 BHK flats exist inside Life Republic; smart 2 BHK apartments start ₹78L*–₹79L* (Duet R34 & Resale Universe) near Hinjewadi IT Park.',
+        keywords: 'flats in hinjewadi budget, 2 bhk near hinjewadi price, kolte patil life republic entry price',
+        infraScore: 92, rentalYield: '6.2% - 7.1%', commutePhase1: '8–10 mins',
+        highlights: ['Verified 2 BHK entry from ₹78L*–₹79L* (Zero 1 BHKs)', 'Duet Sector R34 smart 2 BHK layouts', 'Township amenities & school included']
     },
     'flats-in-hinjewadi-under-80-lakhs': {
-        title: 'Flats in Hinjewadi Under 80 Lakhs | 2 BHK Life Republic',
-        description: 'Premium 2 BHK flats in Hinjewadi under ₹80 Lakhs at Kolte Patil Life Republic. Best value township.',
-        keywords: 'flats hinjewadi under 80 lakhs, 2 bhk under 80 lakhs hinjewadi pune',
-        infraScore: 92, rentalYield: '5.8% - 6.5%', commutePhase1: '10 mins',
-        highlights: ['Premium 2 BHK from ₹72L', 'Multiple project options', 'Best amenities in budget']
+        title: 'Flats in Hinjewadi Under 80 Lakhs | Duet Life Republic',
+        description: 'Smart 2 BHK flats in Hinjewadi from ₹78L*–₹79L* at Kolte Patil Life Republic Duet (Sector R34) & Universe resale with full township amenities.',
+        keywords: 'flats hinjewadi under 80 lakhs, 2 bhk under 80 lakhs hinjewadi pune, duet r34',
+        infraScore: 93, rentalYield: '6.2% - 7.1%', commutePhase1: '8 mins',
+        highlights: ['Duet Sector R34 2 BHK Eterna from ₹79L*', 'Completed resale Universe / ORO benchmarks ~₹78L*', 'Best value integrated township near Phase 1']
     },
     'flats-in-hinjewadi-under-1-crore': {
         title: 'Flats in Hinjewadi Under 1 Crore | Life Republic Pune',

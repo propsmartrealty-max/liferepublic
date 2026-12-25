@@ -46,9 +46,9 @@ export const ArtifactsHub: React.FC = () => {
     return (
         <div className="bg-[#08090C] min-h-screen text-white pt-6 pb-20">
             <SEO
-                title="Kolte Patil Life Republic Research Artifacts, Spec Sheets & RERA Matrices (26 Dossiers)"
-                description="Explore 26 verified technical specification artifacts for Kolte Patil Life Republic Hinjewadi and all 16 internal projects: 390-acre master plan, 2026 price ledger, MahaRERA registry, carpet comparisons, and NRI checklists."
-                keywords="Kolte Patil Life Republic artifacts, Life Republic price sheet 2026, Life Republic carpet comparison, MahaRERA numbers Life Republic, Echoes Canvas Duet spec sheet"
+                title={`Spec Artifacts & Price Matrices (${RESEARCH_ARTIFACTS.length}) | Life Republic`}
+                description={`Explore ${RESEARCH_ARTIFACTS.length} verified technical specification artifacts for Kolte Patil Life Republic Hinjewadi and all 16 internal projects: 390-acre master plan, floor plans, 2026 price ledger & MahaRERA registry.`}
+                keywords="Kolte Patil Life Republic artifacts, Life Republic price sheet 2026, Life Republic floor plans, MahaRERA numbers Life Republic, Echoes Canvas Duet spec sheet"
                 canonical="/artifacts"
                 schema={itemListSchema}
                 breadcrumbItems={[

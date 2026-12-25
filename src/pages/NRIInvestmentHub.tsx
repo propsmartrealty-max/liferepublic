@@ -28,9 +28,10 @@ export const NRIInvestmentHub: React.FC = () => {
     return (
         <div className="pt-4">
             <SEO 
-                title="NRI Real Estate Investment Guide Pune | Life Republic Hinjewadi"
-                description="The definitive investment portal for NRIs and global investors at Kolte Patil Life Republic. Access historical appreciation ledgers, yield calculators, and repatriation guides."
+                title="NRI Property Investment Guide Pune | Life Republic"
+                description="The definitive investment portal for NRIs and global investors at Kolte Patil Life Republic Hinjewadi. Access FEMA repatriation rules, rental yields & MahaRERA ledgers."
                 keywords="NRI investment Pune, buy property in Hinjewadi from USA, Life Republic ROI, Pune real estate for NRIs, FEMA repatriation rules property India"
+                canonical="/nri-investment-guide"
                 schema={generateFAQSchema(nriFAQs)}
             />
             

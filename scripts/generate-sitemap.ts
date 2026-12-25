@@ -26,6 +26,7 @@ const staticRoutes = [
     '/privacy-policy',
     '/terms-of-service',
     '/disclaimer',
+    '/editorial-policy',
     '/location',
     '/nri-corner',
     '/nri-investment-guide',
@@ -219,6 +220,36 @@ async function generateSitemap() {
                 { loc: `${DOMAIN}/images/gallery/clubhouse.webp`, title: 'Crimson Clubhouse Amenities', caption: 'World-class clubhouse and indoor sports facilities at Life Republic' },
                 { loc: `${DOMAIN}/images/home/overview-img.jpg`, title: '3.5-Acre Central Urban Park', caption: 'Lush green botanical gardens and jogging tracks in Life Republic' }
             );
+        } else if (route === '/township-guide' || route === '/location/kolte-patil-life-republic-master-plan') {
+            imgs.push(
+                { loc: `${DOMAIN}/images/home/master-layout-full.jpg`, title: '390-Acre Township Master Plan', caption: 'Kolte Patil Life Republic Hinjewadi 16-sector master layout map' }
+            );
+        } else if (route.startsWith('/artifacts/')) {
+            const slug = route.replace('/artifacts/', '');
+            const art = RESEARCH_ARTIFACTS.find(a => a.slug === slug);
+            if (art) {
+                imgs.push({
+                    loc: `${DOMAIN}/images/home/master-township.webp`,
+                    title: art.shortTitle,
+                    caption: art.summary.slice(0, 160)
+                });
+            }
+        } else if (route.startsWith('/market-reports/')) {
+            const slug = route.replace('/market-reports/', '');
+            const rep = INSIGHTS_DATA.find(r => r.slug === slug);
+            if (rep?.image) {
+                imgs.push({
+                    loc: rep.image.startsWith('http') ? rep.image : `${DOMAIN}${rep.image}`,
+                    title: rep.title,
+                    caption: rep.excerpt.slice(0, 160)
+                });
+            }
+        } else if (route === '/2-bhk-flats-in-hinjewadi' || route === '/3-bhk-flats-in-hinjewadi' || route === '/4-bhk-flats-in-hinjewadi' || route === '/row-houses-in-life-republic') {
+            imgs.push({
+                loc: `${DOMAIN}/images/gallery/eros/master-layout.webp`,
+                title: 'Kolte Patil Life Republic Hinjewadi Residences',
+                caption: '2, 2.5, 3, 4 BHK residences and 24K Espada row villas inside Life Republic Hinjewadi'
+            });
         }
         return imgs;
     };

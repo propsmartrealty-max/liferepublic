@@ -325,5 +325,46 @@ Strong occupancy (~90%–95% across **Sector R1 First Avenue, R3 3rd Avenue, R7 
 
 All active MahaRERA clusters inside **Kolte Patil Life Republic** carry Approved Project Financial (APF) ties with SBI, HDFC, ICICI, Axis, Kotak, and Bajaj Housing Finance. Buyers reinvesting residential equity under **Section 54** or utilizing NRI NRE accounts should pair cluster possession timelines (**Ready**, **June/Dec 2028**, or **Dec 2030**) directly with statutory holding windows.
         `
+    },
+    {
+        id: 'row-houses-and-villas-hni-report-2026',
+        slug: 'kolte-patil-life-republic-row-houses-villas-24k-espada-vs-sound-of-soul-2026',
+        title: 'Life Republic Row Houses, Villas & NA Plots: 24K Espada vs Sound of Soul vs Nora Plots (2026)',
+        excerpt: 'Complete HNI & family estate comparison inside Kolte Patil Life Republic Hinjewadi covering 24K Espada (R31), Sound of Soul ready row houses, Signature Villas, and Nora R17B NA plots.',
+        author: 'West Pune Valuation & Yield Analyst',
+        date: '2026-12-23',
+        readTime: '7 min read',
+        category: 'Buyer Guide',
+        image: '/images/project/gallery/1726064815espada-gallery-1.webp',
+        relatedArtifactSlug: 'kolte-patil-24k-espada-specification-dossier',
+        relatedFaqSlug: '24k-espada-sector-r31',
+        relatedProjectSlug: 'kolte-patil-life-republic-24k-espada-ultra-luxury-row-houses-hinjewadi',
+        content: `
+## Comparing Land-Backed Row Houses, Villas & Plots Inside Hinjewadi
+
+High-net-worth families seeking independent lifestyle autonomy inside a secured 390-acre township compare four scarce, low-density avenues inside **Kolte Patil Life Republic**:
+
+| Estate Cluster | Format & Ownership | Carpet / Plot Spectrum | Starting Quote | Status & GST Rule |
+|---|---|---|---|---|
+| **Sound of Soul (R15/R17A)** | Ready 4 BHK Row Houses | 2,450 – 2,780 sq.ft. | **₹2.90 Cr*** | Ready to Move · **0% GST** |
+| **24K Espada (R24/R31)** | 4 & 5 BHK 24K Row Villas | 2,850 – 3,618 sq.ft. | **₹3.40 Cr*** | Dec 2027 · Private Lift Options |
+| **Signature Villas** | Independent Luxury Villas | Bespoke Estate Sizing | **₹3.50 Cr*** | Limited Low-Density Collection |
+| **Nora (Sector R17B)** | PMRDA NA Bungalow Plots | 2,200 – 5,000+ sq.ft. | **₹1.80 Cr*** | Infra Ready · Custom Build |
+
+### Key Trade-Offs Before Choosing
+- **Immediate Move-In & Tax Efficiency**: **Sound of Soul** ready row houses avoid 5% construction GST and suit families relocating immediately for school terms at Crimson Anisha Global School.
+- **Next-Gen 24K Specification**: **24K Espada** delivers upgraded facade finishes, private lift provisions, and multi-car bays in Sector R31 alongside Echoes.
+- **Architectural Freedom**: **Nora R17B** unlocks clean 7/12 NA land equity so owners design custom multi-generational bungalows adhering to township guidelines.
+        `,
+        faqs: [
+            {
+                question: 'Which row house cluster in Kolte Patil Life Republic has 0% GST ready options?',
+                answer: 'Sound of Soul offers ready-to-move 4 BHK row houses from ~₹2.90 Cr* with zero construction GST, whereas 24K Espada (Sector R31, from ₹3.40 Cr*) targets December 2027 delivery.'
+            },
+            {
+                question: 'Are Nora bungalow plots eligible for home & plot bank loans?',
+                answer: 'Yes. Nora (Sector R17B, MahaRERA P52100022278) consists of clear-title NA residential plots eligible for plot financing from leading Indian scheduled banks.'
+            }
+        ]
     }
 ];

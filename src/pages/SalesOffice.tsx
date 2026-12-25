@@ -115,8 +115,8 @@ export const SalesOffice: React.FC = () => {
     return (
         <div className="w-full bg-[#0a0a0a] text-white selection:bg-[#E5C07B] selection:text-black">
             <SEO
-                title="Life Republic Sales Office or Main Office Mulshi | Kolte Patil Experience Centre"
-                description="Official Kolte Patil Life Republic Sales Office & Experience Centre, Survey No. 74, Marunji, Mulshi Pune 411057. Timings: 9 AM–7 PM Daily. Book VIP Site Visit & Cab!"
+                title="Life Republic Sales Office Mulshi | Timings & Directions"
+                description="Official Kolte Patil Life Republic Sales Office & Experience Centre, Survey No. 74, Marunji, Mulshi Pune 411057. Timings: 9 AM–7 PM Daily. Book VIP Site Visit & Cab."
                 keywords="life republic sales office, life republic sales office or main office mulshi, life republic kolte patil sales office, kolte patil life republic sales office, life republic experience centre, life republic sales office hinjewadi, life republic contact number, life republic site visit"
                 canonical="/life-republic-sales-office-hinjewadi"
                 schema={salesOfficeSchemas}

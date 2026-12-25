@@ -1,6 +1,6 @@
 {
   "$schema": "https://schema.org/Dataset",
-  "generatedAt": "2026-12-21",
+  "generatedAt": "2026-12-23",
   "version": "3.0.0",
   "canonicalDomain": "https://life-republic.in",
   "township": {
@@ -98,10 +98,10 @@
     }
   ],
   "totalClusters": 16,
-  "totalArtifacts": 26,
+  "totalArtifacts": 29,
   "totalFaqTopics": 22,
-  "totalBlogs": 24,
-  "totalMarketReports": 14,
+  "totalBlogs": 26,
+  "totalMarketReports": 15,
   "clusters": [
     {
       "id": "echoes",
@@ -1184,6 +1184,24 @@
       "url": "https://life-republic.in/artifacts/kolte-patil-life-republic-possession-construction-milestone-tracker"
     },
     {
+      "slug": "kolte-patil-life-republic-floor-plans-and-carpet-dimensions-guide",
+      "title": "Kolte Patil Life Republic Floor Plans & RERA Carpet Dimensions Guide (All 16 Sectors)",
+      "category": "Floor Plans & Specs",
+      "url": "https://life-republic.in/artifacts/kolte-patil-life-republic-floor-plans-and-carpet-dimensions-guide"
+    },
+    {
+      "slug": "kolte-patil-life-republic-1-bhk-vs-2-bhk-entry-budget-guide",
+      "title": "Is There 1 BHK in Kolte Patil Life Republic? Verified Entry 2 BHK Budget Alternatives (2026)",
+      "category": "Master Plan & Pricing",
+      "url": "https://life-republic.in/artifacts/kolte-patil-life-republic-1-bhk-vs-2-bhk-entry-budget-guide"
+    },
+    {
+      "slug": "marunji-hinjewadi-phase-4-punawale-tathawade-comparison-ledger",
+      "title": "Marunji, Hinjewadi Phase 4, Punawale & Tathawade Corridor Comparison Ledger (2026)",
+      "category": "ROI, Transit & NRI",
+      "url": "https://life-republic.in/artifacts/marunji-hinjewadi-phase-4-punawale-tathawade-comparison-ledger"
+    },
+    {
       "slug": "kolte-patil-echoes-specification-dossier",
       "title": "Kolte Patil Echoes (Sector R31) Technical Specification, Carpet Matrix & MahaRERA Artifact",
       "category": "Project Dossiers",
@@ -1580,6 +1598,18 @@
       "title": "Maharashtra Stamp Duty, Registration, GST & Payment Plan Guide for Life Republic Buyers (2026)",
       "category": "Investment",
       "url": "https://life-republic.in/media-center/stamp-duty-gst-and-payment-plans-life-republic-2026"
+    },
+    {
+      "slug": "kolte-patil-life-republic-floor-plans-and-carpet-width-comparison-2026",
+      "title": "Kolte Patil Life Republic Floor Plans 2026: 2 BHK, 2.5 BHK, 3 BHK & 4 BHK Carpet Comparison",
+      "category": "Project Review",
+      "url": "https://life-republic.in/media-center/kolte-patil-life-republic-floor-plans-and-carpet-width-comparison-2026"
+    },
+    {
+      "slug": "kolte-patil-life-republic-1-bhk-availability-and-2-bhk-alternatives-2026",
+      "title": "Kolte Patil Life Republic 1 BHK Price Myth vs Real 2 BHK Entry Options From ₹78L*–₹79L*",
+      "category": "Investment",
+      "url": "https://life-republic.in/media-center/kolte-patil-life-republic-1-bhk-availability-and-2-bhk-alternatives-2026"
     }
   ],
   "marketReports": [
@@ -1666,6 +1696,12 @@
       "title": "Maharashtra Stamp Duty, Home Loan APF, GST & Section 54 Capital Gains Guide for Pune Buyers (2026)",
       "category": "Buyer Guide",
       "url": "https://life-republic.in/market-reports/home-loan-stamp-duty-section54-tax-guide-hinjewadi-2026"
+    },
+    {
+      "slug": "kolte-patil-life-republic-row-houses-villas-24k-espada-vs-sound-of-soul-2026",
+      "title": "Life Republic Row Houses, Villas & NA Plots: 24K Espada vs Sound of Soul vs Nora Plots (2026)",
+      "category": "Buyer Guide",
+      "url": "https://life-republic.in/market-reports/kolte-patil-life-republic-row-houses-villas-24k-espada-vs-sound-of-soul-2026"
     }
   ],
   "amenities": [

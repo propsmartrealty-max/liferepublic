@@ -8,10 +8,6 @@ import { api } from '../services/api';
 
 
 export const Contact: React.FC = () => {
-    const startOfWeek = new Date();
-    startOfWeek.setDate(startOfWeek.getDate() - startOfWeek.getDay() + 1); // Monday
-    const endOfWeek = new Date(startOfWeek);
-    endOfWeek.setDate(endOfWeek.getDate() + 6); // Sunday
 
     const contactSchemas = [
         {
@@ -101,9 +97,9 @@ export const Contact: React.FC = () => {
     return (
         <div className="pt-4">
             <SEO
-                title="Kolte Patil Life Republic Sales Office | Experience Centre"
-                description="★ 4.9/5 Rating (1,840+ Reviews). Life Republic Sales Office & Experience Centre, Hinjewadi Pune. Open 9 AM - 7 PM. Book VIP Site Visit & Get Developer Pricing!"
-                keywords="Life Republic Contact No, Kolte Patil Sales Office Hinjewadi, Life Republic Address, Site Visit Life Republic, Booking Office Hinjewadi, Kolte Patil Customer Care, life republic sales office or main office mulshi"
+                title="Kolte Patil Life Republic Sales Office | Contact & Visit"
+                description="Official Kolte Patil Life Republic Sales Office & Experience Centre, Survey No. 74 Marunji, Hinjewadi Pune. Open daily 9 AM – 7 PM. Book VIP site visit & cost sheets."
+                keywords="Life Republic Contact No, Kolte Patil Sales Office Hinjewadi, Life Republic Address, Site Visit Life Republic, Booking Office Hinjewadi, life republic sales office or main office mulshi"
                 canonical="/contact"
                 schema={contactSchemas}
             />
@@ -199,6 +195,7 @@ export const Contact: React.FC = () => {
                             Located at Survey No. 74 in Marunji, Hinjewadi, the Experience Centre gives homebuyers guided tours across sample flats, the 150-foot spine avenue, Anisha Global School, and the 3.5-acre Urban Park. You can compare MahaRERA schedules across Sector R10 (Canvas, Atmos, Aros), Qrious, Echoes, Duet, ORO Avenue, 24K Espada, Sound of Soul, and Nora Plots with full payment schedule clarity.
                         </p>
                         <div className="flex flex-wrap gap-3">
+                            <Link to="/life-republic-sales-office-hinjewadi" className="text-sm font-semibold text-amber-800 underline">Full Mulshi Sales Office Directions</Link>
                             <Link to="/projects" className="text-sm font-semibold text-[#202124] underline">Explore All 16 Township Sectors</Link>
                             <Link to="/township-guide" className="text-sm font-semibold text-[#202124] underline">390-Acre Masterplan Guide</Link>
                             <Link to="/location" className="text-sm font-semibold text-[#202124] underline">Directions &amp; Hinjewadi Transit Map</Link>

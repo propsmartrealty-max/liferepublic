@@ -12,7 +12,10 @@ import {
     ShieldCheck,
 } from 'lucide-react';
 import { SEO } from '../components/seo/SEO';
+import { SERPDirectAnswerCard } from '../components/seo/SERPDirectAnswerCard';
+import { EditorialTrustBanner } from '../components/seo/EditorialTrustBanner';
 import { RESEARCH_ARTIFACTS, getArtifactBySlug } from '../data/artifacts';
+import { formatSerpTitle, resolveAuthorForCategory, VERIFIED_CONTENT_DATE } from '../data/editorial-eeat';
 import { EcosystemDirectory } from '../components/seo/EcosystemDirectory';
 import { generateFAQSchema } from '../utils/schemaGenerator';
 
@@ -26,6 +29,7 @@ export const ArtifactDetail: React.FC = () => {
 
     const canonicalPath = `/artifacts/${artifact.slug}`;
     const fullUrl = `https://life-republic.in${canonicalPath}`;
+    const authorProfile = resolveAuthorForCategory(artifact.category);
 
     const techArticleSchema = {
         '@context': 'https://schema.org',
@@ -34,8 +38,17 @@ export const ArtifactDetail: React.FC = () => {
         'headline': artifact.title,
         'description': artifact.summary,
         'datePublished': artifact.updatedDate,
-        'dateModified': artifact.updatedDate,
-        'author': { '@id': 'https://life-republic.in/#organization' },
+        'dateModified': VERIFIED_CONTENT_DATE,
+        'inLanguage': 'en-IN',
+        'isAccessibleForFree': true,
+        'author': {
+            '@type': 'Person',
+            'name': authorProfile.name,
+            'jobTitle': authorProfile.role,
+            'knowsAbout': authorProfile.specialization,
+            'worksFor': { '@id': 'https://life-republic.in/#organization' },
+        },
+        'reviewedBy': { '@id': 'https://life-republic.in/#organization' },
         'publisher': { '@id': 'https://life-republic.in/#organization' },
         'mainEntityOfPage': { '@type': 'WebPage', '@id': fullUrl },
     };
@@ -46,6 +59,7 @@ export const ArtifactDetail: React.FC = () => {
         'name': artifact.table.caption,
         'description': artifact.summary,
         'url': fullUrl,
+        'license': 'https://life-republic.in/editorial-policy',
         'creator': { '@id': 'https://life-republic.in/#organization' },
     };
 
@@ -56,11 +70,12 @@ export const ArtifactDetail: React.FC = () => {
     ];
 
     const relatedArtifacts = RESEARCH_ARTIFACTS.filter((a) => a.slug !== artifact.slug).slice(0, 6);
+    const serpTitle = formatSerpTitle(artifact.shortTitle, ' | Life Republic Hinjewadi');
 
     return (
         <div className="bg-[#08090C] min-h-screen text-white pt-6 pb-20">
             <SEO
-                title={`${artifact.title} | Kolte Patil Life Republic`}
+                title={serpTitle}
                 description={artifact.summary}
                 keywords={`${artifact.shortTitle}, Kolte Patil Life Republic Hinjewadi, ${artifact.category}, MahaRERA A0321262401295`}
                 canonical={canonicalPath}
@@ -80,7 +95,7 @@ export const ArtifactDetail: React.FC = () => {
                             to="/artifacts"
                             className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#E5C07B] hover:underline"
                         >
-                            <ArrowLeft size={14} /> All 26 Research Artifacts
+                            <ArrowLeft size={14} /> All {RESEARCH_ARTIFACTS.length} Research Artifacts
                         </Link>
                         <div className="flex flex-wrap items-center gap-3 print:hidden">
                             <button
@@ -119,22 +134,15 @@ export const ArtifactDetail: React.FC = () => {
                         </p>
                     </div>
 
-                    {/* KPI Strip */}
-                    <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-                        {artifact.kpis.map((kpi) => (
-                            <div
-                                key={kpi.label}
-                                className="bg-[#12151C] border border-white/15 rounded-2xl p-4 sm:p-5"
-                            >
-                                <div className="text-[11px] uppercase tracking-wider text-gray-400 font-semibold">
-                                    {kpi.label}
-                                </div>
-                                <div className="text-sm sm:text-lg font-bold text-[#E5C07B] mt-1">
-                                    {kpi.value}
-                                </div>
-                            </div>
-                        ))}
-                    </div>
+                    <SERPDirectAnswerCard
+                        question={`Quick Summary: ${artifact.shortTitle}`}
+                        answer={artifact.summary}
+                        facts={artifact.kpis}
+                        badge={`${artifact.category} · Audited Spec`}
+                        theme="dark"
+                    />
+
+                    <EditorialTrustBanner category={artifact.category} author={authorProfile} theme="dark" />
                 </header>
 
                 {/* Primary Structured Data Artifact Table */}

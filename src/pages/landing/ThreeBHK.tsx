@@ -4,6 +4,8 @@ import { projectsRegistry } from '../../data/projects';
 import type { Project } from '../../lib/types';
 import { ProjectCard } from '../../components/ui/ProjectCard';
 import { SEO } from '../../components/seo/SEO';
+import { SERPDirectAnswerCard } from '../../components/seo/SERPDirectAnswerCard';
+import { CostSheetClusterMatcher } from '../../components/tools/CostSheetClusterMatcher';
 import { EcosystemDirectory } from '../../components/seo/EcosystemDirectory';
 import { motion } from 'framer-motion';
 import { Maximize, Layout, ShieldCheck, Zap, Sparkles, Target, ArrowUpRight, Building2 } from 'lucide-react';
@@ -60,6 +62,30 @@ export const ThreeBHK: React.FC = () => {
             </section>
 
             <div className="container mx-auto px-4 py-16">
+                <div className="mb-12">
+                    <SERPDirectAnswerCard
+                        question="Which 3 BHK Cluster Matches Your Possession & Space Needs?"
+                        answer="Atmos (Sector R22, from ₹1.15 Cr*) and Aros (Sector R13, 2028 handover) serve IT family upgraders prioritizing 1,007–1,176 sq.ft. carpets near the Urban Park. Canvas (Sector R5, from ₹1.59 Cr*, Dec 2030) delivers ultra-luxury 1,332–1,496 sq.ft. 3 BHKs in 40-storey towers."
+                        facts={[
+                            { label: 'Starting Price', value: '₹1.15 Cr* (Atmos R22)' },
+                            { label: 'Canvas Flagship', value: '₹1.59 Cr* – ₹1.89 Cr*' },
+                            { label: 'Carpet Band', value: '1,007 – 1,496 sq.ft.' },
+                            { label: 'Est. Rent (3 BHK)', value: '₹36,000 – ₹65,000/mo' },
+                        ]}
+                        pros={[
+                            'Walk-to-school access to Crimson Anisha Global School from Sector R5 & R13',
+                            '3-side ventilation and generous deck layouts absent from tight standalone city towers'
+                        ]}
+                        considerations={[
+                            'Compare 2028 delivery (Atmos/Aros/Qrious) vs Dec 2030 high-rise horizon (Canvas)'
+                        ]}
+                        primaryCta={{ label: 'Atmos vs Canvas Comparison', to: '/market-reports/kolte-patil-echoes-vs-duet-vs-qrious-vs-atmos-vs-aros-comparison' }}
+                        theme="light"
+                    />
+                </div>
+                <div className="mb-16">
+                    <CostSheetClusterMatcher defaultConfig="3bhk" theme="light" />
+                </div>
                 {/* Spatial Monograph Cards */}
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-40">
                     {[

@@ -11,7 +11,10 @@ import {
     ShieldCheck,
 } from 'lucide-react';
 import { SEO } from '../components/seo/SEO';
+import { SERPDirectAnswerCard } from '../components/seo/SERPDirectAnswerCard';
+import { EditorialTrustBanner } from '../components/seo/EditorialTrustBanner';
 import { FAQ_TOPICS, getFaqTopicBySlug } from '../data/faq-encyclopedia';
+import { formatSerpTitle } from '../data/editorial-eeat';
 import { ALL_ECOSYSTEM_PROJECTS } from '../data/ecosystem-content';
 import { EcosystemDirectory } from '../components/seo/EcosystemDirectory';
 import { generateFAQSchema } from '../utils/schemaGenerator';
@@ -31,11 +34,12 @@ export const ProjectFAQDetail: React.FC = () => {
     const canonicalPath = `/faqs/${topic.slug}`;
     const faqSchema = generateFAQSchema(topic.faqs);
     const siblingTopics = FAQ_TOPICS.filter((t) => t.slug !== topic.slug).slice(0, 6);
+    const serpTitle = formatSerpTitle(topic.shortLabel, ' | Kolte Patil Life Republic');
 
     return (
         <div className="bg-[#08090C] min-h-screen text-white pt-6 pb-20">
             <SEO
-                title={`${topic.title} | Kolte Patil Life Republic`}
+                title={serpTitle}
                 description={topic.summary}
                 keywords={`${topic.shortLabel}, ${topic.sectorOrScope}, Kolte Patil Life Republic Hinjewadi, ${topic.reraTag}`}
                 canonical={canonicalPath}
@@ -76,6 +80,21 @@ export const ProjectFAQDetail: React.FC = () => {
                         {topic.summary}
                     </p>
                 </header>
+
+                <SERPDirectAnswerCard
+                    question={topic.faqs[0]?.question || topic.title}
+                    answer={topic.faqs[0]?.answer || topic.summary}
+                    facts={[
+                        { label: 'Scope', value: topic.sectorOrScope },
+                        { label: 'MahaRERA / Metric', value: topic.reraTag },
+                        { label: 'Price Band', value: topic.priceRange },
+                        { label: 'Verified Q&As', value: `${topic.faqs.length} Answers` },
+                    ]}
+                    badge="People Also Ask · Featured Answer"
+                    theme="dark"
+                />
+
+                <EditorialTrustBanner category={topic.category} theme="dark" />
 
                 {/* Quick Cross-Navigation to Project Monograph, Specification Artifact & Editorial Review */}
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4">

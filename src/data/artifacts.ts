@@ -455,6 +455,154 @@ const TOWNSHIP_ARTIFACTS: ResearchArtifact[] = [
                 answer: 'Aros (Sector R13) targets June 2028 possession, followed closely by Atmos (Sector R22) and Qrious (Sector R14) targeting December 2028.'
             }
         ]
+    },
+    {
+        slug: 'kolte-patil-life-republic-floor-plans-and-carpet-dimensions-guide',
+        title: 'Kolte Patil Life Republic Floor Plans & RERA Carpet Dimensions Guide (All 16 Sectors)',
+        shortTitle: 'All Floor Plans & Carpet Guide',
+        category: 'Floor Plans & Specs',
+        updatedDate: '2026-12-23',
+        summary: 'Side-by-side 2026 floor-plan breakdown across all 16 Life Republic sectors: 2 BHK (560–840 sq.ft.), 2.5 BHK Study (963–978 sq.ft.), 3 BHK (1,007–1,496 sq.ft.), 3.5 & 4 BHK (1,710–2,023 sq.ft.), and Row Villas (2,450–3,618 sq.ft.).',
+        kpis: [
+            { label: '2 BHK Carpet Span', value: '560 – 840 sq.ft.' },
+            { label: '2.5 BHK Study Plan', value: '963 – 978 sq.ft.' },
+            { label: '3 BHK Carpet Span', value: '1,007 – 1,496 sq.ft.' },
+            { label: '4 BHK / Row Villas', value: '2,023 – 3,618 sq.ft.' }
+        ],
+        table: {
+            caption: 'Verified RERA Floor Plan & Carpet Dimensions Matrix (Life Republic Hinjewadi)',
+            headers: ['Typology', 'Cluster & Sector', 'RERA Carpet Area', 'Signature Layout Highlight', 'Starting Price'],
+            rows: [
+                { cells: ['2 BHK Eterna / Infinite', 'Duet (Sector R34)', '740 – 766 sq.ft.', 'Zero dead corridor + utility balcony', '₹79 Lakhs*'], href: '/projects/kolte-patil-life-republic-duet-premium-2-bhk-flats-hinjewadi' },
+                { cells: ['2 BHK Optimum / Grande', 'Qrious (Sector R14)', '745 – 820 sq.ft.', 'Dual balcony + EV bay', '₹89 Lakhs*'], href: '/projects/kolte-patil-life-republic-qrious-smart-2-3-bhk-homes-hinjewadi' },
+                { cells: ['2 BHK Functional', 'Echoes (Sector R31)', '837 – 840 sq.ft.', 'Wide living-dining + park orientation', '₹85 Lakhs*'], href: '/projects/kolte-patil-life-republic-echoes-new-launch-2-2-5-bhk-hinjewadi' },
+                { cells: ['2.5 BHK Study Suite', 'Echoes (Sector R31)', '963 – 978 sq.ft.', 'Dedicated hybrid WFH study room', '₹1.05 Cr*'], href: '/projects/kolte-patil-life-republic-echoes-new-launch-2-2-5-bhk-hinjewadi' },
+                { cells: ['3 BHK Modern Sky', 'Atmos (Sector R22)', '1,007 – 1,032 sq.ft.', 'Cross-ventilated corner living', '₹1.15 Cr*'], href: '/projects/kolte-patil-life-republic-atmos-modern-2-3-bhk-flats-hinjewadi' },
+                { cells: ['3 BHK Portrait / Landscape', 'Canvas (Sector R5)', '1,332 – 1,496 sq.ft.', '2 Master bedrooms + large sundeck', '₹1.59 Cr*'], href: '/projects/kolte-patil-life-republic-canvas-luxury-3-4-bhk-flats-hinjewadi' },
+                { cells: ['3.5 & 4 BHK Mega', 'Canvas (Sector R5)', '1,710 – 2,023 sq.ft.', 'Private foyer + panoramic views', '₹2.25 Cr* – ₹2.59 Cr*'], href: '/projects/kolte-patil-life-republic-canvas-luxury-3-4-bhk-flats-hinjewadi' },
+                { cells: ['4 & 5 BHK Row Villas', '24K Espada & Sound of Soul', '2,450 – 3,618 sq.ft.', 'Private garden + double terrace', '₹2.90 Cr* – ₹3.40 Cr*'], href: '/projects/kolte-patil-life-republic-24k-espada-ultra-luxury-row-houses-hinjewadi' }
+            ]
+        },
+        sections: [
+            {
+                heading: 'Choosing Between Compact Efficiency & Large-Format Decks',
+                paragraphs: [
+                    'First-time buyers comparing Life Republic floor plans should weigh usable bedroom width and dedicated dining alcoves rather than brochure super built-up figures. Duet (Sector R34) maximizes rental yield per rupee invested at 740–766 sq.ft., whereas Echoes (Sector R31) adds ~100 sq.ft. across living rooms plus an enclosed 2.5 BHK home-office zone.',
+                    'Among 3 BHK floor plans, Atmos (1,007–1,032 sq.ft.) targets families prioritizing an earlier December 2028 move-in, while Canvas (1,332–1,496 sq.ft.) stands out for dual-master bedrooms and sweeping 40-storey tower decks.'
+                ],
+                bullets: [
+                    'East/West orientation choices verified wing-by-wing in official MahaRERA plan sanction drawings',
+                    'Every new-launch cluster excludes studio / 1 BHK layouts, keeping tower corridor density balanced',
+                    'Sample flats for Duet, Echoes, Atmos, Aros, Canvas, and 24K Espada operate daily at Marunji Experience Centre'
+                ]
+            }
+        ],
+        relatedProjectSlug: 'kolte-patil-life-republic-echoes-new-launch-2-2-5-bhk-hinjewadi',
+        relatedFaqSlug: 'price-list-payment-plans-stamp-duty',
+        relatedBlogSlug: 'kolte-patil-life-republic-floor-plans-and-carpet-width-comparison-2026',
+        faqs: [
+            {
+                question: 'Where can I inspect actual 2 BHK, 3 BHK, and 4 BHK sample flat floor plans?',
+                answer: 'Physical sample residences and scaled tower layouts operate daily 9:00 AM–7:00 PM at the Kolte Patil Life Republic Sales Office, Survey No. 74, Marunji Road, Hinjewadi.'
+            },
+            {
+                question: 'Which Life Republic cluster offers dual-master 3 BHK floor plans?',
+                answer: 'Canvas in Sector R5 offers 3 BHK Portrait (1,332 sq.ft.) and Landscape (1,452–1,496 sq.ft.) floor plans featuring two en-suite master bedrooms and large sundecks.'
+            }
+        ]
+    },
+    {
+        slug: 'kolte-patil-life-republic-1-bhk-vs-2-bhk-entry-budget-guide',
+        title: 'Is There 1 BHK in Kolte Patil Life Republic? Verified Entry 2 BHK Budget Alternatives (2026)',
+        shortTitle: '1 BHK vs Entry 2 BHK Budget Guide',
+        category: 'Master Plan & Pricing',
+        updatedDate: '2026-12-23',
+        summary: 'Transparent buyer guide answering "Kolte Patil Life Republic 1 BHK price": Zero 1 BHK apartments exist in the township. Compare the lowest-ticket 2 BHK alternatives from ₹78L* (Resale Universe/ORO) and ₹79L* (Duet R34).',
+        kpis: [
+            { label: '1 BHK Units Built', value: 'Zero (None Offered)' },
+            { label: 'Lowest Resale 2 BHK', value: '₹78 Lakhs* (0% GST)' },
+            { label: 'Lowest New Launch', value: '₹79 Lakhs* (Duet R34)' },
+            { label: 'Est. 2 BHK Monthly Rent', value: '₹26,000 – ₹34,000' }
+        ],
+        table: {
+            caption: 'Lowest Entry Budget Residences in Kolte Patil Life Republic (Replacing 1 BHK Searches)',
+            headers: ['Cluster & Sector', 'Configuration', 'Carpet Size', 'Starting Quote', 'Possession & Tax Rule'],
+            rows: [
+                { cells: ['The Universe (R10)', 'Compact 2 BHK (Resale)', '560 – 629 sq.ft.', '~₹78 Lakhs*', 'Ready / 0% GST Resale'], href: '/projects/kolte-patil-life-republic-universe-luxury-2-bhk-flats-hinjewadi' },
+                { cells: ['ORO Avenue (R9)', 'Smart 2 BHK (Resale)', '578 – 648 sq.ft.', '~₹78 Lakhs*', 'Ready / 0% GST Resale'], href: '/projects/kolte-patil-life-republic-oro-avenue-smart-2-bhk-hinjewadi' },
+                { cells: ['Duet (Sector R34)', '2 BHK Eterna / Infinite', '740 – 766 sq.ft.', '₹79 Lakhs*', 'Dec 2030 · Staggered CLP'], href: '/projects/kolte-patil-life-republic-duet-premium-2-bhk-flats-hinjewadi' },
+                { cells: ['Echoes (Sector R31)', '2 BHK Functional Luxury', '837 – 840 sq.ft.', '₹85 Lakhs*', 'Dec 2030 · Study Options'], href: '/projects/kolte-patil-life-republic-echoes-new-launch-2-2-5-bhk-hinjewadi' },
+                { cells: ['Qrious (Sector R14)', '2 BHK Optimum', '745 – 820 sq.ft.', '₹89 Lakhs*', 'Dec 2028 · Dual Balconies'], href: '/projects/kolte-patil-life-republic-qrious-smart-2-3-bhk-homes-hinjewadi' }
+            ]
+        },
+        sections: [
+            {
+                heading: 'Why Kolte Patil Planned Life Republic Starting at 2 BHK (Zero 1 BHK)',
+                paragraphs: [
+                    'Unlike high-churn outer-ring bachelor pockets packed with 1 BHK/studio units, Kolte Patil Life Republic excludes 1 BHK layouts across all 16 residential sectors to preserve calm, family-oriented society governance and higher long-term resale stability.',
+                    'For buyers initially budgeting around ₹65L–₹75L for a Hinjewadi 1 BHK, stepping into a ₹79L* Duet 2 BHK (staggered across 4+ years of Dec 2030 construction slabs) or a 0%-GST ~₹78L* resale Universe/ORO 2 BHK delivers substantially stronger rental demand (₹26,000–₹34,000/month) and second-bedroom WFH utility.'
+                ]
+            }
+        ],
+        relatedProjectSlug: 'kolte-patil-life-republic-duet-premium-2-bhk-flats-hinjewadi',
+        relatedFaqSlug: 'price-list-payment-plans-stamp-duty',
+        relatedBlogSlug: 'kolte-patil-life-republic-1-bhk-availability-and-2-bhk-alternatives-2026',
+        faqs: [
+            {
+                question: 'Does Kolte Patil Life Republic have any 1 BHK flats for sale or rent?',
+                answer: 'No. Zero 1 BHK apartments were built inside Kolte Patil Life Republic. The smallest floor plan is a 2 BHK unit (560–629 sq.ft. in completed Sectors R9/R10/R16, and 740–840 sq.ft. in active launches Duet/Echoes).'
+            },
+            {
+                question: 'How much monthly EMI is required for a ₹79L* Duet 2 BHK in Life Republic?',
+                answer: 'With a 20% own-contribution (~₹15.8L staggered across slabs) and an ~₹63.2L home loan at 8.5% over 20 years, monthly EMI approximates ₹54,850—partially offset upon handover by ₹26,000–₹32,000/month IT rental demand.'
+            }
+        ]
+    },
+    {
+        slug: 'marunji-hinjewadi-phase-4-punawale-tathawade-comparison-ledger',
+        title: 'Marunji, Hinjewadi Phase 4, Punawale & Tathawade Corridor Comparison Ledger (2026)',
+        shortTitle: 'Marunji, Phase 4 & Punawale Guide',
+        category: 'ROI, Transit & NRI',
+        updatedDate: '2026-12-23',
+        summary: 'Infrastructure, civic governance, commute duration, and property appreciation comparison across Marunji (Life Republic), Hinjewadi Phase 4 growth zone, Punawale, and Tathawade.',
+        kpis: [
+            { label: 'Jurisdiction', value: 'PMRDA Marunji–Mulshi' },
+            { label: 'Phase 1 / 3 Reach', value: '5–12 mins Spine Access' },
+            { label: 'Punawale / Tathawade', value: '12–16 mins Express Link' },
+            { label: 'Campus Water/STP', value: '2.5 MLD Zero-Discharge' }
+        ],
+        table: {
+            caption: 'West Pune Growth Corridor Comparison: Marunji Life Republic vs Punawale vs Tathawade',
+            headers: ['Micro-Market Corridor', 'Commute to IT Park Ph 1', 'Water & Internal Road Governance', 'School & Urban Park Ecosystem', 'Entry 2 BHK Benchmark'],
+            rows: [
+                { cells: ['Marunji (Life Republic Township)', '4.5 km (5–10 mins)', '150-ft Spine Road + 2.5 MLD STP + Fire Station', 'Crimson Anisha Global School + 3.5-Acre Park', '₹78L* – ₹89L*'], href: '/projects/kolte-patil-life-republic-echoes-new-launch-2-2-5-bhk-hinjewadi' },
+                { cells: ['Hinjewadi Phase 4 / Kasarsai Growth', '10–15 mins (expanding)', 'Future Ring Road orbital corridor', 'Relies on Life Republic / Ph 1 social hub', 'Township benchmark ₹79L*+'], href: '/location/flats-near-marunji' },
+                { cells: ['Punawale Corridor', '15–22 mins via Highway', 'Mixed PCMC standalone societies', 'External school bus commutes', '₹68L* – ₹85L* (standalone)'], href: '/location/flats-near-punawale' },
+                { cells: ['Tathawade IT Fringe', '14–20 mins via Bhumkar', 'Higher plot congestion near Mumbai-Pune Bypass', 'Standalone college proximity', '₹75L* – ₹92L* (standalone)'], href: '/location/flats-near-tathawade' }
+            ]
+        },
+        sections: [
+            {
+                heading: 'Why Marunji Township Governance Outperforms Peripheral Standalone Plots',
+                paragraphs: [
+                    'Homebuyers comparing Marunji, upcoming Hinjewadi Phase 4 expansion belts, Punawale, and Tathawade frequently look first at ticket size. However, peripheral standalone towers routinely battle irregular municipal tanker dependency, 30-ft choked approach lanes, and zero walkable parks.',
+                    'Situated at Survey No. 74 Marunji directly beside Rajiv Gandhi Infotech Park, Kolte Patil Life Republic pairs PMRDA integrated township sanction with its own 150-ft Spine Road, captive fire station, 2.5 MLD water treatment, and Crimson Anisha Global School—sustaining both higher 2 BHK rents and superior 10-year resale liquidity.'
+                ]
+            }
+        ],
+        relatedProjectSlug: 'kolte-patil-life-republic-duet-premium-2-bhk-flats-hinjewadi',
+        relatedFaqSlug: 'pune-metro-line-3-and-spine-road-connectivity',
+        relatedBlogSlug: 'pmrda-ring-road-marunji-hinjewadi-impact',
+        faqs: [
+            {
+                question: 'Is Kolte Patil Life Republic situated in Marunji or Hinjewadi?',
+                answer: 'The physical township sits at Survey No. 74 in Marunji (Taluka Mulshi, Pune 411057), directly adjoining Rajiv Gandhi Infotech Park Hinjewadi (~4.5 km from Phase 1 via the Marunji–Hinjewadi link).'
+            },
+            {
+                question: 'Why do Hinjewadi Phase 4 and Punawale buyers cross-shop Kolte Patil Life Republic?',
+                answer: 'Because Life Republic sits right at the junction of the Hinjewadi–Marunji Spine Road and the upcoming PMRDA 110m Ring Road corridor, offering self-contained school, water, and 70% open-space infrastructure rather than standalone plots.'
+            }
+        ]
     }
 ];
 

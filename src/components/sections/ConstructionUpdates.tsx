@@ -2,14 +2,15 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { Camera, CheckCircle2, Clock } from 'lucide-react';
 import { Button } from '../ui/Button';
+import { VERIFIED_CONTENT_LABEL } from '../../data/editorial-eeat';
 
 const updates = [
-    { id: 1, sector: 'Arezo (R16)', phase: 'Finishing', progress: 92, status: 'On Track', date: 'Oct 2025' },
-    { id: 2, sector: 'Atmos (R22)', phase: 'Structure', progress: 45, status: 'On Track', date: 'Oct 2027' },
-    { id: 3, sector: 'Aros (R13)', phase: 'Plumbing', progress: 68, status: 'Ahead of Schedule', date: 'Dec 2026' },
-    { id: 4, sector: 'Echoes (R17)', phase: 'Excavation', progress: 12, status: 'New Launch', date: 'June 2029' },
-    { id: 5, sector: 'Universe (R10)', phase: 'Structure', progress: 55, status: 'On Track', date: 'Dec 2026' },
-    { id: 6, sector: 'Duet (R10)', phase: 'Piling', progress: 18, status: 'On Track', date: 'Oct 2029' }
+    { id: 1, sector: 'Arezo (R16)', phase: 'Finishing', progress: 92, status: 'Ready / Finishing', date: 'Delivered' },
+    { id: 2, sector: 'Atmos (R22)', phase: 'Superstructure', progress: 45, status: 'On Track', date: 'Dec 2028' },
+    { id: 3, sector: 'Aros (R13)', phase: 'Structure & MEP', progress: 68, status: 'Ahead of Schedule', date: 'Jun 2028' },
+    { id: 4, sector: 'Echoes (R31)', phase: 'Launch & Foundation', progress: 15, status: 'New Launch', date: 'Dec 2030' },
+    { id: 5, sector: 'Canvas (R5)', phase: 'Tower Core (40F)', progress: 30, status: 'On Track', date: 'Dec 2030' },
+    { id: 6, sector: 'Duet (R34)', phase: 'Substructure', progress: 20, status: 'On Track', date: 'Dec 2030' }
 ];
 
 export const ConstructionUpdates: React.FC = () => {
@@ -25,7 +26,7 @@ export const ConstructionUpdates: React.FC = () => {
                         </p>
                         <div className="flex items-center gap-2 text-[10px] font-bold rainbow-text-clip font-bold tracking-tight font-medium">
                             <span className="w-2 h-2 bg-accent rounded-full animate-pulse"></span>
-                            Last Site Sync: {new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'long', year: 'numeric' })}
+                            Last Site Audit: {VERIFIED_CONTENT_LABEL}
                         </div>
                     </div>
                     <Button 

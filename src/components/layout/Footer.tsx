@@ -73,10 +73,10 @@ export const Footer: React.FC = () => {
                                 { name: 'Home', path: '/' },
                                 { name: 'Township Guide', path: '/township-guide' },
                                 { name: 'Projects & Clusters', path: '/projects' },
-                                { name: 'Research Artifacts (26)', path: '/artifacts' },
+                                { name: 'Research Artifacts (29)', path: '/artifacts' },
                                 { name: 'Cluster FAQs (110+)', path: '/faqs' },
-                                { name: 'Blogs & Media Center', path: '/media-center' },
-                                { name: 'Market Reports (14)', path: '/market-reports' },
+                                { name: 'Blogs & Media Center (26)', path: '/media-center' },
+                                { name: 'Market Reports (15)', path: '/market-reports' },
                                 { name: 'Amenities', path: '/amenities' },
                                 { name: 'Sales Office (Mulshi)', path: '/life-republic-sales-office-hinjewadi' },
                                 { name: 'Property Directory', path: '/locations-directory' },
@@ -227,6 +227,7 @@ export const Footer: React.FC = () => {
                         <Link to="/privacy-policy" className="hover:rainbow-text-clip font-bold transition-colors">Privacy Policy</Link>
                         <Link to="/terms-of-service" className="hover:rainbow-text-clip font-bold transition-colors">Terms of Service</Link>
                         <Link to="/disclaimer" className="hover:rainbow-text-clip font-bold transition-colors">Disclaimer</Link>
+                        <Link to="/editorial-policy" className="hover:rainbow-text-clip font-bold transition-colors">Editorial &amp; RERA Policy</Link>
                         <Link to="/locations-directory" className="hover:rainbow-text-clip font-bold transition-colors">Locations Directory</Link>
                         <Link to="/sitemap" className="hover:rainbow-text-clip font-bold transition-colors">HTML Sitemap</Link>
                         <a href="/sitemap.xml" className="hover:rainbow-text-clip font-bold transition-colors">XML Sitemap</a>

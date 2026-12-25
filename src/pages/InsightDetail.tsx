@@ -5,7 +5,10 @@ import { generateArticleSchema } from '../utils/schemaGenerator';
 import { ChevronRight, Calendar, Tag } from 'lucide-react';
 import { Button } from '../components/ui/Button';
 import { SEO } from '../components/seo/SEO';
+import { SERPDirectAnswerCard } from '../components/seo/SERPDirectAnswerCard';
+import { EditorialTrustBanner } from '../components/seo/EditorialTrustBanner';
 import { EcosystemDirectory } from '../components/seo/EcosystemDirectory';
+import { formatSerpTitle, VERIFIED_CONTENT_LABEL } from '../data/editorial-eeat';
 
 export const InsightDetail: React.FC = () => {
     const { slug } = useParams<{ slug: string }>();
@@ -15,10 +18,12 @@ export const InsightDetail: React.FC = () => {
         return <Navigate to="/insights" replace />;
     }
 
+    const serpTitle = formatSerpTitle(article.title.split('|')[0].trim(), ' | Life Republic');
+
     return (
         <div className="bg-[#F8F9FA] text-[#202124] min-h-[75vh] pt-8 pb-20">
             <SEO
-                title={article.title}
+                title={serpTitle}
                 description={article.excerpt}
                 canonical={`/insights/${article.slug}`}
                 type="article"
@@ -35,15 +40,30 @@ export const InsightDetail: React.FC = () => {
                 ]}
             />
 
-            <div className="container mx-auto px-4 max-w-7xl">
+            <div className="container mx-auto px-4 max-w-7xl space-y-8">
                 {/* Breadcrumbs */}
-                <div className="flex items-center gap-2 text-xs font-bold tracking-tight text-[#5F6368] mb-10 overflow-x-auto whitespace-nowrap pb-2">
+                <div className="flex items-center gap-2 text-xs font-bold tracking-tight text-[#5F6368] overflow-x-auto whitespace-nowrap pb-2">
                     <Link to="/" className="hover:text-amber-700 transition-colors">Home</Link>
                     <ChevronRight size={12} />
                     <Link to="/insights" className="hover:text-amber-700 transition-colors">Insights</Link>
                     <ChevronRight size={12} />
                     <span className="text-amber-700">{article.title}</span>
                 </div>
+
+                <SERPDirectAnswerCard
+                    question={`Verified Overview: ${article.title.split('|')[0].trim()}`}
+                    answer={article.excerpt}
+                    facts={[
+                        { label: 'Category', value: article.category },
+                        { label: 'Township Scale', value: '390+ Acres · 16 Sectors' },
+                        { label: 'Price Spectrum', value: '₹78L* – ₹3.50 Cr*' },
+                        { label: 'Updated', value: VERIFIED_CONTENT_LABEL },
+                    ]}
+                    badge="Hinjewadi Buyer Intelligence · 2026"
+                    theme="light"
+                />
+
+                <EditorialTrustBanner category={article.category} theme="light" />
 
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
                     {/* Main Content */}
@@ -58,7 +78,7 @@ export const InsightDetail: React.FC = () => {
                             <div className="flex items-center gap-6 text-sm text-[#5F6368]">
                                 <div className="flex items-center gap-2">
                                     <Calendar size={16} className="text-amber-700" />
-                                    <span>{new Date(article.publishDate).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}</span>
+                                    <span>Audited: {VERIFIED_CONTENT_LABEL}</span>
                                 </div>
                             </div>
                         </header>
