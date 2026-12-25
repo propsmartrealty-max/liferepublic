@@ -85,19 +85,47 @@ export function resolveAuthorForCategory(category?: string): EditorialAuthorProf
 }
 
 /**
- * Keeps page <title> values <= 60 characters without cutting off brand/location modifiers.
+ * Keeps page <title> values <= 62 characters without cutting mid-phrase or repeating "Life Republic".
  */
-export function formatSerpTitle(headline: string, suffix: string = ' | Life Republic Hinjewadi'): string {
-    const clean = headline.trim();
+export function formatSerpTitle(headline: string, defaultSuffix: string = ' | Life Republic Hinjewadi'): string {
+    const clean = headline.replace(/\s+/g, ' ').trim();
+    const hasBrand = /life republic/i.test(clean);
+    const hasHinjewadi = /hinjewadi/i.test(clean);
+
+    let suffix = defaultSuffix;
+    if (hasBrand && /life republic/i.test(defaultSuffix)) {
+        suffix = hasHinjewadi ? ' | Pune' : ' | Hinjewadi Pune';
+    } else if (hasHinjewadi && /hinjewadi/i.test(defaultSuffix) && !hasBrand) {
+        suffix = ' | Life Republic';
+    }
+
     if (clean.length <= 60) {
         if (clean.length + suffix.length <= 62) {
             return clean + suffix;
         }
-        return clean;
+        if (hasBrand) {
+            return clean;
+        }
     }
+
+    // Prefer clean architectural clause before ":" when length fits naturally
+    const colonIdx = clean.indexOf(':');
+    if (colonIdx >= 22 && colonIdx <= 58) {
+        const beforeColon = clean.slice(0, colonIdx).trim();
+        const colonSuffix = /life republic/i.test(beforeColon)
+            ? (/hinjewadi/i.test(beforeColon) ? ' | Pune' : ' | Hinjewadi')
+            : suffix;
+        if (beforeColon.length + colonSuffix.length <= 62) {
+            return beforeColon + colonSuffix;
+        }
+        return beforeColon;
+    }
+
     const maxLead = Math.max(24, 62 - suffix.length);
     const sub = clean.slice(0, maxLead);
     const lastSpace = sub.lastIndexOf(' ');
-    const lead = (lastSpace > 18 ? sub.slice(0, lastSpace) : sub).replace(/[\s|:@&,\-]+$/, '');
+    const lead = (lastSpace > 18 ? sub.slice(0, lastSpace) : sub)
+        .replace(/(?:\s+(?:vs|and|or|for|of|in|on|at|to|from|the|with|by|\d+))+$/i, '')
+        .replace(/[\s|:@&,\-]+$/, '');
     return lead + suffix;
 }
