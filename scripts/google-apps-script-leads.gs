@@ -7,18 +7,23 @@
  *    already delivered to your Gmail inbox and backfills every past lead with deduplication.
  * 3. Token-Gated Export API (`doGet`): Returns JSON or CSV when called with `?token=<WEBHOOK_SECRET>&format=csv`.
  *
- * Setup:
- * 1. Open Google Sheets -> Extensions -> Apps Script -> paste this entire file as `Code.gs`.
+ * Setup (works BOTH inside Google Sheets -> Extensions -> Apps Script AND as a standalone script at script.google.com):
+ * 1. If using a standalone script with an existing Sheet, paste your Sheet ID/URL into `TARGET_SPREADSHEET_ID` below (otherwise it auto-creates "Life Republic Leads CRM").
  * 2. Run `setupLeadsCrm()` once (authorize Gmail & Spreadsheet permissions).
- * 3. Deploy -> New deployment -> Web app -> Execute as "Me", Who has access "Anyone" -> copy the `/exec` URL.
- * 4. Run `showCredentialsInLog()` in Apps Script (View -> Execution log) to copy your WEBHOOK_SECRET.
+ * 3. Deploy -> New deployment (or Manage deployments -> Edit -> New version) -> Web app -> Execute as "Me", Who has access "Anyone" -> copy `/exec` URL.
+ * 4. Run `showCredentialsInLog()` in Apps Script (View -> Execution log) to copy your `WEBHOOK_SECRET` and Google Sheet URL.
  * 5. Set `GOOGLE_APPS_SCRIPT_WEBHOOK_URL` and `GOOGLE_APPS_SCRIPT_SECRET` in Cloudflare Pages secrets.
  * 6. Run `syncPastLeadsFromGmail()` (or use the "Life Republic CRM" menu in Google Sheets) to import all past email leads.
  */
 
+// Optional: paste your Google Sheet ID or full URL (docs.google.com/spreadsheets/d/<ID>/edit) when running standalone.
+// Leave empty to bind automatically inside a Sheet or auto-create "Life Republic Leads CRM".
+const TARGET_SPREADSHEET_ID = '';
+const DEFAULT_SPREADSHEET_TITLE = 'Life Republic Leads CRM';
 const SHEET_NAME = 'Leads';
 const LOG_SHEET_NAME = 'Sync Log';
 const PROP_SECRET = 'WEBHOOK_SECRET';
+const PROP_SPREADSHEET_ID = 'SPREADSHEET_ID';
 const PROP_BACKFILL_OFFSET = 'GMAIL_BACKFILL_OFFSET';
 
 const LEAD_HEADERS = [
@@ -67,8 +72,39 @@ function getOrCreateWebhookSecret_() {
   return secret;
 }
 
+function extractSpreadsheetId_(raw) {
+  const value = String(raw || '').trim();
+  if (!value) return '';
+  const match = value.match(/\/spreadsheets\/d\/([a-zA-Z0-9-_]+)/);
+  return match ? match[1] : value;
+}
+
+function getSpreadsheet_() {
+  const configuredId = extractSpreadsheetId_(TARGET_SPREADSHEET_ID);
+  const props = PropertiesService.getScriptProperties();
+
+  if (configuredId) {
+    props.setProperty(PROP_SPREADSHEET_ID, configuredId);
+    return SpreadsheetApp.openById(configuredId);
+  }
+
+  const active = SpreadsheetApp.getActiveSpreadsheet();
+  if (active) {
+    return active;
+  }
+
+  const savedId = extractSpreadsheetId_(props.getProperty(PROP_SPREADSHEET_ID));
+  if (savedId) {
+    return SpreadsheetApp.openById(savedId);
+  }
+
+  const created = SpreadsheetApp.create(DEFAULT_SPREADSHEET_TITLE);
+  props.setProperty(PROP_SPREADSHEET_ID, created.getId());
+  return created;
+}
+
 function getOrCreateLeadsSheet_() {
-  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const ss = getSpreadsheet_();
   let sheet = ss.getSheetByName(SHEET_NAME);
   if (!sheet) {
     sheet = ss.insertSheet(SHEET_NAME);
@@ -97,11 +133,20 @@ function getOrCreateLeadsSheet_() {
     sheet.getRange(2, 13, 2000, 1).setDataValidation(statusRule);
   }
 
+  const defaultSheet = ss.getSheetByName('Sheet1');
+  if (defaultSheet && defaultSheet.getLastRow() === 0 && ss.getSheets().length > 1) {
+    try {
+      ss.deleteSheet(defaultSheet);
+    } catch (e) {
+      // Non-critical if default sheet cannot be removed immediately
+    }
+  }
+
   return sheet;
 }
 
 function getOrCreateLogSheet_() {
-  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const ss = getSpreadsheet_();
   let logSheet = ss.getSheetByName(LOG_SHEET_NAME);
   if (!logSheet) {
     logSheet = ss.insertSheet(LOG_SHEET_NAME);
@@ -123,10 +168,12 @@ function appendSyncLog_(action, details) {
 }
 
 function setupLeadsCrm() {
+  const ss = getSpreadsheet_();
   getOrCreateLeadsSheet_();
   getOrCreateLogSheet_();
   const secret = getOrCreateWebhookSecret_();
-  appendSyncLog_('setupLeadsCrm', 'Initialized Leads sheet & verified WEBHOOK_SECRET');
+  appendSyncLog_('setupLeadsCrm', 'Initialized Leads sheet & verified WEBHOOK_SECRET (' + ss.getId() + ')');
+  Logger.log('GOOGLE_SHEET_URL = ' + ss.getUrl());
   Logger.log('Setup complete. Copy your WEBHOOK_SECRET into Cloudflare Pages secret GOOGLE_APPS_SCRIPT_SECRET: ' + secret);
   try {
     SpreadsheetApp.getUi().alert(
@@ -135,17 +182,20 @@ function setupLeadsCrm() {
       SpreadsheetApp.getUi().ButtonSet.OK
     );
   } catch (e) {
-    // Headless execution outside UI
+    // Headless or standalone execution outside Google Sheets UI
   }
 }
 
 function showCredentialsInLog() {
+  const ss = getSpreadsheet_();
   const secret = getOrCreateWebhookSecret_();
   let webAppUrl = '(Deploy as Web App first under Deploy -> New deployment)';
   try {
     const serviceUrl = ScriptApp.getService().getUrl();
     if (serviceUrl) webAppUrl = serviceUrl;
   } catch (e) {}
+  Logger.log('GOOGLE_SHEET_URL = ' + ss.getUrl());
+  Logger.log('GOOGLE_SHEET_ID = ' + ss.getId());
   Logger.log('GOOGLE_APPS_SCRIPT_WEBHOOK_URL = ' + webAppUrl);
   Logger.log('GOOGLE_APPS_SCRIPT_SECRET = ' + secret);
 }
@@ -283,50 +333,56 @@ function doPost(e) {
  * Without a valid token, returns only redacted row count telemetry.
  */
 function doGet(e) {
-  const sheet = getOrCreateLeadsSheet_();
-  const rowCount = Math.max(0, sheet.getLastRow() - 1);
-  const expectedSecret = PropertiesService.getScriptProperties().getProperty(PROP_SECRET);
-  const suppliedToken = (e && e.parameter && (e.parameter.token || e.parameter.secret)) || '';
-  const action = (e && e.parameter && e.parameter.action) || 'status';
+  const lock = LockService.getScriptLock();
+  lock.waitLock(15000);
+  try {
+    const sheet = getOrCreateLeadsSheet_();
+    const rowCount = Math.max(0, sheet.getLastRow() - 1);
+    const expectedSecret = PropertiesService.getScriptProperties().getProperty(PROP_SECRET);
+    const suppliedToken = (e && e.parameter && (e.parameter.token || e.parameter.secret)) || '';
+    const action = (e && e.parameter && e.parameter.action) || 'status';
 
-  if (action !== 'export' || !expectedSecret || !constantTimeEquals_(suppliedToken, expectedSecret)) {
+    if (action !== 'export' || !expectedSecret || !constantTimeEquals_(suppliedToken, expectedSecret)) {
+      return ContentService.createTextOutput(JSON.stringify({
+        ok: true,
+        service: 'Kolte Patil Life Republic Google Apps Script CRM',
+        totalLeads: rowCount,
+        authorized: false,
+      })).setMimeType(ContentService.MimeType.JSON);
+    }
+
+    const format = String((e && e.parameter && e.parameter.format) || 'json').toLowerCase();
+    const values = sheet.getDataRange().getValues();
+    const headers = values[0] || LEAD_HEADERS;
+    const rows = values.slice(1);
+
+    if (format === 'csv') {
+      const csvLines = values.map(function (row) {
+        return row.map(function (cell) {
+          const str = String(cell === null || cell === undefined ? '' : cell).replace(/"/g, '""');
+          return '"' + str + '"';
+        }).join(',');
+      });
+      return ContentService.createTextOutput(csvLines.join('\r\n'))
+        .setMimeType(ContentService.MimeType.CSV);
+    }
+
+    const records = rows.map(function (r) {
+      const obj = {};
+      for (let i = 0; i < headers.length; i++) {
+        obj[headers[i]] = String(r[i] || '').replace(/^'/, '');
+      }
+      return obj;
+    });
+
     return ContentService.createTextOutput(JSON.stringify({
       ok: true,
-      service: 'Kolte Patil Life Republic Google Apps Script CRM',
-      totalLeads: rowCount,
-      authorized: false,
-    })).setMimeType(ContentService.MimeType.JSON);
+      totalLeads: records.length,
+      leads: records,
+    }, null, 2)).setMimeType(ContentService.MimeType.JSON);
+  } finally {
+    lock.releaseLock();
   }
-
-  const format = String((e && e.parameter && e.parameter.format) || 'json').toLowerCase();
-  const values = sheet.getDataRange().getValues();
-  const headers = values[0] || LEAD_HEADERS;
-  const rows = values.slice(1);
-
-  if (format === 'csv') {
-    const csvLines = values.map(function (row) {
-      return row.map(function (cell) {
-        const str = String(cell === null || cell === undefined ? '' : cell).replace(/"/g, '""');
-        return '"' + str + '"';
-      }).join(',');
-    });
-    return ContentService.createTextOutput(csvLines.join('\r\n'))
-      .setMimeType(ContentService.MimeType.CSV);
-  }
-
-  const records = rows.map(function (r) {
-    const obj = {};
-    for (let i = 0; i < headers.length; i++) {
-      obj[headers[i]] = String(r[i] || '').replace(/^'/, '');
-    }
-    return obj;
-  });
-
-  return ContentService.createTextOutput(JSON.stringify({
-    ok: true,
-    totalLeads: records.length,
-    leads: records,
-  }, null, 2)).setMimeType(ContentService.MimeType.JSON);
 }
 
 function stripHtmlTags_(html) {
