@@ -5,8 +5,6 @@ import {
     type EcosystemProjectProfile,
 } from './ecosystem-content';
 import {
-    KOLTE_PATIL_PUNE_PORTFOLIO,
-    LIFE_REPUBLIC_PRECINCTS,
     PUNE_67_MICRO_MARKETS,
     searchPuneStrategy,
 } from './pune-real-estate-strategy';
@@ -239,6 +237,39 @@ export function getCanonicalTownshipAnswer(rawQuery: string): {
         };
     }
 
+    // Pune-wide portfolio projects or explicit Life Republic precincts when named directly
+    const puneMatches = searchPuneStrategy(query);
+    const hasSpecificExternalProject = puneMatches.puneProjects.some(
+        (p) => p.id !== 'life-republic-township' && q.includes(p.name.replace(/^Kolte Patil\s+/i, '').toLowerCase())
+    );
+    const hasSpecificPrecinct = puneMatches.precincts.some((pr) => q.includes(pr.term.toLowerCase()));
+    if (hasSpecificExternalProject || hasSpecificPrecinct) {
+        const parts: string[] = [];
+        if (hasSpecificPrecinct) {
+            const pr = puneMatches.precincts.find((x) => q.includes(x.term.toLowerCase()))!;
+            parts.push(
+                `**${pr.term}** (${pr.mappedSectors}) inside Kolte Patil Life Republic connects to **${pr.primaryClusters.join(', ')}**. ${pr.description}`
+            );
+        }
+        if (hasSpecificExternalProject) {
+            const ext = puneMatches.puneProjects.find(
+                (p) => p.id !== 'life-republic-township' && q.includes(p.name.replace(/^Kolte Patil\s+/i, '').toLowerCase())
+            )!;
+            parts.push(
+                `**${ext.name}** (${ext.microMarket}, ${ext.zone}) spans ${ext.configurations}. ${ext.summary} (${ext.verificationNote})`
+            );
+        }
+        return {
+            answer: parts.join('\n\n'),
+            matchedClusters: ALL_ECOSYSTEM_PROJECTS.slice(0, 3),
+            suggestedLinks: [
+                { label: 'Pune 67-Locality & Portfolio Atlas', path: '/locations-directory' },
+                { label: 'Kolte Patil Pune Portfolio Dossier', path: '/artifacts/kolte-patil-pune-real-estate-portfolio-24k-townships-commercial' },
+                { label: 'Life Republic Precincts Directory', path: '/artifacts/life-republic-all-precincts-sectors-avenues-directory-2026' },
+            ],
+        };
+    }
+
     // Connectivity, IT Park, Metro Line 3
     if (q.includes('hinjewadi') || q.includes('commute') || q.includes('distance') || q.includes('metro') || q.includes('connectivity') || q.includes('office') || q.includes('wakad') || q.includes('baner')) {
         return {
@@ -282,7 +313,6 @@ export function getCanonicalTownshipAnswer(rawQuery: string): {
     }
 
     // Pune-wide micro-market, external Kolte Patil project, or internal precinct lookup
-    const puneMatches = searchPuneStrategy(query);
     if (puneMatches.precincts.length > 0) {
         const pr = puneMatches.precincts[0];
         return {
@@ -404,27 +434,20 @@ export function searchTownshipKnowledge(rawQuery: string, limit = 12): {
         }
     }
 
-    // 4. Match Life Republic Precincts (R7, 7th Ave, R9, R16, R17-B, 22nd Ave, Kasarsai Road)
-    for (const pr of LIFE_REPUBLIC_PRECINCTS) {
-        const hay = `${pr.term} ${pr.mappedSectors} ${pr.primaryClusters.join(' ')}`.toLowerCase();
-        if (!query || query.split(/\s+/).every((tok) => tok.length >= 2 ? hay.includes(tok) : true)) {
-            if (query && hay.includes(query)) {
-                results.push({
-                    type: 'sector',
-                    title: `${pr.term} (${pr.mappedSectors})`,
-                    subtitle: `${pr.primaryClusters.join(', ')} • ${pr.description}`,
-                    url: `${TOWNSHIP_CORE_FACTS.canonicalDomain}${pr.targetPath}`,
-                    path: pr.targetPath,
-                    sector: pr.mappedSectors,
-                    score: 88,
-                });
-            }
-        }
-    }
-
-    // 5. Match Pune Portfolio & 67 Pune Micro-Markets via Pune Strategy Engine
+    // 4. Match Life Republic Precincts, Pune Portfolio & 67 Pune Micro-Markets via Pune Strategy Engine
     if (query) {
         const strategyHits = searchPuneStrategy(query);
+        for (const pr of strategyHits.precincts) {
+            results.push({
+                type: 'sector',
+                title: `${pr.term} (${pr.mappedSectors})`,
+                subtitle: `${pr.primaryClusters.join(', ')} • ${pr.description}`,
+                url: `${TOWNSHIP_CORE_FACTS.canonicalDomain}${pr.targetPath}`,
+                path: pr.targetPath,
+                sector: pr.mappedSectors,
+                score: 88,
+            });
+        }
         for (const p of strategyHits.puneProjects) {
             results.push({
                 type: 'project',

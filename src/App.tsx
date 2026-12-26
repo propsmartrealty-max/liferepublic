@@ -1,49 +1,146 @@
 import { GlobalErrorBoundary } from './components/ui/GlobalErrorBoundary';
 import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
-import { Suspense, lazy, useEffect, useState } from 'react';
+import { Suspense, lazy, startTransition, useEffect, useState } from 'react';
 import Home from './pages/Home';
 
+const ROUTE_IMPORTS = {
+  Projects: () => import('./pages/Projects'),
+  Amenities: () => import('./pages/Amenities').then((m: any) => ({ default: m.Amenities || m.default })),
+  Contact: () => import('./pages/Contact').then((m: any) => ({ default: m.Contact || m.default })),
+  ProjectDetails: () => import('./pages/ProjectDetails'),
+  About: () => import('./pages/About').then((m: any) => ({ default: m.About || m.default })),
+  LocationHighlights: () => import('./pages/LocationHighlights').then((m: any) => ({ default: m.LocationHighlights || m.default })),
+  Lifestyle: () => import('./pages/Lifestyle').then((m: any) => ({ default: m.Lifestyle || m.default })),
+  TwoBHK: () => import('./pages/landing/TwoBHK').then((m: any) => ({ default: m.TwoBHK || m.default })),
+  ThreeBHK: () => import('./pages/landing/ThreeBHK').then((m: any) => ({ default: m.ThreeBHK || m.default })),
+  FourBHK: () => import('./pages/landing/FourBHK').then((m: any) => ({ default: m.FourBHK || m.default })),
+  NRICorner: () => import('./pages/NRICorner').then((m: any) => ({ default: m.NRICorner || m.default })),
+  Testimonials: () => import('./pages/Testimonials').then((m: any) => ({ default: m.Testimonials || m.default })),
+  TownshipGuide: () => import('./pages/TownshipGuide').then((m: any) => ({ default: m.TownshipGuide || m.default })),
+  MediaCenter: () => import('./pages/MediaCenter').then((m: any) => ({ default: m.MediaCenter || m.default })),
+  BlogPostPage: () => import('./pages/BlogPost').then((m: any) => ({ default: m.BlogPostPage || m.default })),
+  ConnectivityHub: () => import('./pages/ConnectivityHub').then((m: any) => ({ default: m.ConnectivityHub || m.default })),
+  TownshipIntelligence: () => import('./pages/TownshipIntelligence').then((m: any) => ({ default: m.TownshipIntelligence || m.default })),
+  HyperLocalLanding: () => import('./pages/HyperLocalLanding').then((m: any) => ({ default: m.HyperLocalLanding || m.default })),
+  NRIInvestmentHub: () => import('./pages/NRIInvestmentHub').then((m: any) => ({ default: m.NRIInvestmentHub || m.default })),
+  ITProfessionalsHub: () => import('./pages/ITProfessionalsHub').then((m: any) => ({ default: m.ITProfessionalsHub || m.default })),
+  Sustainability: () => import('./pages/Sustainability').then((m: any) => ({ default: m.Sustainability || m.default })),
+  CommunityForum: () => import('./pages/CommunityForum').then((m: any) => ({ default: m.CommunityForum || m.default })),
+  LocationLanding: () => import('./pages/LocationLanding').then((m: any) => ({ default: m.LocationLanding || m.default })),
+  Insights: () => import('./pages/Insights'),
+  Article: () => import('./pages/Article'),
+  LocationsDirectory: () => import('./pages/LocationsDirectory'),
+  NotFound: () => import('./pages/NotFound').then((m: any) => ({ default: m.NotFound || m.default })),
+  HTMLSitemap: () => import('./pages/HTMLSitemap'),
+  InsightsLanding: () => import('./pages/InsightsLanding').then((m: any) => ({ default: m.InsightsLanding || m.default })),
+  InsightDetail: () => import('./pages/InsightDetail').then((m: any) => ({ default: m.InsightDetail || m.default })),
+  SiloLanding: () => import('./pages/SiloLanding').then((m: any) => ({ default: m.SiloLanding || m.default })),
+  FAQHub: () => import('./pages/FAQHub').then((m: any) => ({ default: m.FAQHub || m.default })),
+  ProjectFAQDetail: () => import('./pages/ProjectFAQDetail').then((m: any) => ({ default: m.ProjectFAQDetail || m.default })),
+  ArtifactsHub: () => import('./pages/ArtifactsHub').then((m: any) => ({ default: m.ArtifactsHub || m.default })),
+  ArtifactDetail: () => import('./pages/ArtifactDetail').then((m: any) => ({ default: m.ArtifactDetail || m.default })),
+  PrivacyPolicy: () => import('./pages/legal/PrivacyPolicy').then((m: any) => ({ default: m.PrivacyPolicy || m.default })),
+  TermsOfService: () => import('./pages/legal/TermsOfService').then((m: any) => ({ default: m.TermsOfService || m.default })),
+  Disclaimer: () => import('./pages/legal/Disclaimer').then((m: any) => ({ default: m.Disclaimer || m.default })),
+  EditorialPolicy: () => import('./pages/EditorialPolicy').then((m: any) => ({ default: m.EditorialPolicy || m.default })),
+  SalesOffice: () => import('./pages/SalesOffice').then((m: any) => ({ default: m.SalesOffice || m.default })),
+} as const;
+
+const STATIC_LOCATION_LANDING_PATHS = new Set([
+  '/location/flats-near-hinjewadi',
+  '/location/flats-near-tathawade',
+  '/location/flats-near-punawale',
+  '/location/flats-near-wakad',
+  '/location/flats-near-marunji',
+]);
+
+/** Preloads the matching lazy page chunk before client hydration so SSR markup is never replaced by Suspense fallback. */
+export async function preloadRouteForPath(rawPath: string): Promise<void> {
+  const path = (rawPath || '/').toLowerCase().replace(/\/+$/, '') || '/';
+  if (path === '/') return;
+  if (path === '/projects' || path === '/row-houses-in-life-republic' || path === '/plots-in-hinjewadi' || path === '/luxury-villas-near-hinjewadi') return void await ROUTE_IMPORTS.Projects();
+  if (path.startsWith('/projects/') || path.startsWith('/project/')) return void await ROUTE_IMPORTS.ProjectDetails();
+  if (path === '/artifacts') return void await ROUTE_IMPORTS.ArtifactsHub();
+  if (path.startsWith('/artifacts/')) return void await ROUTE_IMPORTS.ArtifactDetail();
+  if (path === '/faqs') return void await ROUTE_IMPORTS.FAQHub();
+  if (path.startsWith('/faqs/')) return void await ROUTE_IMPORTS.ProjectFAQDetail();
+  if (path === '/media-center') return void await ROUTE_IMPORTS.MediaCenter();
+  if (path.startsWith('/media-center/')) return void await ROUTE_IMPORTS.BlogPostPage();
+  if (path === '/market-reports') return void await ROUTE_IMPORTS.Insights();
+  if (path.startsWith('/market-reports/')) return void await ROUTE_IMPORTS.Article();
+  if (path === '/insights') return void await ROUTE_IMPORTS.InsightsLanding();
+  if (path.startsWith('/insights/')) return void await ROUTE_IMPORTS.InsightDetail();
+  if (path === '/locations-directory') return void await ROUTE_IMPORTS.LocationsDirectory();
+  if (path === '/search' || path.startsWith('/search/') || path.startsWith('/s/')) return void await ROUTE_IMPORTS.SiloLanding();
+  if (STATIC_LOCATION_LANDING_PATHS.has(path)) return void await ROUTE_IMPORTS.LocationLanding();
+  if (path.startsWith('/location/')) return void await ROUTE_IMPORTS.HyperLocalLanding();
+  if (path === '/sitemap') return void await ROUTE_IMPORTS.HTMLSitemap();
+  if (path === '/township-guide') return void await ROUTE_IMPORTS.TownshipGuide();
+  if (path === '/amenities') return void await ROUTE_IMPORTS.Amenities();
+  if (path === '/contact') return void await ROUTE_IMPORTS.Contact();
+  if (path === '/life-republic-sales-office-hinjewadi') return void await ROUTE_IMPORTS.SalesOffice();
+  if (path === '/about') return void await ROUTE_IMPORTS.About();
+  if (path === '/location') return void await ROUTE_IMPORTS.LocationHighlights();
+  if (path === '/connectivity') return void await ROUTE_IMPORTS.ConnectivityHub();
+  if (path === '/2-bhk-flats-in-hinjewadi') return void await ROUTE_IMPORTS.TwoBHK();
+  if (path === '/3-bhk-flats-in-hinjewadi') return void await ROUTE_IMPORTS.ThreeBHK();
+  if (path === '/4-bhk-flats-in-hinjewadi') return void await ROUTE_IMPORTS.FourBHK();
+  if (path === '/nri-corner') return void await ROUTE_IMPORTS.NRICorner();
+  if (path === '/nri-investment-guide') return void await ROUTE_IMPORTS.NRIInvestmentHub();
+  if (path === '/it-professionals-hinjewadi') return void await ROUTE_IMPORTS.ITProfessionalsHub();
+  if (path === '/township-intelligence') return void await ROUTE_IMPORTS.TownshipIntelligence();
+  if (path === '/testimonials') return void await ROUTE_IMPORTS.Testimonials();
+  if (path === '/lifestyle') return void await ROUTE_IMPORTS.Lifestyle();
+  if (path === '/sustainability') return void await ROUTE_IMPORTS.Sustainability();
+  if (path === '/community-hub') return void await ROUTE_IMPORTS.CommunityForum();
+  if (path === '/privacy-policy') return void await ROUTE_IMPORTS.PrivacyPolicy();
+  if (path === '/terms-of-service') return void await ROUTE_IMPORTS.TermsOfService();
+  if (path === '/disclaimer') return void await ROUTE_IMPORTS.Disclaimer();
+  if (path === '/editorial-policy') return void await ROUTE_IMPORTS.EditorialPolicy();
+  await ROUTE_IMPORTS.NotFound();
+}
+
 // Route-Level Code Splitting (Reduces initial JS bundle by 80%+ for Google Core Web Vitals)
-const Projects = lazy(() => import('./pages/Projects'));
-const Amenities = lazy(() => import('./pages/Amenities').then((m: any) => ({ default: m.Amenities || m.default })));
-const Contact = lazy(() => import('./pages/Contact').then((m: any) => ({ default: m.Contact || m.default })));
-const ProjectDetails = lazy(() => import('./pages/ProjectDetails'));
-const About = lazy(() => import('./pages/About').then((m: any) => ({ default: m.About || m.default })));
-const LocationHighlights = lazy(() => import('./pages/LocationHighlights').then((m: any) => ({ default: m.LocationHighlights || m.default })));
-const Lifestyle = lazy(() => import('./pages/Lifestyle').then((m: any) => ({ default: m.Lifestyle || m.default })));
-const TwoBHK = lazy(() => import('./pages/landing/TwoBHK').then((m: any) => ({ default: m.TwoBHK || m.default })));
-const ThreeBHK = lazy(() => import('./pages/landing/ThreeBHK').then((m: any) => ({ default: m.ThreeBHK || m.default })));
-const FourBHK = lazy(() => import('./pages/landing/FourBHK').then((m: any) => ({ default: m.FourBHK || m.default })));
-const NRICorner = lazy(() => import('./pages/NRICorner').then((m: any) => ({ default: m.NRICorner || m.default })));
-const Testimonials = lazy(() => import('./pages/Testimonials').then((m: any) => ({ default: m.Testimonials || m.default })));
-const TownshipGuide = lazy(() => import('./pages/TownshipGuide').then((m: any) => ({ default: m.TownshipGuide || m.default })));
-const MediaCenter = lazy(() => import('./pages/MediaCenter').then((m: any) => ({ default: m.MediaCenter || m.default })));
-const BlogPostPage = lazy(() => import('./pages/BlogPost').then((m: any) => ({ default: m.BlogPostPage || m.default })));
-const ConnectivityHub = lazy(() => import('./pages/ConnectivityHub').then((m: any) => ({ default: m.ConnectivityHub || m.default })));
-const TownshipIntelligence = lazy(() => import('./pages/TownshipIntelligence').then((m: any) => ({ default: m.TownshipIntelligence || m.default })));
-const HyperLocalLanding = lazy(() => import('./pages/HyperLocalLanding').then((m: any) => ({ default: m.HyperLocalLanding || m.default })));
-const NRIInvestmentHub = lazy(() => import('./pages/NRIInvestmentHub').then((m: any) => ({ default: m.NRIInvestmentHub || m.default })));
-const ITProfessionalsHub = lazy(() => import('./pages/ITProfessionalsHub').then((m: any) => ({ default: m.ITProfessionalsHub || m.default })));
-const Sustainability = lazy(() => import('./pages/Sustainability').then((m: any) => ({ default: m.Sustainability || m.default })));
-const CommunityForum = lazy(() => import('./pages/CommunityForum').then((m: any) => ({ default: m.CommunityForum || m.default })));
-const LocationLanding: React.ComponentType<any> = lazy(() => import('./pages/LocationLanding').then((m: any) => ({ default: m.LocationLanding || m.default })));
-const Insights = lazy(() => import('./pages/Insights'));
-const Article = lazy(() => import('./pages/Article'));
-const LocationsDirectory = lazy(() => import('./pages/LocationsDirectory'));
-const NotFound = lazy(() => import('./pages/NotFound').then((m: any) => ({ default: m.NotFound || m.default })));
-const HTMLSitemap = lazy(() => import('./pages/HTMLSitemap'));
-const InsightsLanding = lazy(() => import('./pages/InsightsLanding').then((m: any) => ({ default: m.InsightsLanding || m.default })));
-const InsightDetail = lazy(() => import('./pages/InsightDetail').then((m: any) => ({ default: m.InsightDetail || m.default })));
-const SiloLanding = lazy(() => import('./pages/SiloLanding').then((m: any) => ({ default: m.SiloLanding || m.default })));
-const FAQHub = lazy(() => import('./pages/FAQHub').then((m: any) => ({ default: m.FAQHub || m.default })));
-const ProjectFAQDetail = lazy(() => import('./pages/ProjectFAQDetail').then((m: any) => ({ default: m.ProjectFAQDetail || m.default })));
-const ArtifactsHub = lazy(() => import('./pages/ArtifactsHub').then((m: any) => ({ default: m.ArtifactsHub || m.default })));
-const ArtifactDetail = lazy(() => import('./pages/ArtifactDetail').then((m: any) => ({ default: m.ArtifactDetail || m.default })));
-const PrivacyPolicy = lazy(() => import('./pages/legal/PrivacyPolicy').then((m: any) => ({ default: m.PrivacyPolicy || m.default })));
-const TermsOfService = lazy(() => import('./pages/legal/TermsOfService').then((m: any) => ({ default: m.TermsOfService || m.default })));
-const Disclaimer = lazy(() => import('./pages/legal/Disclaimer').then((m: any) => ({ default: m.Disclaimer || m.default })));
-const EditorialPolicy = lazy(() => import('./pages/EditorialPolicy').then((m: any) => ({ default: m.EditorialPolicy || m.default })));
-const SalesOffice = lazy(() => import('./pages/SalesOffice').then((m: any) => ({ default: m.SalesOffice || m.default })));
+const Projects = lazy(ROUTE_IMPORTS.Projects);
+const Amenities = lazy(ROUTE_IMPORTS.Amenities);
+const Contact = lazy(ROUTE_IMPORTS.Contact);
+const ProjectDetails = lazy(ROUTE_IMPORTS.ProjectDetails);
+const About = lazy(ROUTE_IMPORTS.About);
+const LocationHighlights = lazy(ROUTE_IMPORTS.LocationHighlights);
+const Lifestyle = lazy(ROUTE_IMPORTS.Lifestyle);
+const TwoBHK = lazy(ROUTE_IMPORTS.TwoBHK);
+const ThreeBHK = lazy(ROUTE_IMPORTS.ThreeBHK);
+const FourBHK = lazy(ROUTE_IMPORTS.FourBHK);
+const NRICorner = lazy(ROUTE_IMPORTS.NRICorner);
+const Testimonials = lazy(ROUTE_IMPORTS.Testimonials);
+const TownshipGuide = lazy(ROUTE_IMPORTS.TownshipGuide);
+const MediaCenter = lazy(ROUTE_IMPORTS.MediaCenter);
+const BlogPostPage = lazy(ROUTE_IMPORTS.BlogPostPage);
+const ConnectivityHub = lazy(ROUTE_IMPORTS.ConnectivityHub);
+const TownshipIntelligence = lazy(ROUTE_IMPORTS.TownshipIntelligence);
+const HyperLocalLanding = lazy(ROUTE_IMPORTS.HyperLocalLanding);
+const NRIInvestmentHub = lazy(ROUTE_IMPORTS.NRIInvestmentHub);
+const ITProfessionalsHub = lazy(ROUTE_IMPORTS.ITProfessionalsHub);
+const Sustainability = lazy(ROUTE_IMPORTS.Sustainability);
+const CommunityForum = lazy(ROUTE_IMPORTS.CommunityForum);
+const LocationLanding: React.ComponentType<any> = lazy(ROUTE_IMPORTS.LocationLanding);
+const Insights = lazy(ROUTE_IMPORTS.Insights);
+const Article = lazy(ROUTE_IMPORTS.Article);
+const LocationsDirectory = lazy(ROUTE_IMPORTS.LocationsDirectory);
+const NotFound = lazy(ROUTE_IMPORTS.NotFound);
+const HTMLSitemap = lazy(ROUTE_IMPORTS.HTMLSitemap);
+const InsightsLanding = lazy(ROUTE_IMPORTS.InsightsLanding);
+const InsightDetail = lazy(ROUTE_IMPORTS.InsightDetail);
+const SiloLanding = lazy(ROUTE_IMPORTS.SiloLanding);
+const FAQHub = lazy(ROUTE_IMPORTS.FAQHub);
+const ProjectFAQDetail = lazy(ROUTE_IMPORTS.ProjectFAQDetail);
+const ArtifactsHub = lazy(ROUTE_IMPORTS.ArtifactsHub);
+const ArtifactDetail = lazy(ROUTE_IMPORTS.ArtifactDetail);
+const PrivacyPolicy = lazy(ROUTE_IMPORTS.PrivacyPolicy);
+const TermsOfService = lazy(ROUTE_IMPORTS.TermsOfService);
+const Disclaimer = lazy(ROUTE_IMPORTS.Disclaimer);
+const EditorialPolicy = lazy(ROUTE_IMPORTS.EditorialPolicy);
+const SalesOffice = lazy(ROUTE_IMPORTS.SalesOffice);
 
 
 // Deferred overlay components — mounted post-hydration without blocking initial paint
@@ -69,11 +166,11 @@ function App() {
     if (!sessionStorage.getItem('lr_entry_page')) {
       sessionStorage.setItem('lr_entry_page', window.location.pathname);
     }
-    if (window.matchMedia('(pointer: fine)').matches) {
-      setIsFinePointer(true);
-    }
     const activateOverlays = () => {
-      setMountOverlays(true);
+      startTransition(() => {
+        setIsFinePointer(window.matchMedia('(pointer: fine)').matches);
+        setMountOverlays(true);
+      });
     };
     const evts = ['scroll', 'pointerdown', 'keydown', 'mousemove'] as const;
     evts.forEach((evt) => window.addEventListener(evt, activateOverlays, { once: true, passive: true }));

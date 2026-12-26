@@ -1228,12 +1228,17 @@ export const GOOGLE_HELPFUL_CONTENT_GUARDRAILS = [
     },
 ];
 
+const QUERY_STOPWORDS = new Set([
+    'tell', 'me', 'about', 'what', 'where', 'when', 'which', 'how', 'is', 'are', 'the', 'and',
+    'in', 'on', 'at', 'to', 'of', 'for', 'by', 'with', 'from', 'vs', 'or', 'kolte', 'patil', 'pune',
+]);
+
 export function searchPuneStrategy(rawQuery: string): {
     microMarkets: PuneMicroMarketProfile[];
     puneProjects: KoltePatilPuneProject[];
     precincts: LifeRepublicPrecinctMap[];
 } {
-    const q = (rawQuery || '').toLowerCase().trim();
+    const q = (rawQuery || '').toLowerCase().replace(/[^a-z0-9\s-]/g, ' ').replace(/\s+/g, ' ').trim();
     if (!q) {
         return {
             microMarkets: PUNE_67_MICRO_MARKETS.slice(0, 6),
@@ -1241,19 +1246,47 @@ export function searchPuneStrategy(rawQuery: string): {
             precincts: LIFE_REPUBLIC_PRECINCTS.slice(0, 4),
         };
     }
-    const tokens = q.split(/\s+/).filter((t) => t.length >= 2);
-    const matchText = (haystack: string) =>
-        haystack.includes(q) || (tokens.length > 0 && tokens.every((tok) => haystack.includes(tok)));
+    const meaningfulTokens = q.split(' ').filter((t) => t.length >= 2 && !QUERY_STOPWORDS.has(t));
+
+    const scoreMatch = (primaryLabel: string, secondaryText: string): number => {
+        const label = primaryLabel.toLowerCase();
+        const hay = `${label} ${secondaryText}`.toLowerCase();
+        if (label.includes(q)) return 200;
+        if (q.includes(label.replace(/^kolte patil\s+/i, '').trim()) && label.length > 4) return 180;
+        let score = 0;
+        for (const tok of meaningfulTokens) {
+            if (label.includes(tok)) score += 35;
+            else if (hay.includes(tok)) score += 12;
+        }
+        return score;
+    };
+
+    const rank = <T,>(items: T[], getPrimary: (x: T) => string, getSecondary: (x: T) => string, limit: number): T[] =>
+        items
+            .map((item) => ({ item, score: scoreMatch(getPrimary(item), getSecondary(item)) }))
+            .filter((x) => x.score >= 35)
+            .sort((a, b) => b.score - a.score)
+            .map((x) => x.item)
+            .slice(0, limit);
 
     return {
-        microMarkets: PUNE_67_MICRO_MARKETS.filter((m) =>
-            matchText(`${m.name} ${m.zone} ${m.demandAnchor} ${m.koltePatilTouchpoints.join(' ')}`.toLowerCase())
-        ).slice(0, 6),
-        puneProjects: KOLTE_PATIL_PUNE_PORTFOLIO.filter((p) =>
-            matchText(`${p.name} ${p.microMarket} ${p.zone} ${p.assetType} ${p.configurations}`.toLowerCase())
-        ).slice(0, 6),
-        precincts: LIFE_REPUBLIC_PRECINCTS.filter((pr) =>
-            matchText(`${pr.term} ${pr.mappedSectors} ${pr.primaryClusters.join(' ')}`.toLowerCase())
-        ).slice(0, 5),
+        microMarkets: rank(
+            PUNE_67_MICRO_MARKETS,
+            (m) => m.name,
+            (m) => `${m.zone} ${m.demandAnchor} ${m.koltePatilTouchpoints.join(' ')}`,
+            6
+        ),
+        puneProjects: rank(
+            KOLTE_PATIL_PUNE_PORTFOLIO,
+            (p) => p.name,
+            (p) => `${p.microMarket} ${p.zone} ${p.assetType} ${p.configurations}`,
+            6
+        ),
+        precincts: rank(
+            LIFE_REPUBLIC_PRECINCTS,
+            (pr) => pr.term,
+            (pr) => `${pr.mappedSectors} ${pr.primaryClusters.join(' ')}`,
+            5
+        ),
     };
 }
