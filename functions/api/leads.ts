@@ -10,8 +10,11 @@ import {
 } from '../_security';
 
 interface Env {
+    DB?: D1Database;
     LEAD_RECIPIENT_EMAIL?: string;
     WEB3FORMS_KEY?: string;
+    GOOGLE_APPS_SCRIPT_WEBHOOK_URL?: string;
+    GOOGLE_APPS_SCRIPT_SECRET?: string;
 }
 
 export const onRequestPost: PagesFunction<Env> = async (context) => {
@@ -73,12 +76,73 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
             });
         }
 
+        const leadUid = `lr_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 7)}`;
         const timestamp = new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' });
+
+        // 1. Persist lead in Cloudflare D1 (lr-d1-db) when DB binding is configured
+        let dbSaved = false;
+        if (context.env?.DB) {
+            const richProjectContext = `${cluster} [${configuration} | ${enquiryType}]`;
+            const richMessage = `${message} (Source: ${source} | URL: ${safeUrl} | UID: ${leadUid})`;
+            try {
+                await context.env.DB.prepare(
+                    `INSERT INTO leads (name, phone, email, project_id, configuration, enquiry_type, source, page_url, lead_uid, message, status)
+                     VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, 'New')`
+                )
+                    .bind(name, cleanPhone, email || 'Not Provided', cluster, configuration, enquiryType, source, safeUrl, leadUid, message)
+                    .run();
+                dbSaved = true;
+            } catch {
+                try {
+                    await context.env.DB.prepare(
+                        `INSERT INTO leads (name, phone, email, project_id, message, status)
+                         VALUES (?1, ?2, ?3, ?4, ?5, 'New')`
+                    )
+                        .bind(name, cleanPhone, email || 'Not Provided', richProjectContext, richMessage)
+                        .run();
+                    dbSaved = true;
+                } catch {
+                    dbSaved = false;
+                }
+            }
+        }
+
+        // 2. Real-time push to Google Apps Script Sheets CRM webhook (if secret URL is configured)
+        let googleSheetSynced = false;
+        const gasWebhookUrl = context.env?.GOOGLE_APPS_SCRIPT_WEBHOOK_URL;
+        const gasSecret = context.env?.GOOGLE_APPS_SCRIPT_SECRET || '';
+        if (gasWebhookUrl && /^https:\/\/script\.google\.com\//i.test(gasWebhookUrl)) {
+            try {
+                const gasRes = await fetch(gasWebhookUrl, {
+                    method: 'POST',
+                    signal: AbortSignal.timeout(8000),
+                    headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+                    body: JSON.stringify({
+                        secret: gasSecret,
+                        leadUid,
+                        name,
+                        phone: cleanPhone,
+                        email: email || 'Not Provided',
+                        cluster,
+                        configuration,
+                        enquiryType,
+                        message,
+                        source,
+                        url: safeUrl,
+                        timestamp,
+                    }),
+                });
+                googleSheetSynced = gasRes.ok;
+            } catch {
+                googleSheetSynced = false;
+            }
+        }
 
         const formSubmitPayload: Record<string, string> = {
             _subject: `NEW LEAD: ${name} - ${cluster} (${configuration})`,
             _captcha: 'false',
             _template: 'table',
+            'Lead UID': leadUid,
             'Applicant Name': name,
             'Mobile Number': cleanPhone,
             'Email Address': email || 'Not Provided',
@@ -131,6 +195,7 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
                         access_key: web3FormsKey,
                         subject: formSubmitPayload._subject,
                         from_name: 'Life Republic Portal',
+                        'Lead UID': leadUid,
                         'Applicant Name': name,
                         'Mobile Number': cleanPhone,
                         'Email Address': email || 'Not Provided',
@@ -153,7 +218,7 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
             JSON.stringify({
                 success: true,
                 message: 'Lead processed successfully',
-                dispatched: formSubmitSuccess,
+                dispatched: formSubmitSuccess || dbSaved || googleSheetSynced,
                 timestamp,
             }),
             { status: 200, headers }

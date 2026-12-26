@@ -1,2 +1,2 @@
 // Auto-stamped by scripts/prerender.ts so Cloudflare Edge Cache invalidates across builds
-export const EDGE_CACHE_VERSION = 'vmy4s4mi5';
+export const EDGE_CACHE_VERSION = 'vmy4v8zy6';
