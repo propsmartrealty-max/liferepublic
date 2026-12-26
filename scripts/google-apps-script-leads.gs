@@ -49,22 +49,19 @@ function onOpen() {
     .addToUi();
 }
 
-function generateSecureToken_(length) {
-  const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_-';
-  const raw = Utilities.getUuid().replace(/-/g, '') + Utilities.getUuid().replace(/-/g, '');
-  let out = 'lr_gas_';
-  for (let i = 0; i < (length || 36); i++) {
-    const code = raw.charCodeAt(i % raw.length) + i * 7;
-    out += chars.charAt(code % chars.length);
-  }
-  return out;
+function generateSecureToken_() {
+  return (
+    'lr_gas_' +
+    Utilities.getUuid().replace(/-/g, '') +
+    Utilities.getUuid().replace(/-/g, '').slice(0, 12)
+  );
 }
 
 function getOrCreateWebhookSecret_() {
   const props = PropertiesService.getScriptProperties();
   let secret = props.getProperty(PROP_SECRET);
   if (!secret) {
-    secret = generateSecureToken_(36);
+    secret = generateSecureToken_();
     props.setProperty(PROP_SECRET, secret);
   }
   return secret;
@@ -170,22 +167,13 @@ function constantTimeEquals_(a, b) {
 }
 
 function normalizePhoneText_(raw) {
-  const digits = String(raw || '').replace(/\D+/g, '');
-  if (!digits) return '';
-  return "'" + digits;
+  return String(raw || '').replace(/\D+/g, '');
 }
 
 function normalizePhoneKey_(raw) {
   const digits = String(raw || '').replace(/\D+/g, '');
   if (digits.length >= 10) return digits.slice(-10);
   return digits;
-}
-
-function buildDedupeSignature_(phoneRaw, timestampRaw, messageId) {
-  const phoneKey = normalizePhoneKey_(phoneRaw);
-  const tsBucket = String(timestampRaw || '').replace(/\s+/g, ' ').trim().slice(0, 16);
-  if (phoneKey) return 'ph:' + phoneKey + '@' + tsBucket;
-  return 'msg:' + String(messageId || Utilities.getUuid());
 }
 
 function loadExistingKeys_(sheet) {
@@ -344,7 +332,8 @@ function doGet(e) {
 function stripHtmlTags_(html) {
   return String(html || '')
     .replace(/<tr[^>]*>/gi, '\n')
-    .replace(/<t[dh][^>]*>/gi, ' | ')
+    .replace(/<\/t[dh]>\s*<t[dh][^>]*>/gi, ' | ')
+    .replace(/<t[dh][^>]*>|<\/t[dh]>/gi, ' ')
     .replace(/<br\s*\/?>/gi, '\n')
     .replace(/<[^>]+>/g, ' ')
     .replace(/&nbsp;/gi, ' ')
@@ -359,7 +348,7 @@ function stripHtmlTags_(html) {
 function parseFieldFromEmail_(plainText, labels) {
   for (let i = 0; i < labels.length; i++) {
     const escaped = labels[i].replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-    const pipeRe = new RegExp('(?:^|\\n)\\s*' + escaped + '\\s*\\|\\s*([^\\n]+)', 'i');
+    const pipeRe = new RegExp('(?:^|\\n)\\s*(?:\\|\\s*)?' + escaped + '\\s*\\|\\s*([^\\n]+)', 'i');
     const colonRe = new RegExp('(?:^|\\n)\\s*' + escaped + '\\s*:\\s*([^\\n]+)', 'i');
     const m = plainText.match(pipeRe) || plainText.match(colonRe);
     if (m && m[1]) {
