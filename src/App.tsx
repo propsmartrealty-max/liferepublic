@@ -14,6 +14,7 @@ const ROUTE_IMPORTS = {
   TwoBHK: () => import('./pages/landing/TwoBHK').then((m: any) => ({ default: m.TwoBHK || m.default })),
   ThreeBHK: () => import('./pages/landing/ThreeBHK').then((m: any) => ({ default: m.ThreeBHK || m.default })),
   FourBHK: () => import('./pages/landing/FourBHK').then((m: any) => ({ default: m.FourBHK || m.default })),
+  PuneTypologyHub: () => import('./pages/landing/PuneTypologyHub').then((m: any) => ({ default: m.PuneTypologyHub || m.default })),
   NRICorner: () => import('./pages/NRICorner').then((m: any) => ({ default: m.NRICorner || m.default })),
   Testimonials: () => import('./pages/Testimonials').then((m: any) => ({ default: m.Testimonials || m.default })),
   TownshipGuide: () => import('./pages/TownshipGuide').then((m: any) => ({ default: m.TownshipGuide || m.default })),
@@ -85,6 +86,7 @@ export async function preloadRouteForPath(rawPath: string): Promise<void> {
   if (path === '/2-bhk-flats-in-hinjewadi') return void await ROUTE_IMPORTS.TwoBHK();
   if (path === '/3-bhk-flats-in-hinjewadi') return void await ROUTE_IMPORTS.ThreeBHK();
   if (path === '/4-bhk-flats-in-hinjewadi') return void await ROUTE_IMPORTS.FourBHK();
+  if (path === '/2-bhk-flats-in-pune' || path === '/3-bhk-flats-in-pune' || path === '/4-bhk-flats-in-pune') return void await ROUTE_IMPORTS.PuneTypologyHub();
   if (path === '/nri-corner') return void await ROUTE_IMPORTS.NRICorner();
   if (path === '/nri-investment-guide') return void await ROUTE_IMPORTS.NRIInvestmentHub();
   if (path === '/it-professionals-hinjewadi') return void await ROUTE_IMPORTS.ITProfessionalsHub();
@@ -111,6 +113,7 @@ const Lifestyle = lazy(ROUTE_IMPORTS.Lifestyle);
 const TwoBHK = lazy(ROUTE_IMPORTS.TwoBHK);
 const ThreeBHK = lazy(ROUTE_IMPORTS.ThreeBHK);
 const FourBHK = lazy(ROUTE_IMPORTS.FourBHK);
+const PuneTypologyHub: React.ComponentType<{ bhk: '2bhk' | '3bhk' | '4bhk' }> = lazy(ROUTE_IMPORTS.PuneTypologyHub);
 const NRICorner = lazy(ROUTE_IMPORTS.NRICorner);
 const Testimonials = lazy(ROUTE_IMPORTS.Testimonials);
 const TownshipGuide = lazy(ROUTE_IMPORTS.TownshipGuide);
@@ -266,6 +269,21 @@ function App() {
           <Route path="/4-bhk-flats-in-hinjewadi" element={
             <Layout ariaLabel="4 BHK Flats in Hinjewadi">
               <FourBHK />
+            </Layout>
+          } />
+          <Route path="/2-bhk-flats-in-pune" element={
+            <Layout ariaLabel="2 BHK Flats in Pune Across 67 Micro-Markets">
+              <PuneTypologyHub bhk="2bhk" />
+            </Layout>
+          } />
+          <Route path="/3-bhk-flats-in-pune" element={
+            <Layout ariaLabel="3 BHK Flats in Pune Across 67 Micro-Markets">
+              <PuneTypologyHub bhk="3bhk" />
+            </Layout>
+          } />
+          <Route path="/4-bhk-flats-in-pune" element={
+            <Layout ariaLabel="4 BHK Flats & Villas in Pune Across 67 Micro-Markets">
+              <PuneTypologyHub bhk="4bhk" />
             </Layout>
           } />
           <Route path="/4bhk-flats-hinjewadi" element={<Navigate to="/4-bhk-flats-in-hinjewadi" replace />} />

@@ -87,8 +87,8 @@ export const pseoRegistry: Record<string, LandingConfig> = {
         highlights: ['Wakad social infrastructure', 'Dual road connectivity', 'Commercial hub proximity']
     },
     'kolte-patil-life-republic-price': {
-        title: 'Kolte Patil Life Republic Price List 2026 | All Projects',
-        description: 'Updated price list for all Kolte Patil Life Republic projects. Premium 2, 3 & 4 BHK flats starting ₹78 Lakhs*.',
+        title: 'Life Republic Hinjewadi Price Sheet & Sectors 2026',
+        description: 'Updated price sheet and sector breakdown for Kolte Patil Life Republic Hinjewadi. Premium 2, 3 & 4 BHK flats starting ₹78L*–₹79L* with RERA payment plans.',
         keywords: 'kolte patil life republic price, life republic price list 2026, life republic hinjewadi price',
         infraScore: 97, rentalYield: '5.5% - 7.0%', commutePhase1: '10 mins',
         highlights: ['Verified pricing from ₹78L to ₹3.5Cr*', 'Flexible payment plans', 'Home loan pre-approved']
@@ -248,11 +248,11 @@ export const pseoRegistry: Record<string, LandingConfig> = {
         highlights: ['Kolte Patil trusted legacy', '30+ years in Pune real estate', 'BSE-listed developer']
     },
     'sector-r3-life-republic': {
-        title: 'Canvas Sector R5 Life Republic Hinjewadi | Luxury 3 & 4 BHK',
-        description: 'Explore Canvas in Sector R5 at Kolte Patil Life Republic Hinjewadi Pune. Luxury 3, 3.5 & 4 BHK residences with high-rise views, walking distance to Anisha Global School.',
-        keywords: 'sector r5 life republic, canvas sector r5, kolte patil canvas hinjewadi, 3 bhk sector r5',
-        infraScore: 97, rentalYield: '6.0% - 6.8%', commutePhase1: '5 mins',
-        highlights: ['Walking distance to Crimson Anisha Global School', 'Pune\'s tallest ~120M 40-storey towers across 390-acre green canopy', 'Exclusive luxury specifications with double-height clubhouse']
+        title: 'Sector R3 (3rd Avenue) Life Republic Hinjewadi',
+        description: 'Explore Sector R3 (3rd Avenue, MahaRERA P52100016987) at Kolte Patil Life Republic Marunji—completed 2 & 3 BHK family cluster steps from Crimson Anisha Global School.',
+        keywords: 'sector r3 life republic, 3rd avenue sector r3, kolte patil 3rd avenue hinjewadi, 2 bhk sector r3',
+        infraScore: 96, rentalYield: '6.3% - 7.0%', commutePhase1: '6 mins',
+        highlights: ['Completed Sector R3 occupied community (MahaRERA P52100016987)', '2–4 minute walk to Crimson Anisha Global School & retail plaza', 'Compare R3 ready stock alongside active launches in Canvas R5 & Aros R13']
     },
     'sector-r22-life-republic': {
         title: 'Atmos Sector R22 Life Republic Hinjewadi | Modern 2 & 3 BHK',

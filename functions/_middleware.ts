@@ -1,7 +1,7 @@
 import { EDGE_CACHE_VERSION } from './_build-version';
 import { PRERENDERED_ROUTES } from './_route-manifest';
 
-const VALID_SEARCH_TOKEN_RE = /(?:hinjewadi|marunji|wakad|punawale|tathawade|baner|balewadi|mahalunge|kasarsai|gahunje|pirangut|ravet|pcmc|pune|it-park|infotech|rajiv-gandhi|phase-1|phase-2|phase-3|infosys|wipro|tcs|cognizant|persistent|tech-mahindra|life-republic|kolte-patil|echoes|duet|atmos|aros|universe|canvas|qrious|24k-espada|espada|sound-of-soul|oro-avenue|i-towers|first-avenue|3rd-avenue|nora|arezo|villas|bhk|row-house|bungalow|villa|plot|duplex|penthouse|commercial|metro|ring-road|school|club|urban-park|expressway|megapolis|godrej|vtp|kohinoor|shapoorji|kasturi|rohan|pride-purple|lodha|sector|avenue|rera|price|floor-plan|brochure|possession|review|site-visit|sample-flat|nri|resale|rent|bhumkar|dange)/i;
+const VALID_SEARCH_TOKEN_RE = /(?:hinjewadi|marunji|wakad|punawale|tathawade|baner|balewadi|mahalunge|kasarsai|gahunje|pirangut|ravet|pcmc|pune|kharadi|wagholi|kothrud|bhugaon|kiwale|mamurdi|pimple-nilakh|pimple-saudagar|pimple-gurav|aundh|pashan|sus|bavdhan|warje|sinhgad|vadgaon|dhayari|nanded|katraj|ambegaon|bibwewadi|kondhwa|undri|mohammadwadi|nibm|wanowrie|hadapsar|magarpatta|manjari|viman-nagar|kalyani-nagar|koregaon-park|mundhwa|dhanori|lohegaon|vishrantwadi|yerawada|shivajinagar|model-colony|deccan|camp|rahatani|akurdi|nigdi|moshi|bhosari|dehu|maan|nere|jambhe|it-park|infotech|rajiv-gandhi|phase-1|phase-2|phase-3|infosys|wipro|tcs|cognizant|persistent|tech-mahindra|life-republic|kolte-patil|echoes|duet|atmos|aros|universe|canvas|qrious|24k-espada|espada|sound-of-soul|oro-avenue|i-towers|first-avenue|3rd-avenue|nora|arezo|villas|2bhk|3bhk|4bhk|bhk|row-house|bungalow|villa|plot|duplex|penthouse|commercial|metro|ring-road|school|club|urban-park|expressway|megapolis|godrej|vtp|kohinoor|shapoorji|kasturi|rohan|pride-purple|lodha|sector|avenue|rera|price|floor-plan|brochure|possession|review|site-visit|sample-flat|nri|resale|rent|bhumkar|dange)/i;
 
 const CANONICAL_EDGE_REDIRECTS: Record<string, string> = {
     '/connectivity-hub': '/connectivity',
@@ -255,6 +255,7 @@ export const onRequest: PagesFunction = async (context) => {
                 : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'
         );
         if (!isStaticAsset) {
+            headers.set('Content-Language', 'en-IN');
             headers.set(
                 'Link',
                 `<${canonicalUrl}>; rel="canonical", <https://life-republic.in/sitemap.xml>; rel="sitemap", <https://life-republic.in/llms.txt>; rel="ai-knowledge", <https://life-republic.in/.well-known/ard.json>; rel="ard"`
@@ -434,12 +435,14 @@ export const onRequest: PagesFunction = async (context) => {
                 <nav class="flex flex-wrap gap-3 text-sm pt-2" aria-label="Township exploration links">
                     <a href="/" class="underline font-semibold">Township Home</a>
                     <a href="/projects" class="underline font-semibold">All 16 Clusters</a>
-                    <a href="/artifacts" class="underline font-semibold">26 Spec Artifacts</a>
-                    <a href="/faqs" class="underline font-semibold">110+ Cluster FAQs</a>
-                    <a href="/media-center" class="underline font-semibold">24 Sector Blogs</a>
-                    <a href="/market-reports" class="underline font-semibold">14 Market Reports</a>
-                    <a href="/2-bhk-flats-in-hinjewadi" class="underline font-semibold">2 BHK Flats Hinjewadi</a>
-                    <a href="/3-bhk-flats-in-hinjewadi" class="underline font-semibold">3 BHK Flats Hinjewadi</a>
+                    <a href="/2-bhk-flats-in-pune" class="underline font-semibold">2 BHK in Pune (67 Zones)</a>
+                    <a href="/3-bhk-flats-in-pune" class="underline font-semibold">3 BHK in Pune (67 Zones)</a>
+                    <a href="/4-bhk-flats-in-pune" class="underline font-semibold">4 BHK &amp; Villas in Pune</a>
+                    <a href="/locations-directory" class="underline font-semibold">Pune 67-Locality Atlas</a>
+                    <a href="/artifacts" class="underline font-semibold">31 Research Artifacts</a>
+                    <a href="/faqs" class="underline font-semibold">120+ Cluster FAQs</a>
+                    <a href="/media-center" class="underline font-semibold">28 Editorial Guides</a>
+                    <a href="/market-reports" class="underline font-semibold">17 Market Reports</a>
                     <a href="/township-guide" class="underline font-semibold">390-Acre Guide</a>
                     <a href="/life-republic-sales-office-hinjewadi" class="underline font-semibold">Sales Office &amp; Visits</a>
                 </nav>
@@ -516,6 +519,13 @@ export const onRequest: PagesFunction = async (context) => {
             .on('link[rel="canonical"]', {
                 element(el) {
                     hasCanonicalTag = true;
+                    if (needsDynamicRewrite()) {
+                        el.setAttribute('href', canonicalUrl);
+                    }
+                }
+            })
+            .on('link[rel="alternate"][hreflang]', {
+                element(el) {
                     if (needsDynamicRewrite()) {
                         el.setAttribute('href', canonicalUrl);
                     }

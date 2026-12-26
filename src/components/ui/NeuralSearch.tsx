@@ -116,38 +116,60 @@ export const NeuralSearch: React.FC<{ isOpen: boolean; onClose: () => void }> = 
                                     ))}
                                 </div>
                             ) : query.length > 0 ? (
-                                <div className="py-12 text-center">
-                                    <div className="text-[#202124] mb-2 font-sans italic text-lg">No matching township results found</div>
-                                    <p className="text-xs text-[#5F6368]">Try searching for a sector name, configuration (2 BHK, 3 BHK, 4 BHK), or cluster like Echoes, Canvas, Duet, or Nora.</p>
+                                <div className="py-10 text-center space-y-3">
+                                    <div className="text-[#202124] font-sans font-bold text-lg">Explore Pune &amp; Life Republic Options</div>
+                                    <p className="text-xs text-[#5F6368] max-w-md mx-auto">
+                                        Compare 2, 3 &amp; 4 BHK homes across Marunji–Hinjewadi and all 67 Pune micro-markets inside Kolte Patil Life Republic &amp; our Pune Atlas.
+                                    </p>
+                                    <div className="flex flex-wrap justify-center gap-2 pt-2">
+                                        <button type="button" onClick={() => { navigate('/2-bhk-flats-in-pune'); onClose(); }} className="px-3 py-1.5 rounded-lg bg-amber-100 text-amber-900 text-xs font-bold">2 BHK in Pune Hub →</button>
+                                        <button type="button" onClick={() => { navigate('/3-bhk-flats-in-pune'); onClose(); }} className="px-3 py-1.5 rounded-lg bg-amber-100 text-amber-900 text-xs font-bold">3 BHK in Pune Hub →</button>
+                                        <button type="button" onClick={() => { navigate('/4-bhk-flats-in-pune'); onClose(); }} className="px-3 py-1.5 rounded-lg bg-amber-100 text-amber-900 text-xs font-bold">4 BHK &amp; Villas in Pune →</button>
+                                        <button type="button" onClick={() => { navigate('/locations-directory'); onClose(); }} className="px-3 py-1.5 rounded-lg bg-gray-100 text-[#202124] text-xs font-bold">All 67 Localities →</button>
+                                    </div>
                                 </div>
                             ) : (
-                                <div className="py-8 px-4">
-                                    <h5 className="text-[10px] font-bold text-[#5F6368] tracking-tight font-semibold mb-6">Recent Intelligence Searches</h5>
-                                    <div className="space-y-3">
+                                <div className="py-6 px-4">
+                                    <h5 className="text-[10px] font-bold text-[#5F6368] tracking-tight font-semibold mb-4">Popular Pune &amp; Township Searches</h5>
+                                    <div className="flex flex-wrap gap-2 mb-6">
+                                        {['2 BHK in Pune', '3 BHK in Pune', '4 BHK in Pune', '2 BHK in Wakad', '3 BHK in Baner', '4 BHK in Kharadi', 'Sector R7', 'Echoes R31'].map((chip) => (
+                                            <button
+                                                key={chip}
+                                                type="button"
+                                                onClick={() => setQuery(chip)}
+                                                className="px-3 py-1.5 rounded-full bg-[#F8F9FA] border border-gray-200 hover:border-amber-600 text-xs font-semibold text-[#202124] transition-colors"
+                                            >
+                                                {chip}
+                                            </button>
+                                        ))}
+                                    </div>
+                                    <h5 className="text-[10px] font-bold text-[#5F6368] tracking-tight font-semibold mb-3">Recent Intelligence Searches</h5>
+                                    <div className="space-y-2">
                                         {(history.searchQueries && history.searchQueries.length > 0) ? history.searchQueries.map((q, i) => (
                                             <button 
                                                 key={i}
+                                                type="button"
                                                 onClick={() => setQuery(q)}
-                                                className="flex items-center gap-3 text-sm text-[#5F6368] hover:rainbow-text-clip font-bold transition-colors"
+                                                className="flex items-center gap-3 text-sm text-[#5F6368] hover:text-amber-700 font-bold transition-colors"
                                             >
                                                 <Search size={14} /> {q}
                                             </button>
                                         )) : (
-                                            <div className="text-sm text-[#5F6368] italic">No recent searches. Try '2 BHK' or 'Universe'.</div>
+                                            <div className="text-sm text-[#5F6368] italic">Try '2bhk in baner', '3bhk in wakad', or 'Echoes'.</div>
                                         )}
                                     </div>
 
-                                    <div className="mt-10 grid grid-cols-2 gap-4">
-                                        <div className="p-6 rounded-3xl bg-white/5 border border-secondary/10">
-                                            <Sparkles className="rainbow-text-clip font-bold mb-3" size={20} />
-                                            <h6 className="font-bold text-[#202124] text-sm mb-1">PSEO Hubs</h6>
-                                            <p className="text-[10px] text-[#5F6368] leading-relaxed">Instantly access 73+ hyper-local sector landing pages.</p>
-                                        </div>
-                                        <div className="p-6 rounded-3xl bg-accent/5 border border-accent/10">
-                                            <Command className="rainbow-text-clip font-bold mb-3" size={20} />
-                                            <h6 className="font-bold text-[#202124] text-sm mb-1">Power Queries</h6>
-                                            <p className="text-[10px] text-[#5F6368] leading-relaxed">Search by configuration, price bracket, or infrastructure layer.</p>
-                                        </div>
+                                    <div className="mt-6 grid grid-cols-2 gap-4">
+                                        <button type="button" onClick={() => { navigate('/2-bhk-flats-in-pune'); onClose(); }} className="p-4 rounded-2xl bg-[#F8F9FA] border border-gray-200 text-left hover:border-amber-600 transition-all">
+                                            <Sparkles className="text-amber-700 mb-2" size={18} />
+                                            <h6 className="font-bold text-[#202124] text-sm mb-1">2, 3 &amp; 4 BHK Pune Hubs</h6>
+                                            <p className="text-[10px] text-[#5F6368] leading-relaxed">Compare Life Republic &amp; Pune micro-markets across 67 localities.</p>
+                                        </button>
+                                        <button type="button" onClick={() => { navigate('/locations-directory'); onClose(); }} className="p-4 rounded-2xl bg-amber-50 border border-amber-200 text-left hover:border-amber-600 transition-all">
+                                            <Command className="text-amber-700 mb-2" size={18} />
+                                            <h6 className="font-bold text-[#202124] text-sm mb-1">67-Locality Pune Atlas</h6>
+                                            <p className="text-[10px] text-[#5F6368] leading-relaxed">Pune West, PCMC, East, South &amp; 24K portfolio matrix.</p>
+                                        </button>
                                     </div>
                                 </div>
                             )}

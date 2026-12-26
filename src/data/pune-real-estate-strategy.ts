@@ -1228,22 +1228,167 @@ export const GOOGLE_HELPFUL_CONTENT_GUARDRAILS = [
     },
 ];
 
+export interface PuneTypologyHubConfig {
+    key: '2bhk' | '3bhk' | '4bhk';
+    path: string;
+    shortLabel: string;
+    seoTitle: string;
+    seoDescription: string;
+    h1: string;
+    heroSummary: string;
+    answerQuestion: string;
+    answerText: string;
+    priceBand: string;
+    carpetBand: string;
+    lifeRepublicClusterIds: string[];
+    externalPortfolioHighlights: { name: string; locality: string; zone: PuneRegionalZone; config: string }[];
+    faqs: { question: string; answer: string }[];
+}
+
+export const PUNE_TYPOLOGY_HUBS: Record<'2bhk' | '3bhk' | '4bhk', PuneTypologyHubConfig> = {
+    '2bhk': {
+        key: '2bhk',
+        path: '/2-bhk-flats-in-pune',
+        shortLabel: '2 BHK Flats in Pune (All 67 Micro-Markets)',
+        seoTitle: '2 BHK Flats in Pune (67 Micro-Markets) | Kolte Patil',
+        seoDescription: 'Compare verified 2 & 2.5 BHK flats across Pune West, PCMC, East & South. Anchored by Kolte Patil Life Republic Hinjewadi (Duet, Echoes, Qrious, Aros, Atmos from ₹78L*–₹79L*) plus Little Earth & Wagholi.',
+        h1: '2 BHK & 2.5 BHK Flats in Pune Across 67 Micro-Markets',
+        heroSummary: 'Whether comparing Hinjewadi, Marunji, Wakad, Baner, Punawale, Tathawade, Kiwale, Kharadi, Wagholi, Sinhgad Road, or Katraj, inspect verified carpet sizes, commute trade-offs, and Kolte-Patil 2 BHK communities.',
+        answerQuestion: 'Which Pune Micro-Market & Kolte-Patil Project Offers the Best 2 BHK Value in 2026?',
+        answerText: 'Inside Pune West’s IT corridor, Kolte Patil Life Republic (Survey No. 74, Marunji–Hinjewadi) anchors 2 BHK & 2.5 BHK value starting ₹78L*–₹79L* (Duet R34 P52100079424, Echoes R31 PM1261012502409, Qrious R14 P52100079623, Aros R13 P52100047921, Atmos R22 P52100051765) plus ready Universe/Arezo/ORO Avenue resale. Across sibling Pune zones, buyers compare Little Earth (Kiwale–Mamurdi), The Winds (Bhugaon), Springshire & IVY Estate (Wagholi), Tuscan Parkland (Kharadi), Crown (Moshi P52100020978), and Three Jewels Moonstone (Katraj).',
+        priceBand: 'Life Republic ₹78L* – ₹1.18 Cr*',
+        carpetBand: '560 – 978 sq.ft. RERA Carpet',
+        lifeRepublicClusterIds: ['duet', 'echoes', 'qrious', 'aros', 'atmos', 'universe', 'arezo', 'oro-avenue'],
+        externalPortfolioHighlights: [
+            { name: 'Kolte Patil Little Earth', locality: 'Kiwale – Mamurdi Road', zone: 'PCMC', config: '2 & 2.5 BHK Community Homes' },
+            { name: 'Kolte Patil The Winds', locality: 'Bhugaon', zone: 'Pune West', config: '2 & 2.5 BHK Hill Residences' },
+            { name: 'Kolte Patil Western Avenue', locality: 'Wakad', zone: 'Pune West', config: '2 BHK Established Community' },
+            { name: 'Kolte Patil Green Olive', locality: 'Hinjewadi Phase 1', zone: 'Pune West', config: '2 BHK Ready Apartments' },
+            { name: 'Kolte Patil Crown', locality: 'Moshi – Alandi Rd', zone: 'PCMC', config: '2 BHK (RERA P52100020978)' },
+            { name: 'Kolte Patil Tuscan Parkland', locality: 'Kharadi', zone: 'Pune East', config: '2 BHK Near EON IT Park' },
+            { name: 'Kolte Patil Springshire & IVY Estate', locality: 'Wagholi', zone: 'Pune East', config: '2 BHK Gated Enclaves' },
+            { name: 'Kolte Patil Three Jewels Moonstone', locality: 'Katraj', zone: 'Pune South', config: '2 BHK Community Flats' },
+        ],
+        faqs: [
+            {
+                question: 'Where can I buy 2 BHK flats by Kolte Patil across Pune micro-markets?',
+                answer: 'Kolte Patil Life Republic in Marunji–Hinjewadi offers active 2 & 2.5 BHK clusters (Duet R34, Echoes R31, Qrious R14, Aros R13, Atmos R22) plus ready resale sectors. Beyond Life Republic, Kolte-Patil’s Pune portfolio spans Little Earth (Kiwale), Crown (Moshi), The Winds (Bhugaon), Western Avenue (Wakad), Green Olive (Hinjewadi Ph 1), Tuscan Parkland (Kharadi), Springshire/IVY Estate (Wagholi), and Three Jewels Moonstone (Katraj).',
+            },
+            {
+                question: 'Why do Pune 2 BHK buyers from Wakad, Baner, Tathawade & Punawale shortlist Life Republic?',
+                answer: 'Unlike congested standalone plots in Punawale, Tathawade, or outer Wakad, Kolte Patil Life Republic provides a 390-acre integrated township with a 150-ft Spine Road, Crimson Anisha Global School, captive 2.5 MLD water management, and high 6.3%–7.1% IT rental yields.',
+            },
+            {
+                question: 'Are 1 BHK flats sold at Life Republic Pune alongside 2 BHK homes?',
+                answer: 'No. Zero 1 BHK apartments exist inside Kolte Patil Life Republic Hinjewadi—entry configurations start strictly at spacious 2 BHK residences from ₹78L*–₹79L* for superior family livability.',
+            },
+        ],
+    },
+    '3bhk': {
+        key: '3bhk',
+        path: '/3-bhk-flats-in-pune',
+        shortLabel: '3 BHK Flats in Pune (All 67 Micro-Markets)',
+        seoTitle: '3 BHK Flats in Pune (67 Micro-Markets) | Kolte Patil',
+        seoDescription: 'Explore 3 & 3.5 BHK flats across Pune West, PCMC, East & South. Compare Kolte Patil Life Republic Atmos R22, Aros R13, Qrious R14 & Canvas R5 (from ₹1.15Cr*) alongside 24K Baner, Bavdhan, Kharadi & Undri.',
+        h1: '3 BHK & 3.5 BHK Luxury Flats in Pune Across 67 Micro-Markets',
+        heroSummary: 'Detailed comparison of 3 BHK family apartments across Pune West, PCMC, East, South & Central—matching spacious RERA carpet plates inside Life Republic Marunji–Hinjewadi with Kolte-Patil’s 24K and regional Pune communities.',
+        answerQuestion: 'How Do Kolte Patil Life Republic 3 BHK Homes Compare Across Pune’s Micro-Markets?',
+        answerText: 'Buyers comparing Baner, Balewadi, Wakad, Pimple Nilakh, Kharadi, Kothrud, Bavdhan, and Undri frequently benchmark 3 BHK living at Kolte Patil Life Republic: Atmos (R22, ₹1.15Cr*), Aros (R13, ₹1.18Cr*), Qrious (R14, ₹1.25Cr*), and flagship 40-storey Canvas (R5, 1,332–1,710 sq.ft., from ₹1.59Cr*). External Pune Kolte-Patil 3 BHK offerings include 24K Altura & 24K Sereno (Baner), 24K Stargaze (Bavdhan), The Winds (Bhugaon), Little Earth (Kiwale), Tuscan Parkland (Kharadi), Springshire (Wagholi), Three Jewels (Katraj), and Centria (Undri).',
+        priceBand: 'Life Republic ₹1.15 Cr* – ₹2.10 Cr*',
+        carpetBand: '1,007 – 1,710 sq.ft. RERA Carpet',
+        lifeRepublicClusterIds: ['atmos', 'aros', 'qrious', 'canvas', 'first-avenue', '3rd-avenue'],
+        externalPortfolioHighlights: [
+            { name: 'Kolte Patil 24K Altura & 24K Sereno', locality: 'Baner', zone: 'Pune West', config: '3 BHK Ultra-Luxury Series' },
+            { name: 'Kolte Patil 24K Stargaze', locality: 'Bavdhan', zone: 'Pune West', config: '3 BHK Hill-Top Residences' },
+            { name: 'Kolte Patil 24K Manor / Atria / Opula', locality: 'Pimple Nilakh', zone: 'Pune West', config: 'Premium Luxury Enclaves' },
+            { name: 'Kolte Patil The Winds', locality: 'Bhugaon', zone: 'Pune West', config: '3 BHK Valley Homes' },
+            { name: 'Kolte Patil Little Earth', locality: 'Kiwale – Mamurdi Road', zone: 'PCMC', config: '3 BHK Integrated Community' },
+            { name: 'Kolte Patil Tuscan Parkland', locality: 'Kharadi', zone: 'Pune East', config: '3 BHK Podium High-Rise' },
+            { name: 'Kolte Patil Centria', locality: 'Undri (Off NIBM Rd)', zone: 'Pune South', config: '3 BHK & Garden Residences' },
+            { name: 'Kolte Patil Three Jewels Moonstone', locality: 'Katraj', zone: 'Pune South', config: '3 BHK Community Flats' },
+        ],
+        faqs: [
+            {
+                question: 'Which Kolte Patil sectors inside Life Republic offer active 3 BHK & 3.5 BHK flats?',
+                answer: 'Active 3 BHK options span Aros (Sector R13), Atmos (Sector R22, dec 2028 target), Qrious (Sector R14 Smart Homes), and flagship G+4P+40 Canvas (Sector R5, offering 3 BHK Portrait 1,332 sq.ft., Landscape 1,452–1,496 sq.ft., and 3.5 BHK Macro 1,710 sq.ft.).',
+            },
+            {
+                question: 'How does Canvas Sector R5 compare with 3 BHK projects in Baner or Wakad?',
+                answer: 'Canvas R5 delivers larger 1,332–1,710 sq.ft. carpet decks inside a 390-acre walkable township with Anisha Global School, whereas standalone Wakad or Baner towers often sit on smaller plots at higher per-sq-ft costs without campus greens.',
+            },
+        ],
+    },
+    '4bhk': {
+        key: '4bhk',
+        path: '/4-bhk-flats-in-pune',
+        shortLabel: '4 BHK Flats & Villas in Pune (All 67 Micro-Markets)',
+        seoTitle: '4 BHK Flats & Villas in Pune (67 Zones) | Kolte Patil',
+        seoDescription: 'Flagship 4 BHK flats, row houses & villas across Pune. Explore Kolte Patil Life Republic Canvas R5 (2,023 sq.ft.), 24K Espada Row Villas, Sound of Soul, Signature Villas & Nora Plots alongside 24K Baner & Bavdhan.',
+        h1: '4 BHK Luxury Flats, Row Houses & Villas in Pune Across 67 Micro-Markets',
+        heroSummary: 'Low-density 4 BHK sky apartments, private-elevator row villas, and gated bungalow land across Pune West, PCMC, East, South & Central—headlined by Life Republic’s Canvas R5, 24K Espada, Sound of Soul, and 24K Baner/Bavdhan estates.',
+        answerQuestion: 'What Are the Premier 4 BHK Apartments, Row Houses & Villa Options in Pune by Kolte-Patil?',
+        answerText: 'Inside Pune West’s largest 390-acre integrated township, Kolte Patil Life Republic offers 4 BHK Mega sky residences in Canvas (Sector R5, 2,023 sq.ft. carpet, RERA P52100077008), 24K Espada 4 & 5 BHK Row Houses (Sector R31, ₹3.40 Cr*, P52100002646), ready 4 BHK Sound of Soul Row Houses (Sector R17-A, ₹2.90 Cr*, P52100049289), Signature Villas (₹3.50 Cr*), and Nora NA Bungalow Plots (Sector R17-B, ₹1.80 Cr*). Beyond Hinjewadi, Kolte-Patil serves 4 BHK luxury buyers across Baner (24K Altura, 24K Sereno), Bavdhan (24K Stargaze), Kharadi (Tuscan Parkland), and Wagholi (IVY Row Houses).',
+        priceBand: 'Life Republic ₹1.80 Cr* – ₹3.50 Cr*+',
+        carpetBand: '2,023 – 3,618+ sq.ft. Carpet / Estate',
+        lifeRepublicClusterIds: ['canvas', '24k-espada', 'sound-of-soul', 'villas', 'nora'],
+        externalPortfolioHighlights: [
+            { name: 'Kolte Patil 24K Altura & 24K Sereno', locality: 'Baner', zone: 'Pune West', config: '4 BHK Sky Luxury Residences' },
+            { name: 'Kolte Patil 24K Stargaze', locality: 'Bavdhan', zone: 'Pune West', config: '4 BHK Hill-View Estates' },
+            { name: 'Kolte Patil 24K Manor / Atria / Opula', locality: 'Pimple Nilakh', zone: 'Pune West', config: 'Ultra-Luxury Community' },
+            { name: 'Kolte Patil Tuscan Parkland', locality: 'Kharadi', zone: 'Pune East', config: '4 BHK Near EON IT Park' },
+            { name: 'Kolte Patil IVY Row Houses', locality: 'Wagholi', zone: 'Pune East', config: '4 BHK Row Houses' },
+            { name: 'Kolte Patil The Reserve', locality: 'Sinhgad Rd / Vadgaon', zone: 'Pune South', config: 'Riverside Luxury Living' },
+        ],
+        faqs: [
+            {
+                question: 'Where can buyers find 4 BHK row houses vs 4 BHK high-rise flats in Kolte Patil Life Republic?',
+                answer: 'Choose Canvas Sector R5 (RERA P52100077008) for 4 BHK Mega high-rise living (2,023 sq.ft. RERA carpet), 24K Espada Sector R31 (₹3.40 Cr*) or ready Sound of Soul Sector R17-A (₹2.90 Cr*) for 4–5 BHK row villas with private gardens, or Nora Sector R17-B (₹1.80 Cr*) for custom bungalow plots.',
+            },
+            {
+                question: 'How does buying a 4 BHK estate in Life Republic compare to Baner, Koregaon Park, or Kharadi?',
+                answer: 'At ₹1.80 Cr*–₹3.50 Cr*, Life Republic delivers villa land equity, private lift row houses, and 40-storey sky decks inside a 70% green 390-acre campus—often at substantially more generous carpet area per rupee than crowded central or Koregaon Park / Baner plots.',
+            },
+        ],
+    },
+};
+
+export function normalizeRealEstateQuery(raw: string): string {
+    return (raw || '')
+        .toLowerCase()
+        .replace(/(\d+(?:\.\d+)?)\s*bhk/gi, '$1 bhk')
+        .replace(/[^a-z0-9\s.-]/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+}
+
+export function detectBhkConfigIntent(raw: string): '2bhk' | '3bhk' | '4bhk' | null {
+    const q = normalizeRealEstateQuery(raw);
+    if (/\b4(\.5)?\s*bhk\b|\b5\s*bhk\b|\bvilla|\brow\s*house|\bbungalow|\bpenthouse/.test(q)) return '4bhk';
+    if (/\b3(\.5)?\s*bhk\b|\bduplex/.test(q)) return '3bhk';
+    if (/\b2(\.5)?\s*bhk\b/.test(q)) return '2bhk';
+    return null;
+}
+
 const QUERY_STOPWORDS = new Set([
     'tell', 'me', 'about', 'what', 'where', 'when', 'which', 'how', 'is', 'are', 'the', 'and',
     'in', 'on', 'at', 'to', 'of', 'for', 'by', 'with', 'from', 'vs', 'or', 'kolte', 'patil', 'pune',
+    'flats', 'flat', 'apartments', 'apartment', 'homes', 'home', 'buy', 'price', 'projects', 'project', 'bhk',
 ]);
 
 export function searchPuneStrategy(rawQuery: string): {
     microMarkets: PuneMicroMarketProfile[];
     puneProjects: KoltePatilPuneProject[];
     precincts: LifeRepublicPrecinctMap[];
+    detectedBhk: '2bhk' | '3bhk' | '4bhk' | null;
 } {
-    const q = (rawQuery || '').toLowerCase().replace(/[^a-z0-9\s-]/g, ' ').replace(/\s+/g, ' ').trim();
+    const q = normalizeRealEstateQuery(rawQuery);
+    const detectedBhk = detectBhkConfigIntent(rawQuery);
     if (!q) {
         return {
             microMarkets: PUNE_67_MICRO_MARKETS.slice(0, 6),
             puneProjects: KOLTE_PATIL_PUNE_PORTFOLIO.slice(0, 6),
             precincts: LIFE_REPUBLIC_PRECINCTS.slice(0, 4),
+            detectedBhk: null,
         };
     }
     const meaningfulTokens = q.split(' ').filter((t) => t.length >= 2 && !QUERY_STOPWORDS.has(t));
@@ -1288,5 +1433,6 @@ export function searchPuneStrategy(rawQuery: string): {
             (pr) => `${pr.mappedSectors} ${pr.primaryClusters.join(' ')}`,
             5
         ),
+        detectedBhk,
     };
 }

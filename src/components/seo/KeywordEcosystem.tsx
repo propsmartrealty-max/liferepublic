@@ -82,8 +82,11 @@ export const KeywordEcosystem: React.FC = () => {
                         </div>
                         <ul className="space-y-1.5 text-[11px] text-gray-700">
                             <li><Link to="/2-bhk-flats-in-hinjewadi" className="hover:text-amber-700 hover:underline block">2 BHK &amp; 2.5 BHK Smart Flats (₹78L*+)</Link></li>
+                            <li><Link to="/2-bhk-flats-in-pune" className="hover:text-amber-700 hover:underline block">2 BHK Flats Across 67 Pune Localities</Link></li>
                             <li><Link to="/3-bhk-flats-in-hinjewadi" className="hover:text-amber-700 hover:underline block">3 BHK Luxury Residences (₹1.15Cr*+)</Link></li>
+                            <li><Link to="/3-bhk-flats-in-pune" className="hover:text-amber-700 hover:underline block">3 BHK Flats Across 67 Pune Localities</Link></li>
                             <li><Link to="/4-bhk-flats-in-hinjewadi" className="hover:text-amber-700 hover:underline block">4 BHK Sky Residences — Canvas R5</Link></li>
+                            <li><Link to="/4-bhk-flats-in-pune" className="hover:text-amber-700 hover:underline block">4 BHK Flats &amp; Villas in Pune</Link></li>
                             <li><Link to="/row-houses-in-life-republic" className="hover:text-amber-700 hover:underline block">24K Espada 4 &amp; 5 BHK Row Villas</Link></li>
                             <li><Link to="/luxury-villas-near-hinjewadi" className="hover:text-amber-700 hover:underline block">Sound of Soul &amp; Signature Villas</Link></li>
                             <li><Link to="/plots-in-hinjewadi" className="hover:text-amber-700 hover:underline block">Nora NA Bungalow Plots (Sector R17B)</Link></li>

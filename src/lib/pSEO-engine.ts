@@ -66,7 +66,15 @@ export const pSEOMatrix = {
         { key: 'it-park', title: 'Rajiv Gandhi Infotech Park', commute: '5 mins (2.8 km)', distance: '2.8 km', aliases: ['it-park', 'infotech-park', 'tech-park', 'tcs-infosys'] },
         { key: 'gahunje', title: 'Gahunje Expressway Corridor', commute: '10 mins (7.0 km)', distance: '7.0 km', aliases: ['gahunje', 'expressway', 'mumbai-pune-expressway'] },
         { key: 'pirangut', title: 'Pirangut Corridor', commute: '15 mins (11.0 km)', distance: '11.0 km', aliases: ['pirangut'] },
-        { key: 'ravet', title: 'Ravet', commute: '10 mins (6.8 km)', distance: '6.8 km', aliases: ['ravet'] }
+        { key: 'ravet', title: 'Ravet', commute: '10 mins (6.8 km)', distance: '6.8 km', aliases: ['ravet'] },
+        { key: 'kharadi', title: 'Kharadi & EON IT Corridor', commute: '45–55 mins (Cross-City IT Link)', distance: '31.0 km', aliases: ['kharadi', 'eon-it-park', 'eon'] },
+        { key: 'wagholi', title: 'Wagholi', commute: '55 mins (East Corridor)', distance: '35.0 km', aliases: ['wagholi'] },
+        { key: 'viman-nagar', title: 'Viman Nagar', commute: '38–45 mins (Airport Corridor)', distance: '25.0 km', aliases: ['viman-nagar', 'kalyani-nagar', 'koregaon-park', 'mundhwa', 'hadapsar', 'magarpatta', 'manjari', 'dhanori', 'lohegaon', 'vishrantwadi', 'yerawada'] },
+        { key: 'pimple-nilakh', title: 'Pimple Nilakh & Pimple Saudagar', commute: '15–19 mins', distance: '9.5 km', aliases: ['pimple-nilakh', 'pimple-saudagar', 'pimple-gurav', 'aundh', 'pashan', 'rahatani'] },
+        { key: 'kothrud', title: 'Kothrud, Bavdhan & Bhugaon', commute: '20–30 mins (NH-48 / Paud Link)', distance: '15.0 km', aliases: ['kothrud', 'bhugaon', 'bavdhan-budruk', 'warje', 'wakad-baner-link-road'] },
+        { key: 'kiwale', title: 'Kiwale, Mamurdi & Dehu Road', commute: '14–22 mins (Expressway Node)', distance: '9.5 km', aliases: ['kiwale', 'mamurdi', 'dehu-road', 'akurdi', 'nigdi', 'moshi', 'bhosari'] },
+        { key: 'sinhgad-road', title: 'Sinhgad Road, Katraj & South Pune', commute: '28–45 mins (Bypass Belt)', distance: '22.0 km', aliases: ['sinhgad-road', 'vadgaon-budruk', 'dhayari', 'nanded-city', 'katraj', 'ambegaon', 'bibwewadi', 'kondhwa', 'undri', 'mohammadwadi', 'nibm', 'wanowrie'] },
+        { key: 'shivajinagar', title: 'Shivajinagar & Central Pune', commute: '28–35 mins (Metro Line 3 Axis)', distance: '19.0 km', aliases: ['shivajinagar', 'model-colony', 'deccan', 'camp', 'maan', 'nere', 'jambhe'] }
     ],
     entities: [
         { key: 'kolte-patil-life-republic', title: 'Kolte Patil Life Republic', sector: '390-Acre Master Township', rera: 'PM1261012502409', aliases: ['kolte-patil-life-republic', 'kolte-patil', 'life-republic'] },
@@ -128,9 +136,10 @@ export interface SiloData {
 }
 
 export const extractSiloData = (rawSlug: string): SiloData => {
-    // Normalize input: decode, replace spaces/underscores with hyphens, lowercase
+    // Normalize input: decode, separate 2bhk/3bhk/4bhk, replace spaces with hyphens, lowercase
     let cleaned = decodeURIComponent(rawSlug || '')
         .toLowerCase()
+        .replace(/(\d+(?:\.\d+)?)\s*bhk/g, '$1-bhk')
         .replace(/[\s_+]+/g, '-')
         .replace(/[^a-z0-9-.]/g, '')
         .replace(/-+/g, '-');
@@ -161,7 +170,7 @@ export const extractSiloData = (rawSlug: string): SiloData => {
 
     // Fallbacks
     const intentObj = intentMatch || { key: 'premium', title: 'Premium Lifestyle Apartments', aliases: [] };
-    const configObj = configMatch || { key: '2-bhk-flats', title: '2 & 3 BHK Flats', bhk: 2, minPrice: '₹62 Lakhs*', maxPrice: '₹1.35 Cr*', lowPriceNum: 6200000, highPriceNum: 13500000, aliases: [] };
+    const configObj = configMatch || { key: '2-bhk-flats', title: '2 & 3 BHK Flats', bhk: 2, minPrice: '₹78 Lakhs*', maxPrice: '₹1.35 Cr*', lowPriceNum: 7800000, highPriceNum: 13500000, aliases: [] };
     const locationObj = locationMatch || { key: 'hinjewadi', title: 'Hinjewadi Pune', commute: '7 mins (4.0 km)', distance: '4.0 km', aliases: [] };
     const entityObj = entityMatch || { key: 'kolte-patil-life-republic', title: 'Kolte Patil Life Republic', sector: '390-Acre Master Township', rera: 'PM1261012502409', aliases: [] };
 
@@ -389,14 +398,14 @@ export const extractSiloData = (rawSlug: string): SiloData => {
                         </tr>
                         <tr class="bg-gray-50/30">
                             <td class="p-3.5 border border-gray-200 font-medium">2 BHK Smart Residences</td>
-                            <td class="p-3.5 border border-gray-200 font-semibold">₹58 - 72 Lakhs*</td>
-                            <td class="p-3.5 border border-gray-200 text-[#5F6368]">560 - 682 sq.ft.</td>
+                            <td class="p-3.5 border border-gray-200 font-semibold">₹78 - 89 Lakhs*</td>
+                            <td class="p-3.5 border border-gray-200 text-[#5F6368]">740 - 840 sq.ft.</td>
                             <td class="p-3.5 border border-gray-200 text-emerald-600">Registered</td>
                         </tr>
                         <tr class="bg-white">
-                            <td class="p-3.5 border border-gray-200 font-medium">2 BHK Premium Flats</td>
-                            <td class="p-3.5 border border-gray-200 font-semibold">₹62 - 85 Lakhs*</td>
-                            <td class="p-3.5 border border-gray-200 text-[#5F6368]">680 - 820 sq.ft.</td>
+                            <td class="p-3.5 border border-gray-200 font-medium">2.5 BHK &amp; Study Flats</td>
+                            <td class="p-3.5 border border-gray-200 font-semibold">₹92 Lakhs - 1.15 Cr*</td>
+                            <td class="p-3.5 border border-gray-200 text-[#5F6368]">963 - 978 sq.ft.</td>
                             <td class="p-3.5 border border-gray-200 text-emerald-600">Registered</td>
                         </tr>
                         <tr class="bg-gray-50/30">

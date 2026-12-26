@@ -28,9 +28,12 @@ function walkDir(dir: string, callback: (filepath: string) => void) {
     });
 }
 
+const seenTitles = new Map<string, string>();
+
 const titleRegex = /<title>(.*?)<\/title>/gi;
 const descRegex = /<meta name="description" content="(.*?)"/gi;
 const canonicalRegex = /<link rel="canonical" href="(.*?)"/gi;
+const hreflangRegex = /<link\s+[^>]*rel=["']alternate["'][^>]*hreflang=["'](en-IN|x-default)["'][^>]*href=["']([^"']*)["'][^>]*>/gi;
 const ogImageAltRegex = /<meta\s+[^>]*property=["']og:image:alt["'][^>]*content=["']([^"']*)["'][^>]*>/i;
 const twitterImageAltRegex = /<meta\s+[^>]*name=["']twitter:image:alt["'][^>]*content=["']([^"']*)["'][^>]*>/i;
 const schemaRegex = /<script\s+[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi;
@@ -136,25 +139,79 @@ walkDir(DIST_DIR, (filepath) => {
         console.error(`❌ [Anomaly: SEO] Missing JSON-LD Schema (application/ld+json) in ${relativePath}`);
         errorCount++;
     } else {
-        // Verify JSON validity and ensure zero duplicate AggregateRatings per entity @id
+        // Verify JSON validity, defined #primaryimage nodes, and zero duplicate AggregateRatings per entity @id
         const aggIds = new Set<string>();
+        const definedIds = new Set<string>();
+        const referencedPrimaryImageIds = new Set<string>();
         for (const s of schemas) {
             try {
                 const parsed = JSON.parse(s[1]);
                 const items = Array.isArray(parsed) ? parsed : parsed['@graph'] || [parsed];
                 for (const item of items) {
-                    if (item && item.aggregateRating) {
-                        const key = item['@id'] || item.name || item['@type'] || 'default';
-                        if (aggIds.has(key)) {
-                            console.error(`❌ [Anomaly: RichResults] Duplicate AggregateRating for "${key}" in ${relativePath}`);
-                            errorCount++;
+                    if (item && typeof item === 'object') {
+                        if (typeof item['@id'] === 'string') {
+                            definedIds.add(item['@id']);
                         }
-                        aggIds.add(key);
+                        if (item.primaryImageOfPage && typeof item.primaryImageOfPage['@id'] === 'string') {
+                            referencedPrimaryImageIds.add(item.primaryImageOfPage['@id']);
+                        }
+                        if (item.aggregateRating) {
+                            const key = item['@id'] || item.name || item['@type'] || 'default';
+                            if (aggIds.has(key)) {
+                                console.error(`❌ [Anomaly: RichResults] Duplicate AggregateRating for "${key}" in ${relativePath}`);
+                                errorCount++;
+                            }
+                            aggIds.add(key);
+                        }
                     }
                 }
             } catch (e: any) {
                 console.error(`❌ [Anomaly: SEO] Malformed JSON-LD in ${relativePath}: ${e.message}`);
                 errorCount++;
+            }
+        }
+        for (const refId of referencedPrimaryImageIds) {
+            if (!definedIds.has(refId)) {
+                console.error(`❌ [Anomaly: JSON-LD] Dangling primaryImageOfPage reference "${refId}" with no ImageObject node in ${relativePath}`);
+                errorCount++;
+            }
+        }
+    }
+
+    // HTML5 Living Standard & Canonical Calibration Verification
+    if (!/^<!doctype html>/i.test(content.trimStart()) || !/<html\s+lang="en-IN"/i.test(content)) {
+        console.error(`❌ [Anomaly: HTML5] Missing <!doctype html> or <html lang="en-IN"> in ${relativePath}`);
+        errorCount++;
+    }
+    const pageCanonical = canonicals[0]?.[1]?.trim() || '';
+    const hreflangMatches = [...content.matchAll(hreflangRegex)];
+    if (pageCanonical && !/^(404|search|thank-you)\.html$/i.test(relativePath)) {
+        if (hreflangMatches.length < 2) {
+            console.error(`❌ [Anomaly: HTML5Hreflang] Missing self-referencing hreflang en-IN/x-default in ${relativePath}`);
+            errorCount++;
+        } else {
+            for (const hl of hreflangMatches) {
+                if (hl[2] !== pageCanonical) {
+                    console.error(`❌ [Anomaly: HTML5Hreflang] Conflicting hreflang "${hl[1]}" -> "${hl[2]}" vs canonical "${pageCanonical}" in ${relativePath}`);
+                    errorCount++;
+                }
+            }
+        }
+    }
+    if (!/^(404|thank-you|index-template)\.html$/i.test(relativePath)) {
+        const rawTitle = titles[0]?.[1]?.trim() || '';
+        const decodedTitle = rawTitle.replace(/&amp;/g, '&');
+        if (decodedTitle.length > 65) {
+            console.error(`❌ [Anomaly: HTML5Title] Title exceeds 65 chars (${decodedTitle.length}) in ${relativePath}: ${decodedTitle}`);
+            errorCount++;
+        }
+        if (!relativePath.startsWith('search/')) {
+            const prevFile = seenTitles.get(decodedTitle);
+            if (prevFile) {
+                console.error(`❌ [Anomaly: HTML5Title] Duplicate title "${decodedTitle}" across ${prevFile} and ${relativePath}`);
+                errorCount++;
+            } else {
+                seenTitles.set(decodedTitle, relativePath);
             }
         }
     }
@@ -212,8 +269,17 @@ walkDir(DIST_DIR, (filepath) => {
         relativePath.startsWith('server/');
     const mainMatch = content.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i);
     if (mainMatch && !isUtilityOrLegal) {
-        const mainHtml = mainMatch[1];
+        const mainCount = [...content.matchAll(/<main\b/gi)].length;
         const h1Matches = [...content.matchAll(/<h1\b[^>]*>([\s\S]*?)<\/h1>/gi)];
+        if (mainCount !== 1 || !content.includes('id="main-content"')) {
+            console.error(`❌ [Anomaly: HTML5Landmark] Expected exactly 1 <main id="main-content"> (found ${mainCount}) in ${relativePath}`);
+            errorCount++;
+        }
+        if (h1Matches.length !== 1) {
+            console.error(`❌ [Anomaly: HTML5Heading] Expected exactly 1 <h1> (found ${h1Matches.length}) in ${relativePath}`);
+            errorCount++;
+        }
+        const mainHtml = mainMatch[1];
         const primaryH1 = (h1Matches[0]?.[1] ?? '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
         if (primaryH1.length < 5) {
             console.error(`❌ [Anomaly: SSRHeading] Missing or empty <h1> in ${relativePath}`);

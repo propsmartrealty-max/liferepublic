@@ -4,7 +4,63 @@ import { buildProjectImageAlt, humanizeImageFilename } from '../lib/image-seo';
 
 const DOMAIN = 'https://life-republic.in';
 
-export const generateGlobalSchema = (path: string = '/') => {
+export interface GlobalSchemaOptions {
+    title?: string;
+    description?: string;
+    image?: string;
+    imageAlt?: string;
+    dateModified?: string;
+}
+
+function classifyWebPageSchemaType(path: string): string {
+    const clean = (path || '/').toLowerCase();
+    if (
+        clean === '/projects' ||
+        clean === '/locations-directory' ||
+        clean === '/artifacts' ||
+        clean === '/faqs' ||
+        clean === '/media-center' ||
+        clean === '/market-reports' ||
+        clean === '/insights' ||
+        clean === '/sitemap' ||
+        /^\/[234]-bhk-flats-in-(?:hinjewadi|pune)/.test(clean)
+    ) {
+        return 'CollectionPage';
+    }
+    if (
+        clean === '/about' ||
+        clean === '/editorial-policy' ||
+        clean === '/township-guide' ||
+        clean === '/township-intelligence' ||
+        clean === '/sustainability'
+    ) {
+        return 'AboutPage';
+    }
+    if (clean === '/contact' || clean === '/life-republic-sales-office-hinjewadi') {
+        return 'ContactPage';
+    }
+    if (clean === '/search' || clean.startsWith('/search/')) {
+        return 'SearchResultsPage';
+    }
+    return 'WebPage';
+}
+
+export const generateGlobalSchema = (path: string = '/', options: GlobalSchemaOptions = {}) => {
+    const normalizedPath = path === '/' ? '/' : path.startsWith('/') ? path : `/${path}`;
+    const pageUrl = `${DOMAIN}${normalizedPath}`;
+    const pageTitle = options.title || 'Kolte Patil Life Republic Hinjewadi | 390-Acre Township';
+    const pageDesc =
+        options.description ||
+        'Explore Kolte Patil Life Republic Hinjewadi, a 390-acre integrated township in Pune with premium 2, 3 & 4 BHK flats and luxury villas.';
+    const primaryImageUrl = options.image
+        ? options.image.startsWith('http')
+            ? options.image
+            : `${DOMAIN}${options.image}`
+        : `${DOMAIN}/hero-new.webp`;
+    const primaryImageAlt =
+        options.imageAlt || `${pageTitle} – Architectural Showcase at Kolte Patil Life Republic Hinjewadi, Pune`;
+    const dateModified = options.dateModified || '2026-12-27';
+
     return {
         '@context': 'https://schema.org',
         '@graph': [
@@ -26,8 +82,9 @@ export const generateGlobalSchema = (path: string = '/') => {
                 'priceRange': '₹78L - ₹3.5Cr',
                 'address': {
                     '@type': 'PostalAddress',
-                    'streetAddress': 'Life Republic Township, Marunji Road',
+                    'streetAddress': 'Survey No. 74, Marunji Road, Hinjewadi-Kasarsai Road',
                     'addressLocality': 'Hinjewadi, Pune',
+                    'addressRegion': 'Maharashtra',
                     'postalCode': '411057',
                     'addressCountry': 'IN'
                 },
@@ -49,7 +106,12 @@ export const generateGlobalSchema = (path: string = '/') => {
                     'longitude': 73.7147
                 },
                 'hasMap': 'https://maps.google.com/?cid=1236873151214041762',
-                'areaServed': ['Hinjewadi', 'Marunji', 'Wakad', 'Baner', 'Pune', 'PCMC', 'West Pune'],
+                'areaServed': [
+                    'Pune', 'Hinjewadi', 'Marunji', 'Wakad', 'Baner', 'Balewadi', 'Mahalunge',
+                    'Pimple Nilakh', 'Bavdhan', 'Bhugaon', 'Kothrud', 'PCMC', 'Tathawade',
+                    'Punawale', 'Kiwale', 'Kharadi', 'Wagholi', 'Viman Nagar', 'Sinhgad Road',
+                    'Katraj', 'Undri', 'West Pune'
+                ],
                 'openingHoursSpecification': [
                     {
                         '@type': 'OpeningHoursSpecification',
@@ -60,13 +122,22 @@ export const generateGlobalSchema = (path: string = '/') => {
                 ]
             },
             {
+                '@type': 'ImageObject',
+                '@id': `${pageUrl}#primaryimage`,
+                'url': primaryImageUrl,
+                'contentUrl': primaryImageUrl,
+                'caption': primaryImageAlt,
+                'representativeOfPage': true
+            },
+            {
                 '@type': 'WebSite',
                 '@id': `${DOMAIN}/#website`,
                 'url': DOMAIN,
                 'name': 'Kolte Patil Life Republic',
-                'description': '390-Acre Integrated Township in Hinjewadi, Pune',
+                'description': '390-Acre Integrated Township in Hinjewadi, Pune & Pune Real Estate Intelligence Portal',
                 'publisher': { '@id': `${DOMAIN}/#organization` },
-                'keywords': 'Kolte Patil Life Republic Hinjewadi, 2 BHK Flats Hinjewadi, 3 BHK Apartments Pune, 24K Espada Row Houses, Nora Bungalow Plots, MahaRERA Township Marunji',
+                'inLanguage': 'en-IN',
+                'keywords': 'Kolte Patil Life Republic Hinjewadi, 2 BHK Flats Pune, 3 BHK Flats Pune, 4 BHK Villas Pune, MahaRERA Township Marunji',
                 'potentialAction': [{
                     '@type': 'SearchAction',
                     'target': `${DOMAIN}/search?q={search_term_string}`,
@@ -74,23 +145,23 @@ export const generateGlobalSchema = (path: string = '/') => {
                 }]
             },
             {
-                '@type': 'WebPage',
-                '@id': `${DOMAIN}${path}#webpage`,
-                'url': `${DOMAIN}${path}`,
-                'name': 'Kolte Patil Life Republic Hinjewadi | Township Site',
+                '@type': classifyWebPageSchemaType(normalizedPath),
+                '@id': `${pageUrl}#webpage`,
+                'url': pageUrl,
+                'name': pageTitle,
                 'isPartOf': { '@id': `${DOMAIN}/#website` },
                 'about': { '@id': `${DOMAIN}/#organization` },
-                'keywords': 'Kolte Patil Life Republic Hinjewadi, Integrated Township Marunji Pune, 2 3 4 BHK Flats Hinjewadi, MahaRERA Registered',
+                'keywords': 'Kolte Patil Life Republic Hinjewadi, Pune Real Estate, 2 3 4 BHK Flats Pune, MahaRERA Registered',
                 'provider': { '@id': `${DOMAIN}/#organization` },
                 'mainEntity': { '@id': `${DOMAIN}/#organization` },
-                'primaryImageOfPage': { '@id': `${DOMAIN}${path}#primaryimage` },
+                'primaryImageOfPage': { '@id': `${pageUrl}#primaryimage` },
                 'inLanguage': 'en-IN',
-                'dateModified': '2026-12-23',
+                'dateModified': dateModified,
                 'speakable': {
                     '@type': 'SpeakableSpecification',
                     'cssSelector': ['.serp-direct-answer', 'h1', 'h2', 'article p', '.faq-answer', '[data-ai-grounding="true"]']
                 },
-                'description': 'Explore Kolte Patil Life Republic Hinjewadi, a 390-acre integrated township in Pune with premium 2, 3 & 4 BHK flats and luxury villas.'
+                'description': pageDesc
             }
         ]
     };

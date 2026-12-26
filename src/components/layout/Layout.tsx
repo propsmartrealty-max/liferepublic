@@ -77,10 +77,16 @@ export const Layout: React.FC<LayoutProps> = ({ children, ariaLabel }) => {
 
   return (
     <div className="min-h-[75vh] bg-transparent flex flex-col font-sans selection:bg-accent selection:text-[#202124] overflow-x-hidden">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[200] focus:px-4 focus:py-2 focus:rounded-lg focus:bg-[#202124] focus:text-white focus:font-bold focus:text-xs focus:shadow-xl"
+      >
+        Skip to main content
+      </a>
       <NRIBar />
       <Navbar />
       <Breadcrumbs />
-      <main className="flex-grow" aria-label={ariaLabel}>
+      <main id="main-content" tabIndex={-1} className="flex-grow focus:outline-none" aria-label={ariaLabel}>
         <div>{children}</div>
       </main>
       <Footer />

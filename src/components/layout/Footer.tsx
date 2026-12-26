@@ -127,7 +127,10 @@ export const Footer: React.FC = () => {
                                 { name: 'Near Marunji Road', path: '/location/flats-near-marunji' },
                                 { name: 'Near Tathawade IT Hub', path: '/location/flats-near-tathawade' },
                                 { name: 'Near Punawale Sector', path: '/location/flats-near-punawale' },
-                                { name: 'Near Wakad Corridor', path: '/location/flats-near-wakad' }
+                                { name: 'Near Wakad Corridor', path: '/location/flats-near-wakad' },
+                                { name: '2 BHK Flats in Pune (67 Zones)', path: '/2-bhk-flats-in-pune' },
+                                { name: '3 BHK Flats in Pune (67 Zones)', path: '/3-bhk-flats-in-pune' },
+                                { name: '4 BHK Homes & Villas in Pune', path: '/4-bhk-flats-in-pune' }
                             ].map((link) => (
                                 <li key={link.name}>
                                     <Link

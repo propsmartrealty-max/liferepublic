@@ -2,6 +2,7 @@ import React, { useContext, useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import { generateGlobalSchema, generateSiteNavigationSchema, generateBreadcrumbSchema } from '../../utils/schemaGenerator';
 import { generateCanonicalURL } from '../../lib/seo-utils';
+import { VERIFIED_CONTENT_DATE } from '../../data/editorial-eeat';
 import seoMatrix from '../../data/seoMatrix.json';
 import { SSRHeadContext } from './SSRHeadContext';
 
@@ -52,6 +53,27 @@ function upsertCanonical(href: string) {
     if (!el) {
         el = document.createElement('link');
         el.setAttribute('rel', 'canonical');
+        document.head.appendChild(el);
+    }
+    if (el.getAttribute('href') !== href) {
+        el.setAttribute('href', href);
+    }
+}
+
+function upsertHreflang(hreflang: string, href: string) {
+    if (typeof document === 'undefined') return;
+    const selector = `link[rel="alternate"][hreflang="${hreflang}"]`;
+    const existing = Array.from(document.head.querySelectorAll(selector));
+    if (existing.length > 1) {
+        for (let i = 1; i < existing.length; i++) {
+            existing[i].remove();
+        }
+    }
+    let el = existing[0] as HTMLLinkElement | undefined;
+    if (!el) {
+        el = document.createElement('link');
+        el.setAttribute('rel', 'alternate');
+        el.setAttribute('hreflang', hreflang);
         document.head.appendChild(el);
     }
     if (el.getAttribute('href') !== href) {
@@ -182,13 +204,6 @@ export const SEO: React.FC<SEOProps> = ({
               )
             : null;
 
-    const allSchemas: Record<string, unknown>[] = [globalSchema as Record<string, unknown>, navSchema as Record<string, unknown>];
-    if (breadcrumbSchema) allSchemas.push(breadcrumbSchema as Record<string, unknown>);
-    if (schema) {
-        if (Array.isArray(schema)) allSchemas.push(...schema);
-        else allSchemas.push(schema);
-    }
-
     const robotsContent = noindex
         ? 'noindex, nofollow'
         : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
@@ -196,7 +211,20 @@ export const SEO: React.FC<SEOProps> = ({
     const resolvedImageAlt = (imageAlt && imageAlt.trim())
         ? imageAlt.trim()
         : `${finalTitle} – Architectural Showcase at Kolte Patil Life Republic Hinjewadi, Pune`;
-    const serializedSchemas = allSchemas.map(s => JSON.stringify(s));
+    const calibratedGlobalSchema = generateGlobalSchema(location.pathname, {
+        title: finalTitle,
+        description: metaDescription,
+        image: fullImage,
+        imageAlt: resolvedImageAlt,
+        dateModified: VERIFIED_CONTENT_DATE,
+    });
+    const calibratedSchemas: Record<string, unknown>[] = [calibratedGlobalSchema as Record<string, unknown>, navSchema as Record<string, unknown>];
+    if (breadcrumbSchema) calibratedSchemas.push(breadcrumbSchema as Record<string, unknown>);
+    if (schema) {
+        if (Array.isArray(schema)) calibratedSchemas.push(...schema);
+        else calibratedSchemas.push(schema);
+    }
+    const serializedSchemas = calibratedSchemas.map(s => JSON.stringify(s));
 
     // SSR Synchronous Head Collection (prevents React 19 hydration duplication)
     if (ssrHead) {
@@ -206,6 +234,8 @@ export const SEO: React.FC<SEOProps> = ({
             { name: 'google-site-verification', content: 'IAyC1c_sDzY_uqhpy2gKk-M0IlkQdxdM_UMA9ukAIWQ' },
             { name: 'description', content: metaDescription },
             { name: 'keywords', content: metaKeywords },
+            { name: 'author', content: 'Kolte Patil Life Republic Editorial Desk' },
+            { name: 'publisher', content: 'Kolte Patil Developers Ltd.' },
             { name: 'robots', content: robotsContent },
             { name: 'application-name', content: 'Life Republic' },
             { name: 'apple-mobile-web-app-title', content: 'Life Republic' },
@@ -214,6 +244,7 @@ export const SEO: React.FC<SEOProps> = ({
             { name: 'geo.position', content: '18.5995;73.7153' },
             { name: 'ICBM', content: '18.5995, 73.7153' },
             { property: 'og:type', content: type },
+            { property: 'og:locale', content: 'en_IN' },
             { property: 'og:url', content: fullCanonical },
             { property: 'og:site_name', content: 'Kolte Patil Life Republic' },
             { property: 'og:title', content: finalTitle },
@@ -227,7 +258,11 @@ export const SEO: React.FC<SEOProps> = ({
             { property: 'twitter:image', content: fullImage },
             { name: 'twitter:image:alt', content: resolvedImageAlt },
         ];
-        ssrHead.links = [{ rel: 'canonical', href: fullCanonical }];
+        ssrHead.links = [
+            { rel: 'canonical', href: fullCanonical },
+            { rel: 'alternate', hreflang: 'en-IN', href: fullCanonical },
+            { rel: 'alternate', hreflang: 'x-default', href: fullCanonical },
+        ];
         ssrHead.schemas = serializedSchemas;
     }
 
@@ -242,11 +277,15 @@ export const SEO: React.FC<SEOProps> = ({
         }
         document.title = finalTitle;
 
-        // Upsert canonical & meta tags
+        // Upsert canonical, self-referencing hreflang & meta tags
         upsertCanonical(fullCanonical);
+        upsertHreflang('en-IN', fullCanonical);
+        upsertHreflang('x-default', fullCanonical);
         upsertMeta('name', 'google-site-verification', 'IAyC1c_sDzY_uqhpy2gKk-M0IlkQdxdM_UMA9ukAIWQ');
         upsertMeta('name', 'description', metaDescription);
         upsertMeta('name', 'keywords', metaKeywords);
+        upsertMeta('name', 'author', 'Kolte Patil Life Republic Editorial Desk');
+        upsertMeta('name', 'publisher', 'Kolte Patil Developers Ltd.');
         upsertMeta('name', 'robots', robotsContent);
         upsertMeta('name', 'application-name', 'Life Republic');
         upsertMeta('name', 'apple-mobile-web-app-title', 'Life Republic');
@@ -256,6 +295,7 @@ export const SEO: React.FC<SEOProps> = ({
         upsertMeta('name', 'ICBM', '18.5995, 73.7153');
 
         upsertMeta('property', 'og:type', type);
+        upsertMeta('property', 'og:locale', 'en_IN');
         upsertMeta('property', 'og:url', fullCanonical);
         upsertMeta('property', 'og:site_name', 'Kolte Patil Life Republic');
         upsertMeta('property', 'og:title', finalTitle);

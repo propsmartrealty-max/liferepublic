@@ -5,10 +5,13 @@ import { SEO } from '../components/seo/SEO';
 import { SERPDirectAnswerCard } from '../components/seo/SERPDirectAnswerCard';
 import { EditorialTrustBanner } from '../components/seo/EditorialTrustBanner';
 import {
+    detectBhkConfigIntent,
     GOOGLE_HELPFUL_CONTENT_GUARDRAILS,
     KOLTE_PATIL_PUNE_PORTFOLIO,
     LIFE_REPUBLIC_PRECINCTS,
+    normalizeRealEstateQuery,
     PUNE_67_MICRO_MARKETS,
+    PUNE_TYPOLOGY_HUBS,
     PUNE_ZONE_SUMMARIES,
     type KoltePatilPuneProject,
     type PuneRegionalZone,
@@ -37,15 +40,21 @@ const LocationsDirectory: React.FC = () => {
     const [selectedAsset, setSelectedAsset] = useState<'All Assets' | KoltePatilPuneProject['assetType']>('All Assets');
     const [searchTerm, setSearchTerm] = useState('');
 
+    const detectedBhk = useMemo(() => detectBhkConfigIntent(searchTerm), [searchTerm]);
+
     const filteredMicroMarkets = useMemo(() => {
-        const q = searchTerm.trim().toLowerCase();
+        const cleanQuery = normalizeRealEstateQuery(searchTerm)
+            .replace(/\b\d+(?:\.\d+)?\s*bhk\b/g, '')
+            .replace(/\b(in|near|pune|flats|flat|homes|apartment|apartments)\b/g, ' ')
+            .replace(/\s+/g, ' ')
+            .trim();
         return PUNE_67_MICRO_MARKETS.filter((item) => {
             const matchesZone = selectedZone === 'All Zones' || item.zone === selectedZone;
             const matchesSearch =
-                !q ||
+                !cleanQuery ||
                 `${item.name} ${item.zone} ${item.demandAnchor} ${item.koltePatilTouchpoints.join(' ')}`
                     .toLowerCase()
-                    .includes(q);
+                    .includes(cleanQuery);
             return matchesZone && matchesSearch;
         });
     }, [selectedZone, searchTerm]);
@@ -60,16 +69,21 @@ const LocationsDirectory: React.FC = () => {
     }, [filteredMicroMarkets, selectedZone]);
 
     const filteredPortfolio = useMemo(() => {
-        const q = searchTerm.trim().toLowerCase();
+        const cleanQuery = normalizeRealEstateQuery(searchTerm)
+            .replace(/\b\d+(?:\.\d+)?\s*bhk\b/g, '')
+            .replace(/\b(in|near|pune|flats|flat|homes|apartment|apartments)\b/g, ' ')
+            .replace(/\s+/g, ' ')
+            .trim();
         return KOLTE_PATIL_PUNE_PORTFOLIO.filter((proj) => {
             const matchesAsset = selectedAsset === 'All Assets' || proj.assetType === selectedAsset;
             const matchesZone = selectedZone === 'All Zones' || proj.zone === selectedZone;
             const matchesSearch =
-                !q ||
-                `${proj.name} ${proj.microMarket} ${proj.configurations} ${proj.zone}`.toLowerCase().includes(q);
+                !cleanQuery ||
+                `${proj.name} ${proj.microMarket} ${proj.configurations} ${proj.zone}`.toLowerCase().includes(cleanQuery) ||
+                (detectedBhk ? proj.configurations.toLowerCase().includes(detectedBhk.replace('bhk', ' ')) : true);
             return matchesAsset && matchesZone && matchesSearch;
         });
-    }, [selectedAsset, selectedZone, searchTerm]);
+    }, [selectedAsset, selectedZone, searchTerm, detectedBhk]);
 
     const directorySchema: Record<string, unknown> = {
         '@context': 'https://schema.org',
@@ -232,6 +246,20 @@ const LocationsDirectory: React.FC = () => {
                             ))}
                         </div>
                     </div>
+                    {detectedBhk && (
+                        <div className="p-4 rounded-2xl bg-amber-50 border border-amber-300 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                            <div className="text-xs text-[#202124]">
+                                <strong>{PUNE_TYPOLOGY_HUBS[detectedBhk].shortLabel}:</strong> Showing Pune micro-markets &amp; Life Republic{' '}
+                                {detectedBhk.replace('bhk', ' BHK')} clusters ({PUNE_TYPOLOGY_HUBS[detectedBhk].priceBand}).
+                            </div>
+                            <Link
+                                to={PUNE_TYPOLOGY_HUBS[detectedBhk].path}
+                                className="px-3.5 py-1.5 rounded-lg bg-[#202124] text-white text-xs font-bold shrink-0 hover:bg-amber-800 transition-colors"
+                            >
+                                Open Dedicated {detectedBhk.replace('bhk', ' BHK')} in Pune Hub →
+                            </Link>
+                        </div>
+                    )}
                     <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-gray-100">
                         <span className="text-xs font-bold text-[#5F6368] mr-2 flex items-center gap-1">
                             <Layers size={14} /> Portfolio Asset Filter:

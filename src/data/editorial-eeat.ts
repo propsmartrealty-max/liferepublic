@@ -1,5 +1,5 @@
-export const VERIFIED_CONTENT_DATE = '2026-12-23';
-export const VERIFIED_CONTENT_LABEL = 'December 23, 2026';
+export const VERIFIED_CONTENT_DATE = '2026-12-27';
+export const VERIFIED_CONTENT_LABEL = 'December 27, 2026';
 export const AUTHORIZED_RERA_AGENT_ID = 'A0321262401295';
 export const MAHARERA_PORTAL_URL = 'https://maharera.maharashtra.gov.in/';
 

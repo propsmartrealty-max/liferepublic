@@ -87,9 +87,13 @@ export const HTMLSitemap: React.FC = () => {
                     <div>
                         <h2 className="text-xl font-bold text-[#202124] border-b border-white/20 pb-2 mb-4 tracking-tight font-medium text-[10px]">By Configuration</h2>
                         <ul className="space-y-3">
-                            <li><Link to="/2-bhk-flats-in-hinjewadi" className="text-gray-600 hover:rainbow-text-clip font-bold transition-colors font-medium">2 BHK Flats</Link></li>
-                            <li><Link to="/3-bhk-flats-in-hinjewadi" className="text-gray-600 hover:rainbow-text-clip font-bold transition-colors font-medium">3 BHK Flats</Link></li>
-                            <li><Link to="/4-bhk-flats-in-hinjewadi" className="text-gray-600 hover:rainbow-text-clip font-bold transition-colors font-medium">4 BHK Luxury Flats</Link></li>
+                            <li><Link to="/2-bhk-flats-in-hinjewadi" className="text-gray-600 hover:rainbow-text-clip font-bold transition-colors font-medium">2 BHK Flats Hinjewadi</Link></li>
+                            <li><Link to="/2-bhk-flats-in-pune" className="text-gray-600 hover:rainbow-text-clip font-bold transition-colors font-medium">2 BHK Flats Across Pune (67 Zones)</Link></li>
+                            <li><Link to="/3-bhk-flats-in-hinjewadi" className="text-gray-600 hover:rainbow-text-clip font-bold transition-colors font-medium">3 BHK Flats Hinjewadi</Link></li>
+                            <li><Link to="/3-bhk-flats-in-pune" className="text-gray-600 hover:rainbow-text-clip font-bold transition-colors font-medium">3 BHK Flats Across Pune (67 Zones)</Link></li>
+                            <li><Link to="/4-bhk-flats-in-hinjewadi" className="text-gray-600 hover:rainbow-text-clip font-bold transition-colors font-medium">4 BHK Luxury Flats Hinjewadi</Link></li>
+                            <li><Link to="/4-bhk-flats-in-pune" className="text-gray-600 hover:rainbow-text-clip font-bold transition-colors font-medium">4 BHK Flats &amp; Villas in Pune</Link></li>
+                            <li><Link to="/locations-directory" className="text-gray-600 hover:rainbow-text-clip font-bold transition-colors font-medium">Pune 67-Locality &amp; Portfolio Atlas</Link></li>
                             <li><Link to="/row-houses-in-life-republic" className="text-gray-600 hover:rainbow-text-clip font-bold transition-colors font-medium">Row Houses</Link></li>
                             <li><Link to="/luxury-villas-near-hinjewadi" className="text-gray-600 hover:rainbow-text-clip font-bold transition-colors font-medium">Luxury Villas</Link></li>
                             <li><Link to="/plots-in-hinjewadi" className="text-gray-600 hover:rainbow-text-clip font-bold transition-colors font-medium">Plots</Link></li>
@@ -100,7 +104,7 @@ export const HTMLSitemap: React.FC = () => {
                     <div>
                         <h2 className="text-xl font-bold text-[#202124] border-b border-white/20 pb-2 mb-4 tracking-tight font-medium text-[10px]">Media Center</h2>
                         <ul className="space-y-3">
-                            <li><Link to="/media-center" className="text-gray-600 hover:rainbow-text-clip font-bold transition-colors font-medium">Latest News &amp; 24 Township Blogs</Link></li>
+                            <li><Link to="/media-center" className="text-gray-600 hover:rainbow-text-clip font-bold transition-colors font-medium">Latest News &amp; 28 Township Blogs</Link></li>
                             {(localBlogs as any[]).map(post => (
                                 <li key={post.slug}>
                                     <Link to={`/media-center/${post.slug}`} className="text-gray-600 hover:rainbow-text-clip font-bold transition-colors text-xs font-medium line-clamp-1">

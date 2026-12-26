@@ -6,6 +6,8 @@ import {
 } from './ecosystem-content';
 import {
     PUNE_67_MICRO_MARKETS,
+    PUNE_TYPOLOGY_HUBS,
+    normalizeRealEstateQuery,
     searchPuneStrategy,
 } from './pune-real-estate-strategy';
 
@@ -193,6 +195,32 @@ export function getCanonicalTownshipAnswer(rawQuery: string): {
         };
     }
 
+    // Configuration + any Pune Micro-Market trigger (2bhk/3bhk/4bhk across all 67 Pune localities)
+    const puneStrategy = searchPuneStrategy(query);
+    if (puneStrategy.detectedBhk && (puneStrategy.microMarkets.length > 0 || normalizeRealEstateQuery(query).includes('pune'))) {
+        const hub = PUNE_TYPOLOGY_HUBS[puneStrategy.detectedBhk];
+        const bhkLabel = puneStrategy.detectedBhk.replace('bhk', ' BHK');
+        const matchedLoc = puneStrategy.microMarkets[0];
+        const topClusters = hub.lifeRepublicClusterIds
+            .map((id) => ALL_ECOSYSTEM_PROJECTS.find((p) => p.id === id))
+            .filter((p): p is EcosystemProjectProfile => Boolean(p))
+            .slice(0, 4);
+        const clusterSummary = topClusters.map((c) => `**${c.name}** (${c.sector}, ${c.price})`).join(', ');
+        const locNote = matchedLoc
+            ? `In **${matchedLoc.name}** (${matchedLoc.zone}, ${matchedLoc.commuteVsLifeRepublic} from Life Republic Marunji), nearby Kolte-Patil options include **${matchedLoc.koltePatilTouchpoints.join(', ')}**. `
+            : '';
+        return {
+            answer:
+                `${locNote}Across Pune, **Kolte Patil Life Republic (Marunji–Hinjewadi)** anchors **${bhkLabel}** township living (${hub.priceBand}, ${hub.carpetBand}) via ${clusterSummary}. Compare all 67 Pune localities & matching ${bhkLabel} configurations at [${hub.path}](${hub.path}) or explore [/locations-directory](/locations-directory).`,
+            matchedClusters: topClusters,
+            suggestedLinks: [
+                { label: `${bhkLabel} in Pune Hub`, path: hub.path },
+                { label: 'All 67 Pune Micro-Markets Atlas', path: '/locations-directory' },
+                { label: `All ${bhkLabel} Township Sectors`, path: puneStrategy.detectedBhk === '2bhk' ? '/2-bhk-flats-in-hinjewadi' : puneStrategy.detectedBhk === '3bhk' ? '/3-bhk-flats-in-hinjewadi' : '/4-bhk-flats-in-hinjewadi' },
+            ],
+        };
+    }
+
     // Configuration typology queries
     if (q.includes('2 bhk') || q.includes('2bhk') || q.includes('2.5')) {
         const twoBhks = ALL_ECOSYSTEM_PROJECTS.filter((p) => p.tags.includes('2bhk'));
@@ -370,7 +398,7 @@ export function searchTownshipKnowledge(rawQuery: string, limit = 12): {
     possession?: string;
     score: number;
 }[] {
-    const query = sanitizeQueryInput(rawQuery).toLowerCase();
+    const query = normalizeRealEstateQuery(sanitizeQueryInput(rawQuery));
     const results: {
         type: 'project' | 'hub' | 'sector' | 'amenity';
         title: string;
@@ -434,9 +462,39 @@ export function searchTownshipKnowledge(rawQuery: string, limit = 12): {
         }
     }
 
-    // 4. Match Life Republic Precincts, Pune Portfolio & 67 Pune Micro-Markets via Pune Strategy Engine
+    // 4. Match Pune Typology Hubs, Life Republic Precincts, Pune Portfolio & 67 Pune Micro-Markets
     if (query) {
         const strategyHits = searchPuneStrategy(query);
+        if (strategyHits.detectedBhk) {
+            const hub = PUNE_TYPOLOGY_HUBS[strategyHits.detectedBhk];
+            const bhkLabel = strategyHits.detectedBhk.replace('bhk', ' BHK');
+            results.push({
+                type: 'hub',
+                title: `${bhkLabel} Flats in Pune — Kolte Patil Life Republic & 67 Micro-Markets`,
+                subtitle: `${hub.priceBand} • ${hub.carpetBand} • Compares all 67 Pune localities & Life Republic sectors`,
+                url: `${TOWNSHIP_CORE_FACTS.canonicalDomain}${hub.path}`,
+                path: hub.path,
+                score: 96,
+            });
+            for (const cid of hub.lifeRepublicClusterIds.slice(0, 4)) {
+                const proj = ALL_ECOSYSTEM_PROJECTS.find((p) => p.id === cid);
+                if (proj) {
+                    const pPath = `/projects/${proj.slug}`;
+                    results.push({
+                        type: 'project',
+                        title: `${proj.name} (${proj.sector})`,
+                        subtitle: `${proj.typologyLabel} • ${proj.carpetRange} • ${proj.price} • RERA: ${proj.rera}`,
+                        url: `${TOWNSHIP_CORE_FACTS.canonicalDomain}${pPath}`,
+                        path: pPath,
+                        sector: proj.sector,
+                        price: proj.price,
+                        rera: proj.rera,
+                        possession: proj.possession,
+                        score: 89,
+                    });
+                }
+            }
+        }
         for (const pr of strategyHits.precincts) {
             results.push({
                 type: 'sector',
