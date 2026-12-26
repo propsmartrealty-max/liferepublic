@@ -73,13 +73,13 @@ export const Footer: React.FC = () => {
                                 { name: 'Home', path: '/' },
                                 { name: 'Township Guide', path: '/township-guide' },
                                 { name: 'Projects & Clusters', path: '/projects' },
-                                { name: 'Research Artifacts (29)', path: '/artifacts' },
-                                { name: 'Cluster FAQs (110+)', path: '/faqs' },
-                                { name: 'Blogs & Media Center (26)', path: '/media-center' },
-                                { name: 'Market Reports (15)', path: '/market-reports' },
+                                { name: 'Research Artifacts (31)', path: '/artifacts' },
+                                { name: 'Cluster FAQs (120+)', path: '/faqs' },
+                                { name: 'Blogs & Media Center (28)', path: '/media-center' },
+                                { name: 'Market Reports (17)', path: '/market-reports' },
                                 { name: 'Amenities', path: '/amenities' },
                                 { name: 'Sales Office (Mulshi)', path: '/life-republic-sales-office-hinjewadi' },
-                                { name: 'Property Directory', path: '/locations-directory' },
+                                { name: 'Pune 67-Locality Atlas', path: '/locations-directory' },
                                 { name: 'HTML Sitemap', path: '/sitemap' },
                                 { name: 'About Township', path: '/about' }
                             ].map((link) => (

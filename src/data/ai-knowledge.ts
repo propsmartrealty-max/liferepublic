@@ -4,6 +4,12 @@ import {
     ECOSYSTEM_HUB_LINKS,
     type EcosystemProjectProfile,
 } from './ecosystem-content';
+import {
+    KOLTE_PATIL_PUNE_PORTFOLIO,
+    LIFE_REPUBLIC_PRECINCTS,
+    PUNE_67_MICRO_MARKETS,
+    searchPuneStrategy,
+} from './pune-real-estate-strategy';
 
 export type AIProviderId =
     | 'auto'
@@ -80,6 +86,11 @@ export function buildGroundedSystemPrompt(): string {
         '',
         'TOWNSHIP INFRASTRUCTURE & AMENITIES:',
         amenityLines,
+        '',
+        'PUNE REGIONAL CORRIDORS & KOLTE-PATIL PORTFOLIO CONTEXT:',
+        `- Complete Pune Coverage: ${PUNE_67_MICRO_MARKETS.length} micro-markets across Pune West (Marunji, Hinjewadi 1-3, Wakad, Baner, Balewadi, Mahalunge, Bavdhan, Bhugaon, Kothrud, Pimple Nilakh), PCMC (Tathawade, Punawale, Ravet, Kiwale, Mamurdi, Pimple Saudagar, Pimpri, Chinchwad, Nigdi, Moshi), Pune East (Kharadi EON IT, Wagholi, Viman Nagar, Kalyani Nagar, Magarpatta), Pune South (Sinhgad Rd, Katraj, Undri, NIBM), and North/Central (Shivajinagar, Yerawada, Dhanori).`,
+        `- External Pune Projects & Commercial Hubs (verify active phase & MahaRERA on koltepatil.com): 24K Altura & Sereno (Baner), 24K Manor/Atria/Opula (Pimple Nilakh), 24K Stargaze (Bavdhan), The Winds (Bhugaon), Little Earth (Kiwale-Mamurdi), Crown (Moshi RERA P52100020978), Western Avenue & City Avenue Commercial (Wakad RERA P52100003760), Green Olive (Hinjewadi Ph 1), Tuscan Parkland & City Vista Commercial (Kharadi), IVY Estate/Nia/Row Houses/Springshire/Mount Castle (Wagholi), Giga Platinum (Viman Nagar - verify approvals), The Reserve (Sinhgad Rd), Three Jewels Moonstone (Katraj), Centria (Undri), Florence.`,
+        `- Internal Life Republic Precincts: Sector R7/7th Ave (i-Towers), Sector R9 (ORO Avenue), Sector R16/16th Ave (Arezo), Sector R17/17th Ave/R17-A/R17-B (Sound of Soul & Nora), Sector R22/22nd Ave (Atmos), Sector R31 (Echoes/24K Espada), Sector R34 (Duet), R5 (Canvas), R13 (Aros), R14 (Qrious), Hinjewadi-Marunji-Kasarsai Road.`,
         '',
         'STRICT RESPONSE RULES:',
         '1. Quote ONLY exact prices, carpet areas, sectors, and MahaRERA IDs listed above. Never invent 1 BHK units or unverified discounts.',
@@ -270,6 +281,45 @@ export function getCanonicalTownshipAnswer(rawQuery: string): {
         };
     }
 
+    // Pune-wide micro-market, external Kolte Patil project, or internal precinct lookup
+    const puneMatches = searchPuneStrategy(query);
+    if (puneMatches.precincts.length > 0) {
+        const pr = puneMatches.precincts[0];
+        return {
+            answer:
+                `**${pr.term}** (${pr.mappedSectors}) inside Kolte Patil Life Republic connects buyers to **${pr.primaryClusters.join(', ')}**. ${pr.description} View dedicated precinct specs at [${pr.targetPath}](${pr.targetPath}).`,
+            matchedClusters: ALL_ECOSYSTEM_PROJECTS.slice(0, 3),
+            suggestedLinks: [
+                { label: `${pr.term} Details`, path: pr.targetPath },
+                { label: 'All Precincts & Avenues Directory', path: '/artifacts/life-republic-all-precincts-sectors-avenues-directory-2026' },
+            ],
+        };
+    }
+    if (puneMatches.puneProjects.length > 0 || puneMatches.microMarkets.length > 0) {
+        const topProj = puneMatches.puneProjects[0];
+        const topMM = puneMatches.microMarkets[0];
+        const parts: string[] = [];
+        if (topProj) {
+            parts.push(
+                `**${topProj.name}** (${topProj.microMarket}, ${topProj.zone}) spans ${topProj.configurations} (${topProj.summary}). ${topProj.verificationNote}`
+            );
+        }
+        if (topMM) {
+            parts.push(
+                `**${topMM.name}** (${topMM.zone}) is anchored by ${topMM.demandAnchor} (${topMM.commuteVsLifeRepublic} from Life Republic Marunji). Touchpoints: ${topMM.koltePatilTouchpoints.join(', ')}.`
+            );
+        }
+        return {
+            answer: parts.join('\n\n'),
+            matchedClusters: ALL_ECOSYSTEM_PROJECTS.slice(0, 3),
+            suggestedLinks: [
+                { label: 'Pune 67-Locality & Portfolio Atlas', path: '/locations-directory' },
+                { label: 'Kolte Patil Pune Portfolio Dossier', path: '/artifacts/kolte-patil-pune-real-estate-portfolio-24k-townships-commercial' },
+                { label: 'West & PCMC Benchmark Report', path: '/market-reports/pune-west-pcmc-37-micro-market-real-estate-outlook-2026' },
+            ],
+        };
+    }
+
     return {
         answer:
             `**Kolte Patil Life Republic** is a **390+ acre** RERA-registered township in Marunji–Hinjewadi, Pune (${TOWNSHIP_CORE_FACTS.residents}) master-planned by **Ar. Hafeez Contractor**. Choose from all **16 clusters** — 2 BHK & 2.5 BHK homes starting **₹78L*–₹79L***, 3 BHK & 4 BHK sky towers (**Canvas R5**), **24K Espada** & **Sound of Soul** row houses, **Signature Villas**, and **Nora Bungalow Plots**. Ask about any sector, MahaRERA ID, carpet area, IT Park commute, or site visit.`,
@@ -350,6 +400,50 @@ export function searchTownshipKnowledge(rawQuery: string, limit = 12): {
                 url: `${TOWNSHIP_CORE_FACTS.canonicalDomain}/amenities`,
                 path: '/amenities',
                 score: 65,
+            });
+        }
+    }
+
+    // 4. Match Life Republic Precincts (R7, 7th Ave, R9, R16, R17-B, 22nd Ave, Kasarsai Road)
+    for (const pr of LIFE_REPUBLIC_PRECINCTS) {
+        const hay = `${pr.term} ${pr.mappedSectors} ${pr.primaryClusters.join(' ')}`.toLowerCase();
+        if (!query || query.split(/\s+/).every((tok) => tok.length >= 2 ? hay.includes(tok) : true)) {
+            if (query && hay.includes(query)) {
+                results.push({
+                    type: 'sector',
+                    title: `${pr.term} (${pr.mappedSectors})`,
+                    subtitle: `${pr.primaryClusters.join(', ')} • ${pr.description}`,
+                    url: `${TOWNSHIP_CORE_FACTS.canonicalDomain}${pr.targetPath}`,
+                    path: pr.targetPath,
+                    sector: pr.mappedSectors,
+                    score: 88,
+                });
+            }
+        }
+    }
+
+    // 5. Match Pune Portfolio & 67 Pune Micro-Markets via Pune Strategy Engine
+    if (query) {
+        const strategyHits = searchPuneStrategy(query);
+        for (const p of strategyHits.puneProjects) {
+            results.push({
+                type: 'project',
+                title: p.name,
+                subtitle: `${p.microMarket} (${p.zone}) • ${p.configurations} • ${p.verificationNote}`,
+                url: `${TOWNSHIP_CORE_FACTS.canonicalDomain}${p.recommendedPath}`,
+                path: p.recommendedPath,
+                rera: p.verifiedRera || undefined,
+                score: 72,
+            });
+        }
+        for (const m of strategyHits.microMarkets) {
+            results.push({
+                type: 'sector',
+                title: `${m.name} Real Estate (${m.zone})`,
+                subtitle: `${m.demandAnchor} • ${m.commuteVsLifeRepublic} • ${m.koltePatilTouchpoints[0]}`,
+                url: `${TOWNSHIP_CORE_FACTS.canonicalDomain}/locations-directory`,
+                path: `/locations-directory#${m.id}`,
+                score: 62,
             });
         }
     }

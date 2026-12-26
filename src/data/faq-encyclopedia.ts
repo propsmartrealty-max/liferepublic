@@ -246,6 +246,68 @@ const PILLAR_FAQ_TOPICS: FAQTopicPage[] = [
                 answer: 'Yes. Completed sectors (First Avenue, 3rd Avenue, Arezo, ORO Avenue, i-Towers, Universe, Sound of Soul) maintain active secondary transaction liquidity while investors compare them against early-stage payment flexibility in Echoes, Duet, Qrious, Atmos, and Canvas.'
             }
         ]
+    },
+    {
+        slug: 'pune-micro-markets-west-east-south-pcmc',
+        title: 'Pune Real Estate Micro-Markets FAQ: West Pune, PCMC, East, South & Central',
+        shortLabel: 'Pune Micro-Markets FAQ',
+        category: 'Township Pillars',
+        sectorOrScope: '67 Pune Localities · 5 Regional Zones',
+        summary: 'Verified buyer answers comparing all major Pune real estate micro-markets—Hinjewadi, Marunji, Wakad, Baner, Bavdhan, Bhugaon, Kiwale, Kharadi, Wagholi, Sinhgad Road, Katraj, and Undri.',
+        reraTag: 'Multi-Zone Pune MahaRERA Compliance',
+        priceRange: 'Life Republic ₹78L* – ₹3.50 Cr*',
+        relatedProjectSlug: 'kolte-patil-life-republic-duet-premium-2-bhk-flats-hinjewadi',
+        relatedArtifactSlug: 'kolte-patil-pune-real-estate-portfolio-24k-townships-commercial',
+        relatedBlogSlug: 'pune-real-estate-micro-market-master-guide-west-east-south-pcmc',
+        faqs: [
+            {
+                question: 'How should IT professionals choose between Hinjewadi–Marunji, Baner–Wakad, and Kharadi–Wagholi in Pune?',
+                answer: 'Choose West Pune (Marunji–Hinjewadi–Wakad–Baner) if your workplace sits inside Rajiv Gandhi Infotech Park or Balewadi High Street, where Kolte Patil Life Republic reduces daily commutes to 5–15 minutes. Choose East Pune (Kharadi–Wagholi–Viman Nagar) when working in EON IT Park, WTC, or Magarpatta.'
+            },
+            {
+                question: 'Why compare Marunji, Maan, Nere, Kasarsai, and Jambhe against Punawale and Tathawade?',
+                answer: 'While Punawale and Tathawade host smaller standalone society plots bordering the bypass highway, Marunji hosts the 390-acre integrated Kolte Patil Life Republic township with a 150-ft Spine Road, internal school, 2.5 MLD water treatment, and direct PMRDA Ring Road frontage along the Hinjewadi–Kasarsai belt.'
+            },
+            {
+                question: 'Which PCMC micro-markets offer strong Metro and Expressway connectivity?',
+                answer: 'Pimpri, Chinchwad, Pimple Saudagar, Rahatani, and Pimple Gurav benefit from Pune Metro Purple Line and Nashik Phata corridors, while Kiwale, Ravet, Mamurdi, Dehu Road, and Tathawade anchor immediate Mumbai–Pune Expressway access.'
+            },
+            {
+                question: 'What defines South and Central Pune residential markets like Sinhgad Road, Katraj, Undri, and Shivajinagar?',
+                answer: 'South Pune (Sinhgad Road, Vadgaon Budruk, Nanded City, Katraj, Undri, NIBM Road) serves families seeking riverside or forest-hill tranquility along the NH-48 bypass, while Central hubs (Shivajinagar, Model Colony, Deccan Gymkhana, Camp) connect all three Pune Metro corridors at Civil Court interchange.'
+            }
+        ]
+    },
+    {
+        slug: 'kolte-patil-pune-portfolio-and-life-republic-precincts',
+        title: 'Kolte Patil Pune Portfolio & Life Republic Precincts (R7–R34, Avenues) FAQ',
+        shortLabel: 'Pune Portfolio & Precincts',
+        category: 'Township Pillars',
+        sectorOrScope: 'All 25 Pune Portfolio Assets & 14 Life Republic Precincts',
+        summary: 'Clarity on 1 BHK vs 2 BHK availability, external Pune Kolte-Patil developments, commercial offices (City Vista, City Avenue), and internal Life Republic Sector/Avenue naming.',
+        reraTag: 'Verify Individual Project on MahaRERA',
+        priceRange: 'Verify Phase Pricing per Project',
+        relatedProjectSlug: 'kolte-patil-life-republic-atmos-modern-2-3-bhk-flats-hinjewadi',
+        relatedArtifactSlug: 'life-republic-all-precincts-sectors-avenues-directory-2026',
+        relatedBlogSlug: 'kolte-patil-pune-legacy-life-republic-24k-ivy-little-earth-commercial',
+        faqs: [
+            {
+                question: 'Are 1 BHK flats available in Kolte Patil Life Republic or only in other Pune projects?',
+                answer: 'Zero 1 BHK flats exist inside Kolte Patil Life Republic Hinjewadi—entry homes begin at 2 BHK (₹78L*–₹79L* via Universe resale or Duet Sector R34). Across external Kolte-Patil Pune communities such as Three Jewels Moonstone (Katraj), IVY Estate (Wagholi), Western Avenue (Wakad), or Centria, 1 BHK units existed in specific phases and should be verified individually.'
+            },
+            {
+                question: 'What are Sector R7, 7th Avenue, Sector R9, Sector R16, 16th Avenue, R17-B, and 22nd Avenue inside Life Republic?',
+                answer: 'They are internal precinct codes and boulevards inside the 390-acre Life Republic master plan: Sector R7 / 7th Avenue maps to i-Towers, Sector R9 to ORO Avenue, Sector R16 / 16th Avenue to Arezo, Sector R17-A to Sound of Soul row houses, Sector R17-B / 17th Avenue to Nora bungalow plots, and Sector R22 / 22nd Avenue to Atmos sky towers.'
+            },
+            {
+                question: 'Which commercial Kolte Patil projects serve investors in Kharadi and Wakad?',
+                answer: 'City Vista serves Kharadi’s EON IT Park commercial belt, City Avenue anchors highway-frontage offices and retail in Wakad (MahaRERA P52100003760), and Florence covers commercial/mixed-use pockets. Always verify current lease or unit availability directly with the official sales desk.'
+            },
+            {
+                question: 'How do 24K Altura, 24K Sereno, 24K Stargaze, and 24K Espada compare across Pune?',
+                answer: '24K Altura and 24K Sereno serve Baner high-rise luxury buyers, 24K Manor / Atria / Opula anchor Pimple Nilakh, 24K Stargaze overlooks Bavdhan hills, and 24K Espada inside Life Republic Hinjewadi delivers 4 & 5 BHK row villa estates within a 390-acre township.'
+            }
+        ]
     }
 ];
 

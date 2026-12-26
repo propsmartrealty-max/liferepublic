@@ -603,6 +603,121 @@ const TOWNSHIP_ARTIFACTS: ResearchArtifact[] = [
                 answer: 'Because Life Republic sits right at the junction of the Hinjewadi–Marunji Spine Road and the upcoming PMRDA 110m Ring Road corridor, offering self-contained school, water, and 70% open-space infrastructure rather than standalone plots.'
             }
         ]
+    },
+    {
+        slug: 'kolte-patil-pune-real-estate-portfolio-24k-townships-commercial',
+        title: 'Kolte Patil Pune Portfolio Atlas: 24K Luxury, Townships & Commercial Assets (2026)',
+        shortTitle: 'Kolte Patil Pune Portfolio Atlas',
+        category: 'Master Plan & Pricing',
+        updatedDate: '2026-12-26',
+        summary: 'Verified micro-market and asset breakdown of all 25 Kolte-Patil Pune residential & commercial developments outside Life Republic alongside the 390-acre Hinjewadi–Marunji flagship.',
+        kpis: [
+            { label: 'Pune Zones Covered', value: 'West · PCMC · East · South' },
+            { label: 'Signature Luxury', value: '24K Baner / Bavdhan / Pimple Nilakh' },
+            { label: 'Townships', value: 'Life Republic & Little Earth' },
+            { label: 'Commercial Hubs', value: 'City Vista · City Avenue · Florence' }
+        ],
+        table: {
+            caption: 'Kolte-Patil Pune Portfolio Outside Life Republic (Residential & Commercial Reference)',
+            headers: ['Project Name', 'Pune Micro-Market', 'Asset Category', 'Reported Configurations', 'Verification Standard'],
+            rows: [
+                { cells: ['24K Altura & 24K Sereno', 'Baner (West Pune)', 'Residential (24K)', '3 & 4 BHK Ultra-Luxury', 'Verify active stock & MahaRERA on koltepatil.com'], href: '/locations-directory' },
+                { cells: ['24K Manor, Atria & Opula', 'Pimple Nilakh', 'Residential (24K)', 'Luxury Residences', 'Verify primary/resale units & MahaRERA records'], href: '/locations-directory' },
+                { cells: ['24K Stargaze', 'Bavdhan', 'Residential (24K)', '3 & 4 BHK Hill-View', 'Verify tower status & MahaRERA registration'], href: '/locations-directory' },
+                { cells: ['The Winds', 'Bhugaon', 'Residential', '2, 2.5 & 3 BHK', 'Verify current inventory & MahaRERA before booking'], href: '/locations-directory' },
+                { cells: ['Western Avenue & Green Olive', 'Wakad & Hinjewadi Ph 1', 'Residential', '1, 2 & 3 BHK Ready/Resale', 'Verify occupancy & secondary sale transfer docs'], href: '/location/flats-near-wakad' },
+                { cells: ['Little Earth', 'Kiwale – Mamurdi Road', 'Township (PCMC)', '2, 2.5 & 3 BHK', '25-acre community; verify phase MahaRERA ID'], href: '/market-reports/pune-west-pcmc-37-micro-market-real-estate-outlook-2026' },
+                { cells: ['Crown', 'Moshi – Alandi Road', 'Residential (PCMC)', '2 BHK Homes', 'MahaRERA P52100020978 · Verify active units'], href: '/market-reports/pune-west-pcmc-37-micro-market-real-estate-outlook-2026' },
+                { cells: ['Tuscan Parkland & City Vista', 'Kharadi (East IT)', 'Residential & Commercial', '2–4 BHK / Grade-A Offices', 'Near EON IT Park; verify asset lease/sale terms'], href: '/market-reports/pune-east-south-central-30-micro-market-corridors-report-2026' },
+                { cells: ['Springshire, IVY Estate / Nia / Row Houses & Mount Castle', 'Wagholi (East Pune)', 'Residential & Row Houses', '1, 2 BHK Flats & 3, 4 BHK Row Homes', 'Verify phase-wise MahaRERA & resale status'], href: '/market-reports/pune-east-south-central-30-micro-market-corridors-report-2026' },
+                { cells: ['Giga Platinum', 'Viman Nagar', 'Residential', 'Portfolio Approval Verify', 'Confirm regulatory & approval status directly'], href: '/market-reports/pune-east-south-central-30-micro-market-corridors-report-2026' },
+                { cells: ['The Reserve, Three Jewels Moonstone & Centria', 'Sinhgad Rd, Katraj & Undri', 'Residential (South Pune)', 'Riverside / 1, 2 & 3 BHK / Garden', 'Verify project-specific MahaRERA & stock'], href: '/market-reports/pune-east-south-central-30-micro-market-corridors-report-2026' },
+                { cells: ['City Avenue & Florence', 'Wakad (NH-48) & NIBM / Mixed-Use', 'Commercial / Mixed-Use', 'Retail Storefronts & Offices', 'City Avenue RERA P52100003760 · Verify unit availability'], href: '/projects' }
+            ]
+        },
+        sections: [
+            {
+                heading: 'How Pune Buyers Evaluate Kolte-Patil Portfolio Segments Without Configuration Confusion',
+                paragraphs: [
+                    'Kolte-Patil Developers operates distinct product lines across Pune: integrated 390-acre township living at Life Republic (Marunji–Hinjewadi), the 25-acre Little Earth enclave on Kiwale–Mamurdi Road, flagship 24K luxury residences in Baner, Bavdhan, and Pimple Nilakh, established East Pune settlements across Kharadi and Wagholi, South Pune communities at Sinhgad Road, Katraj, and Undri, plus commercial destinations including City Vista (Kharadi) and City Avenue (Wakad).',
+                    'From a Google Helpful Content and MahaRERA compliance standpoint, buyers must separate township-specific rules from citywide portfolio traits: while legacy/eastern projects such as Three Jewels Moonstone, IVY Estate, and Western Avenue included 1 BHK configurations in specific phases, Kolte Patil Life Republic Hinjewadi offers zero 1 BHK apartments and begins at spacious 2 BHK residences (₹78L*–₹79L*). For all non-Life Republic Pune developments—and corporate sister markets in Mumbai (Goregaon West, Versova, Kalina, Khar West), Vashi (Navi Mumbai), and Bengaluru—confirm live phase approvals, exact carpet sizes, and MahaRERA/RERA registrations on the developer and statutory regulator portals before committing funds.'
+                ],
+                bullets: [
+                    'Township Scale Benchmark: Life Republic (390+ acres, Marunji–Hinjewadi) vs Little Earth (25 acres, Kiwale–Mamurdi)',
+                    'West Pune 24K Luxury: 24K Altura & 24K Sereno (Baner), 24K Manor / Atria / Opula (Pimple Nilakh), 24K Stargaze (Bavdhan), 24K Espada Row Houses (Life Republic)',
+                    'Commercial Assets: City Vista (EON IT Park Kharadi), City Avenue (Wakad NH-48, P52100003760), and Florence retail/mixed-use pockets'
+                ]
+            }
+        ],
+        relatedProjectSlug: 'kolte-patil-life-republic-canvas-luxury-3-4-bhk-flats-hinjewadi',
+        relatedFaqSlug: 'kolte-patil-pune-portfolio-and-life-republic-precincts',
+        relatedBlogSlug: 'kolte-patil-pune-legacy-life-republic-24k-ivy-little-earth-commercial',
+        faqs: [
+            {
+                question: 'Which Kolte Patil Pune projects offer 24K ultra-luxury specifications?',
+                answer: 'The 24K luxury line in Pune spans 24K Altura and 24K Sereno in Baner, 24K Manor / Atria / Opula in Pimple Nilakh, 24K Stargaze in Bavdhan, and 24K Espada 4 & 5 BHK row houses inside Life Republic Hinjewadi.'
+            },
+            {
+                question: 'Does Kolte Patil also develop commercial office and retail projects in Pune?',
+                answer: 'Yes. Commercial developments in the Pune portfolio include City Vista near EON IT Park Kharadi, City Avenue along Wakad NH-48 (MahaRERA P52100003760), and Florence retail/mixed-use inventory.'
+            },
+            {
+                question: 'How should buyers check current availability for external Pune projects like The Winds or Little Earth?',
+                answer: 'Because primary inventory and phase approvals evolve independently per society, verify active configurations, pricing, and exact MahaRERA IDs on koltepatil.com and maharera.maharashtra.gov.in.'
+            }
+        ]
+    },
+    {
+        slug: 'life-republic-all-precincts-sectors-avenues-directory-2026',
+        title: 'Life Republic Sectors, Avenues & Precinct Directory (R1–R34, R7–R22)',
+        shortTitle: 'Life Republic Precinct Directory',
+        category: 'Master Plan & Pricing',
+        updatedDate: '2026-12-26',
+        summary: 'Complete internal mapping of all Life Republic township precincts—Sector R7, 7th Avenue, Sector R9, R16, 16th Avenue, R17, 17th Avenue, R17-A, R17-B, R22, 22nd Avenue, Marunji–Hinjewadi & Kasarsai Road.',
+        kpis: [
+            { label: 'Active Launches', value: 'R5 · R13 · R14 · R22 · R31 · R34' },
+            { label: 'Villa & Plot Zone', value: 'R17-A · R17-B · R24 / R31' },
+            { label: 'Ready Precincts', value: 'R1 · R3 · R7 · R9 · R10 · R16' },
+            { label: 'Main Gateway', value: 'Hinjewadi–Marunji–Kasarsai Rd' }
+        ],
+        table: {
+            caption: 'Canonical Mapping: Life Republic Township Precincts, Avenues & MahaRERA Clusters',
+            headers: ['Precinct / Avenue Term', 'Mapped Cluster & Typology', 'Official MahaRERA ID', 'Verified Portal Destination'],
+            rows: [
+                { cells: ['Sector R7 & 7th Avenue', 'i-Towers (Smart 2–3 BHK · Sports Zone Edge)', 'P52100022154', 'Explore Sector R7'], href: '/location/sector-r7-life-republic' },
+                { cells: ['Sector R9', 'ORO Avenue (Completed Smart 2 BHK Enclave)', 'P52100017116', 'Explore Sector R9'], href: '/location/sector-r9-life-republic' },
+                { cells: ['Sector R16 & 16th Avenue', 'Arezo (Completed 2 BHK Family Enclave)', 'P52100018539 / P52100009640', 'Explore Sector R16'], href: '/location/sector-r16-life-republic' },
+                { cells: ['Sector R17 & 17th Avenue', 'Sound of Soul & Nora Low-Density Belt', 'P52100049289 / P52100022278', 'Explore Sector R17'], href: '/location/sector-r17-life-republic' },
+                { cells: ['Sector R17-A', 'Sound of Soul (Ready 4 BHK Row Houses)', 'P52100049289', 'Explore R17-A'], href: '/location/sector-r17a-life-republic' },
+                { cells: ['Sector R17-B', 'Nora (PMRDA NA Serviced Bungalow Plots)', 'P52100022278', 'Explore R17-B'], href: '/location/sector-r17b-life-republic' },
+                { cells: ['Sector R22 & 22nd Avenue', 'Atmos (Modern 2, 2.5 & 3 BHK Sky Towers)', 'P52100051765', 'Explore R22 / 22nd Ave'], href: '/location/22nd-avenue-life-republic' },
+                { cells: ['Sector R31 & R34 (Gateway)', 'Echoes (2/2.5 BHK), 24K Espada & Duet (2 BHK)', 'PM1261012502409 / P52100079424', 'Explore Echoes R31'], href: '/location/sector-r31-life-republic' },
+                { cells: ['Sector R5, R13 & R14', 'Canvas (3–4 BHK), Aros (2–3 BHK) & Qrious (2–3 BHK)', 'P52100077008 / P52100047921 / P52100079623', 'Explore Canvas R5'], href: '/location/sector-r5-life-republic' },
+                { cells: ['Hinjewadi–Marunji–Kasarsai Rd', 'Survey No. 74 Official Township Spine Frontage', 'Multi-Sector Township Master Plan', 'Explore Spine Frontage'], href: '/location/flats-on-hinjewadi-marunji-kasarsai-road' }
+            ]
+        },
+        sections: [
+            {
+                heading: 'Understanding Sector Numbers vs Named Avenues Inside Life Republic',
+                paragraphs: [
+                    'Master-planned by Ar. Hafeez Contractor over 390+ acres in Marunji, Kolte Patil Life Republic pairs municipal land-parcel Sector codes (such as Sector R1, R3, R5, R7, R9, R10, R13, R14, R16, R17-A, R17-B, R22, R24, R31, and R34) with commercial marketing names and internal avenue designations (1st–4th Avenues, 7th Avenue, 16th Avenue, 17th Avenue, and 22nd Avenue).',
+                    'Cross-referencing the official Sector code and avenue ensures exact MahaRERA traceability: Sector R7 and 7th Avenue correspond to delivered sports-adjacent towers in i-Towers (P52100022154); Sector R9 houses ORO Avenue (P52100017116); Sector R16 and 16th Avenue encompass Arezo (P52100018539 / P52100009640); Sector R17-A and R17-B along 17th Avenue protect low-density villa living at Sound of Soul and Nora Bungalow Plots; while Sector R22 and 22nd Avenue house Atmos (P52100051765).'
+                ]
+            }
+        ],
+        relatedProjectSlug: 'kolte-patil-life-republic-atmos-modern-2-3-bhk-flats-hinjewadi',
+        relatedFaqSlug: 'kolte-patil-pune-portfolio-and-life-republic-precincts',
+        relatedBlogSlug: 'pune-real-estate-micro-market-master-guide-west-east-south-pcmc',
+        faqs: [
+            {
+                question: 'Which project corresponds to Sector R17-A vs Sector R17-B in Life Republic?',
+                answer: 'Sector R17-A houses Sound of Soul ready 4 BHK row houses (MahaRERA P52100049289), whereas Sector R17-B houses Nora serviced NA bungalow plots (MahaRERA P52100022278).'
+            },
+            {
+                question: 'What sits along 7th Avenue, 16th Avenue, and 22nd Avenue in Life Republic?',
+                answer: '7th Avenue serves Sector R7 (i-Towers), 16th Avenue runs alongside Sector R16 (Arezo & botanical trail), and 22nd Avenue serves Sector R22 (Atmos high-rise residences).'
+            }
+        ]
     }
 ];
 

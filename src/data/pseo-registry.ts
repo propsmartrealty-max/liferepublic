@@ -372,6 +372,69 @@ export const pseoRegistry: Record<string, LandingConfig> = {
         keywords: 'investment properties pune, hinjewadi real estate roi, kolte patil investment hinjewadi',
         infraScore: 97, rentalYield: '6.2% - 7.2%', commutePhase1: '6 mins',
         highlights: ['Backed by 450,000+ Hinjewadi IT Park workforce', 'Dual-engine returns: high rent + 11–14% CAGR', 'Dedicated NRI desk & FEMA repatriation support']
+    },
+    'sector-r7-life-republic': {
+        title: 'Sector R7 Life Republic Hinjewadi | i-Towers 2 & 3 BHK',
+        description: 'Explore Sector R7 at Kolte Patil Life Republic Marunji—home to i-Towers smart residences (MahaRERA P52100022154) right beside the 5-acre township sports complex.',
+        keywords: 'sector r7 life republic, i towers r7 hinjewadi, life republic r7 marunji',
+        infraScore: 96, rentalYield: '6.3% - 7.0%', commutePhase1: '6 mins',
+        highlights: ['Direct walkable frontage to Life Republic Sports Park & Cricket Arena', 'Ready community living with strong IT tenant occupancy under P52100022154', 'Minutes from Crimson Anisha Global School and 150-ft Spine Road']
+    },
+    '7th-avenue-life-republic': {
+        title: '7th Avenue Life Republic Marunji | Sports Zone Precinct',
+        description: 'Discover 7th Avenue at Kolte Patil Life Republic Hinjewadi connecting Sector R7 towers to campus schools, landscaped boulevards, and retail conveniences.',
+        keywords: '7th avenue life republic, sector r7 boulevard, life republic 7th avenue',
+        infraScore: 95, rentalYield: '6.2% - 6.9%', commutePhase1: '6 mins',
+        highlights: ['Traffic-calmed pedestrian corridor linking R7 residential pockets to Anisha School', 'High livability score with ready convenience stores, clinics & bus shelters', 'Seamless internal Spine link toward Hinjewadi Phase 1 IT hubs']
+    },
+    'sector-r9-life-republic': {
+        title: 'Sector R9 Life Republic | ORO Avenue 2 BHK Residences',
+        description: 'Sector R9 in Kolte Patil Life Republic houses completed ORO Avenue (MahaRERA P52100017116) smart 2 BHK homes near the Marunji gateway with 0% GST resale appeal.',
+        keywords: 'sector r9 life republic, oro avenue r9 hinjewadi, 2 bhk sector r9',
+        infraScore: 95, rentalYield: '6.5% - 7.2%', commutePhase1: '5 mins',
+        highlights: ['Occupied Sector R9 cluster eligible for 0% construction GST on resale', 'Zero 1 BHK in sector; family-centric 2 BHK homes attracting immediate Hinjewadi tenants', 'Close proximity to primary township entry gate and 150-ft Spine shops']
+    },
+    'sector-r16-life-republic': {
+        title: 'Sector R16 Life Republic | Arezo Ready Family Precinct',
+        description: 'Explore Sector R16 at Kolte Patil Life Republic Marunji—housing completed Arezo 2 BHK homes (MahaRERA P52100018539) bordered by lush township avenues.',
+        keywords: 'sector r16 life republic, arezo sector r16, life republic r16 marunji',
+        infraScore: 96, rentalYield: '6.3% - 7.0%', commutePhase1: '6 mins',
+        highlights: ['Completed Sector R16 community backed by active CHS governance & mature greenery', 'Walkable access to Central Urban Park trails and Crimson Anisha Global School', 'Compare R16 ready units alongside Echoes R31 & Duet R34 new launches']
+    },
+    '16th-avenue-life-republic': {
+        title: '16th Avenue Life Republic | Arezo Park Trail Corridor',
+        description: '16th Avenue inside Kolte Patil Life Republic links Sector R16 residences (P52100009640) to botanical green walkways, jogging tracks, and central township parks.',
+        keywords: '16th avenue life republic, sector r16 avenue, life republic 16th avenue',
+        infraScore: 95, rentalYield: '6.2% - 6.8%', commutePhase1: '7 mins',
+        highlights: ['Registered Sixteenth Avenue Phase P52100009640 alongside R16 family enclave', 'Quiet park-facing pedestrian loops separated from heavy highway traffic', 'Short internal ride to Hinjewadi Phase 1 & Phase 2 IT campuses']
+    },
+    '17th-avenue-life-republic': {
+        title: '17th Avenue Life Republic | Sound of Soul & Nora Villas',
+        description: '17th Avenue spans Kolte Patil Life Republic’s low-density villa and bungalow plot belt connecting Sector R17-A Sound of Soul row houses and Sector R17-B Nora plots.',
+        keywords: '17th avenue life republic, sector r17 villas, life republic 17th avenue',
+        infraScore: 97, rentalYield: '5.6% - 6.4%', commutePhase1: '8 mins',
+        highlights: ['Low-density internal boulevard reserved for 4 BHK row homes & villa plots', 'Wide landscaped setbacks bordering protected Marunji valley greens', 'Shared 390-acre security grid, 24x7 fire station & internal K-12 schooling']
+    },
+    'sector-r17b-life-republic': {
+        title: 'Sector R17-B Life Republic | Nora NA Bungalow Plots',
+        description: 'Sector R17-B in Kolte Patil Life Republic offers Nora PMRDA-sanctioned NA bungalow plots (MahaRERA P52100022278) with underground utilities and clear 7/12 title.',
+        keywords: 'sector r17b life republic, nora plots r17b, bungalow plots marunji hinjewadi',
+        infraScore: 96, rentalYield: 'Long-Term Land Equity', commutePhase1: '8 mins',
+        highlights: ['Gated NA plots registered under MahaRERA P52100022278 with road & power infra', 'Adjacent to ready 4 BHK Sound of Soul row houses in Sector R17-A', 'High land-scarcity upside ahead of PMRDA Ring Road commissioning']
+    },
+    '22nd-avenue-life-republic': {
+        title: '22nd Avenue Life Republic | Atmos Sector R22 Corridor',
+        description: '22nd Avenue anchors Sector R22 at Kolte Patil Life Republic—serving Atmos 2, 2.5 & 3 BHK nature-deck sky towers (MahaRERA P52100051765) in Marunji–Hinjewadi.',
+        keywords: '22nd avenue life republic, atmos sector r22, life republic 22nd avenue',
+        infraScore: 97, rentalYield: '6.2% - 7.0%', commutePhase1: '6 mins',
+        highlights: ['Flagship R22 avenue housing modern sky towers with Dec 2028 target handover', 'Dedicated EV bays, tree-shaded promenade & 50+ township amenities', 'Direct Spine Road departure toward Hinjewadi Phase 1 & Metro Line 3']
+    },
+    'flats-on-hinjewadi-marunji-kasarsai-road': {
+        title: 'Hinjewadi Marunji Kasarsai Road | Life Republic Survey 74',
+        description: 'Explore homes on Hinjewadi–Marunji–Kasarsai Road anchored by Kolte Patil Life Republic at Survey No. 74, Taluka Mulshi—connecting IT Park Ph 1 to the Ring Road.',
+        keywords: 'hinjewadi marunji kasarsai road flats, survey 74 marunji, life republic road',
+        infraScore: 97, rentalYield: '6.3% - 7.1%', commutePhase1: '5 mins',
+        highlights: ['Official campus frontage housing Life Republic Experience Centre (Survey No. 74)', 'Direct western growth bridge between Hinjewadi Ph 1–2 and Kasarsai / PMRDA Ring Road', '2–4 BHK apartments, 4–5 BHK row villas & NA plots across 16 RERA sectors']
     }
 };
 

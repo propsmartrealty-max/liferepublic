@@ -1,6 +1,6 @@
 {
   "$schema": "https://schema.org/Dataset",
-  "generatedAt": "2026-12-25",
+  "generatedAt": "2026-12-26",
   "version": "3.0.0",
   "canonicalDomain": "https://life-republic.in",
   "township": {
@@ -98,10 +98,1389 @@
     }
   ],
   "totalClusters": 16,
-  "totalArtifacts": 29,
-  "totalFaqTopics": 22,
-  "totalBlogs": 26,
-  "totalMarketReports": 15,
+  "totalArtifacts": 31,
+  "totalFaqTopics": 24,
+  "totalBlogs": 28,
+  "totalMarketReports": 17,
+  "puneMicroMarketCount": 67,
+  "punePortfolioCount": 24,
+  "lifeRepublicPrecinctCount": 14,
+  "puneCorridors": [
+    {
+      "zone": "Pune West",
+      "slug": "pune-west",
+      "headline": "Pune West IT, Residential & Education Corridor (22 Micro-Markets)",
+      "subheadline": "Anchored by Rajiv Gandhi Infotech Park (Hinjewadi Ph 1–3), Marunji integrated township belt, Wakad–Baner–Balewadi High Street, and Bavdhan–Bhugaon hills.",
+      "growthDrivers": [
+        "Pune Metro Line 3 (Hinjewadi Phase 3 to Shivajinagar Civil Court corridor)",
+        "450,000+ IT & R&D workforce across Hinjewadi Phases 1, 2 & 3",
+        "PMRDA Inner & Outer Ring Road interchange around Marunji–Nere–Kasarsai",
+        "Direct Mumbai–Pune Expressway access via Wakad & Gahunje exits"
+      ],
+      "reportSlug": "pune-west-pcmc-37-micro-market-real-estate-outlook-2026",
+      "articleTitle": "Pune West & PCMC 37-Micro-Market Benchmark Report (2026)"
+    },
+    {
+      "zone": "PCMC",
+      "slug": "pcmc",
+      "headline": "PCMC Automotive, Expressway & Northwest Housing Belt (15 Micro-Markets)",
+      "subheadline": "Spanning Tathawade, Punawale, Ravet, Kiwale–Mamurdi, Wakad-adjacent Pimple Saudagar, and industrial-residential corridors from Nigdi to Moshi and Bhosari.",
+      "growthDrivers": [
+        "Pimpri-Chinchwad Municipal Corporation civic road grid & Pavana water supply upgrades",
+        "MCA International Cricket Stadium & Expressway junction at Kiwale–Mamurdi–Ravet",
+        "Pune Metro Purple Line (PCMC – Swargate) serving Pimpri, Chinchwad & Bhosari commuters",
+        "High-value 2 & 3 BHK townships such as Little Earth Kiwale alongside Life Republic spillovers"
+      ],
+      "reportSlug": "pune-west-pcmc-37-micro-market-real-estate-outlook-2026",
+      "articleTitle": "Pune West & PCMC 37-Micro-Market Benchmark Report (2026)"
+    },
+    {
+      "zone": "Pune East",
+      "slug": "pune-east",
+      "headline": "Pune East EON IT, Airport & Commercial Axis (10 Micro-Markets)",
+      "subheadline": "Driven by Kharadi EON IT Park, WTC, Magarpatta–Hadapsar tech SEZs, Viman Nagar airport frontage, Koregaon Park–Kalyani Nagar luxury enclaves, and Wagholi townships.",
+      "growthDrivers": [
+        "EON Free Zone, World Trade Center Kharadi, and Magarpatta Cybercity Grade-A office absorption",
+        "Pune International Airport modernization (Lohegaon–Viman Nagar frontage)",
+        "Pune Metro Aqua Line (Vanaz – Ramwadi) + Ramwadi–Wagholi extension visibility",
+        "Commercial & residential footprint via City Vista, Tuscan Parkland & IVY Estate Wagholi"
+      ],
+      "reportSlug": "pune-east-south-central-30-micro-market-corridors-report-2026",
+      "articleTitle": "Pune East, South & Central 30-Micro-Market Corridors Report (2026)"
+    },
+    {
+      "zone": "Pune South",
+      "slug": "pune-south",
+      "headline": "Pune South Nature Bypass & Heritage Residential Belt (12 Micro-Markets)",
+      "subheadline": "Encompassing Sinhgad Road, Vadgaon Budruk, Nanded City, Katraj–Kondhwa, Undri–Mohammadwadi, and NIBM–Wanowrie green foothills.",
+      "growthDrivers": [
+        "NH-48 Katraj–Dehu Road Bypass & Katraj–Kondhwa Road widening corridor",
+        "Riverside & hill-view community living along Sinhgad Road, Undri & NIBM greens",
+        "Proximity to Magarpatta, SP Infocity & Swargate multimodal Metro interchange",
+        "Kolte-Patil portfolio anchor projects including The Reserve, Three Jewels Moonstone & Centria"
+      ],
+      "reportSlug": "pune-east-south-central-30-micro-market-corridors-report-2026",
+      "articleTitle": "Pune East, South & Central 30-Micro-Market Corridors Report (2026)"
+    },
+    {
+      "zone": "Pune North & Central",
+      "slug": "pune-north-central",
+      "headline": "Pune North Airport-Adjacent & Central Heritage Core (8 Micro-Markets)",
+      "subheadline": "Combining growth belts in Dhanori–Lohegaon–Vishrantwadi with prime central educational, cultural & business districts across Shivajinagar, Model Colony, Deccan Gymkhana, Yerawada, and Camp.",
+      "growthDrivers": [
+        "Central Pune Metro interchange at Civil Court / Shivajinagar linking Line 1, Line 2 & Line 3",
+        "Established civic governance, universities, institutional hospitals & commercial offices in Yerawada",
+        "Direct Lohegaon Airport access driving mid-income demand across Dhanori and Vishrantwadi"
+      ],
+      "reportSlug": "pune-east-south-central-30-micro-market-corridors-report-2026",
+      "articleTitle": "Pune East, South & Central 30-Micro-Market Corridors Report (2026)"
+    }
+  ],
+  "puneMicroMarkets": [
+    {
+      "id": "marunji",
+      "name": "Marunji",
+      "zone": "Pune West",
+      "demandAnchor": "390-acre Kolte Patil Life Republic township & Hinjewadi Phase 1–2 overflow",
+      "infrastructureProfile": "150-ft township Spine Road, Hinjewadi–Marunji–Kasarsai Road, PMRDA Ring Road edge",
+      "buyerFit": "IT families, first-time 2 BHK buyers, villa upgraders seeking walk-to-school township greens",
+      "commuteVsLifeRepublic": "0 mins (Core Location — Survey No. 74, Marunji)",
+      "koltePatilTouchpoints": [
+        "Life Republic (All 16 Sectors: Atmos, Canvas, Echoes, Duet, Qrious, Aros, 24K Espada)"
+      ]
+    },
+    {
+      "id": "hinjewadi-phase-1",
+      "name": "Hinjewadi Phase 1",
+      "zone": "Pune West",
+      "demandAnchor": "Infosys, Wipro, Cognizant, Capgemini & Xion Mall IT hub",
+      "infrastructureProfile": "Rajiv Gandhi Infotech Park Phase 1 Gateway & Metro Line 3 Station access",
+      "buyerFit": "Walk-to-work tech professionals & high-yield rental investors",
+      "commuteVsLifeRepublic": "5–10 mins (~4.5 km via Marunji Spine Road)",
+      "koltePatilTouchpoints": [
+        "Life Republic Township",
+        "Green Olive (Hinjewadi Phase 1)"
+      ]
+    },
+    {
+      "id": "hinjewadi-phase-2",
+      "name": "Hinjewadi Phase 2",
+      "zone": "Pune West",
+      "demandAnchor": "Embassy Tech Zone, Quadron Business Park, Infosys Phase 2 & TCS",
+      "infrastructureProfile": "Direct IT SEZ arterial boulevard & Line 3 Metro connectivity",
+      "buyerFit": "Senior IT managers & dual-income families prioritizing zero-traffic commute",
+      "commuteVsLifeRepublic": "10–12 mins (~6 km internal connector)",
+      "koltePatilTouchpoints": [
+        "Life Republic Township (Sector R22, R13, R31, R34)"
+      ]
+    },
+    {
+      "id": "hinjewadi-phase-3",
+      "name": "Hinjewadi Phase 3",
+      "zone": "Pune West",
+      "demandAnchor": "TCS Sahyadri Park, Tech Mahindra SEZ & Metro Line 3 Megapolis Terminal",
+      "infrastructureProfile": "Western IT SEZ terminus connecting toward Maan and Kasarsai valley",
+      "buyerFit": "Long-term equity investors & SEZ engineering teams",
+      "commuteVsLifeRepublic": "12–15 mins (~7.5 km)",
+      "koltePatilTouchpoints": [
+        "Life Republic Township",
+        "Echoes & Duet New Launches"
+      ]
+    },
+    {
+      "id": "maan",
+      "name": "Maan",
+      "zone": "Pune West",
+      "demandAnchor": "Hinjewadi Phase 1 & Phase 3 adjacent growth belt",
+      "infrastructureProfile": "Maan–Hinjewadi–Marunji link corridors & proposed PMRDA Ring Road node",
+      "buyerFit": "Mid-ticket 2 BHK end-users comparing township amenities vs standalone projects",
+      "commuteVsLifeRepublic": "7–10 mins via Hinjewadi–Maan Road",
+      "koltePatilTouchpoints": [
+        "Life Republic Township (Marunji–Maan belt)"
+      ]
+    },
+    {
+      "id": "nere",
+      "name": "Nere",
+      "zone": "Pune West",
+      "demandAnchor": "Marunji–Dattawadi–Kasarsai western expansion & Symbiosis belt",
+      "infrastructureProfile": "Direct rural-to-urban transformation along Hinjewadi–Kasarsai road",
+      "buyerFit": "Value-focused buyers & long-horizon land appreciation investors",
+      "commuteVsLifeRepublic": "5–8 mins west along Kasarsai Road",
+      "koltePatilTouchpoints": [
+        "Life Republic Township (Adjacent Survey Corridor)"
+      ]
+    },
+    {
+      "id": "kasarsai",
+      "name": "Kasarsai",
+      "zone": "Pune West",
+      "demandAnchor": "Kasarsai Dam lake belt & PMRDA Outer Ring Road green corridor",
+      "infrastructureProfile": "Hinjewadi–Marunji–Kasarsai Road arterial frontage",
+      "buyerFit": "Weekend-home, plotted development (Nora) & row-house lifestyle seekers",
+      "commuteVsLifeRepublic": "6–12 mins west of Life Republic Gate",
+      "koltePatilTouchpoints": [
+        "Life Republic Nora Plots",
+        "24K Espada & Sound of Soul Row Houses"
+      ]
+    },
+    {
+      "id": "jambhe",
+      "name": "Jambhe",
+      "zone": "Pune West",
+      "demandAnchor": "Marunji–Punawale–Nere tri-junction orbital residential zone",
+      "infrastructureProfile": "Bridge connector between Marunji IT gateway and Mumbai–Pune Expressway",
+      "buyerFit": "Expressway commuters & young families buying 2 BHK homes",
+      "commuteVsLifeRepublic": "6–9 mins",
+      "koltePatilTouchpoints": [
+        "Life Republic Duet (R34)",
+        "Echoes (R31)"
+      ]
+    },
+    {
+      "id": "wakad",
+      "name": "Wakad",
+      "zone": "Pune West",
+      "demandAnchor": "Phoenix Mall of the Millennium, Hinjewadi Gateway & NH-48 Retail",
+      "infrastructureProfile": "Mumbai–Bengaluru Highway interchange, BRT corridor & Metro feeder routes",
+      "buyerFit": "Families seeking established civic convenience, retail & highway connectivity",
+      "commuteVsLifeRepublic": "10–14 mins (~5.5–6.5 km)",
+      "koltePatilTouchpoints": [
+        "Western Avenue (Wakad)",
+        "City Avenue Commercial (Wakad)",
+        "Life Republic"
+      ]
+    },
+    {
+      "id": "wakad-baner-link-road",
+      "name": "Wakad-Baner Link Road",
+      "zone": "Pune West",
+      "demandAnchor": "Bridge linking Wakad retail with Balewadi High Street corporate offices",
+      "infrastructureProfile": "Multi-lane connector parallel to NH-48 Bypass & Mula River bridge",
+      "buyerFit": "Executives working across Balewadi High Street and Hinjewadi",
+      "commuteVsLifeRepublic": "12–16 mins",
+      "koltePatilTouchpoints": [
+        "Western Avenue",
+        "24K Altura Baner",
+        "Life Republic Canvas"
+      ]
+    },
+    {
+      "id": "pimple-nilakh",
+      "name": "Pimple Nilakh",
+      "zone": "Pune West",
+      "demandAnchor": "Rakshak Chowk, Aundh Military Station edge & Vishal Nagar",
+      "infrastructureProfile": "Easy bridge links into Aundh, Baner & Balewadi IT clusters",
+      "buyerFit": "Upper-mid & luxury families seeking low-density boutique residences",
+      "commuteVsLifeRepublic": "15–20 mins",
+      "koltePatilTouchpoints": [
+        "24K Manor",
+        "24K Atria",
+        "24K Opula (Pimple Nilakh)"
+      ]
+    },
+    {
+      "id": "baner",
+      "name": "Baner",
+      "zone": "Pune West",
+      "demandAnchor": "Balewadi High Street, Panchshil Business Park & Pancard Club Road",
+      "infrastructureProfile": "Pune Metro Line 3 Baner alignment & direct NH-48 access",
+      "buyerFit": "CXO/NRI buyers targeting luxury 3 & 4 BHK sky-homes and high-street retail",
+      "commuteVsLifeRepublic": "16–22 mins via Wakad–Baner corridor",
+      "koltePatilTouchpoints": [
+        "24K Altura (Baner)",
+        "24K Sereno (Baner)",
+        "Life Republic 24K Espada"
+      ]
+    },
+    {
+      "id": "balewadi",
+      "name": "Balewadi",
+      "zone": "Pune West",
+      "demandAnchor": "Balewadi High Street, Cummins India & Shree Shiv Chhatrapati Sports Complex",
+      "infrastructureProfile": "Metro Line 3 alignment along Baner–Balewadi–Mahalunge",
+      "buyerFit": "Tech leadership families, sports enthusiasts & lifestyle upgraders",
+      "commuteVsLifeRepublic": "14–18 mins (~8.5 km)",
+      "koltePatilTouchpoints": [
+        "24K Altura / Sereno corridor",
+        "Life Republic Canvas R5"
+      ]
+    },
+    {
+      "id": "mahalunge",
+      "name": "Mahalunge",
+      "zone": "Pune West",
+      "demandAnchor": "Maan–Mahalunge Hi-Tech City PMRDA DP & Balewadi Stadium edge",
+      "infrastructureProfile": "Wide DP Town Planning roads linking Nande–Mahalunge–Hinjewadi Phase 1",
+      "buyerFit": "New-generation 2 & 3 BHK investors riding planned TPS infrastructure",
+      "commuteVsLifeRepublic": "10–14 mins",
+      "koltePatilTouchpoints": [
+        "Life Republic Township (Directly adjacent west of NH-48)"
+      ]
+    },
+    {
+      "id": "sus",
+      "name": "Sus",
+      "zone": "Pune West",
+      "demandAnchor": "Sus Road IT corridor, Sunny’s World & Vidya Valley School belt",
+      "infrastructureProfile": "Direct 4-lane Pashan–Sus road upgrade & Sus–Nande connector to Hinjewadi",
+      "buyerFit": "Quiet hill-breeze homebuyers wanting quick access to both Pashan & Hinjewadi",
+      "commuteVsLifeRepublic": "15–18 mins",
+      "koltePatilTouchpoints": [
+        "Life Republic Township",
+        "24K Stargaze Bavdhan"
+      ]
+    },
+    {
+      "id": "pashan",
+      "name": "Pashan",
+      "zone": "Pune West",
+      "demandAnchor": "NCL, IITM, C-DAC & Savitribai Phule Pune University research belt",
+      "infrastructureProfile": "Pashan–Sus road, University Circle & direct Chandni Chowk Expressway access",
+      "buyerFit": "Academics, scientists & established Pune families",
+      "commuteVsLifeRepublic": "18–24 mins",
+      "koltePatilTouchpoints": [
+        "24K Stargaze Bavdhan",
+        "24K Altura Baner"
+      ]
+    },
+    {
+      "id": "aundh",
+      "name": "Aundh",
+      "zone": "Pune West",
+      "demandAnchor": "Westend Mall, ITI Road high street & established elite residential enclave",
+      "infrastructureProfile": "Pune University flyover modernization & Metro Line 3 University connector",
+      "buyerFit": "Affluent multi-generational Pune buyers & luxury upgrade households",
+      "commuteVsLifeRepublic": "20–26 mins",
+      "koltePatilTouchpoints": [
+        "24K Manor / Atria / Opula (Aundh–Pimple Nilakh edge)"
+      ]
+    },
+    {
+      "id": "bavdhan",
+      "name": "Bavdhan",
+      "zone": "Pune West",
+      "demandAnchor": "Chandni Chowk multilevel flyover & NDA/LMD hill views",
+      "infrastructureProfile": "Seamless Expressway-Paud Road junction at Chandni Chowk",
+      "buyerFit": "Nature-oriented 3 & 4 BHK families wanting fast Kothrud & Hinjewadi reach",
+      "commuteVsLifeRepublic": "20–25 mins via NH-48 Bypass",
+      "koltePatilTouchpoints": [
+        "24K Stargaze (Bavdhan)"
+      ]
+    },
+    {
+      "id": "bavdhan-budruk",
+      "name": "Bavdhan Budruk",
+      "zone": "Pune West",
+      "demandAnchor": "Green hill fringes off Mumbai–Bengaluru Highway south of Chandni Chowk",
+      "infrastructureProfile": "Direct service road access to NH-48 and Paud Highway",
+      "buyerFit": "Spacious family apartment seekers comparing Bavdhan vs Marunji valley",
+      "commuteVsLifeRepublic": "22–26 mins",
+      "koltePatilTouchpoints": [
+        "24K Stargaze",
+        "The Winds (Bhugaon)"
+      ]
+    },
+    {
+      "id": "bhugaon",
+      "name": "Bhugaon",
+      "zone": "Pune West",
+      "demandAnchor": "Paud Road–Mulshi valley residential destination west of Chandni Chowk",
+      "infrastructureProfile": "Expanded Paud Road corridor & proposed Ring Road western alignment",
+      "buyerFit": "Green-valley 2, 2.5 & 3 BHK buyers seeking calmer low-congestion living",
+      "commuteVsLifeRepublic": "25–30 mins via Chandni Chowk / Pirangut links",
+      "koltePatilTouchpoints": [
+        "The Winds (Bhugaon)",
+        "24K Stargaze"
+      ]
+    },
+    {
+      "id": "kothrud",
+      "name": "Kothrud",
+      "zone": "Pune West",
+      "demandAnchor": "Pune Aqua Line Metro terminal (Vanaz), Karve Road & MIT academic zone",
+      "infrastructureProfile": "Operational Pune Metro Aqua Line + Chandni Chowk interchange",
+      "buyerFit": "Legacy Pune families, doctors, and university faculty upgrading homes",
+      "commuteVsLifeRepublic": "25–32 mins",
+      "koltePatilTouchpoints": [
+        "24K Stargaze (Adjacent Bavdhan)",
+        "The Winds"
+      ]
+    },
+    {
+      "id": "warje",
+      "name": "Warje",
+      "zone": "Pune West",
+      "demandAnchor": "NH-48 Warje Flyover linking Kothrud, Sinhgad Road & Hinjewadi IT traffic",
+      "infrastructureProfile": "Direct highway commuter node bridging South and West Pune",
+      "buyerFit": "Commuting families balancing Sinhgad Road & Hinjewadi workplace access",
+      "commuteVsLifeRepublic": "26–32 mins via Bypass",
+      "koltePatilTouchpoints": [
+        "The Reserve (Sinhgad Road)",
+        "24K Stargaze (Bavdhan)"
+      ]
+    },
+    {
+      "id": "tathawade",
+      "name": "Tathawade",
+      "zone": "PCMC",
+      "demandAnchor": "DYP University campus, JSPM & JSPM-Wakad arterial growth strip",
+      "infrastructureProfile": "Spine–Expressway feeder roads adjacent to Wakad & Punawale",
+      "buyerFit": "IT professionals & young families seeking modern 2 & 3 BHK communities",
+      "commuteVsLifeRepublic": "8–12 mins",
+      "koltePatilTouchpoints": [
+        "Life Republic Township (Directly across Marunji–Tathawade)"
+      ]
+    },
+    {
+      "id": "punawale",
+      "name": "Punawale",
+      "zone": "PCMC",
+      "demandAnchor": "Kate Wasti – Mumbai–Pune Expressway frontier & new high-rise zone",
+      "infrastructureProfile": "Zero-signal Expressway underpasses & Kate Wasti arterial widening",
+      "buyerFit": "Value buyers commuting to Hinjewadi or Pimpri-Chinchwad industrial units",
+      "commuteVsLifeRepublic": "10–13 mins",
+      "koltePatilTouchpoints": [
+        "Life Republic Township (10 mins west via Spine Road)"
+      ]
+    },
+    {
+      "id": "ravet",
+      "name": "Ravet",
+      "zone": "PCMC",
+      "demandAnchor": "SB Patil School, BRT corridor & Expressway–Katraj Bypass tri-junction",
+      "infrastructureProfile": "Well-laid PCMC 45m & 30m grid roads + Bhakti-Shakti feeder",
+      "buyerFit": "Mixed Mumbai–Pune commuters & established families in PCMC",
+      "commuteVsLifeRepublic": "15–18 mins",
+      "koltePatilTouchpoints": [
+        "Little Earth (Kiwale–Mamurdi Road nearby)"
+      ]
+    },
+    {
+      "id": "kiwale",
+      "name": "Kiwale",
+      "zone": "PCMC",
+      "demandAnchor": "Symbiosis Skills University, Mukai Chowk & Mumbai–Pune Expressway zero-mile",
+      "infrastructureProfile": "Expressway Toll Entry, BRT corridor & Ring Road northern connector",
+      "buyerFit": "Frequent Mumbai–Pune travelers & mid-segment 2, 2.5 & 3 BHK township buyers",
+      "commuteVsLifeRepublic": "15–20 mins via Mukai Chowk / Punawale",
+      "koltePatilTouchpoints": [
+        "Little Earth (Kiwale–Mamurdi Road)"
+      ]
+    },
+    {
+      "id": "mamurdi",
+      "name": "Mamurdi",
+      "zone": "PCMC",
+      "demandAnchor": "MCA International Cricket Stadium & integrated green PCMC boundary",
+      "infrastructureProfile": "Mumbai–Pune Expressway Gahunje–Mamurdi interchange & Ring Road node",
+      "buyerFit": "Large-township apartment buyers seeking low pollution & highway access",
+      "commuteVsLifeRepublic": "14–18 mins via Gahunje–Marunji link",
+      "koltePatilTouchpoints": [
+        "Little Earth (Kiwale–Mamurdi Road)"
+      ]
+    },
+    {
+      "id": "dehu-road",
+      "name": "Dehu Road",
+      "zone": "PCMC",
+      "demandAnchor": "Old Mumbai–Pune Highway (NH-48), Talegaon & Cantonment green belt",
+      "infrastructureProfile": "Suburban Rail station (Pune–Lonavala route) & NH-48 connectivity",
+      "buyerFit": "Defence personnel, industrial managers & budget-friendly end-users",
+      "commuteVsLifeRepublic": "20–25 mins",
+      "koltePatilTouchpoints": [
+        "Little Earth (Adjacent Kiwale–Mamurdi)"
+      ]
+    },
+    {
+      "id": "rahatani",
+      "name": "Rahatani",
+      "zone": "PCMC",
+      "demandAnchor": "Kalewadi Phata, Rainbow BRTS & Wakad–Pimple Saudagar residential zone",
+      "infrastructureProfile": "30m PCMC Spine arterial roads & Kokane Chowk retail access",
+      "buyerFit": "Families prioritizing completed schools, clinics & settled civic streets",
+      "commuteVsLifeRepublic": "16–20 mins",
+      "koltePatilTouchpoints": [
+        "Western Avenue (Wakad)",
+        "24K Manor (Pimple Nilakh)"
+      ]
+    },
+    {
+      "id": "pimple-saudagar",
+      "name": "Pimple Saudagar",
+      "zone": "PCMC",
+      "demandAnchor": "Kokane Chowk, Linear Garden & Wakad–Pimpri golden residential triangle",
+      "infrastructureProfile": "Nashik Phata–Wakad BRT corridor & Nashik/Pimpri Metro access",
+      "buyerFit": "Established dual-income IT & PCMC industrial executive families",
+      "commuteVsLifeRepublic": "15–19 mins",
+      "koltePatilTouchpoints": [
+        "24K Manor / Atria / Opula (Neighboring Pimple Nilakh)"
+      ]
+    },
+    {
+      "id": "pimple-gurav",
+      "name": "Pimple Gurav",
+      "zone": "PCMC",
+      "demandAnchor": "Pavana riverfront parks, Dapodi–Kasarwadi Metro & Khadki belt",
+      "infrastructureProfile": "Proximity to Old Mumbai–Pune Highway & Kasarwadi Metro Station",
+      "buyerFit": "Central PCMC–Kirkee commuters seeking settled family neighborhoods",
+      "commuteVsLifeRepublic": "22–28 mins",
+      "koltePatilTouchpoints": [
+        "24K Pimple Nilakh Series",
+        "Crown (Moshi)"
+      ]
+    },
+    {
+      "id": "pimpri",
+      "name": "Pimpri",
+      "zone": "PCMC",
+      "demandAnchor": "Tata Motors, MIDC Finolex Chowk, Empire Estate & PCMC Metro Terminus",
+      "infrastructureProfile": "Operational Purple Line Metro + Finolex BRT & Main Market hub",
+      "buyerFit": "Manufacturing executives, business owners & Metro-commuting professionals",
+      "commuteVsLifeRepublic": "22–28 mins",
+      "koltePatilTouchpoints": [
+        "Crown (Moshi)",
+        "Little Earth (Kiwale)"
+      ]
+    },
+    {
+      "id": "chinchwad",
+      "name": "Chinchwad",
+      "zone": "PCMC",
+      "demandAnchor": "Elpro City Square, MIDC Chinchwad & Aditya Birla Memorial belt",
+      "infrastructureProfile": "Chinchwad Railway Junction + Metro access & Dange Chowk road link",
+      "buyerFit": "Corporate manufacturing leaders & families seeking central PCMC infrastructure",
+      "commuteVsLifeRepublic": "18–22 mins via Dange Chowk–Bhumkar Chowk",
+      "koltePatilTouchpoints": [
+        "Life Republic (Via Dange Chowk)",
+        "Little Earth"
+      ]
+    },
+    {
+      "id": "akurdi",
+      "name": "Akurdi",
+      "zone": "PCMC",
+      "demandAnchor": "PCCOER / DYP educational belt, Akurdi MIDC & Spine Road PCMC",
+      "infrastructureProfile": "90-ft Spine Road connecting Telco Road to Expressway",
+      "buyerFit": "Engineering/automotive professionals & education-campus investors",
+      "commuteVsLifeRepublic": "22–26 mins",
+      "koltePatilTouchpoints": [
+        "Little Earth (Kiwale)",
+        "Crown (Moshi)"
+      ]
+    },
+    {
+      "id": "nigdi",
+      "name": "Nigdi",
+      "zone": "PCMC",
+      "demandAnchor": "Pradhikaran planned sectoral town grid & Bhakti-Shakti terminal",
+      "infrastructureProfile": "Wide tree-lined Pradhikaran sectors + Nigdi Metro extension corridor",
+      "buyerFit": "Bungalow/spacious home lovers & senior industrial executives",
+      "commuteVsLifeRepublic": "22–26 mins",
+      "koltePatilTouchpoints": [
+        "Little Earth (Kiwale–Mamurdi)",
+        "Crown (Moshi)"
+      ]
+    },
+    {
+      "id": "moshi",
+      "name": "Moshi",
+      "zone": "PCMC",
+      "demandAnchor": "PCMC International Exhibition Center, Spine Road & Chakan–Bhosari MIDC axis",
+      "infrastructureProfile": "Pune–Nashik Highway (NH-60), Moshi–Alandi Road & Ring Road northern arc",
+      "buyerFit": "Chakan/Bhosari MIDC professionals & high-value 2 BHK families",
+      "commuteVsLifeRepublic": "32–38 mins across Spine Road",
+      "koltePatilTouchpoints": [
+        "Crown (Moshi–Alandi Road · RERA P52100020978)"
+      ]
+    },
+    {
+      "id": "bhosari",
+      "name": "Bhosari",
+      "zone": "PCMC",
+      "demandAnchor": "Bhosari MIDC industrial cluster, Indrayani Nagar & Nasik Phata Metro belt",
+      "infrastructureProfile": "Pune–Nashik Highway & Spine Road industrial logistics network",
+      "buyerFit": "MSME owners, Chakan–Bhosari engineers & value residential buyers",
+      "commuteVsLifeRepublic": "30–36 mins",
+      "koltePatilTouchpoints": [
+        "Crown (Moshi adjacent)"
+      ]
+    },
+    {
+      "id": "kharadi",
+      "name": "Kharadi",
+      "zone": "Pune East",
+      "demandAnchor": "EON IT Park, WTC Kharadi, Gera Commerzone & Zensar Tech Campus",
+      "infrastructureProfile": "Mula–Mutha Riverfront bypass, Fountain Road & Kharadi–Hadapsar Bridge",
+      "buyerFit": "IT/BFSI corporate tenants, Grade-A office investors & luxury 2–4 BHK buyers",
+      "commuteVsLifeRepublic": "45–55 mins (Cross-city West-to-East corridor)",
+      "koltePatilTouchpoints": [
+        "City Vista Commercial (Kharadi)",
+        "Tuscan Parkland (Kharadi)"
+      ]
+    },
+    {
+      "id": "eon-it-park-corridor",
+      "name": "EON IT Park corridor",
+      "zone": "Pune East",
+      "demandAnchor": "Eastern Pune’s premier SEZ campus (Citi, UBS, Barclays, Synechron)",
+      "infrastructureProfile": "Direct Grade-A commercial avenues + Upper Kharadi Ring Road links",
+      "buyerFit": "Walk-to-office tech teams & commercial office/retail yield buyers",
+      "commuteVsLifeRepublic": "50 mins cross-city vs 10 mins Life Republic–Hinjewadi IT",
+      "koltePatilTouchpoints": [
+        "City Vista (Commercial, EON IT Park Road)",
+        "Tuscan Parkland"
+      ]
+    },
+    {
+      "id": "wagholi",
+      "name": "Wagholi",
+      "zone": "Pune East",
+      "demandAnchor": "Kharadi SEZ spillover, Pune–Ahmednagar Highway & Lexicon/JSPM schools",
+      "infrastructureProfile": "Proposed Metro Line expansion (Ramwadi–Wagholi) & Eastern Ring Road",
+      "buyerFit": "Large-township 1, 2, 3 BHK families & row-house upgraders east of Kharadi",
+      "commuteVsLifeRepublic": "55 mins east corridor",
+      "koltePatilTouchpoints": [
+        "Springshire (Wagholi)",
+        "IVY Estate",
+        "IVY Nia",
+        "IVY Apartments",
+        "IVY Row Houses",
+        "Mount Castle"
+      ]
+    },
+    {
+      "id": "viman-nagar",
+      "name": "Viman Nagar",
+      "zone": "Pune East",
+      "demandAnchor": "Pune International Airport, Phoenix Marketcity & Symbiosis Campus",
+      "infrastructureProfile": "Ramwadi Metro Station (Aqua Line) & Nagar Road arterial highway",
+      "buyerFit": "Aviation executives, NRIs, high-income professionals & luxury urbanists",
+      "commuteVsLifeRepublic": "38–45 mins",
+      "koltePatilTouchpoints": [
+        "Giga Platinum (Viman Nagar · Verify approval status)",
+        "City Vista Kharadi"
+      ]
+    },
+    {
+      "id": "kalyani-nagar",
+      "name": "Kalyani Nagar",
+      "zone": "Pune East",
+      "demandAnchor": "Cerebrum IT Park, Business Bay & Bishops/Aga Khan Heritage Avenue",
+      "infrastructureProfile": "Kalyani Nagar Metro Station (Aqua Line) & Koregaon Park bridge access",
+      "buyerFit": "Ultra-HNIs, boutique office tenants & blue-chip luxury homebuyers",
+      "commuteVsLifeRepublic": "35–42 mins",
+      "koltePatilTouchpoints": [
+        "Tuscan Parkland & City Vista (Nearby Kharadi Corridor)"
+      ]
+    },
+    {
+      "id": "koregaon-park",
+      "name": "Koregaon Park",
+      "zone": "Pune East",
+      "demandAnchor": "Pune’s ultra-prime heritage residential & hospitality district",
+      "infrastructureProfile": "Central East riverside lanes bridging Bund Garden Metro & KP Annexe",
+      "buyerFit": "Ultra-luxury villa/penthouse collectors & corporate consulate residences",
+      "commuteVsLifeRepublic": "35–42 mins",
+      "koltePatilTouchpoints": [
+        "Kolte-Patil 24K Luxury & Commercial Ecosystem Reference"
+      ]
+    },
+    {
+      "id": "mundhwa",
+      "name": "Mundhwa",
+      "zone": "Pune East",
+      "demandAnchor": "KP Annexe, Magarpatta North Gate & Passport/IT office cluster",
+      "infrastructureProfile": "Ghorpadi–Mundhwa Bridge linking Koregaon Park to Kharadi Bypass",
+      "buyerFit": "Young dual-hub IT families commuting to Kharadi and Magarpatta",
+      "commuteVsLifeRepublic": "42–48 mins",
+      "koltePatilTouchpoints": [
+        "Tuscan Parkland (Kharadi)",
+        "City Vista Commercial"
+      ]
+    },
+    {
+      "id": "hadapsar",
+      "name": "Hadapsar",
+      "zone": "Pune East",
+      "demandAnchor": "Magarpatta Cybercity, SP Infocity & Amanora IT SEZ ecosystem",
+      "infrastructureProfile": "Pune–Solapur Highway (NH-65) & Hadapsar Railway terminal upgrades",
+      "buyerFit": "IT/ITeS employees & East-Pune industrial households",
+      "commuteVsLifeRepublic": "48–55 mins",
+      "koltePatilTouchpoints": [
+        "Tuscan Parkland (Kharadi)",
+        "Centria / Florence (South-East border)"
+      ]
+    },
+    {
+      "id": "magarpatta",
+      "name": "Magarpatta",
+      "zone": "Pune East",
+      "demandAnchor": "Pioneer walk-to-work SEZ township (Amdocs, Accenture, John Deere)",
+      "infrastructureProfile": "Dedicated internal ring avenues adjacent Seasons & Amanora Malls",
+      "buyerFit": "Integrated township lovers benchmarking Life Republic (West) vs Magarpatta (East)",
+      "commuteVsLifeRepublic": "48–55 mins",
+      "koltePatilTouchpoints": [
+        "City Vista Kharadi (Across riverfront bridge)"
+      ]
+    },
+    {
+      "id": "manjari",
+      "name": "Manjari",
+      "zone": "Pune East",
+      "demandAnchor": "Manjari Stud Farm belt, Hadapsar–Solapur SEZ expansion & Serum Institute",
+      "infrastructureProfile": "Solapur Highway widening & Manjari Budruk–Kharadi future connector",
+      "buyerFit": "First-time mid-budget buyers seeking larger floor plates east of Hadapsar",
+      "commuteVsLifeRepublic": "55 mins",
+      "koltePatilTouchpoints": [
+        "Springshire & IVY Wagholi / Kharadi Belt"
+      ]
+    },
+    {
+      "id": "sinhgad-road",
+      "name": "Sinhgad Road",
+      "zone": "Pune South",
+      "demandAnchor": "Mutha River green corridor, Manik Baug & Swargate–NH-48 Bypass link",
+      "infrastructureProfile": "Elevated Sinhgad Road flyover works connecting Rajaram Bridge to Fun Time",
+      "buyerFit": "End-user families desiring central-Pune cultural proximity with modern clubhouses",
+      "commuteVsLifeRepublic": "28–35 mins via NH-48 Bypass",
+      "koltePatilTouchpoints": [
+        "The Reserve (Sinhgad Road / Vadgaon Riverside Residences)"
+      ]
+    },
+    {
+      "id": "vadgaon-budruk",
+      "name": "Vadgaon Budruk",
+      "zone": "Pune South",
+      "demandAnchor": "Sinhgad Institutes belt, Mutha River edge & NH-48 Bypass",
+      "infrastructureProfile": "Direct service-lane access onto Westerly Bypass heading toward Warje–Hinjewadi",
+      "buyerFit": "South-West commuters balancing Sinhgad cultural roots & Hinjewadi work trips",
+      "commuteVsLifeRepublic": "26–32 mins via Bypass",
+      "koltePatilTouchpoints": [
+        "The Reserve (Sinhgad Road / Vadgaon)"
+      ]
+    },
+    {
+      "id": "dhayari",
+      "name": "Dhayari",
+      "zone": "Pune South",
+      "demandAnchor": "Dhayari Phata, Sinhgad foothills & budget-friendly residential growth",
+      "infrastructureProfile": "Connected via Sinhgad Road & Narhe–Ambegaon Bypass junctions",
+      "buyerFit": "Budget first-time buyers seeking suburban spaciousness",
+      "commuteVsLifeRepublic": "32–36 mins",
+      "koltePatilTouchpoints": [
+        "The Reserve (Adjacent Vadgaon / Sinhgad Road)"
+      ]
+    },
+    {
+      "id": "nanded-city",
+      "name": "Nanded City",
+      "zone": "Pune South",
+      "demandAnchor": "Integrated 700-acre township benchmark along Sinhgad–Bypass stretch",
+      "infrastructureProfile": "NH-48 Westerly Bypass connectivity northward to Hinjewadi & Baner",
+      "buyerFit": "Township lifestyle comparers weighing South Pune vs Life Republic Marunji",
+      "commuteVsLifeRepublic": "30–35 mins via Bypass",
+      "koltePatilTouchpoints": [
+        "The Reserve (Sinhgad Road / Vadgaon)",
+        "Life Republic Comparison Benchmark"
+      ]
+    },
+    {
+      "id": "katraj",
+      "name": "Katraj",
+      "zone": "Pune South",
+      "demandAnchor": "Katraj–Swargate BRT corridor, Bharti Vidyapeeth & NH-48 Southern Gate",
+      "infrastructureProfile": "Katraj–Kondhwa road widening & proposed Swargate–Katraj underground Metro",
+      "buyerFit": "Value-conscious families buying structured 1, 2 & 3 BHK gated communities",
+      "commuteVsLifeRepublic": "34–40 mins via Bypass",
+      "koltePatilTouchpoints": [
+        "Three Jewels Moonstone (Katraj)"
+      ]
+    },
+    {
+      "id": "ambegaon",
+      "name": "Ambegaon",
+      "zone": "Pune South",
+      "demandAnchor": "Bharati Vidyapeeth campus belt & Katraj–Dehu Road Bypass frontage",
+      "infrastructureProfile": "Direct Westerly Bypass linkage to Warje, Bavdhan & Hinjewadi",
+      "buyerFit": "Value-segment residential buyers & education-sector rental landlords",
+      "commuteVsLifeRepublic": "30–36 mins via Bypass",
+      "koltePatilTouchpoints": [
+        "Three Jewels Moonstone (Nearby Katraj)",
+        "The Reserve"
+      ]
+    },
+    {
+      "id": "bibwewadi",
+      "name": "Bibwewadi",
+      "zone": "Pune South",
+      "demandAnchor": "Market Yard, VIT Campus & Old South Pune established civic zone",
+      "infrastructureProfile": "Satara Road BRT access toward Swargate Multimodal Metro Hub",
+      "buyerFit": "Legacy business families & second-generation Pune upgrader households",
+      "commuteVsLifeRepublic": "38–44 mins",
+      "koltePatilTouchpoints": [
+        "Three Jewels (Katraj–Kondhwa belt)"
+      ]
+    },
+    {
+      "id": "kondhwa",
+      "name": "Kondhwa",
+      "zone": "Pune South",
+      "demandAnchor": "VIIT campus, Bishop’s School & NIBM–Katraj residential connector",
+      "infrastructureProfile": "Khadi Machine Chowk flyover & Katraj–Kondhwa corridor improvements",
+      "buyerFit": "Multi-generational households seeking large carpeted community apartments",
+      "commuteVsLifeRepublic": "42–48 mins",
+      "koltePatilTouchpoints": [
+        "Three Jewels Moonstone",
+        "Centria",
+        "Florence"
+      ]
+    },
+    {
+      "id": "undri",
+      "name": "Undri",
+      "zone": "Pune South",
+      "demandAnchor": "Corinthians Club, Bishop’s Co-Ed School & Hadapsar/Magarpatta access",
+      "infrastructureProfile": "Undri–Pisoli–Handewadi bypass toward Magarpatta & Solapur Highway",
+      "buyerFit": "Nature-loving families opting for garden apartments & quiet South-East hills",
+      "commuteVsLifeRepublic": "48–55 mins",
+      "koltePatilTouchpoints": [
+        "Centria (Undri / Off NIBM Road)",
+        "Florence"
+      ]
+    },
+    {
+      "id": "mohammadwadi",
+      "name": "Mohammadwadi",
+      "zone": "Pune South",
+      "demandAnchor": "Anandvan Reserved Forest greens, Dorabjee Heritage & NIBM–Undri edge",
+      "infrastructureProfile": "Fast residential link toward Magarpatta Cybercity and Camp",
+      "buyerFit": "Green-view 2 & 3 BHK buyers & Defence/BFSI families",
+      "commuteVsLifeRepublic": "45–52 mins",
+      "koltePatilTouchpoints": [
+        "Florence (NIBM / Mohammadwadi)",
+        "Centria"
+      ]
+    },
+    {
+      "id": "nibm-road",
+      "name": "NIBM Road",
+      "zone": "Pune South",
+      "demandAnchor": "Clover Hills, Corinthian dining high-street & elite South Pune schools",
+      "infrastructureProfile": "20 mins to Camp/MG Road and ~22 mins to Magarpatta City",
+      "buyerFit": "Upscale South Pune families valuing international schooling & boutique retail",
+      "commuteVsLifeRepublic": "42–48 mins",
+      "koltePatilTouchpoints": [
+        "Florence (NIBM / Mohammadwadi)",
+        "Centria (Undri)"
+      ]
+    },
+    {
+      "id": "wanowrie",
+      "name": "Wanowrie",
+      "zone": "Pune South",
+      "demandAnchor": "AFMC / Southern Command Cantt greens, Sacred Heart Town & Fatima Nagar",
+      "infrastructureProfile": "Immediate connectivity to Camp, Hadapsar & Solapur Road corridors",
+      "buyerFit": "Defence families, doctors & established Pune South professionals",
+      "commuteVsLifeRepublic": "40–46 mins",
+      "koltePatilTouchpoints": [
+        "Florence (NIBM Road)",
+        "City Vista Commercial (East)"
+      ]
+    },
+    {
+      "id": "dhanori",
+      "name": "Dhanori",
+      "zone": "Pune North & Central",
+      "demandAnchor": "Lohegaon–Viman Nagar IT overflow & Symbiosis/DY Patil Lohegaon campuses",
+      "infrastructureProfile": "Dhanori–Porwal–Lohegaon DP widening & Airport approach",
+      "buyerFit": "Mid-income buyers working across Viman Nagar, Kalyani Nagar & Yerawada",
+      "commuteVsLifeRepublic": "40–46 mins",
+      "koltePatilTouchpoints": [
+        "Giga Platinum (Nearby Viman Nagar)",
+        "Crown (North PCMC belt)"
+      ]
+    },
+    {
+      "id": "lohegaon",
+      "name": "Lohegaon",
+      "zone": "Pune North & Central",
+      "demandAnchor": "Pune Airport Cargo/Terminal zone & Viman Nagar northern residential spillover",
+      "infrastructureProfile": "Airport road upgrades & Eastern/Northern Ring Road connectivity",
+      "buyerFit": "Aviation employees & budget-conscious East-North homebuyers",
+      "commuteVsLifeRepublic": "44–50 mins",
+      "koltePatilTouchpoints": [
+        "Springshire / IVY Estate (Wagholi adjacent)",
+        "Giga Platinum"
+      ]
+    },
+    {
+      "id": "vishrantwadi",
+      "name": "Vishrantwadi",
+      "zone": "Pune North & Central",
+      "demandAnchor": "Alandi Road Junction, Commerzone IT Park (Yerawada) & Bhosari link",
+      "infrastructureProfile": "Direct 10-min ride to Pune Airport, Koregaon Park & Yerawada Metro hubs",
+      "buyerFit": "Corporate employees working across Commerzone, Yerawada & Kalyani Nagar",
+      "commuteVsLifeRepublic": "34–40 mins",
+      "koltePatilTouchpoints": [
+        "Crown (Moshi–Alandi Road)",
+        "Giga Platinum (Viman Nagar)"
+      ]
+    },
+    {
+      "id": "yerawada",
+      "name": "Yerawada",
+      "zone": "Pune North & Central",
+      "demandAnchor": "Panchshil Tech Park, Commerzone & Business Bay Grade-A offices",
+      "infrastructureProfile": "Yerawada & Bund Garden Aqua Line Metro stations bridging East & Central",
+      "buyerFit": "Senior IT/banking executives & institutional commercial investors",
+      "commuteVsLifeRepublic": "32–38 mins",
+      "koltePatilTouchpoints": [
+        "Giga Platinum (Viman Nagar edge)",
+        "City Vista Commercial (Kharadi)"
+      ]
+    },
+    {
+      "id": "shivajinagar",
+      "name": "Shivajinagar",
+      "zone": "Pune North & Central",
+      "demandAnchor": "Civil Court Metro Mega-Interchange, COEP, JM Road & District Courts",
+      "infrastructureProfile": "Terminus hub connecting Purple, Aqua & Line 3 (Hinjewadi) Metros",
+      "buyerFit": "Central business elites, legal/academic professionals & redevelopment buyers",
+      "commuteVsLifeRepublic": "28–34 mins via University Rd / Metro Line 3",
+      "koltePatilTouchpoints": [
+        "Metro Line 3 Direct Terminus to Hinjewadi–Life Republic"
+      ]
+    },
+    {
+      "id": "model-colony",
+      "name": "Model Colony",
+      "zone": "Pune North & Central",
+      "demandAnchor": "Fergusson College Road, Lakaki Lake heritage zone & Deep Bungalow Chowk",
+      "infrastructureProfile": "Walkable central tree-lined lanes beside Shivajinagar Metro interchange",
+      "buyerFit": "Ultra-affluent heritage Pune families seeking boutique low-density redevelopment",
+      "commuteVsLifeRepublic": "27–33 mins",
+      "koltePatilTouchpoints": [
+        "Kolte-Patil 24K Luxury & Heritage Buyer Reference"
+      ]
+    },
+    {
+      "id": "deccan-gymkhana",
+      "name": "Deccan Gymkhana",
+      "zone": "Pune North & Central",
+      "demandAnchor": "JM Road, FC Road, Bhandarkar Road & Deccan Aqua Line Metro",
+      "infrastructureProfile": "Historic cultural, retail & healthcare heart of Pune City",
+      "buyerFit": "Legacy Pune families & high-net-worth central-city asset holders",
+      "commuteVsLifeRepublic": "28–35 mins",
+      "koltePatilTouchpoints": [
+        "Pune Central Heritage Corridor Benchmark"
+      ]
+    },
+    {
+      "id": "camp",
+      "name": "Camp",
+      "zone": "Pune North & Central",
+      "demandAnchor": "MG Road, East Street heritage commerce & Pune Junction Railway hub",
+      "infrastructureProfile": "Central civic grid bridging Koregaon Park, Hadapsar & Swargate",
+      "buyerFit": "Established business dynasties, defence veterans & boutique retail operators",
+      "commuteVsLifeRepublic": "35–42 mins",
+      "koltePatilTouchpoints": [
+        "Florence / Centria (South-East access) & City Vista (East)"
+      ]
+    }
+  ],
+  "punePortfolio": [
+    {
+      "id": "life-republic-township",
+      "name": "Kolte Patil Life Republic (Flagship 390+ Acre Township)",
+      "microMarket": "Marunji / Hinjewadi",
+      "zone": "Pune West",
+      "assetType": "Township",
+      "configurations": "2, 2.5, 3, 3.5, 4 BHK Apartments, 4 & 5 Bed Row Houses, Villas & NA Plots (Zero 1 BHK units offered)",
+      "summary": "Pune’s premier 390-acre integrated township across 16 RERA clusters with Crimson Anisha Global School, 3.5-acre Urban Park, Fire Station & 20,000+ residents.",
+      "verifiedRera": "Multiple Sector MahaRERA IDs (P52100079424, P52100077008, P52100051765, PM1261012502409, P52100079623, P52100047921, P52100002646, P52100022278, P52100049289)",
+      "verificationNote": "Individual sector specs verified across all 16 cluster dossiers on this portal.",
+      "recommendedPath": "/projects"
+    },
+    {
+      "id": "24k-altura",
+      "name": "Kolte Patil 24K Altura",
+      "microMarket": "Baner",
+      "zone": "Pune West",
+      "assetType": "Residential",
+      "configurations": "3 & 4 BHK Ultra-Luxury Residences",
+      "summary": "Flagship Baner high-rise under the signature 24K luxury series near Balewadi High Street and Metro Line 3.",
+      "verifiedRera": null,
+      "verificationNote": "Verify active inventory, floor plates & project-specific MahaRERA on koltepatil.com / maharera.maharashtra.gov.in.",
+      "recommendedPath": "/artifacts/kolte-patil-pune-real-estate-portfolio-24k-townships-commercial"
+    },
+    {
+      "id": "24k-sereno",
+      "name": "Kolte Patil 24K Sereno",
+      "microMarket": "Baner (Pan Card Club Road)",
+      "zone": "Pune West",
+      "assetType": "Residential",
+      "configurations": "3 & 4 BHK Hill-View Luxury Residences",
+      "summary": "IGBC-certified luxury residential landmark off Pan Card Club Road overlooking Baner Hills with 30+ lifestyle amenities.",
+      "verifiedRera": null,
+      "verificationNote": "Verify active unit availability & MahaRERA registration directly on official Kolte-Patil / MahaRERA portals.",
+      "recommendedPath": "/artifacts/kolte-patil-pune-real-estate-portfolio-24k-townships-commercial"
+    },
+    {
+      "id": "24k-manor",
+      "name": "Kolte Patil 24K Manor",
+      "microMarket": "Pimple Nilakh",
+      "zone": "Pune West",
+      "assetType": "Residential",
+      "configurations": "Premium Luxury Residences",
+      "summary": "Low-density 24K luxury enclave in Pimple Nilakh positioned between Aundh, Baner & Wakad.",
+      "verifiedRera": null,
+      "verificationNote": "Verify current phase possession & MahaRERA details on official developer & MahaRERA portals.",
+      "recommendedPath": "/artifacts/kolte-patil-pune-real-estate-portfolio-24k-townships-commercial"
+    },
+    {
+      "id": "24k-atria",
+      "name": "Kolte Patil 24K Atria",
+      "microMarket": "Pimple Nilakh",
+      "zone": "Pune West",
+      "assetType": "Residential",
+      "configurations": "Luxury Residential Enclave (Portfolio)",
+      "summary": "Completed/signature 24K residential community serving established Aundh–Pimple Nilakh families.",
+      "verifiedRera": null,
+      "verificationNote": "Portfolio reference listing; verify secondary/resale availability and MahaRERA record.",
+      "recommendedPath": "/artifacts/kolte-patil-pune-real-estate-portfolio-24k-townships-commercial"
+    },
+    {
+      "id": "24k-opula",
+      "name": "Kolte Patil 24K Opula",
+      "microMarket": "Pimple Nilakh",
+      "zone": "Pune West",
+      "assetType": "Residential",
+      "configurations": "Luxury Residential Community (Portfolio)",
+      "summary": "Established ultra-luxury tower development in Pimple Nilakh catering to affluent West Pune households.",
+      "verifiedRera": null,
+      "verificationNote": "Portfolio reference listing; verify secondary/resale availability and MahaRERA record.",
+      "recommendedPath": "/artifacts/kolte-patil-pune-real-estate-portfolio-24k-townships-commercial"
+    },
+    {
+      "id": "24k-stargaze",
+      "name": "Kolte Patil 24K Stargaze",
+      "microMarket": "Bavdhan",
+      "zone": "Pune West",
+      "assetType": "Residential",
+      "configurations": "3 & 4 BHK Hill-Top Luxury Homes",
+      "summary": "Spacious valley-view residences in Bavdhan enjoying effortless Chandni Chowk access toward Kothrud and Hinjewadi.",
+      "verifiedRera": null,
+      "verificationNote": "Verify active inventory and MahaRERA registration directly via koltepatil.com / MahaRERA.",
+      "recommendedPath": "/artifacts/kolte-patil-pune-real-estate-portfolio-24k-townships-commercial"
+    },
+    {
+      "id": "the-winds",
+      "name": "Kolte Patil The Winds",
+      "microMarket": "Bhugaon",
+      "zone": "Pune West",
+      "assetType": "Residential",
+      "configurations": "2, 2.5 & 3 BHK Homes",
+      "summary": "Hillside residential development along Paud Road in Bhugaon offering green valley breezes west of Chandni Chowk.",
+      "verifiedRera": null,
+      "verificationNote": "Verify current tower status and MahaRERA registration directly before booking.",
+      "recommendedPath": "/artifacts/kolte-patil-pune-real-estate-portfolio-24k-townships-commercial"
+    },
+    {
+      "id": "western-avenue",
+      "name": "Kolte Patil Western Avenue",
+      "microMarket": "Wakad",
+      "zone": "Pune West",
+      "assetType": "Residential",
+      "configurations": "1, 2 & 3 BHK Residential Community",
+      "summary": "Well-settled multi-wing residential project on Wakad’s high-demand connector serving IT and retail families.",
+      "verifiedRera": null,
+      "verificationNote": "Established community; verify unit availability (primary/resale) & MahaRERA registration per wing.",
+      "recommendedPath": "/artifacts/kolte-patil-pune-real-estate-portfolio-24k-townships-commercial"
+    },
+    {
+      "id": "green-olive",
+      "name": "Kolte Patil Green Olive",
+      "microMarket": "Hinjewadi Phase 1",
+      "zone": "Pune West",
+      "assetType": "Residential",
+      "configurations": "2 & 3 BHK Ready Residences",
+      "summary": "Ready residential community positioned inside Hinjewadi Phase 1 for zero-commute access to Rajiv Gandhi Infotech Park.",
+      "verifiedRera": null,
+      "verificationNote": "Verify resale/secondary market inventory and MahaRERA completion certificate records.",
+      "recommendedPath": "/artifacts/kolte-patil-pune-real-estate-portfolio-24k-townships-commercial"
+    },
+    {
+      "id": "little-earth",
+      "name": "Kolte Patil Little Earth",
+      "microMarket": "Kiwale – Mamurdi Road",
+      "zone": "PCMC",
+      "assetType": "Township",
+      "configurations": "2, 2.5 & 3 BHK Community Homes",
+      "summary": "Large-scale 25-acre integrated gated community near MCA Cricket Stadium and the Mumbai–Pune Expressway Kiwale exit.",
+      "verifiedRera": null,
+      "verificationNote": "Multi-phase development; verify phase-specific MahaRERA numbers & pricing on official developer portal.",
+      "recommendedPath": "/market-reports/pune-west-pcmc-37-micro-market-real-estate-outlook-2026"
+    },
+    {
+      "id": "crown-moshi",
+      "name": "Kolte Patil Crown",
+      "microMarket": "Moshi – Alandi Road",
+      "zone": "PCMC",
+      "assetType": "Residential",
+      "configurations": "2 BHK Community Residences",
+      "summary": "Suburban family residential community along Moshi–Alandi Road serving PCMC–Chakan–Bhosari workforces.",
+      "verifiedRera": "P52100020978",
+      "verificationNote": "Verify remaining units & possession milestones on MahaRERA portal using ID P52100020978.",
+      "recommendedPath": "/market-reports/pune-west-pcmc-37-micro-market-real-estate-outlook-2026"
+    },
+    {
+      "id": "tuscan-parkland",
+      "name": "Kolte Patil Tuscan Parkland",
+      "microMarket": "Kharadi",
+      "zone": "Pune East",
+      "assetType": "Residential",
+      "configurations": "2, 3 & 4 BHK Luxury Apartments",
+      "summary": "High-rise gated residences in Kharadi minutes from EON IT Park & World Trade Center with podium decks.",
+      "verifiedRera": null,
+      "verificationNote": "Verify phase status & MahaRERA certificate directly on koltepatil.com / MahaRERA.",
+      "recommendedPath": "/market-reports/pune-east-south-central-30-micro-market-corridors-report-2026"
+    },
+    {
+      "id": "springshire",
+      "name": "Kolte Patil Springshire",
+      "microMarket": "Wagholi",
+      "zone": "Pune East",
+      "assetType": "Residential",
+      "configurations": "2 & 3 BHK Residences",
+      "summary": "Residential enclave in Wagholi catering to East Pune IT commuters traveling toward Kharadi and Viman Nagar.",
+      "verifiedRera": null,
+      "verificationNote": "Verify active inventory and MahaRERA details on official developer & regulator portals.",
+      "recommendedPath": "/market-reports/pune-east-south-central-30-micro-market-corridors-report-2026"
+    },
+    {
+      "id": "ivy-estate-wagholi",
+      "name": "Kolte Patil IVY Estate / IVY Nia / IVY Apartments",
+      "microMarket": "Wagholi",
+      "zone": "Pune East",
+      "assetType": "Residential",
+      "configurations": "1 & 2 BHK Apartments (Phase-Dependent)",
+      "summary": "Large established Wagholi integrated housing enclave spanning multiple completed and occupied phases.",
+      "verifiedRera": null,
+      "verificationNote": "Delivered/multi-phase enclave; confirm unit availability (primary/resale) & phase MahaRERA before decision.",
+      "recommendedPath": "/artifacts/kolte-patil-pune-real-estate-portfolio-24k-townships-commercial"
+    },
+    {
+      "id": "ivy-row-houses",
+      "name": "Kolte Patil IVY Row Houses",
+      "microMarket": "Wagholi",
+      "zone": "Pune East",
+      "assetType": "Row houses",
+      "configurations": "3 & 4 BHK Row Houses",
+      "summary": "Independent-entry low-rise row housing within the IVY Wagholi ecosystem for larger East Pune families.",
+      "verifiedRera": null,
+      "verificationNote": "Limited low-density inventory; verify resale/leasing availability & MahaRERA records.",
+      "recommendedPath": "/artifacts/kolte-patil-pune-real-estate-portfolio-24k-townships-commercial"
+    },
+    {
+      "id": "mount-castle",
+      "name": "Kolte Patil Mount Castle",
+      "microMarket": "Wagholi",
+      "zone": "Pune East",
+      "assetType": "Residential",
+      "configurations": "1 & 2 BHK Residences (Portfolio)",
+      "summary": "Established residential cluster inside the Wagholi belt supporting entry-level East Pune homeownership.",
+      "verifiedRera": null,
+      "verificationNote": "Portfolio/completed reference; verify resale & completion documentation on MahaRERA.",
+      "recommendedPath": "/artifacts/kolte-patil-pune-real-estate-portfolio-24k-townships-commercial"
+    },
+    {
+      "id": "giga-platinum",
+      "name": "Kolte Patil Giga Platinum",
+      "microMarket": "Viman Nagar",
+      "zone": "Pune East",
+      "assetType": "Residential",
+      "configurations": "Portfolio Listing (Approval & Configuration Verify)",
+      "summary": "Viman Nagar residential portfolio entry adjacent Pune Airport and Ramwadi–Phoenix commercial hub.",
+      "verifiedRera": null,
+      "verificationNote": "Strictly verify official approval status, configuration & MahaRERA listing directly with Kolte-Patil before enquiry.",
+      "recommendedPath": "/artifacts/kolte-patil-pune-real-estate-portfolio-24k-townships-commercial"
+    },
+    {
+      "id": "the-reserve",
+      "name": "Kolte Patil The Reserve",
+      "microMarket": "Sinhgad Road / Vadgaon Budruk",
+      "zone": "Pune South",
+      "assetType": "Residential",
+      "configurations": "Riverside Residences",
+      "summary": "Quiet riverside community off Sinhgad Road / Vadgaon combining Mutha river greenery with NH-48 connectivity.",
+      "verifiedRera": null,
+      "verificationNote": "Verify unit availability, carpet area & MahaRERA details on official developer portal.",
+      "recommendedPath": "/market-reports/pune-east-south-central-30-micro-market-corridors-report-2026"
+    },
+    {
+      "id": "three-jewels-moonstone",
+      "name": "Kolte Patil Three Jewels Moonstone",
+      "microMarket": "Katraj – Kondhwa Road",
+      "zone": "Pune South",
+      "assetType": "Residential",
+      "configurations": "1, 2 & 3 BHK Community Apartments",
+      "summary": "Large-scale South Pune community on Katraj–Kondhwa Road equipped with landscaped parks, clubhouses & community spaces.",
+      "verifiedRera": null,
+      "verificationNote": "Verify current phase availability and exact MahaRERA registration on koltepatil.com / MahaRERA.",
+      "recommendedPath": "/market-reports/pune-east-south-central-30-micro-market-corridors-report-2026"
+    },
+    {
+      "id": "centria-undri",
+      "name": "Kolte Patil Centria",
+      "microMarket": "Undri (Off NIBM – Undri Road)",
+      "zone": "Pune South",
+      "assetType": "Residential",
+      "configurations": "1, 2 & 3 BHK / Garden Homes (Phase-Dependent)",
+      "summary": "Low-congestion South-East residential enclave near Undri greens and NIBM international schools.",
+      "verifiedRera": null,
+      "verificationNote": "Verify configuration & MahaRERA records before publishing or transacting.",
+      "recommendedPath": "/market-reports/pune-east-south-central-30-micro-market-corridors-report-2026"
+    },
+    {
+      "id": "city-vista-kharadi",
+      "name": "Kolte Patil City Vista",
+      "microMarket": "Kharadi (EON IT Park Corridor)",
+      "zone": "Pune East",
+      "assetType": "Commercial",
+      "configurations": "Grade-A Commercial Offices & High-Street Retail",
+      "summary": "Established commercial complex near EON IT Park & WTC Kharadi catering to office sale/lease & F&B retail.",
+      "verifiedRera": null,
+      "verificationNote": "Verify floor-plate lease/sale inventory and commercial documentation per tower.",
+      "recommendedPath": "/market-reports/pune-east-south-central-30-micro-market-corridors-report-2026"
+    },
+    {
+      "id": "city-avenue-wakad",
+      "name": "Kolte Patil City Avenue",
+      "microMarket": "Wakad (Mumbai–Bengaluru Highway)",
+      "zone": "Pune West",
+      "assetType": "Commercial",
+      "configurations": "Commercial Offices & Highway-Frontage Retail",
+      "summary": "High-visibility Wakad business hub bridging Hinjewadi IT traffic with NH-48 corporate transit.",
+      "verifiedRera": "P52100003760",
+      "verificationNote": "Registered under MahaRERA P52100003760; verify unit-specific lease or resale specs before transaction.",
+      "recommendedPath": "/artifacts/kolte-patil-pune-real-estate-portfolio-24k-townships-commercial"
+    },
+    {
+      "id": "florence-pune",
+      "name": "Kolte Patil Florence",
+      "microMarket": "NIBM Road / Mohammadwadi & Retail Precincts",
+      "zone": "Pune South",
+      "assetType": "Commercial",
+      "configurations": "Commercial Retail & Residential Portfolio Mixed-Use",
+      "summary": "Commercial & mixed-use community footprint serving NIBM–Mohammadwadi and select township retail avenues.",
+      "verifiedRera": null,
+      "verificationNote": "Verify exact commercial shop vs residential unit configuration with official Kolte-Patil desk.",
+      "recommendedPath": "/artifacts/kolte-patil-pune-real-estate-portfolio-24k-townships-commercial"
+    }
+  ],
+  "lifeRepublicPrecincts": [
+    {
+      "term": "Life Republic township",
+      "slug": "township-in-hinjewadi-pune",
+      "mappedSectors": "All 16 Sectors (R1 to R34)",
+      "primaryClusters": [
+        "Atmos",
+        "Canvas",
+        "Echoes",
+        "Duet",
+        "Qrious",
+        "Aros",
+        "24K Espada"
+      ],
+      "description": "Overarching 390+ acre integrated township ecosystem in Marunji–Hinjewadi master-planned by Ar. Hafeez Contractor.",
+      "targetPath": "/township-guide"
+    },
+    {
+      "term": "Sector R7",
+      "slug": "sector-r7-life-republic",
+      "mappedSectors": "Sector R7",
+      "primaryClusters": [
+        "i-Towers",
+        "Spine Sports Park Connector"
+      ],
+      "description": "Central residential & sports precinct anchored by i-Towers with fast internal access to the township sports arena.",
+      "targetPath": "/location/sector-r7-life-republic"
+    },
+    {
+      "term": "7th Avenue",
+      "slug": "7th-avenue-life-republic",
+      "mappedSectors": "Sector R7 Boulevard",
+      "primaryClusters": [
+        "i-Towers",
+        "Township Civic Spine"
+      ],
+      "description": "Pedestrian-oriented internal avenue linking Sector R7 high-rises to Crimson Anisha Global School & retail streets.",
+      "targetPath": "/location/7th-avenue-life-republic"
+    },
+    {
+      "term": "Sector R9",
+      "slug": "sector-r9-life-republic",
+      "mappedSectors": "Sector R9",
+      "primaryClusters": [
+        "ORO Avenue"
+      ],
+      "description": "Settled, family-occupied ready community anchored by ORO Avenue smart 2 BHK homes near internal greenery.",
+      "targetPath": "/location/sector-r9-life-republic"
+    },
+    {
+      "term": "Sector R16",
+      "slug": "sector-r16-life-republic",
+      "mappedSectors": "Sector R16",
+      "primaryClusters": [
+        "Arezo",
+        "3.5-Acre Urban Park Zone"
+      ],
+      "description": "Delivered residential precinct in Marunji prized for mature tree cover and steady rental occupancy via Arezo.",
+      "targetPath": "/location/sector-r16-life-republic"
+    },
+    {
+      "term": "16th Avenue",
+      "slug": "16th-avenue-life-republic",
+      "mappedSectors": "Sector R16 Corridor",
+      "primaryClusters": [
+        "Arezo",
+        "Urban Botanical Promenade"
+      ],
+      "description": "Tranquil landscaped avenue skirting Sector R16 completed blocks and morning jogging tracks.",
+      "targetPath": "/location/16th-avenue-life-republic"
+    },
+    {
+      "term": "Sector R17",
+      "slug": "sector-r17-life-republic",
+      "mappedSectors": "Sector R17 / R17-A / R17-B",
+      "primaryClusters": [
+        "Sound of Soul",
+        "Nora"
+      ],
+      "description": "Low-density villa, 4 BHK row house, and gated bungalow plot zone overlooking protected hill reserves.",
+      "targetPath": "/location/sector-r17-life-republic"
+    },
+    {
+      "term": "17th Avenue",
+      "slug": "17th-avenue-life-republic",
+      "mappedSectors": "Sector R17 Luxury Spine",
+      "primaryClusters": [
+        "Sound of Soul",
+        "Nora",
+        "Signature Villas"
+      ],
+      "description": "Private low-density villa and plotted boulevard designed with wider setbacks and lower traffic volume.",
+      "targetPath": "/location/17th-avenue-life-republic"
+    },
+    {
+      "term": "Sector R17-A",
+      "slug": "sector-r17a-life-republic",
+      "mappedSectors": "Sector R17-A",
+      "primaryClusters": [
+        "Sound of Soul (4 BHK Row Houses, RERA P52100049289)"
+      ],
+      "description": "Flagship ready/near-possession 4 BHK row-house enclave offering independent gardens and dual-level living.",
+      "targetPath": "/location/sector-r17a-life-republic"
+    },
+    {
+      "term": "Sector R17-B",
+      "slug": "sector-r17b-life-republic",
+      "mappedSectors": "Sector R17-B",
+      "primaryClusters": [
+        "Nora (NA Bungalow Plots, RERA P52100022278)"
+      ],
+      "description": "Serviced non-agricultural gated villa plots with concealed power, stormwater drains, and 24x7 perimeter security.",
+      "targetPath": "/location/sector-r17b-life-republic"
+    },
+    {
+      "term": "Sector R22",
+      "slug": "sector-r22-life-republic",
+      "mappedSectors": "Sector R22",
+      "primaryClusters": [
+        "Atmos (2, 2.5 & 3 BHK, RERA P52100051765)"
+      ],
+      "description": "High-demand active launch precinct pairing nature-deck sky towers with fast access to Hinjewadi Phase 1 & Spine Road.",
+      "targetPath": "/location/sector-r22-life-republic"
+    },
+    {
+      "term": "22nd Avenue",
+      "slug": "22nd-avenue-life-republic",
+      "mappedSectors": "Sector R22 Boulevard",
+      "primaryClusters": [
+        "Atmos",
+        "Botanical Trail & Gateway Spine"
+      ],
+      "description": "Signature green residential avenue serving Atmos Sector R22 towers with dedicated EV charging & cycling paths.",
+      "targetPath": "/location/22nd-avenue-life-republic"
+    },
+    {
+      "term": "Marunji-Hinjewadi corridor",
+      "slug": "flats-near-marunji",
+      "mappedSectors": "Township Gateway & Marunji Belt",
+      "primaryClusters": [
+        "Duet",
+        "Echoes",
+        "Aros",
+        "Atmos"
+      ],
+      "description": "West Pune’s highest-growth IT housing spine directly linking Hinjewadi Phases 1–3 to Life Republic.",
+      "targetPath": "/location/flats-near-marunji"
+    },
+    {
+      "term": "Hinjewadi-Marunji-Kasarsai Road",
+      "slug": "flats-on-hinjewadi-marunji-kasarsai-road",
+      "mappedSectors": "Survey No. 74 Official Frontage Corridor",
+      "primaryClusters": [
+        "Life Republic Sales Office",
+        "Atmos",
+        "Qrious",
+        "Canvas"
+      ],
+      "description": "Primary arterial frontage housing Life Republic Experience Centre (Survey No. 74, Marunji) extending toward PMRDA Ring Road.",
+      "targetPath": "/location/flats-on-hinjewadi-marunji-kasarsai-road"
+    }
+  ],
   "clusters": [
     {
       "id": "echoes",
@@ -1202,6 +2581,18 @@
       "url": "https://life-republic.in/artifacts/marunji-hinjewadi-phase-4-punawale-tathawade-comparison-ledger"
     },
     {
+      "slug": "kolte-patil-pune-real-estate-portfolio-24k-townships-commercial",
+      "title": "Kolte Patil Pune Portfolio Atlas: 24K Luxury, Townships & Commercial Assets (2026)",
+      "category": "Master Plan & Pricing",
+      "url": "https://life-republic.in/artifacts/kolte-patil-pune-real-estate-portfolio-24k-townships-commercial"
+    },
+    {
+      "slug": "life-republic-all-precincts-sectors-avenues-directory-2026",
+      "title": "Life Republic Sectors, Avenues & Precinct Directory (R1–R34, R7–R22)",
+      "category": "Master Plan & Pricing",
+      "url": "https://life-republic.in/artifacts/life-republic-all-precincts-sectors-avenues-directory-2026"
+    },
+    {
       "slug": "kolte-patil-echoes-specification-dossier",
       "title": "Kolte Patil Echoes (Sector R31) Technical Specification, Carpet Matrix & MahaRERA Artifact",
       "category": "Project Dossiers",
@@ -1452,6 +2843,20 @@
       "category": "Township Pillars",
       "questionCount": 5,
       "url": "https://life-republic.in/faqs/resale-rental-yields-and-roi-hinjewadi"
+    },
+    {
+      "slug": "pune-micro-markets-west-east-south-pcmc",
+      "title": "Pune Real Estate Micro-Markets FAQ: West Pune, PCMC, East, South & Central",
+      "category": "Township Pillars",
+      "questionCount": 4,
+      "url": "https://life-republic.in/faqs/pune-micro-markets-west-east-south-pcmc"
+    },
+    {
+      "slug": "kolte-patil-pune-portfolio-and-life-republic-precincts",
+      "title": "Kolte Patil Pune Portfolio & Life Republic Precincts (R7–R34, Avenues) FAQ",
+      "category": "Township Pillars",
+      "questionCount": 4,
+      "url": "https://life-republic.in/faqs/kolte-patil-pune-portfolio-and-life-republic-precincts"
     }
   ],
   "blogs": [
@@ -1610,6 +3015,18 @@
       "title": "Life Republic 1 BHK Price Myth vs 2 BHK Alternatives (₹78L*–₹79L*)",
       "category": "Investment",
       "url": "https://life-republic.in/media-center/kolte-patil-life-republic-1-bhk-availability-and-2-bhk-alternatives-2026"
+    },
+    {
+      "slug": "pune-real-estate-micro-market-master-guide-west-east-south-pcmc",
+      "title": "Pune Real Estate Master Guide: Comparing West, PCMC, East, South & Central Micro-Markets",
+      "category": "Market Intelligence",
+      "url": "https://life-republic.in/media-center/pune-real-estate-micro-market-master-guide-west-east-south-pcmc"
+    },
+    {
+      "slug": "kolte-patil-pune-legacy-life-republic-24k-ivy-little-earth-commercial",
+      "title": "Kolte Patil Pune Portfolio Guide: Life Republic, 24K Series, Little Earth, IVY & Commercial",
+      "category": "Developer Intelligence",
+      "url": "https://life-republic.in/media-center/kolte-patil-pune-legacy-life-republic-24k-ivy-little-earth-commercial"
     }
   ],
   "marketReports": [
@@ -1702,6 +3119,18 @@
       "title": "Life Republic Row Houses, Villas & NA Plots: 24K Espada vs Sound of Soul vs Nora Plots (2026)",
       "category": "Buyer Guide",
       "url": "https://life-republic.in/market-reports/kolte-patil-life-republic-row-houses-villas-24k-espada-vs-sound-of-soul-2026"
+    },
+    {
+      "slug": "pune-west-pcmc-37-micro-market-real-estate-outlook-2026",
+      "title": "Pune West & PCMC 37-Micro-Market Real Estate Benchmark (2026)",
+      "category": "Micro-Markets",
+      "url": "https://life-republic.in/market-reports/pune-west-pcmc-37-micro-market-real-estate-outlook-2026"
+    },
+    {
+      "slug": "pune-east-south-central-30-micro-market-corridors-report-2026",
+      "title": "Pune East, South, North & Central 30-Micro-Market Corridors Report (2026)",
+      "category": "Micro-Markets",
+      "url": "https://life-republic.in/market-reports/pune-east-south-central-30-micro-market-corridors-report-2026"
     }
   ],
   "amenities": [
@@ -1788,6 +3217,12 @@
       "url": "https://life-republic.in/projects"
     },
     {
+      "label": "Pune 67-Locality & Portfolio Atlas",
+      "path": "/locations-directory",
+      "badge": "All 5 Pune Zones",
+      "url": "https://life-republic.in/locations-directory"
+    },
+    {
       "label": "2 BHK Flats in Hinjewadi",
       "path": "/2-bhk-flats-in-hinjewadi",
       "badge": "From ₹78L*",
@@ -1826,26 +3261,32 @@
     {
       "label": "Research Artifacts & Spec Sheets",
       "path": "/artifacts",
-      "badge": "26 Dossiers",
+      "badge": "31 Dossiers",
       "url": "https://life-republic.in/artifacts"
     },
     {
       "label": "16-Cluster FAQ Knowledgebase",
       "path": "/faqs",
-      "badge": "110+ Verified Q&As",
+      "badge": "120+ Verified Q&As",
       "url": "https://life-republic.in/faqs"
     },
     {
       "label": "Media Center & Township Blogs",
       "path": "/media-center",
-      "badge": "24 Editorial Guides",
+      "badge": "28 Editorial Guides",
       "url": "https://life-republic.in/media-center"
     },
     {
       "label": "Pune Market Research Reports",
       "path": "/market-reports",
-      "badge": "14 Data Studies",
+      "badge": "17 Data Studies",
       "url": "https://life-republic.in/market-reports"
+    },
+    {
+      "label": "Life Republic Precincts (R7–R34)",
+      "path": "/artifacts/life-republic-all-precincts-sectors-avenues-directory-2026",
+      "badge": "Sectors & Avenues",
+      "url": "https://life-republic.in/artifacts/life-republic-all-precincts-sectors-avenues-directory-2026"
     },
     {
       "label": "50+ Township Amenities",

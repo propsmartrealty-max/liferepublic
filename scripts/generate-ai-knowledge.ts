@@ -6,6 +6,12 @@ import {
     ECOSYSTEM_HUB_LINKS,
 } from '../src/data/ecosystem-content';
 import { AI_MODEL_CATALOG, TOWNSHIP_CORE_FACTS } from '../src/data/ai-knowledge';
+import {
+    PUNE_67_MICRO_MARKETS,
+    KOLTE_PATIL_PUNE_PORTFOLIO,
+    LIFE_REPUBLIC_PRECINCTS,
+    PUNE_ZONE_SUMMARIES,
+} from '../src/data/pune-real-estate-strategy';
 import { RESEARCH_ARTIFACTS } from '../src/data/artifacts';
 import { FAQ_TOPICS } from '../src/data/faq-encyclopedia';
 import { INSIGHTS_DATA } from '../src/data/market-reports';
@@ -32,6 +38,13 @@ const payload = {
     totalFaqTopics: FAQ_TOPICS.length,
     totalBlogs: (blogs as unknown[]).length,
     totalMarketReports: INSIGHTS_DATA.length,
+    puneMicroMarketCount: PUNE_67_MICRO_MARKETS.length,
+    punePortfolioCount: KOLTE_PATIL_PUNE_PORTFOLIO.length,
+    lifeRepublicPrecinctCount: LIFE_REPUBLIC_PRECINCTS.length,
+    puneCorridors: PUNE_ZONE_SUMMARIES,
+    puneMicroMarkets: PUNE_67_MICRO_MARKETS,
+    punePortfolio: KOLTE_PATIL_PUNE_PORTFOLIO,
+    lifeRepublicPrecincts: LIFE_REPUBLIC_PRECINCTS,
     clusters: ALL_ECOSYSTEM_PROJECTS.map((project) => ({
         ...project,
         url: `${TOWNSHIP_CORE_FACTS.canonicalDomain}/projects/${project.slug}`,

@@ -715,6 +715,21 @@ if (fs.existsSync(homePagePath) && fs.readFileSync(homePagePath, 'utf8').include
     errorCount++;
 }
 
+const locationsDirPath = path.join(SRC_DIR, 'pages', 'LocationsDirectory.tsx');
+if (fs.existsSync(locationsDirPath)) {
+    const locDirText = fs.readFileSync(locationsDirPath, 'utf8');
+    if (locDirText.includes('pSEOMatrix') || locDirText.includes('3,000+ configurations')) {
+        console.error('❌ [Anomaly: AntiSpam] Doorway matrix permutation farm detected in LocationsDirectory.tsx');
+        errorCount++;
+    }
+}
+
+const puneStrategyPath = path.join(SRC_DIR, 'data', 'pune-real-estate-strategy.ts');
+if (!fs.existsSync(puneStrategyPath)) {
+    console.error('❌ [Anomaly: DataIntegrity] Missing src/data/pune-real-estate-strategy.ts');
+    errorCount++;
+}
+
 console.log(`\n📊 Sovereign Audit Summary:`);
 console.log(`   Files Scanned: ${fileCount}`);
 console.log(`   Anomalies Detected: ${errorCount}`);

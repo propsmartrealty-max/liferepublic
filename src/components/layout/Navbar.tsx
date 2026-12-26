@@ -133,26 +133,26 @@ const TOWNSHIP_HIGHLIGHTS = [
         icon: Compass
     },
     {
-        title: '26 Research Artifacts & Specs',
-        desc: 'Carpet matrices, MahaRERA tables, master maps & NRI checklists',
+        title: '31 Research Artifacts & Specs',
+        desc: 'Carpet matrices, MahaRERA tables, Pune portfolio atlas & precinct directories',
         path: '/artifacts',
         icon: FileSpreadsheet
     },
     {
-        title: '110+ Cluster & RERA FAQs',
-        desc: 'Verified buyer answers across all 16 Life Republic internal projects',
+        title: '120+ Cluster & Pune FAQs',
+        desc: 'Verified buyer answers across Life Republic & all Pune micro-markets',
         path: '/faqs',
         icon: HelpCircle
     },
     {
-        title: '24 Editorial Sector Blogs',
-        desc: 'Deep reviews of Echoes, Canvas, Duet, Qrious, 24K Espada & Nora',
+        title: '28 Editorial & Pune Guides',
+        desc: 'Sector reviews plus Pune West, PCMC, East & South corridor guides',
         path: '/media-center',
         icon: BookOpen
     },
     {
-        title: '14 Market Valuation Reports',
-        desc: 'Pune Metro Line 3 impact, yields & sector ROI comparisons',
+        title: '17 Pune Market Reports',
+        desc: 'Pune Metro Line 3 impact, yields & 67-locality ROI comparisons',
         path: '/market-reports',
         icon: TrendingUp
     }
@@ -176,6 +176,12 @@ const LOCATION_HIGHLIGHTS = [
         desc: 'Seamless signal-free access via newly widened arterial spine roads',
         path: '/location',
         tag: 'Strategic Access'
+    },
+    {
+        title: 'Pune 67-Locality & Portfolio Atlas',
+        desc: 'Pune West, PCMC, East & South markets plus 24K & commercial portfolio',
+        path: '/locations-directory',
+        tag: 'Pune Atlas'
     }
 ];
 

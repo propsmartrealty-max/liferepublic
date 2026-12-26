@@ -20,16 +20,16 @@ export function matchClustersForLocationSlug(slug: string = ''): EcosystemProjec
         if (s.includes('canvas') || s.includes('r5')) return p.id === 'canvas';
         if (s.includes('duet') || s.includes('r34')) return p.id === 'duet';
         if (s.includes('qrious') || s.includes('r14') || s.includes('smart-homes')) return p.id === 'qrious' || p.id === 'universe';
-        if (s.includes('atmos') || s.includes('r22')) return p.id === 'atmos';
+        if (s.includes('atmos') || s.includes('r22') || s.includes('22nd-avenue')) return p.id === 'atmos';
         if (s.includes('aros') || s.includes('r13')) return p.id === 'aros';
         if (s.includes('universe') || s.includes('r10')) return p.id === 'universe';
         if (s.includes('oro-avenue') || s.includes('r9')) return p.id === 'oro-avenue';
-        if (s.includes('arezo') || s.includes('r16')) return p.id === 'arezo';
-        if (s.includes('i-tower') || s.includes('r7')) return p.id === 'i-tower';
+        if (s.includes('arezo') || s.includes('r16') || s.includes('16th-avenue')) return p.id === 'arezo';
+        if (s.includes('i-tower') || s.includes('r7') || s.includes('7th-avenue')) return p.id === 'i-tower';
         if (s.includes('first-avenue') || s.includes('-r1-')) return p.id === 'first-avenue';
         if (s.includes('3rd-avenue') || s.includes('r3')) return p.id === '3rd-avenue' || p.id === 'canvas';
         if (s.includes('24k') || s.includes('espada') || s.includes('row-house')) return p.tags.includes('row-house') || p.tags.includes('villa');
-        if (s.includes('sound-of-soul') || s.includes('r17a')) return p.id === 'sound-of-soul';
+        if (s.includes('sound-of-soul') || s.includes('r17a') || s.includes('17th-avenue')) return p.id === 'sound-of-soul' || p.id === 'nora';
         if (s.includes('nora') || s.includes('r17b') || s.includes('r17') || s.includes('plot')) return p.id === 'nora';
         if (s.includes('ready') || s.includes('resale')) return p.status === 'Ready to Move' || p.status === 'Sold Out / Resale';
         if (s.includes('new-launch') || s.includes('under-construction')) return p.status === 'New Launch' || p.status === 'Active';
@@ -197,7 +197,7 @@ export function buildLocationSERPProfile(
         };
     }
 
-    if (s.includes('oro-avenue') || s.includes('3rd-avenue') || s.includes('sector-') || s.includes('r13') || s.includes('r22') || s.includes('r31') || s.includes('r34') || s.includes('r5') || s.includes('r10') || s.includes('r14') || s.includes('r16')) {
+    if (s.includes('oro-avenue') || s.includes('3rd-avenue') || s.includes('avenue') || s.includes('sector-') || s.includes('r7') || s.includes('r9') || s.includes('r13') || s.includes('r17') || s.includes('r22') || s.includes('r31') || s.includes('r34') || s.includes('r5') || s.includes('r10') || s.includes('r14') || s.includes('r16')) {
         return {
             question: `What Are the Carpet Areas, Prices & MahaRERA Details for ${cleanTitle}?`,
             answer: `${topCluster.name} (${topCluster.sector}) inside Kolte Patil Life Republic offers ${topCluster.typologyLabel} spanning ${topCluster.carpetRange} RERA carpet from ${topCluster.price}. Registered under MahaRERA ${topCluster.rera} (${topCluster.status}, possession ${topCluster.possession}), residents connect directly to the 150-ft Spine Road, Crimson Anisha Global School, and 3.5-acre Central Urban Park.`,

@@ -47,11 +47,12 @@ export const KeywordEcosystem: React.FC = () => {
                         </div>
                         <ul className="space-y-1.5 text-[11px] text-gray-700">
                             <li><Link to="/projects" className="hover:text-amber-700 hover:underline block">All 16 Township Clusters</Link></li>
-                            <li><Link to="/artifacts" className="hover:text-amber-700 hover:underline block">26 Technical Artifacts &amp; Spec Dossiers</Link></li>
-                            <li><Link to="/faqs" className="hover:text-amber-700 hover:underline block">110+ Cluster &amp; RERA FAQs</Link></li>
-                            <li><Link to="/media-center" className="hover:text-amber-700 hover:underline block">24 Township Blogs &amp; Reviews</Link></li>
-                            <li><Link to="/market-reports" className="hover:text-amber-700 hover:underline block">14 West Pune Market Reports</Link></li>
-                            <li><Link to="/township-guide" className="hover:text-amber-700 hover:underline block">390-Acre Master Plan Guide</Link></li>
+                            <li><Link to="/locations-directory" className="hover:text-amber-700 hover:underline block font-semibold text-amber-800">Pune 67-Locality &amp; Portfolio Atlas</Link></li>
+                            <li><Link to="/artifacts" className="hover:text-amber-700 hover:underline block">31 Technical Artifacts &amp; Spec Dossiers</Link></li>
+                            <li><Link to="/faqs" className="hover:text-amber-700 hover:underline block">120+ Cluster &amp; Pune FAQs</Link></li>
+                            <li><Link to="/media-center" className="hover:text-amber-700 hover:underline block">28 Township &amp; Pune Guides</Link></li>
+                            <li><Link to="/market-reports" className="hover:text-amber-700 hover:underline block">17 Pune Market Reports</Link></li>
+                            <li><Link to="/artifacts/life-republic-all-precincts-sectors-avenues-directory-2026" className="hover:text-amber-700 hover:underline block">Precincts &amp; Avenues (R7–R34)</Link></li>
                             <li><Link to="/life-republic-sales-office-hinjewadi" className="hover:text-amber-700 hover:underline block font-semibold text-amber-800">Sales Office &amp; Experience Centre (Mulshi)</Link></li>
                         </ul>
                     </div>
@@ -99,6 +100,10 @@ export const KeywordEcosystem: React.FC = () => {
                         <ul className="space-y-1.5 text-[11px] text-gray-700">
                             <li><Link to="/location/flats-near-hinjewadi" className="hover:text-amber-700 hover:underline block">Near Hinjewadi Phase 1 IT Park</Link></li>
                             <li><Link to="/location/flats-near-marunji" className="hover:text-amber-700 hover:underline block">Marunji–Kasarsai Road Gateway</Link></li>
+                            <li><Link to="/location/flats-on-hinjewadi-marunji-kasarsai-road" className="hover:text-amber-700 hover:underline block">Hinjewadi–Marunji–Kasarsai Rd (Survey 74)</Link></li>
+                            <li><Link to="/location/sector-r7-life-republic" className="hover:text-amber-700 hover:underline block">Sector R7 &amp; 7th Avenue Precinct</Link></li>
+                            <li><Link to="/location/sector-r16-life-republic" className="hover:text-amber-700 hover:underline block">Sector R16 &amp; 16th Avenue Enclave</Link></li>
+                            <li><Link to="/location/22nd-avenue-life-republic" className="hover:text-amber-700 hover:underline block">Sector R22 &amp; 22nd Avenue (Atmos)</Link></li>
                             <li><Link to="/location/flats-near-wakad" className="hover:text-amber-700 hover:underline block">Wakad Corridor Connectivity</Link></li>
                             <li><Link to="/location/flats-near-tathawade" className="hover:text-amber-700 hover:underline block">Tathawade Education Corridor</Link></li>
                             <li><Link to="/location/flats-near-punawale" className="hover:text-amber-700 hover:underline block">Punawale Expressway Link</Link></li>
