@@ -35,12 +35,17 @@ export const ExitIntentOffer: React.FC = () => {
         e.preventDefault();
         const formData = new FormData(e.currentTarget);
         const name = (formData.get('name') as string)?.trim() || 'Valued Visitor';
-        const mobile = (formData.get('mobile') as string)?.trim() || '';
+        const mobile = (formData.get('mobile') as string)?.replace(/\D+/g, '').slice(-10) || '';
+        if (mobile.length < 10) {
+            return;
+        }
 
         try {
             await api.leads.create({
                 name,
                 phone: mobile,
+                cluster: 'Life Republic Township',
+                configuration: '2 / 3 / 4 BHK',
                 enquiryType: 'Exit Intent VIP Price List Request',
                 message: 'Requested VIP Pre-launch Price List & Floor Inventory via Exit Modal',
                 source: 'Exit Intent Modal',
@@ -134,6 +139,9 @@ export const ExitIntentOffer: React.FC = () => {
                             <div className="relative group pt-2">
                                 <input 
                                     type="tel" 
+                                    name="mobile"
+                                    pattern="[0-9]{10}"
+                                    title="Please enter a 10-digit mobile number"
                                     placeholder=" "
                                     className="peer w-full bg-transparent border-b border-white/20 py-3 text-white text-lg focus:border-white outline-none transition-all placeholder:text-transparent"
                                     required

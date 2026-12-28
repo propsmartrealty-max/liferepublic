@@ -26,7 +26,10 @@ export const BrochureModal: React.FC<BrochureModalProps> = ({ isOpen, onClose, p
                 email: formData.get('email') as string,
                 cluster: projectName,
                 project_id: projectName,
+                configuration: '2 / 3 / 4 BHK',
                 enquiryType: 'Brochure PDF Download',
+                source: (formData.get('source') as string) || `${projectName} - Brochure Download`,
+                url: typeof window !== 'undefined' ? window.location.href : 'https://life-republic.in',
                 message: `Brochure Download Request: ${projectName}`
             });
             setIsSuccess(true);

@@ -108,6 +108,7 @@ export const onRequest: PagesFunction = async (context) => {
 
     // 1b. Cloudflare Edge Cache API fast-path for pre-rendered HTML GET routes
     const isApiRequest = path.startsWith('/api/');
+    const isPrivatePortalRoute = path === '/crm-leads';
     const userAgentPre = context.request.headers.get('user-agent') || '';
     const isAIPre = /gptbot|oai-searchbot|chatgpt-user|claudebot|claude-user|claude-searchbot|anthropic-ai|perplexitybot|perplexity-user|google-extended|google-cloudvertexbot|gemini-deep-research|applebot-extended|meta-externalagent|meta-externalfetcher|facebookbot|duckassistbot|cohere-ai|mistralai-user|grokbot|xai-grok|deepseekbot|amazonbot|youbot/i.test(userAgentPre);
     const isBotPre = isAIPre || /googlebot|bingbot|yandex|duckduckbot|slurp|baiduspider|applebot/i.test(userAgentPre);
@@ -121,7 +122,7 @@ export const onRequest: PagesFunction = async (context) => {
         checkParams.delete(trackingKey);
     }
     const hasFunctionalQuery = [...checkParams.keys()].length > 0;
-    const canEdgeCache = context.request.method === 'GET' && !isApiRequest && !isStaticAsset && !hasFunctionalQuery;
+    const canEdgeCache = context.request.method === 'GET' && !isApiRequest && !isPrivatePortalRoute && !isStaticAsset && !hasFunctionalQuery;
     const edgeCacheKey = canEdgeCache
         ? new Request(`https://${url.host}${path}?__lr_v=${EDGE_CACHE_VERSION}`, { method: 'GET' })
         : null;
@@ -246,6 +247,12 @@ export const onRequest: PagesFunction = async (context) => {
     // Anti-Doorway Policy: only SSR-prerendered curated routes are indexable; dynamic un-prerendered /search* queries are noindex, follow.
     if (isApiRoute) {
         headers.set('X-Robots-Tag', 'noindex, nofollow');
+    } else if (isPrivatePortalRoute) {
+        headers.set('X-Robots-Tag', 'noindex, nofollow');
+        headers.set('Cache-Control', 'no-store, max-age=0');
+        headers.set('CDN-Cache-Control', 'no-store');
+        headers.set('Cloudflare-CDN-Cache-Control', 'no-store');
+        headers.set('Referrer-Policy', 'no-referrer');
     } else if (response.status === 200) {
         const isDynamicSearchFallback = !isPrerenderedPath && (path === '/search' || path.startsWith('/search/'));
         headers.set(
@@ -273,7 +280,7 @@ export const onRequest: PagesFunction = async (context) => {
     }
 
     // 7b. Edge Instant IndexNow Signal for Programmatic Pages & Search Crawlers
-    if (!isStaticAsset && response.status === 200 && (isSearchBot || path.startsWith('/search/') || path.startsWith('/projects/'))) {
+    if (!isStaticAsset && !isPrivatePortalRoute && response.status === 200 && (isSearchBot || path.startsWith('/search/') || path.startsWith('/projects/'))) {
         const targetUrl = `https://life-republic.in${path}`;
         context.waitUntil(
             fetch('https://api.indexnow.org/indexnow', {
@@ -290,6 +297,47 @@ export const onRequest: PagesFunction = async (context) => {
     }
 
     const contentType = headers.get('content-type') || '';
+    if (isPrivatePortalRoute && contentType.includes('text/html') && response.status === 200) {
+        const portalRewriter = new HTMLRewriter()
+            .on('link[rel="preload"][href^="/hero-new"]', {
+                element(el) {
+                    el.remove();
+                },
+            })
+            .on('meta[name="ssr-canonical"]', {
+                element(el) {
+                    el.setAttribute('content', 'fallback');
+                },
+            })
+            .on('title', {
+                element(el) {
+                    el.setInnerContent('Leads CRM Console | Life Republic');
+                },
+            })
+            .on('meta[name="robots"]', {
+                element(el) {
+                    el.setAttribute('content', 'noindex, nofollow');
+                },
+            })
+            .on('script[type="application/ld+json"]', {
+                element(el) {
+                    el.remove();
+                },
+            })
+            .on('div#root', {
+                element(el) {
+                    el.setInnerContent('', { html: true });
+                },
+            });
+        return portalRewriter.transform(
+            new Response(response.body, {
+                status: response.status,
+                statusText: response.statusText,
+                headers,
+            })
+        );
+    }
+
     // Prevent synthetic Soft 404s for unknown non-prerendered paths
     if (!isStaticAsset && !isApiRequest && contentType.includes('text/html') && response.status === 200 && !isPrerenderedPath && !isValidDynamicSiloPath(path)) {
         return renderNotFoundHtml(path);

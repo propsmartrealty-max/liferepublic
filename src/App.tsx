@@ -45,6 +45,7 @@ const ROUTE_IMPORTS = {
   Disclaimer: () => import('./pages/legal/Disclaimer').then((m: any) => ({ default: m.Disclaimer || m.default })),
   EditorialPolicy: () => import('./pages/EditorialPolicy').then((m: any) => ({ default: m.EditorialPolicy || m.default })),
   SalesOffice: () => import('./pages/SalesOffice').then((m: any) => ({ default: m.SalesOffice || m.default })),
+  LeadsPortal: () => import('./pages/LeadsPortal'),
 } as const;
 
 const STATIC_LOCATION_LANDING_PATHS = new Set([
@@ -99,6 +100,7 @@ export async function preloadRouteForPath(rawPath: string): Promise<void> {
   if (path === '/terms-of-service') return void await ROUTE_IMPORTS.TermsOfService();
   if (path === '/disclaimer') return void await ROUTE_IMPORTS.Disclaimer();
   if (path === '/editorial-policy') return void await ROUTE_IMPORTS.EditorialPolicy();
+  if (path === '/crm-leads') return void await ROUTE_IMPORTS.LeadsPortal();
   await ROUTE_IMPORTS.NotFound();
 }
 
@@ -144,6 +146,7 @@ const TermsOfService = lazy(ROUTE_IMPORTS.TermsOfService);
 const Disclaimer = lazy(ROUTE_IMPORTS.Disclaimer);
 const EditorialPolicy = lazy(ROUTE_IMPORTS.EditorialPolicy);
 const SalesOffice = lazy(ROUTE_IMPORTS.SalesOffice);
+const LeadsPortal = lazy(ROUTE_IMPORTS.LeadsPortal);
 
 
 // Deferred overlay components — mounted post-hydration without blocking initial paint
@@ -550,6 +553,8 @@ function App() {
             </Layout>
           } />
           <Route path="/community-forum" element={<Navigate to="/community-hub" replace />} />
+          {/* Private Admin Leads Console (noindex, server-authenticated) */}
+          <Route path="/crm-leads" element={<LeadsPortal />} />
           {/* Catch-all for 404 */}
           <Route path="*" element={<NotFound />} />
         </Routes>

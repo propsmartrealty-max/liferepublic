@@ -15,6 +15,7 @@ interface Env {
     WEB3FORMS_KEY?: string;
     GOOGLE_APPS_SCRIPT_WEBHOOK_URL?: string;
     GOOGLE_APPS_SCRIPT_SECRET?: string;
+    LEADS_ADMIN_TOKEN?: string;
 }
 
 export const onRequestPost: PagesFunction<Env> = async (context) => {
@@ -107,11 +108,11 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
             }
         }
 
-        // 2. Real-time push to Google Apps Script Sheets CRM webhook (if secret URL is configured)
+        // 2. Real-time push to Google Apps Script Sheets CRM webhook (if secret URL & secret are configured)
         let googleSheetSynced = false;
         const gasWebhookUrl = context.env?.GOOGLE_APPS_SCRIPT_WEBHOOK_URL;
         const gasSecret = context.env?.GOOGLE_APPS_SCRIPT_SECRET || '';
-        if (gasWebhookUrl && /^https:\/\/script\.google\.com\//i.test(gasWebhookUrl)) {
+        if (gasWebhookUrl && gasSecret && /^https:\/\/script\.google\.com\//i.test(gasWebhookUrl)) {
             try {
                 const gasRes = await fetch(gasWebhookUrl, {
                     method: 'POST',
@@ -132,7 +133,8 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
                         timestamp,
                     }),
                 });
-                googleSheetSynced = gasRes.ok;
+                const gasData = (await gasRes.json().catch(() => null)) as { ok?: boolean } | null;
+                googleSheetSynced = Boolean(gasRes.ok && gasData?.ok === true);
             } catch {
                 googleSheetSynced = false;
             }
@@ -218,7 +220,13 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
             JSON.stringify({
                 success: true,
                 message: 'Lead processed successfully',
+                leadUid,
                 dispatched: formSubmitSuccess || dbSaved || googleSheetSynced,
+                channels: {
+                    d1: dbSaved,
+                    googleSheet: googleSheetSynced,
+                    email: formSubmitSuccess,
+                },
                 timestamp,
             }),
             { status: 200, headers }
@@ -239,6 +247,15 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
             status: 'active',
             service: 'Life Republic Lead Dispatch Relay',
             relay: 'server-side-secured',
+            readiness: {
+                d1Bound: Boolean(context.env?.DB),
+                googleSheetWebhookConfigured: Boolean(
+                    context.env?.GOOGLE_APPS_SCRIPT_WEBHOOK_URL &&
+                        /^https:\/\/script\.google\.com\//i.test(context.env.GOOGLE_APPS_SCRIPT_WEBHOOK_URL)
+                ),
+                googleSheetSecretConfigured: Boolean(context.env?.GOOGLE_APPS_SCRIPT_SECRET),
+                adminExportConfigured: Boolean(context.env?.LEADS_ADMIN_TOKEN),
+            },
             timestamp: new Date().toISOString(),
         }),
         { status: 200, headers }

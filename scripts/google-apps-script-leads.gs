@@ -46,12 +46,40 @@ const LEAD_HEADERS = [
 function onOpen() {
   SpreadsheetApp.getUi()
     .createMenu('Life Republic CRM')
-    .addItem('1. Setup / Repair Sheet Tabs & Secret', 'setupLeadsCrm')
+    .addItem('1. Full Setup + Gmail Import + Hourly Sync', 'setupLeadsCrm')
     .addItem('2. Import Historical Leads from Gmail', 'syncPastLeadsFromGmail')
     .addItem('3. Reset Gmail Scan Cursor (Re-scan All)', 'resetGmailScanCursor')
     .addItem('4. Enable Hourly Gmail Backup Trigger', 'installHourlyGmailSyncTrigger')
     .addItem('5. Show Webhook Secret (Execution Log)', 'showCredentialsInLog')
+    .addItem('6. Set Custom Webhook Secret', 'promptSetWebhookSecret')
     .addToUi();
+}
+
+function configureWebhookSecret(newSecret) {
+  const cleaned = String(newSecret || '').trim();
+  if (cleaned.length < 16) {
+    throw new Error('Webhook secret must be at least 16 characters.');
+  }
+  PropertiesService.getScriptProperties().setProperty(PROP_SECRET, cleaned);
+  appendSyncLog_('configureWebhookSecret', 'Updated custom WEBHOOK_SECRET (' + cleaned.length + ' chars)');
+  Logger.log('Updated GOOGLE_APPS_SCRIPT_SECRET cleanly.');
+  return true;
+}
+
+function promptSetWebhookSecret() {
+  const ui = SpreadsheetApp.getUi();
+  const res = ui.prompt(
+    'Set Cloudflare Webhook Secret',
+    'Paste your GOOGLE_APPS_SCRIPT_SECRET (min 16 characters):',
+    ui.ButtonSet.OK_CANCEL
+  );
+  if (res.getSelectedButton() !== ui.Button.OK) return;
+  try {
+    configureWebhookSecret(res.getResponseText());
+    ui.alert('Webhook secret saved to ScriptProperties.');
+  } catch (err) {
+    ui.alert('Error: ' + err.message);
+  }
 }
 
 function generateSecureToken_() {
@@ -169,21 +197,37 @@ function appendSyncLog_(action, details) {
 
 function setupLeadsCrm() {
   const ss = getSpreadsheet_();
-  getOrCreateLeadsSheet_();
+  const sheet = getOrCreateLeadsSheet_();
   getOrCreateLogSheet_();
   const secret = getOrCreateWebhookSecret_();
   appendSyncLog_('setupLeadsCrm', 'Initialized Leads sheet & verified WEBHOOK_SECRET (' + ss.getId() + ')');
+
+  if (sheet.getLastRow() <= 1) {
+    PropertiesService.getScriptProperties().deleteProperty(PROP_BACKFILL_OFFSET);
+  }
+  const importStats = syncPastLeadsFromGmail();
+  installHourlyGmailSyncTrigger();
+
+  let webAppUrl = '(Deploy as Web App first under Deploy -> Manage deployments)';
+  try {
+    const serviceUrl = ScriptApp.getService().getUrl();
+    if (serviceUrl) webAppUrl = serviceUrl;
+  } catch (e) {}
+
   Logger.log('GOOGLE_SHEET_URL = ' + ss.getUrl());
-  Logger.log('Setup complete. Copy your WEBHOOK_SECRET into Cloudflare Pages secret GOOGLE_APPS_SCRIPT_SECRET: ' + secret);
+  Logger.log('GOOGLE_APPS_SCRIPT_WEBHOOK_URL = ' + webAppUrl);
+  Logger.log('GOOGLE_APPS_SCRIPT_SECRET = ' + secret);
+  Logger.log('Gmail Import Summary = ' + JSON.stringify(importStats));
   try {
     SpreadsheetApp.getUi().alert(
-      'Life Republic CRM Initialized',
-      'Leads sheet & Sync Log are ready.\n\nGo to Extensions -> Apps Script -> View -> Execution log after running showCredentialsInLog() to copy your WEBHOOK_SECRET, and deploy as Web App.',
+      'Life Republic CRM Ready',
+      'Leads sheet, Sync Log, Gmail historical import (' + importStats.addedCount + ' new leads added), and hourly trigger are active.\n\nOpen Execution log to view your GOOGLE_APPS_SCRIPT_SECRET.',
       SpreadsheetApp.getUi().ButtonSet.OK
     );
   } catch (e) {
     // Headless or standalone execution outside Google Sheets UI
   }
+  return importStats;
 }
 
 function showCredentialsInLog() {
@@ -476,7 +520,7 @@ function syncPastLeadsFromGmail() {
     const startOffset = Number(props.getProperty(PROP_BACKFILL_OFFSET) || 0);
     const batchSize = 100;
 
-    const query = '(subject:"NEW LEAD:" OR subject:"Lead:" OR from:formsubmit.co OR from:web3forms.com OR ("Life Republic" ("Applicant Name" OR "Mobile Number"))) -in:trash';
+    const query = 'in:anywhere (subject:"NEW LEAD:" OR subject:"Lead:" OR from:formsubmit.co OR from:web3forms.com OR (("Life Republic" OR "life-republic.in") ("Mobile Number" OR "Phone Number" OR "Applicant Name" OR "Full Name" OR "Site Visit" OR "Brochure"))) -in:trash';
     const threads = GmailApp.search(query, startOffset, batchSize);
 
     let scannedMsgs = 0;
@@ -500,6 +544,7 @@ function syncPastLeadsFromGmail() {
       props.deleteProperty(PROP_BACKFILL_OFFSET);
       appendSyncLog_('syncPastLeadsFromGmail', 'Completed scan from offset ' + startOffset + '; scanned ' + scannedMsgs + ' messages, added ' + addedCount + ' new leads.');
     }
+    return { threadsFound: threads.length, scannedMsgs: scannedMsgs, addedCount: addedCount, hasMore: threads.length === batchSize };
   } finally {
     lock.releaseLock();
   }

@@ -52,6 +52,7 @@ export const api = {
                 };
 
                 let dispatched = false;
+                let validationError: string | null = null;
 
                 // TIER 1: Edge Server-Side Cloudflare Function (/api/leads)
                 try {
@@ -69,9 +70,16 @@ export const api = {
                         if (edgeResult.success) {
                             dispatched = true;
                         }
+                    } else if (edgeResponse.status === 400) {
+                        const errJson = await edgeResponse.json().catch(() => null);
+                        validationError = errJson?.error || 'Please check your submitted name, phone, and email details.';
                     }
                 } catch {
                     dispatched = false;
+                }
+
+                if (validationError) {
+                    throw new Error(validationError);
                 }
 
                 // TIER 2: Opaque Fallback Dispatch (only if server-side /api/leads fails, zero email exposure on client)
