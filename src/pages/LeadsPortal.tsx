@@ -13,6 +13,7 @@ import {
     Database,
     FileSpreadsheet,
     ShieldCheck,
+    Trash2,
 } from 'lucide-react';
 
 interface LeadRecord {
@@ -153,6 +154,37 @@ const LeadsPortal: React.FC = () => {
             await fetchLeads(token);
         } catch (err: unknown) {
             setError(err instanceof Error ? err.message : 'Status update failed.');
+        } finally {
+            setUpdatingId(null);
+        }
+    };
+
+    const handleDeleteLead = async (id: number, name?: string) => {
+        if (!token) return;
+        if (typeof window !== 'undefined' && !window.confirm(`Delete lead #${id} (${name || 'Visitor'}) from Cloudflare D1?`)) {
+            return;
+        }
+        setUpdatingId(id);
+        setError('');
+        setNotice('');
+        try {
+            const res = await fetch('/api/leads-export', {
+                method: 'POST',
+                headers: {
+                    Authorization: `Bearer ${token}`,
+                    'Content-Type': 'application/json',
+                    Accept: 'application/json',
+                },
+                body: JSON.stringify({ action: 'delete_lead', id, confirm: 'DELETE' }),
+            });
+            const data = await res.json().catch(() => null);
+            if (!res.ok || !data?.success) {
+                throw new Error(data?.error || 'Could not delete lead.');
+            }
+            setNotice(`Removed Lead #${id} from Cloudflare D1.`);
+            await fetchLeads(token);
+        } catch (err: unknown) {
+            setError(err instanceof Error ? err.message : 'Delete failed.');
         } finally {
             setUpdatingId(null);
         }
@@ -326,6 +358,7 @@ const LeadsPortal: React.FC = () => {
                                     <input
                                         id="crm-token"
                                         type="password"
+                                        autoComplete="current-password"
                                         required
                                         value={tokenInput}
                                         onChange={(e) => setTokenInput(e.target.value)}
@@ -487,26 +520,37 @@ const LeadsPortal: React.FC = () => {
                                                                 </select>
                                                             </td>
                                                             <td className="p-3.5 whitespace-nowrap">
-                                                                {digits.length === 10 && (
-                                                                    <div className="flex items-center gap-2">
-                                                                        <a
-                                                                            href={`tel:+91${digits}`}
-                                                                            className="p-2 rounded-lg bg-white/10 hover:bg-white/20 text-white transition-colors"
-                                                                            title="Call Lead"
-                                                                        >
-                                                                            <Phone size={14} />
-                                                                        </a>
-                                                                        <a
-                                                                            href={`https://wa.me/91${digits}?text=${encodeURIComponent(`Hello ${lead.name || ''}, thank you for enquiring about ${lead.project_id || 'Kolte Patil Life Republic'} Hinjewadi. How can we assist you with pricing and site visit?`)}`}
-                                                                            target="_blank"
-                                                                            rel="noopener noreferrer"
-                                                                            className="p-2 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 transition-colors"
-                                                                            title="WhatsApp Lead"
-                                                                        >
-                                                                            <MessageCircle size={14} />
-                                                                        </a>
-                                                                    </div>
-                                                                )}
+                                                                <div className="flex items-center gap-2">
+                                                                    {digits.length === 10 && (
+                                                                        <>
+                                                                            <a
+                                                                                href={`tel:+91${digits}`}
+                                                                                className="p-2 rounded-lg bg-white/10 hover:bg-white/20 text-white transition-colors"
+                                                                                title="Call Lead"
+                                                                            >
+                                                                                <Phone size={14} />
+                                                                            </a>
+                                                                            <a
+                                                                                href={`https://wa.me/91${digits}?text=${encodeURIComponent(`Hello ${lead.name || ''}, thank you for enquiring about ${lead.project_id || 'Kolte Patil Life Republic'} Hinjewadi. How can we assist you with pricing and site visit?`)}`}
+                                                                                target="_blank"
+                                                                                rel="noopener noreferrer"
+                                                                                className="p-2 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 transition-colors"
+                                                                                title="WhatsApp Lead"
+                                                                            >
+                                                                                <MessageCircle size={14} />
+                                                                            </a>
+                                                                        </>
+                                                                    )}
+                                                                    <button
+                                                                        type="button"
+                                                                        disabled={updatingId === lead.id}
+                                                                        onClick={() => handleDeleteLead(lead.id, lead.name)}
+                                                                        className="p-2 rounded-lg bg-red-500/10 hover:bg-red-500/25 text-red-300 transition-colors disabled:opacity-50"
+                                                                        title="Delete Lead"
+                                                                    >
+                                                                        <Trash2 size={14} />
+                                                                    </button>
+                                                                </div>
                                                             </td>
                                                         </tr>
                                                     );

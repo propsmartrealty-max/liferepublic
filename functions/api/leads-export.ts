@@ -95,10 +95,21 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
     const statusFilter = cleanTextField(url.searchParams.get('status') || '', 40);
     const searchQuery = cleanTextField(url.searchParams.get('q') || '', 120).toLowerCase();
 
-    const [rowsResult, statsResult] = await Promise.all([
-        db.prepare(`SELECT * FROM leads ORDER BY id DESC LIMIT ?1`).bind(limit).all(),
-        db.prepare(`SELECT COALESCE(status, 'New') AS status, COUNT(*) AS cnt FROM leads GROUP BY COALESCE(status, 'New')`).all(),
-    ]);
+    let rowsResult: D1Result<Record<string, unknown>>;
+    try {
+        rowsResult = await db.prepare(`SELECT * FROM leads ORDER BY id DESC LIMIT ?1`).bind(limit).all();
+    } catch (err) {
+        const msg = err instanceof Error ? err.message : 'Database read failed.';
+        return new Response(
+            JSON.stringify({
+                success: false,
+                error: /limit|quota/i.test(msg)
+                    ? 'Cloudflare D1 free-tier daily quota reached on account. Historical/live leads continue syncing to Google Apps Script.'
+                    : 'Unable to query Cloudflare D1 leads right now.',
+            }),
+            { status: 503, headers }
+        );
+    }
 
     const allRows = (rowsResult.results || []) as LeadRow[];
     const rows = allRows.filter((row) => {
@@ -106,7 +117,7 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
             return false;
         }
         if (searchQuery) {
-            const haystack = `${row.name || ''} ${row.phone || ''} ${row.email || ''} ${row.project_id || ''} ${row.configuration || ''} ${row.enquiry_type || ''} ${row.message || ''}`.toLowerCase();
+            const haystack = `${row.id} ${row.lead_uid || ''} ${row.name || ''} ${row.phone || ''} ${row.email || ''} ${row.project_id || ''} ${row.configuration || ''} ${row.enquiry_type || ''} ${row.source || ''} ${row.message || ''}`.toLowerCase();
             if (!haystack.includes(searchQuery)) return false;
         }
         return true;
@@ -114,11 +125,26 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
 
     const countsByStatus: Record<string, number> = {};
     let totalInDb = 0;
-    for (const entry of (statsResult.results || []) as { status?: string; cnt?: number }[]) {
-        const key = String(entry.status || 'New');
-        const cnt = Number(entry.cnt || 0);
-        countsByStatus[key] = cnt;
-        totalInDb += cnt;
+    if (allRows.length < limit) {
+        for (const r of allRows) {
+            const key = String(r.status || 'New');
+            countsByStatus[key] = (countsByStatus[key] || 0) + 1;
+            totalInDb++;
+        }
+    } else {
+        try {
+            const statsResult = await db
+                .prepare(`SELECT COALESCE(status, 'New') AS status, COUNT(*) AS cnt FROM leads GROUP BY COALESCE(status, 'New')`)
+                .all();
+            for (const entry of (statsResult.results || []) as { status?: string; cnt?: number }[]) {
+                const key = String(entry.status || 'New');
+                const cnt = Number(entry.cnt || 0);
+                countsByStatus[key] = cnt;
+                totalInDb += cnt;
+            }
+        } catch {
+            totalInDb = allRows.length;
+        }
     }
 
     if (format === 'csv') {
@@ -211,6 +237,18 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
         }
         await db.prepare(`UPDATE leads SET status = ?1 WHERE id = ?2`).bind(status, id).run();
         return new Response(JSON.stringify({ success: true, id, status }), { status: 200, headers });
+    }
+
+    if (action === 'delete_lead') {
+        const id = Number(body.id);
+        if (!Number.isInteger(id) || id <= 0 || body.confirm !== 'DELETE') {
+            return new Response(
+                JSON.stringify({ success: false, error: 'Valid numeric lead id and confirm="DELETE" required.' }),
+                { status: 400, headers }
+            );
+        }
+        await db.prepare(`DELETE FROM leads WHERE id = ?1`).bind(id).run();
+        return new Response(JSON.stringify({ success: true, deletedId: id }), { status: 200, headers });
     }
 
     if (action === 'sync_google_sheet') {
