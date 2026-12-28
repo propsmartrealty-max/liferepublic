@@ -80,6 +80,59 @@ function authenticateAdmin(request: Request, env: Env | undefined, headers: Head
     return null;
 }
 
+function d1ErrorResponse(err: unknown, headers: HeadersInit): Response {
+    const msg = err instanceof Error ? err.message : 'Database operation failed.';
+    return new Response(
+        JSON.stringify({
+            success: false,
+            error: /limit|quota/i.test(msg)
+                ? 'Cloudflare D1 free-tier daily quota reached on account. Historical/live leads continue syncing to Google Apps Script.'
+                : 'Unable to query Cloudflare D1 leads right now.',
+        }),
+        { status: 503, headers }
+    );
+}
+
+async function fetchLeadsFromAppsScript(env: Env | undefined): Promise<LeadRow[] | null> {
+    const gasWebhookUrl = env?.GOOGLE_APPS_SCRIPT_WEBHOOK_URL || '';
+    const gasSecret = env?.GOOGLE_APPS_SCRIPT_SECRET || '';
+    if (!gasWebhookUrl || !gasSecret || !/^https:\/\/script\.google\.com\//i.test(gasWebhookUrl)) {
+        return null;
+    }
+    try {
+        const exportUrl = new URL(gasWebhookUrl);
+        exportUrl.searchParams.set('action', 'export');
+        exportUrl.searchParams.set('token', gasSecret);
+        exportUrl.searchParams.set('format', 'json');
+        const res = await fetch(exportUrl.toString(), {
+            method: 'GET',
+            signal: AbortSignal.timeout(9000),
+            headers: { Accept: 'application/json' },
+        });
+        const data = (await res.json().catch(() => null)) as { ok?: boolean; leads?: Record<string, string>[] } | null;
+        if (!res.ok || !data?.ok || !Array.isArray(data.leads)) {
+            return null;
+        }
+        return data.leads.map((row, idx) => ({
+            id: idx + 1,
+            created_at: row['Timestamp (IST)'] || '',
+            lead_uid: row['Lead UID'] || `sheet_${idx + 1}`,
+            name: row['Full Name'] || 'Visitor',
+            phone: row['Phone'] || '',
+            email: row['Email'] || 'Not Provided',
+            project_id: row['Cluster / Project'] || 'Life Republic Township',
+            configuration: row['Configuration'] || 'Not Specified',
+            enquiry_type: row['Inquiry Type'] || row['Channel'] || 'Sheet Record',
+            source: row['Source'] || row['Channel'] || 'Google Sheet CRM',
+            page_url: row['Page URL'] || 'https://life-republic.in',
+            message: row['Message'] || '',
+            status: row['Status'] || 'New',
+        })).reverse();
+    } catch {
+        return null;
+    }
+}
+
 export const onRequestGet: PagesFunction<Env> = async (context) => {
     const corsOrigin = resolveCorsOrigin(context.request, false);
     const headers = buildApiHeaders(corsOrigin, 'GET, POST, OPTIONS');
@@ -95,23 +148,20 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
     const statusFilter = cleanTextField(url.searchParams.get('status') || '', 40);
     const searchQuery = cleanTextField(url.searchParams.get('q') || '', 120).toLowerCase();
 
-    let rowsResult: D1Result<Record<string, unknown>>;
+    let allRows: LeadRow[] = [];
+    let servedFrom: 'd1' | 'google_sheets_fallback' = 'd1';
     try {
-        rowsResult = await db.prepare(`SELECT * FROM leads ORDER BY id DESC LIMIT ?1`).bind(limit).all();
+        const rowsResult = await db.prepare(`SELECT * FROM leads ORDER BY id DESC LIMIT ?1`).bind(limit).all();
+        allRows = (rowsResult.results || []) as LeadRow[];
     } catch (err) {
-        const msg = err instanceof Error ? err.message : 'Database read failed.';
-        return new Response(
-            JSON.stringify({
-                success: false,
-                error: /limit|quota/i.test(msg)
-                    ? 'Cloudflare D1 free-tier daily quota reached on account. Historical/live leads continue syncing to Google Apps Script.'
-                    : 'Unable to query Cloudflare D1 leads right now.',
-            }),
-            { status: 503, headers }
-        );
+        const sheetRows = await fetchLeadsFromAppsScript(context.env);
+        if (sheetRows) {
+            allRows = sheetRows.slice(0, limit);
+            servedFrom = 'google_sheets_fallback';
+        } else {
+            return d1ErrorResponse(err, headers);
+        }
     }
-
-    const allRows = (rowsResult.results || []) as LeadRow[];
     const rows = allRows.filter((row) => {
         if (statusFilter && statusFilter !== 'ALL' && String(row.status || 'New') !== statusFilter) {
             return false;
@@ -125,7 +175,7 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
 
     const countsByStatus: Record<string, number> = {};
     let totalInDb = 0;
-    if (allRows.length < limit) {
+    if (allRows.length < limit || servedFrom === 'google_sheets_fallback') {
         for (const r of allRows) {
             const key = String(r.status || 'New');
             countsByStatus[key] = (countsByStatus[key] || 0) + 1;
@@ -181,6 +231,7 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
         JSON.stringify(
             {
                 success: true,
+                servedFrom,
                 count: rows.length,
                 totalInDb,
                 countsByStatus,
@@ -235,8 +286,12 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
                 headers,
             });
         }
-        await db.prepare(`UPDATE leads SET status = ?1 WHERE id = ?2`).bind(status, id).run();
-        return new Response(JSON.stringify({ success: true, id, status }), { status: 200, headers });
+        try {
+            await db.prepare(`UPDATE leads SET status = ?1 WHERE id = ?2`).bind(status, id).run();
+            return new Response(JSON.stringify({ success: true, id, status }), { status: 200, headers });
+        } catch (err) {
+            return d1ErrorResponse(err, headers);
+        }
     }
 
     if (action === 'delete_lead') {
@@ -247,8 +302,12 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
                 { status: 400, headers }
             );
         }
-        await db.prepare(`DELETE FROM leads WHERE id = ?1`).bind(id).run();
-        return new Response(JSON.stringify({ success: true, deletedId: id }), { status: 200, headers });
+        try {
+            await db.prepare(`DELETE FROM leads WHERE id = ?1`).bind(id).run();
+            return new Response(JSON.stringify({ success: true, deletedId: id }), { status: 200, headers });
+        } catch (err) {
+            return d1ErrorResponse(err, headers);
+        }
     }
 
     if (action === 'sync_google_sheet') {
@@ -272,8 +331,13 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
 
         const limitParam = Number(body.limit || 200);
         const limit = Number.isFinite(limitParam) ? Math.min(Math.max(1, limitParam), 500) : 200;
-        const rowsResult = await db.prepare(`SELECT * FROM leads ORDER BY id DESC LIMIT ?1`).bind(limit).all();
-        const rows = (rowsResult.results || []) as LeadRow[];
+        let rows: LeadRow[];
+        try {
+            const rowsResult = await db.prepare(`SELECT * FROM leads ORDER BY id DESC LIMIT ?1`).bind(limit).all();
+            rows = (rowsResult.results || []) as LeadRow[];
+        } catch (err) {
+            return d1ErrorResponse(err, headers);
+        }
 
         let inserted = 0;
         let alreadyPresent = 0;
