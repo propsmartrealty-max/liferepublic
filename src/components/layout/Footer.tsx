@@ -79,6 +79,8 @@ export const Footer: React.FC = () => {
                                 { name: 'Market Reports (17)', path: '/market-reports' },
                                 { name: 'Amenities', path: '/amenities' },
                                 { name: 'Sales Office (Mulshi)', path: '/life-republic-sales-office-hinjewadi' },
+                                { name: 'Kolte Patil Pune Portfolio (24)', path: '/kolte-patil-projects-pune' },
+                                { name: 'Pune Metro & Infrastructure', path: '/pune-real-estate-infrastructure' },
                                 { name: 'Pune 67-Locality Atlas', path: '/locations-directory' },
                                 { name: 'HTML Sitemap', path: '/sitemap' },
                                 { name: 'About Township', path: '/about' }

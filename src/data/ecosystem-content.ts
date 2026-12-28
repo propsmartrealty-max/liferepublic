@@ -929,6 +929,8 @@ export const TOWNSHIP_AMENITIES_CATALOG: TownshipAmenityCategory[] = [
 export const ECOSYSTEM_HUB_LINKS = [
     { label: 'Life Republic Township Home', to: '/', badge: '390-Acre Master Hub' },
     { label: 'All 16 Projects Portfolio', to: '/projects', badge: 'Compare Sectors' },
+    { label: 'Kolte Patil Projects in Pune (All 24)', to: '/kolte-patil-projects-pune', badge: 'Pune Portfolio' },
+    { label: 'Pune Real Estate Infrastructure', to: '/pune-real-estate-infrastructure', badge: 'Metro & Ring Road' },
     { label: 'Pune 67-Locality & Portfolio Atlas', to: '/locations-directory', badge: 'All 5 Pune Zones' },
     { label: '2 BHK Flats in Hinjewadi', to: '/2-bhk-flats-in-hinjewadi', badge: 'From ₹78L*' },
     { label: '3 BHK Flats in Hinjewadi', to: '/3-bhk-flats-in-hinjewadi', badge: 'Luxury High-Rise' },

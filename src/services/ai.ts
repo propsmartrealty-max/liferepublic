@@ -11,11 +11,21 @@ export interface AgentTurn {
     parts: { text: string }[];
 }
 
+export interface WebGroundingSource {
+    title: string;
+    url: string;
+}
+
 export interface AgentReply {
     answer: string;
     provider: AIProviderId;
     model: string;
     suggestedLinks: { label: string; path: string }[];
+    webGrounding?: {
+        enabled: boolean;
+        searchQueries?: string[];
+        sources?: WebGroundingSource[];
+    };
 }
 
 export { AI_MODEL_CATALOG, type AIProviderId };
@@ -66,6 +76,7 @@ export const aiService = {
                             suggestedLinks: Array.isArray(data.suggestedLinks) && data.suggestedLinks.length > 0
                                 ? data.suggestedLinks
                                 : fallback.suggestedLinks,
+                            webGrounding: data.webGrounding || undefined,
                         };
                     }
                 }

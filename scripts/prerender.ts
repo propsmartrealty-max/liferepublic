@@ -28,7 +28,8 @@ const staticRoutes = [
     '/2-bhk-flats-in-hinjewadi', '/3-bhk-flats-in-hinjewadi', '/4-bhk-flats-in-hinjewadi',
     '/2-bhk-flats-in-pune', '/3-bhk-flats-in-pune', '/4-bhk-flats-in-pune',
     '/row-houses-in-life-republic', '/luxury-villas-near-hinjewadi',
-    '/plots-in-hinjewadi', '/sitemap', '/township-guide'
+    '/plots-in-hinjewadi', '/sitemap', '/township-guide',
+    '/kolte-patil-projects-pune', '/pune-real-estate-infrastructure'
 ];
 
 const sectorRoutes = [

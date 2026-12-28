@@ -17,6 +17,8 @@ function classifyWebPageSchemaType(path: string): string {
     if (
         clean === '/projects' ||
         clean === '/locations-directory' ||
+        clean === '/kolte-patil-projects-pune' ||
+        clean === '/pune-real-estate-infrastructure' ||
         clean === '/artifacts' ||
         clean === '/faqs' ||
         clean === '/media-center' ||

@@ -265,7 +265,7 @@ export const onRequest: PagesFunction = async (context) => {
             headers.set('Content-Language', 'en-IN');
             headers.set(
                 'Link',
-                `<${canonicalUrl}>; rel="canonical", <https://life-republic.in/sitemap.xml>; rel="sitemap", <https://life-republic.in/llms.txt>; rel="ai-knowledge", <https://life-republic.in/.well-known/ard.json>; rel="ard"`
+                `<${canonicalUrl}>; rel="canonical", <https://life-republic.in/sitemap-index.xml>; rel="sitemap", <https://life-republic.in/llms.txt>; rel="ai-knowledge", <https://life-republic.in/.well-known/ard.json>; rel="ard"`
             );
         }
     }

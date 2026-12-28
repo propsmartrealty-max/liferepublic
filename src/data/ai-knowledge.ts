@@ -6,6 +6,7 @@ import {
 } from './ecosystem-content';
 import {
     PUNE_67_MICRO_MARKETS,
+    PUNE_INFRASTRUCTURE_PROJECTS,
     PUNE_TYPOLOGY_HUBS,
     normalizeRealEstateQuery,
     searchPuneStrategy,
@@ -13,6 +14,7 @@ import {
 
 export type AIProviderId =
     | 'auto'
+    | 'gemini-search'
     | 'gemini'
     | 'openai'
     | 'claude'
@@ -32,7 +34,8 @@ export interface AIModelDescriptor {
 }
 
 export const AI_MODEL_CATALOG: AIModelDescriptor[] = [
-    { id: 'auto', label: 'Auto Ensemble Router', modelName: 'multi-model-grounded-v2', vendor: 'Life Republic Edge AI', role: 'Routes across active frontier models with deterministic MahaRERA fallback' },
+    { id: 'auto', label: 'Auto Ensemble Router', modelName: 'multi-model-grounded-v2', vendor: 'Life Republic Edge AI', role: 'Routes across Gemini Google Search Grounding & active models with canonical fallback' },
+    { id: 'gemini-search', label: 'Gemini + Google Search Grounding', modelName: 'gemini-2.5-flash (google_search)', vendor: 'Google DeepMind / Web Search', role: 'Live Google Search grounded reasoning for Pune infrastructure, Metro Line 3 & Kolte Patil Pune portfolio' },
     { id: 'gemini', label: 'Google Gemini', modelName: 'gemini-2.5-flash', vendor: 'Google DeepMind', role: 'Primary fast reasoning & multimodal real-estate synthesis' },
     { id: 'openai', label: 'OpenAI GPT', modelName: 'gpt-4o-mini', vendor: 'OpenAI', role: 'Structured apartment comparison & NRI advisory' },
     { id: 'claude', label: 'Anthropic Claude', modelName: 'claude-3-5-haiku-latest', vendor: 'Anthropic', role: 'Precision RERA documentation & legal compliance explanations' },
@@ -91,6 +94,12 @@ export function buildGroundedSystemPrompt(): string {
         `- Complete Pune Coverage: ${PUNE_67_MICRO_MARKETS.length} micro-markets across Pune West (Marunji, Hinjewadi 1-3, Wakad, Baner, Balewadi, Mahalunge, Bavdhan, Bhugaon, Kothrud, Pimple Nilakh), PCMC (Tathawade, Punawale, Ravet, Kiwale, Mamurdi, Pimple Saudagar, Pimpri, Chinchwad, Nigdi, Moshi), Pune East (Kharadi EON IT, Wagholi, Viman Nagar, Kalyani Nagar, Magarpatta), Pune South (Sinhgad Rd, Katraj, Undri, NIBM), and North/Central (Shivajinagar, Yerawada, Dhanori).`,
         `- External Pune Projects & Commercial Hubs (verify active phase & MahaRERA on koltepatil.com): 24K Altura & Sereno (Baner), 24K Manor/Atria/Opula (Pimple Nilakh), 24K Stargaze (Bavdhan), The Winds (Bhugaon), Little Earth (Kiwale-Mamurdi), Crown (Moshi RERA P52100020978), Western Avenue & City Avenue Commercial (Wakad RERA P52100003760), Green Olive (Hinjewadi Ph 1), Tuscan Parkland & City Vista Commercial (Kharadi), IVY Estate/Nia/Row Houses/Springshire/Mount Castle (Wagholi), Giga Platinum (Viman Nagar - verify approvals), The Reserve (Sinhgad Rd), Three Jewels Moonstone (Katraj), Centria (Undri), Florence.`,
         `- Internal Life Republic Precincts: Sector R7/7th Ave (i-Towers), Sector R9 (ORO Avenue), Sector R16/16th Ave (Arezo), Sector R17/17th Ave/R17-A/R17-B (Sound of Soul & Nora), Sector R22/22nd Ave (Atmos), Sector R31 (Echoes/24K Espada), Sector R34 (Duet), R5 (Canvas), R13 (Aros), R14 (Qrious), Hinjewadi-Marunji-Kasarsai Road.`,
+        `- Dedicated Flagship Hubs: All 24 Kolte Patil Pune projects catalog (/kolte-patil-projects-pune) & Pune Real Estate Infrastructure blueprint (/pune-real-estate-infrastructure).`,
+        '',
+        'PUNE INFRASTRUCTURE CORRIDORS IMPACTING KOLTE PATIL PORTFOLIOS:',
+        ...PUNE_INFRASTRUCTURE_PROJECTS.map(
+            (inf, idx) => `${idx + 1}. ${inf.name} (${inf.corridor}): ${inf.commuteImpact} — Impacts: ${inf.connectedKoltePatilProjects.join(', ')}`
+        ),
         '',
         'STRICT RESPONSE RULES:',
         '1. Quote ONLY exact prices, carpet areas, sectors, and MahaRERA IDs listed above. Never invent 1 BHK units or unverified discounts.',
@@ -298,16 +307,32 @@ export function getCanonicalTownshipAnswer(rawQuery: string): {
         };
     }
 
-    // Connectivity, IT Park, Metro Line 3
-    if (q.includes('hinjewadi') || q.includes('commute') || q.includes('distance') || q.includes('metro') || q.includes('connectivity') || q.includes('office') || q.includes('wakad') || q.includes('baner')) {
+    // Connectivity, IT Park, Metro Line 3, Ring Road, Missing Link & Airport Infrastructure
+    if (
+        q.includes('hinjewadi') ||
+        q.includes('commute') ||
+        q.includes('distance') ||
+        q.includes('metro') ||
+        q.includes('connectivity') ||
+        q.includes('office') ||
+        q.includes('wakad') ||
+        q.includes('baner') ||
+        q.includes('ring road') ||
+        q.includes('missing link') ||
+        q.includes('airport') ||
+        q.includes('infrastructure') ||
+        q.includes('infotech') ||
+        q.includes('expressway')
+    ) {
         return {
             answer:
-                `Situated at Survey No. 74, Marunji–Hinjawadi Road, Kolte Patil Life Republic connects via a **150-foot wide central Spine Road** (~4.5 km / 10 mins to Hinjewadi IT Park Phase 1, 12 mins to Phase 2, 15 mins to Phase 3). Upcoming **Pune Metro Line 3** stations sit ~4.2 km away alongside direct links to the Mumbai–Pune Expressway (~8 km), Wakad, and Baner.`,
+                `Pune's mega-infrastructure directly elevates **Kolte Patil Life Republic (Marunji–Hinjewadi)** and Kolte-Patil Pune corridors: **Pune Metro Line 3** (~4.2 km near Hinjewadi Phase 1 & Shivaji Chowk), **PMRDA 110m Ring Road** (Marunji–Nere–Kasarsai alignment), **Mumbai–Pune Expressway Missing Link** (~8.5 km via Gahunje/Kiwale), and **Rajiv Gandhi Infotech Park Phase 1–3** (~4.5 km via the 150-ft Spine Road). Explore the full corridor matrix at [/pune-real-estate-infrastructure](/pune-real-estate-infrastructure) or [/kolte-patil-projects-pune](/kolte-patil-projects-pune).`,
             matchedClusters: ALL_ECOSYSTEM_PROJECTS.slice(0, 3),
             suggestedLinks: [
+                { label: 'Pune Infrastructure Blueprint', path: '/pune-real-estate-infrastructure' },
+                { label: 'All 24 Kolte Patil Pune Projects', path: '/kolte-patil-projects-pune' },
                 { label: 'Location & Metro Line 3', path: '/location' },
                 { label: 'Connectivity Matrix', path: '/connectivity' },
-                { label: 'IT Professionals Guide', path: '/it-professionals-hinjewadi' },
             ],
         };
     }
@@ -371,9 +396,9 @@ export function getCanonicalTownshipAnswer(rawQuery: string): {
             answer: parts.join('\n\n'),
             matchedClusters: ALL_ECOSYSTEM_PROJECTS.slice(0, 3),
             suggestedLinks: [
+                { label: 'All 24 Kolte Patil Pune Projects', path: '/kolte-patil-projects-pune' },
+                { label: 'Pune Infrastructure Blueprint', path: '/pune-real-estate-infrastructure' },
                 { label: 'Pune 67-Locality & Portfolio Atlas', path: '/locations-directory' },
-                { label: 'Kolte Patil Pune Portfolio Dossier', path: '/artifacts/kolte-patil-pune-real-estate-portfolio-24k-townships-commercial' },
-                { label: 'West & PCMC Benchmark Report', path: '/market-reports/pune-west-pcmc-37-micro-market-real-estate-outlook-2026' },
             ],
         };
     }
@@ -511,11 +536,24 @@ export function searchTownshipKnowledge(rawQuery: string, limit = 12): {
                 type: 'project',
                 title: p.name,
                 subtitle: `${p.microMarket} (${p.zone}) • ${p.configurations} • ${p.verificationNote}`,
-                url: `${TOWNSHIP_CORE_FACTS.canonicalDomain}${p.recommendedPath}`,
-                path: p.recommendedPath,
+                url: `${TOWNSHIP_CORE_FACTS.canonicalDomain}/kolte-patil-projects-pune#${p.id}`,
+                path: `/kolte-patil-projects-pune`,
                 rera: p.verifiedRera || undefined,
-                score: 72,
+                score: 78,
             });
+        }
+        for (const inf of PUNE_INFRASTRUCTURE_PROJECTS) {
+            const hay = `${inf.name} ${inf.corridor} ${inf.category} ${inf.impactSummary}`.toLowerCase();
+            if (query.split(' ').some((tok) => tok.length >= 3 && hay.includes(tok))) {
+                results.push({
+                    type: 'hub',
+                    title: inf.name,
+                    subtitle: `${inf.category} • ${inf.commuteImpact}`,
+                    url: `${TOWNSHIP_CORE_FACTS.canonicalDomain}/pune-real-estate-infrastructure`,
+                    path: '/pune-real-estate-infrastructure',
+                    score: 82,
+                });
+            }
         }
         for (const m of strategyHits.microMarkets) {
             results.push({

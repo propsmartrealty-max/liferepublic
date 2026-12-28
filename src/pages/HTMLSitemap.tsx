@@ -94,6 +94,8 @@ export const HTMLSitemap: React.FC = () => {
                             <li><Link to="/4-bhk-flats-in-hinjewadi" className="text-gray-600 hover:rainbow-text-clip font-bold transition-colors font-medium">4 BHK Luxury Flats Hinjewadi</Link></li>
                             <li><Link to="/4-bhk-flats-in-pune" className="text-gray-600 hover:rainbow-text-clip font-bold transition-colors font-medium">4 BHK Flats &amp; Villas in Pune</Link></li>
                             <li><Link to="/locations-directory" className="text-gray-600 hover:rainbow-text-clip font-bold transition-colors font-medium">Pune 67-Locality &amp; Portfolio Atlas</Link></li>
+                            <li><Link to="/kolte-patil-projects-pune" className="text-gray-600 hover:rainbow-text-clip font-bold transition-colors font-medium">All 24 Kolte Patil Projects in Pune</Link></li>
+                            <li><Link to="/pune-real-estate-infrastructure" className="text-gray-600 hover:rainbow-text-clip font-bold transition-colors font-medium">Pune Real Estate Infrastructure &amp; Metro</Link></li>
                             <li><Link to="/row-houses-in-life-republic" className="text-gray-600 hover:rainbow-text-clip font-bold transition-colors font-medium">Row Houses</Link></li>
                             <li><Link to="/luxury-villas-near-hinjewadi" className="text-gray-600 hover:rainbow-text-clip font-bold transition-colors font-medium">Luxury Villas</Link></li>
                             <li><Link to="/plots-in-hinjewadi" className="text-gray-600 hover:rainbow-text-clip font-bold transition-colors font-medium">Plots</Link></li>

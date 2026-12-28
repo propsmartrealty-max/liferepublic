@@ -61,6 +61,8 @@ Kolte-Patil Life Republic is a 390+ acre integrated, master-planned gated townsh
 - [Media Center — 28 Sector Reviews & Pune Micro-Market Guides](https://life-republic.in/media-center)
 - [Pune Market Research Reports — 17 Valuation & 67-Locality Studies](https://life-republic.in/market-reports)
 - [Pune 67-Micro-Market & Kolte-Patil Portfolio Atlas](https://life-republic.in/locations-directory)
+- [All 24 Kolte Patil Projects in Pune (West, PCMC, East, South)](https://life-republic.in/kolte-patil-projects-pune)
+- [Pune Real Estate Infrastructure & Transit Blueprint](https://life-republic.in/pune-real-estate-infrastructure)
 - [2 BHK Flats in Pune Across 67 Micro-Markets](https://life-republic.in/2-bhk-flats-in-pune)
 - [3 BHK Flats in Pune Across 67 Micro-Markets](https://life-republic.in/3-bhk-flats-in-pune)
 - [4 BHK Luxury Flats & Villas in Pune Across 67 Micro-Markets](https://life-republic.in/4-bhk-flats-in-pune)
@@ -71,7 +73,9 @@ Kolte-Patil Life Republic is a 390+ acre integrated, master-planned gated townsh
 - [Google Merchant Real Estate Property Feed](https://life-republic.in/google-property-feed.xml)
 - [Google Shopping XML Feed](https://life-republic.in/google-shopping-feed.xml)
 - [Google Products Programmatic JSON Feed](https://life-republic.in/google-products.json)
-- [Master XML Sitemap Index](https://life-republic.in/sitemap.xml)
+- [Master Sitemap Index (Core + Silos + Images + Feeds)](https://life-republic.in/sitemap-index.xml)
+- [Google Image Sitemap](https://life-republic.in/sitemap-images.xml)
+- [Canonical XML Sitemap](https://life-republic.in/sitemap.xml)
 - [HTML Township Sitemap](https://life-republic.in/sitemap)
 
 ---

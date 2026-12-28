@@ -45,6 +45,8 @@ const ROUTE_IMPORTS = {
   Disclaimer: () => import('./pages/legal/Disclaimer').then((m: any) => ({ default: m.Disclaimer || m.default })),
   EditorialPolicy: () => import('./pages/EditorialPolicy').then((m: any) => ({ default: m.EditorialPolicy || m.default })),
   SalesOffice: () => import('./pages/SalesOffice').then((m: any) => ({ default: m.SalesOffice || m.default })),
+  KoltePatilPunePortfolio: () => import('./pages/KoltePatilPunePortfolio'),
+  PuneInfrastructureHub: () => import('./pages/PuneInfrastructureHub'),
   LeadsPortal: () => import('./pages/LeadsPortal'),
 } as const;
 
@@ -100,6 +102,8 @@ export async function preloadRouteForPath(rawPath: string): Promise<void> {
   if (path === '/terms-of-service') return void await ROUTE_IMPORTS.TermsOfService();
   if (path === '/disclaimer') return void await ROUTE_IMPORTS.Disclaimer();
   if (path === '/editorial-policy') return void await ROUTE_IMPORTS.EditorialPolicy();
+  if (path === '/kolte-patil-projects-pune') return void await ROUTE_IMPORTS.KoltePatilPunePortfolio();
+  if (path === '/pune-real-estate-infrastructure') return void await ROUTE_IMPORTS.PuneInfrastructureHub();
   if (path === '/crm-leads') return void await ROUTE_IMPORTS.LeadsPortal();
   await ROUTE_IMPORTS.NotFound();
 }
@@ -146,6 +150,8 @@ const TermsOfService = lazy(ROUTE_IMPORTS.TermsOfService);
 const Disclaimer = lazy(ROUTE_IMPORTS.Disclaimer);
 const EditorialPolicy = lazy(ROUTE_IMPORTS.EditorialPolicy);
 const SalesOffice = lazy(ROUTE_IMPORTS.SalesOffice);
+const KoltePatilPunePortfolio = lazy(ROUTE_IMPORTS.KoltePatilPunePortfolio);
+const PuneInfrastructureHub = lazy(ROUTE_IMPORTS.PuneInfrastructureHub);
 const LeadsPortal = lazy(ROUTE_IMPORTS.LeadsPortal);
 
 
@@ -407,6 +413,16 @@ function App() {
           <Route path="/locations-directory" element={
             <Layout ariaLabel="Pune Real Estate Locations Directory">
               <LocationsDirectory />
+            </Layout>
+          } />
+          <Route path="/kolte-patil-projects-pune" element={
+            <Layout ariaLabel="Kolte Patil Projects in Pune | All 24 Townships & 24K">
+              <KoltePatilPunePortfolio />
+            </Layout>
+          } />
+          <Route path="/pune-real-estate-infrastructure" element={
+            <Layout ariaLabel="Pune Real Estate Infrastructure | Metro, Ring Road & Growth">
+              <PuneInfrastructureHub />
             </Layout>
           } />
 

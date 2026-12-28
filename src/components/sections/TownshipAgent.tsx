@@ -10,6 +10,7 @@ interface ChatMessage {
     content: string;
     providerLabel?: string;
     suggestedLinks?: { label: string; path: string }[];
+    webSources?: { title: string; url: string }[];
 }
 
 function escapeHtml(text: string): string {
@@ -92,6 +93,7 @@ export const TownshipAgent: React.FC<{ defaultOpen?: boolean }> = ({ defaultOpen
                 content: reply.answer,
                 providerLabel: descriptor ? `${descriptor.label} (${reply.model})` : reply.model,
                 suggestedLinks: reply.suggestedLinks,
+                webSources: reply.webGrounding?.sources,
             },
         ]);
     };
@@ -216,6 +218,21 @@ export const TownshipAgent: React.FC<{ defaultOpen?: boolean }> = ({ defaultOpen
                                                     >
                                                         {linkItem.label} →
                                                     </Link>
+                                                ))}
+                                            </div>
+                                        )}
+                                        {msg.role === 'agent' && msg.webSources && msg.webSources.length > 0 && (
+                                            <div className="flex flex-wrap gap-1.5 mt-2 pt-2 border-t border-gray-100">
+                                                {msg.webSources.map((src) => (
+                                                    <a
+                                                        key={src.url}
+                                                        href={src.url}
+                                                        target="_blank"
+                                                        rel="noopener noreferrer"
+                                                        className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-blue-50 hover:bg-blue-100 text-blue-800 text-[10px] font-medium"
+                                                    >
+                                                        {src.title} <ExternalLink size={10} />
+                                                    </a>
                                                 ))}
                                             </div>
                                         )}

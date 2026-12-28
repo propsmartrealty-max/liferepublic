@@ -19,7 +19,9 @@ const PUBLIC_DIR = path.resolve(__dirname, '../public');
 
 function getActiveSitemaps() {
     const active = [
+        `${DOMAIN}/sitemap-index.xml`,
         `${DOMAIN}/sitemap.xml`,
+        `${DOMAIN}/sitemap-images.xml`,
         `${DOMAIN}/sitemap-silos-index.xml`,
     ];
 

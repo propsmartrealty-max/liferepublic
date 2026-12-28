@@ -2,10 +2,13 @@
 # ENTERPRISE ROBOTS PROTOCOL (GOOGLE & ALL FRONTIER AI ENGINES)
 # ==========================================
 
-# Explicitly whitelist Google Crawlers & Google DeepMind / Vertex AI Engines
+# Google Core Search, Images, Mobile, Video, News, Shopping & Ads Crawlers
 User-agent: Googlebot
 Allow: /
+Allow: /kolte-patil-projects-pune
+Allow: /pune-real-estate-infrastructure
 Allow: /google-shopping-feed.xml
+Allow: /google-property-feed.xml
 Allow: /google-products.json
 Allow: /township-knowledge.json
 Allow: /sitemap*.xml
@@ -13,16 +16,35 @@ Allow: /llms.txt
 Allow: /llms-full.txt
 Allow: /ai-catalog.json
 Allow: /.well-known/
-Disallow: /api/
+Allow: /api/ai-chat
+Allow: /api/search
+Disallow: /api/leads
+Disallow: /api/leads-export
+Disallow: /api/index-ping
 Disallow: /cdn-cgi/
 
 User-agent: Googlebot-Image
 Allow: /
 Allow: /images/
 Allow: /assets/
+Allow: /sitemap-images.xml
 
 User-agent: Googlebot-Mobile
 Allow: /
+
+User-agent: Googlebot-Video
+Allow: /
+
+User-agent: Googlebot-News
+Allow: /
+Allow: /feed.xml
+Allow: /rss.xml
+
+User-agent: Storebot-Google
+Allow: /
+Allow: /google-shopping-feed.xml
+Allow: /google-property-feed.xml
+Allow: /google-products.json
 
 User-agent: AdsBot-Google
 Allow: /
@@ -33,25 +55,55 @@ Allow: /
 User-agent: Mediapartners-Google
 Allow: /
 
+User-agent: APIs-Google
+Allow: /
+
+User-agent: Google-Read-Aloud
+Allow: /
+
+User-agent: Google-Safety
+Allow: /
+
+# Google DeepMind / Gemini / Vertex AI & Research Crawlers
 User-agent: Google-Extended
 Allow: /
+Allow: /kolte-patil-projects-pune
+Allow: /pune-real-estate-infrastructure
 Allow: /llms.txt
 Allow: /llms-full.txt
 Allow: /township-knowledge.json
 Allow: /ai-catalog.json
 Allow: /.well-known/
+Allow: /api/ai-chat
+Allow: /api/search
 
 User-agent: Google-CloudVertexBot
 Allow: /
 Allow: /llms.txt
 Allow: /llms-full.txt
 Allow: /township-knowledge.json
+Allow: /api/ai-chat
+Allow: /api/search
 
 User-agent: Gemini-Deep-Research
 Allow: /
 Allow: /llms.txt
 Allow: /llms-full.txt
 Allow: /township-knowledge.json
+Allow: /api/ai-chat
+Allow: /api/search
+
+User-agent: GoogleOther
+Allow: /
+Allow: /llms.txt
+Allow: /township-knowledge.json
+
+User-agent: GoogleOther-Image
+Allow: /
+Allow: /images/
+
+User-agent: GoogleOther-Video
+Allow: /
 
 # OpenAI Crawlers (GPTBot, OAI-SearchBot, ChatGPT-User)
 User-agent: GPTBot
@@ -176,6 +228,11 @@ Allow: /township-knowledge.json
 User-agent: FacebookBot
 Allow: /
 
+User-agent: Applebot
+Allow: /
+Allow: /llms.txt
+Allow: /township-knowledge.json
+
 User-agent: Applebot-Extended
 Allow: /
 Allow: /llms.txt
@@ -196,11 +253,14 @@ Allow: /
 Allow: /llms.txt
 Allow: /llms-full.txt
 
-# Bingbot & Standard Engines
+# Bingbot & Yandex
 User-agent: Bingbot
 Allow: /
+Allow: /sitemap*.xml
 Crawl-delay: 1
-Disallow: /api/
+Disallow: /api/leads
+Disallow: /api/leads-export
+Disallow: /api/index-ping
 
 # General Fallback
 User-agent: *
@@ -212,16 +272,17 @@ Allow: /ai-catalog.json
 Allow: /.well-known/
 Allow: /api/ai-chat
 Allow: /api/search
+Allow: /sitemap*.xml
 Disallow: /api/
 Disallow: /cdn-cgi/
 Disallow: /_redirects
 Disallow: /_headers
 
-# Explicit Sitemap & Knowledge Base Declarations
+# Explicit Verified Sitemap & Feed Declarations (Google Sitemap Protocol Compliant)
+Sitemap: https://life-republic.in/sitemap-index.xml
 Sitemap: https://life-republic.in/sitemap.xml
 Sitemap: https://life-republic.in/sitemap-silos-index.xml
-Sitemap: https://life-republic.in/google-property-feed.xml
-Sitemap: https://life-republic.in/google-shopping-feed.xml
+Sitemap: https://life-republic.in/sitemap-images.xml
 Sitemap: https://life-republic.in/feed.xml
 Sitemap: https://life-republic.in/rss.xml
 

@@ -194,6 +194,7 @@ function prioritizeUrls(urls) {
         // Priority 1: Root & Core Project Hubs
         if (url === 'https://life-republic.in' || url === 'https://life-republic.in/') return 1000;
         if (url.includes('life-republic-sales-office') || url.includes('/contact')) return 980;
+        if (url.includes('/kolte-patil-projects-pune') || url.includes('/pune-real-estate-infrastructure')) return 930;
         if (url.includes('/projects/kolte-patil-life-republic-')) return 900;
         if (url.includes('/projects') || url.includes('/amenities') || url.includes('/township-guide')) return 850;
         

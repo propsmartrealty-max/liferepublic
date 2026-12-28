@@ -38,6 +38,97 @@ export interface LifeRepublicPrecinctMap {
     targetPath: string;
 }
 
+export interface PuneInfrastructureProject {
+    id: string;
+    name: string;
+    category: 'Metro Rail' | 'Ring Road & Expressways' | 'IT & Employment SEZ' | 'Airport & Aviation' | 'On-Campus Civic Infra';
+    corridor: string;
+    status: string;
+    impactSummary: string;
+    connectedKoltePatilProjects: string[];
+    commuteImpact: string;
+}
+
+export const PUNE_INFRASTRUCTURE_PROJECTS: PuneInfrastructureProject[] = [
+    {
+        id: 'pune-metro-line-3',
+        name: 'Pune Metro Line 3 (Hinjewadi Phase 3 – Shivajinagar Civil Court)',
+        category: 'Metro Rail',
+        corridor: 'Hinjewadi – Balewadi – Baner – University Chowk – Shivajinagar',
+        status: 'Elevated Viaduct & Station Systems Advancement',
+        impactSummary:
+            'Elevated 23.3 km rapid transit backbone linking Rajiv Gandhi Infotech Park Phase 1–3 with Baner, Pune University, and the central Civil Court interchange (Lines 1 & 2).',
+        connectedKoltePatilProjects: ['Life Republic (All 16 Sectors)', 'Green Olive', '24K Altura', '24K Sereno', 'City Avenue'],
+        commuteImpact: 'Stations near Hinjewadi Phase 1 & Shivaji Chowk (~4.2 km from Life Republic Spine Gate)',
+    },
+    {
+        id: 'pmrda-ring-road',
+        name: 'PMRDA 110m Inner & Outer Pune Ring Road (Western Alignment)',
+        category: 'Ring Road & Expressways',
+        corridor: 'Marunji – Nere – Kasarsai – Parandwadi – Hinjewadi Bypass',
+        status: 'Land Acquisition & Corridor Execution',
+        impactSummary:
+            'Multi-lane 110-meter high-speed ring corridor rerouting freight traffic out of city bottlenecks while connecting Marunji–Hinjewadi West directly to Chakan, Wagholi, and Sinhgad Road.',
+        connectedKoltePatilProjects: ['Life Republic (Echoes, Duet, Canvas, Qrious)', '24K Stargaze', 'The Winds', 'Little Earth'],
+        commuteImpact: 'Reduces Wakad–Hinjewadi junction congestion and amplifies West Pune land appreciation',
+    },
+    {
+        id: 'mumbai-pune-missing-link',
+        name: 'Mumbai–Pune Expressway Missing Link & Kiwale–Gahunje Interchanges',
+        category: 'Ring Road & Expressways',
+        corridor: 'Gahunje / MCA Stadium – Kiwale – Ravet – Mumbai Expressway',
+        status: 'Tunneling & Viaduct Final Alignment',
+        impactSummary:
+            'Eliminates Ghat curves via wide cable-stayed bridges and tunnels, slashing Mumbai–Pune travel times by 25–30 minutes and strengthening weekend/NRI second-home demand across Hinjewadi–Kiwale.',
+        connectedKoltePatilProjects: ['Life Republic Township', 'Little Earth (Kiwale)', 'Western Avenue (Wakad)'],
+        commuteImpact: '~12–15 mins from Life Republic to Gahunje / Kiwale Expressway ramps',
+    },
+    {
+        id: 'rajiv-gandhi-infotech-park',
+        name: 'Rajiv Gandhi Infotech Park (Hinjewadi Phases 1, 2 & 3)',
+        category: 'IT & Employment SEZ',
+        corridor: 'Hinjewadi Ph 1 – Ph 2 – Ph 3 – Marunji Spine Road',
+        status: 'Operational 450,000+ Tech Workforce Hub',
+        impactSummary:
+            'India’s leading Western IT/R&D hub hosting Infosys, TCS, Wipro, Cognizant, Persistent, and Tech Mahindra campuses generating sustained 2 & 3 BHK tenant absorption.',
+        connectedKoltePatilProjects: ['Life Republic (All 16 Clusters)', 'Green Olive', 'Western Avenue'],
+        commuteImpact: '~4.5 km / 10 mins from Life Republic via 150-ft arterial Spine Road',
+    },
+    {
+        id: 'pune-east-it-metro-axis',
+        name: 'Pune Metro Aqua Line & Kharadi–EON IT–Viman Nagar–Wagholi Axis',
+        category: 'IT & Employment SEZ',
+        corridor: 'Vanaz – Civil Court – Ramwadi – Kharadi – Wagholi',
+        status: 'Aqua Line Operational + Ramwadi–Wagholi Extension Planning',
+        impactSummary:
+            'Links central Pune with Viman Nagar Phoenix Mall, EON Free Zone, WTC Kharadi Grade-A offices, and Wagholi growth townships.',
+        connectedKoltePatilProjects: ['Tuscan Parkland', 'City Vista', 'IVY Estate', 'Springshire', 'IVY Row Houses', 'Mount Castle'],
+        commuteImpact: 'Direct east-side office walkability & airport frontage connectivity',
+    },
+    {
+        id: 'pune-international-airport-upgrade',
+        name: 'Pune International Airport New Integrated Terminal & PCMC Rail Grid',
+        category: 'Airport & Aviation',
+        corridor: 'Lohegaon – Dhanori – Yerawada – Chakan – Moshi',
+        status: 'New Terminal Operational + PCMC Purple Line Active',
+        impactSummary:
+            'Doubles domestic and international passenger capacity while PCMC Purple Line (PCMC – Swargate) anchors manufacturing/EV mobility across Pimpri, Chinchwad, Moshi, and Nigdi.',
+        connectedKoltePatilProjects: ['Crown (Moshi)', 'Little Earth (Kiwale)', 'Giga Platinum', 'Life Republic NRI Desk'],
+        commuteImpact: '~35–40 mins airport connectivity via Aundh–Ravet BRT & Spine arterial roads',
+    },
+    {
+        id: 'life-republic-internal-civic-infra',
+        name: 'Life Republic On-Campus 390-Acre Self-Sustained Civic Grid',
+        category: 'On-Campus Civic Infra',
+        corridor: 'Survey No. 74 Marunji – 150-ft Spine Road – Sectors R1 to R34',
+        status: 'Operational & Expanding Across 16 Clusters',
+        impactSummary:
+            'Integrates 150-ft internal Spine Road, operational Crimson Anisha Global School, Captive Government-Recognized Fire Station, 3.5-acre Urban Park, 5-acre Sports Complex, 2.5 MLD water grid, and 750 kW solar.',
+        connectedKoltePatilProjects: ['Canvas', 'Echoes', 'Duet', 'Qrious', 'Atmos', 'Aros', '24K Espada', 'Nora'],
+        commuteImpact: 'Zero-highway internal walkability to school, parks, clinics & retail high streets',
+    },
+];
+
 export interface PuneZoneSummary {
     zone: PuneRegionalZone;
     slug: string;

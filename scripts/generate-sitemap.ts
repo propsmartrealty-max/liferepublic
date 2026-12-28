@@ -40,6 +40,8 @@ const staticRoutes = [
     '/community-hub',
     '/market-reports',
     '/locations-directory',
+    '/kolte-patil-projects-pune',
+    '/pune-real-estate-infrastructure',
     '/insights',
     '/artifacts',
     '/faqs',
@@ -194,6 +196,18 @@ async function generateSitemap() {
                         caption: `Master site and floor layout plan for ${cleanTitle} at Life Republic Hinjewadi`
                     });
                 }
+                if (Array.isArray(proj.gallery)) {
+                    proj.gallery.slice(0, 8).forEach((g: any, gIdx: number) => {
+                        const gUrl = typeof g === 'string' ? g : g?.url;
+                        if (gUrl) {
+                            imgs.push({
+                                loc: gUrl.startsWith('http') ? gUrl : `${DOMAIN}${gUrl}`,
+                                title: `${cleanTitle} Architectural View ${gIdx + 1}`,
+                                caption: `${cleanTitle} interior, podium, and facade perspective in ${sectorPhrase}, Life Republic Hinjewadi`
+                            });
+                        }
+                    });
+                }
                 if (Array.isArray(proj.floorPlans)) {
                     proj.floorPlans.forEach((fp: any, idx: number) => {
                         const fpImage = typeof fp === 'string' ? fp : fp?.image;
@@ -253,6 +267,16 @@ async function generateSitemap() {
                 title: 'Kolte Patil Life Republic Hinjewadi Residences',
                 caption: '2, 2.5, 3, 4 BHK residences and 24K Espada row villas inside Life Republic Hinjewadi'
             });
+        } else if (route === '/kolte-patil-projects-pune') {
+            imgs.push(
+                { loc: `${DOMAIN}/images/home/master-layout-full.jpg`, title: 'Kolte Patil Projects in Pune Portfolio Map', caption: 'All 24 Kolte Patil Pune developments anchored by Life Republic 390-acre Hinjewadi township' },
+                { loc: `${DOMAIN}/images/home/overview-img.jpg`, title: 'Kolte Patil Pune 24K & Residential Architecture', caption: '24K luxury towers, townships, and commercial hubs across Pune West, PCMC, Kharadi & South Pune' }
+            );
+        } else if (route === '/pune-real-estate-infrastructure') {
+            imgs.push(
+                { loc: `${DOMAIN}/images/home/slider-1.webp`, title: 'Pune Metro Line 3 & Ring Road Corridor', caption: 'Pune Metro Line 3, PMRDA 110m Ring Road & Mumbai-Pune Missing Link impact on Kolte Patil Life Republic' },
+                { loc: `${DOMAIN}/images/home/master-township.webp`, title: 'Life Republic 390-Acre On-Campus Civic Infrastructure', caption: '150-ft Spine Road, Crimson Anisha Global School, Captive Fire Station & 3.5-acre Urban Park' }
+            );
         }
         return imgs;
     };
@@ -305,6 +329,55 @@ ${allRoutes.map(route => {
 
     fs.writeFileSync(path.join(PUBLIC_DIR, 'sitemap.xml'), sitemapContent, 'utf-8');
     console.log(`✅ Canonical Sitemap generated with ${allRoutes.length} URLs (0 duplicate, 100% canonical).`);
+
+    // Dedicated Google Image Sitemap (public/sitemap-images.xml)
+    const imageUrlBlocks: string[] = [];
+    let totalImagesIndexed = 0;
+    for (const route of allRoutes) {
+        const imgs = getImagesForRoute(route);
+        if (imgs.length === 0) continue;
+        const uniqueImgs = imgs.filter((img, idx, arr) => arr.findIndex((o) => o.loc === img.loc) === idx);
+        totalImagesIndexed += uniqueImgs.length;
+        const tags = uniqueImgs
+            .map(
+                (img) => `    <image:image>
+      <image:loc>${escapeXml(img.loc)}</image:loc>
+      <image:title>${escapeXml(img.title)}</image:title>
+      <image:caption>${escapeXml(img.caption)}</image:caption>
+      <image:geo_location>Hinjewadi, Pune, Maharashtra, India</image:geo_location>
+    </image:image>`
+            )
+            .join('\n');
+        imageUrlBlocks.push(`  <url>\n    <loc>${DOMAIN}${route}</loc>\n${tags}\n  </url>`);
+    }
+    const imageSitemapContent = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+${imageUrlBlocks.join('\n')}
+</urlset>`;
+    fs.writeFileSync(path.join(PUBLIC_DIR, 'sitemap-images.xml'), imageSitemapContent, 'utf-8');
+    console.log(`🖼️  Google Image Sitemap generated with ${totalImagesIndexed} verified images across ${imageUrlBlocks.length} pages.`);
+
+    // Master Google Sitemap Index (public/sitemap-index.xml)
+    // Strictly references only <urlset> sitemaps (no nested <sitemapindex> or <rss> per Google Sitemaps spec)
+    const nowIso = new Date().toISOString();
+    const sitemapIndexContent = `<?xml version="1.0" encoding="UTF-8"?>
+<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <sitemap>
+    <loc>${DOMAIN}/sitemap.xml</loc>
+    <lastmod>${nowIso}</lastmod>
+  </sitemap>
+  <sitemap>
+    <loc>${DOMAIN}/sitemap-silos-1.xml</loc>
+    <lastmod>${nowIso}</lastmod>
+  </sitemap>
+  <sitemap>
+    <loc>${DOMAIN}/sitemap-images.xml</loc>
+    <lastmod>${nowIso}</lastmod>
+  </sitemap>
+</sitemapindex>\n`;
+    fs.writeFileSync(path.join(PUBLIC_DIR, 'sitemap-index.xml'), sitemapIndexContent, 'utf-8');
+    console.log('🌐 Master Sitemap Index generated at public/sitemap-index.xml.');
 }
 
 try {
