@@ -30,4 +30,5 @@ service-accounts/
 keys/
 *-service-account*.json
 .indexing-quota-cache.json
+.indexnow-cache.json
 .wrangler

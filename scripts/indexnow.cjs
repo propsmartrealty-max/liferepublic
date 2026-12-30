@@ -154,11 +154,15 @@ async function runIndexNow() {
         const totalBatches = Math.ceil(pendingUrls.length / BATCH_SIZE);
         console.log(`\nSubmitting batch ${batchNum}/${totalBatches} (${chunk.length} URLs)...`);
 
-        // Try api.indexnow.org first, then bing.com as fallback
+        // Try api.indexnow.org first, then www.bing.com, then yandex.com as IndexNow federated fallback
         let res = await submitBatch('api.indexnow.org', chunk);
         if (res.status !== 200 && res.status !== 202) {
             console.log(`  ⚠️ api.indexnow.org returned status ${res.status}. Falling back to www.bing.com...`);
             res = await submitBatch('www.bing.com', chunk);
+        }
+        if (res.status !== 200 && res.status !== 202) {
+            console.log(`  ⚠️ www.bing.com returned status ${res.status}. Falling back to yandex.com...`);
+            res = await submitBatch('yandex.com', chunk);
         }
 
         if (res.status === 200 || res.status === 202) {
