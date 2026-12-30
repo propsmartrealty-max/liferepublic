@@ -80,66 +80,7 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
         const leadUid = `lr_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 7)}`;
         const timestamp = new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' });
 
-        // 1. Persist lead in Cloudflare D1 (lr-d1-db) when DB binding is configured
-        let dbSaved = false;
-        if (context.env?.DB) {
-            const richProjectContext = `${cluster} [${configuration} | ${enquiryType}]`;
-            const richMessage = `${message} (Source: ${source} | URL: ${safeUrl} | UID: ${leadUid})`;
-            try {
-                await context.env.DB.prepare(
-                    `INSERT INTO leads (name, phone, email, project_id, configuration, enquiry_type, source, page_url, lead_uid, message, status)
-                     VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, 'New')`
-                )
-                    .bind(name, cleanPhone, email || 'Not Provided', cluster, configuration, enquiryType, source, safeUrl, leadUid, message)
-                    .run();
-                dbSaved = true;
-            } catch {
-                try {
-                    await context.env.DB.prepare(
-                        `INSERT INTO leads (name, phone, email, project_id, message, status)
-                         VALUES (?1, ?2, ?3, ?4, ?5, 'New')`
-                    )
-                        .bind(name, cleanPhone, email || 'Not Provided', richProjectContext, richMessage)
-                        .run();
-                    dbSaved = true;
-                } catch {
-                    dbSaved = false;
-                }
-            }
-        }
-
-        // 2. Real-time push to Google Apps Script Sheets CRM webhook (if secret URL & secret are configured)
-        let googleSheetSynced = false;
-        const gasWebhookUrl = context.env?.GOOGLE_APPS_SCRIPT_WEBHOOK_URL;
-        const gasSecret = context.env?.GOOGLE_APPS_SCRIPT_SECRET || '';
-        if (gasWebhookUrl && gasSecret && /^https:\/\/script\.google\.com\//i.test(gasWebhookUrl)) {
-            try {
-                const gasRes = await fetch(gasWebhookUrl, {
-                    method: 'POST',
-                    signal: AbortSignal.timeout(8000),
-                    headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-                    body: JSON.stringify({
-                        secret: gasSecret,
-                        leadUid,
-                        name,
-                        phone: cleanPhone,
-                        email: email || 'Not Provided',
-                        cluster,
-                        configuration,
-                        enquiryType,
-                        message,
-                        source,
-                        url: safeUrl,
-                        timestamp,
-                    }),
-                });
-                const gasData = (await gasRes.json().catch(() => null)) as { ok?: boolean } | null;
-                googleSheetSynced = Boolean(gasRes.ok && gasData?.ok === true);
-            } catch {
-                googleSheetSynced = false;
-            }
-        }
-
+        // Dispatch D1 persistence, Google Apps Script CRM + first-party MailApp alert, and FormSubmit in parallel
         const formSubmitPayload: Record<string, string> = {
             _subject: `NEW LEAD: ${name} - ${cluster} (${configuration})`,
             _captcha: 'false',
@@ -157,34 +98,109 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
             'Submission Timestamp (IST)': timestamp,
         };
 
-        if (email && email.includes('@')) {
+        if (email && isPlausibleEmail(email) && !/not provided/i.test(email)) {
             formSubmitPayload._replyto = email;
         }
 
-        let formSubmitSuccess = false;
+        const gasWebhookUrl = context.env?.GOOGLE_APPS_SCRIPT_WEBHOOK_URL;
+        const gasSecret = context.env?.GOOGLE_APPS_SCRIPT_SECRET || '';
         const recipientEmail = context.env?.LEAD_RECIPIENT_EMAIL || 'propsmartrealty@gmail.com';
         const web3FormsKey = context.env?.WEB3FORMS_KEY || 'b28972bc-8e15-4fe5-86b7-82b12ee0e82b';
 
-        try {
-            const formSubmitRes = await fetch(`https://formsubmit.co/ajax/${recipientEmail}`, {
-                method: 'POST',
-                signal: AbortSignal.timeout(8000),
-                headers: {
-                    'Content-Type': 'application/json',
-                    Accept: 'application/json',
-                    'User-Agent': 'LifeRepublic-EdgeRelay/2.0',
-                    Origin: 'https://life-republic.in',
-                    Referer: 'https://life-republic.in/',
-                },
-                body: JSON.stringify(formSubmitPayload),
-            });
+        const d1Task = async (): Promise<boolean> => {
+            if (!context.env?.DB) return false;
+            const richProjectContext = `${cluster} [${configuration} | ${enquiryType}]`;
+            const richMessage = `${message} (Source: ${source} | URL: ${safeUrl} | UID: ${leadUid})`;
+            try {
+                await context.env.DB.prepare(
+                    `INSERT INTO leads (name, phone, email, project_id, configuration, enquiry_type, source, page_url, lead_uid, message, status)
+                     VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, 'New')`
+                )
+                    .bind(name, cleanPhone, email || 'Not Provided', cluster, configuration, enquiryType, source, safeUrl, leadUid, message)
+                    .run();
+                return true;
+            } catch {
+                try {
+                    await context.env.DB.prepare(
+                        `INSERT INTO leads (name, phone, email, project_id, message, status)
+                         VALUES (?1, ?2, ?3, ?4, ?5, 'New')`
+                    )
+                        .bind(name, cleanPhone, email || 'Not Provided', richProjectContext, richMessage)
+                        .run();
+                    return true;
+                } catch {
+                    return false;
+                }
+            }
+        };
 
-            formSubmitSuccess = formSubmitRes.ok;
-        } catch {
-            formSubmitSuccess = false;
-        }
+        const gasTask = async (): Promise<{ synced: boolean; emailSent: boolean }> => {
+            if (!gasWebhookUrl || !gasSecret || !/^https:\/\/script\.google\.com\//i.test(gasWebhookUrl)) {
+                return { synced: false, emailSent: false };
+            }
+            try {
+                const gasRes = await fetch(gasWebhookUrl, {
+                    method: 'POST',
+                    signal: AbortSignal.timeout(9000),
+                    headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+                    body: JSON.stringify({
+                        secret: gasSecret,
+                        notifyEmail: true,
+                        leadUid,
+                        name,
+                        phone: cleanPhone,
+                        email: email || 'Not Provided',
+                        cluster,
+                        configuration,
+                        enquiryType,
+                        message,
+                        source,
+                        url: safeUrl,
+                        timestamp,
+                    }),
+                });
+                const gasData = (await gasRes.json().catch(() => null)) as { ok?: boolean; emailSent?: boolean } | null;
+                const synced = Boolean(gasRes.ok && gasData?.ok === true);
+                return { synced, emailSent: Boolean(synced && gasData?.emailSent === true) };
+            } catch {
+                return { synced: false, emailSent: false };
+            }
+        };
 
-        if (!formSubmitSuccess && web3FormsKey) {
+        const formSubmitTask = async (): Promise<boolean> => {
+            try {
+                const formSubmitRes = await fetch(`https://formsubmit.co/ajax/${recipientEmail}`, {
+                    method: 'POST',
+                    signal: AbortSignal.timeout(8000),
+                    headers: {
+                        'Content-Type': 'application/json',
+                        Accept: 'application/json',
+                        'User-Agent': 'LifeRepublic-EdgeRelay/2.0',
+                        Origin: 'https://life-republic.in',
+                        Referer: 'https://life-republic.in/',
+                    },
+                    body: JSON.stringify(formSubmitPayload),
+                });
+                const fsData = (await formSubmitRes.json().catch(() => null)) as { success?: boolean | string } | null;
+                return Boolean(formSubmitRes.ok && (fsData?.success === true || fsData?.success === 'true'));
+            } catch {
+                return false;
+            }
+        };
+
+        const [d1Result, gasResult, formSubmitResult] = await Promise.allSettled([
+            d1Task(),
+            gasTask(),
+            formSubmitTask(),
+        ]);
+
+        const dbSaved = d1Result.status === 'fulfilled' && d1Result.value;
+        const googleSheetSynced = gasResult.status === 'fulfilled' && gasResult.value.synced;
+        const gasEmailSent = gasResult.status === 'fulfilled' && gasResult.value.emailSent;
+        const formSubmitSuccess = formSubmitResult.status === 'fulfilled' && formSubmitResult.value;
+
+        let web3FormsSuccess = false;
+        if (!formSubmitSuccess && !gasEmailSent && web3FormsKey) {
             try {
                 const w3Res = await fetch('https://api.web3forms.com/submit', {
                     method: 'POST',
@@ -210,26 +226,31 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
                         'Submission Timestamp (IST)': timestamp,
                     }),
                 });
-                formSubmitSuccess = w3Res.ok;
+                const w3Data = (await w3Res.json().catch(() => null)) as { success?: boolean } | null;
+                web3FormsSuccess = Boolean(w3Res.ok && w3Data?.success !== false);
             } catch {
-                formSubmitSuccess = false;
+                web3FormsSuccess = false;
             }
         }
 
+        const emailDelivered = gasEmailSent || formSubmitSuccess || web3FormsSuccess;
+        const dispatched = emailDelivered || dbSaved || googleSheetSynced;
+
         return new Response(
             JSON.stringify({
-                success: true,
-                message: 'Lead processed successfully',
+                success: dispatched,
+                message: dispatched ? 'Lead processed successfully' : 'Unable to deliver enquiry across backup relays right now.',
                 leadUid,
-                dispatched: formSubmitSuccess || dbSaved || googleSheetSynced,
+                dispatched,
                 channels: {
                     d1: dbSaved,
                     googleSheet: googleSheetSynced,
-                    email: formSubmitSuccess,
+                    appsScriptEmail: gasEmailSent,
+                    email: emailDelivered,
                 },
                 timestamp,
             }),
-            { status: 200, headers }
+            { status: dispatched ? 200 : 502, headers }
         );
     } catch {
         return new Response(

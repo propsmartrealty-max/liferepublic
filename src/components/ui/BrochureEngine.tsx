@@ -6,13 +6,23 @@ import { FileCheck, Sparkles, Users, BrainCircuit, Database, Zap, CheckCircle2, 
 import { brochureGenerator } from '../../services/brochureGenerator';
 import { personalizationStore } from '../../lib/personalizationStore';
 
+const SYNTHESIS_LABELS = [
+    "Scanning interaction neural paths...",
+    "Weighting interest in viewed sectors...",
+    "Calculating ROI projections for 2026...",
+    "Mapping solar gain & spatial flow...",
+    "Generating Sovereign QR Identifier...",
+    "Synthesizing your Sovereign Thesis PDF..."
+];
+
 export const BrochureEngine: React.FC = () => {
     const [isOpen, setIsOpen] = useState(false);
     const [isGenerating, setIsGenerating] = useState(false);
     const [isComplete, setIsComplete] = useState(false);
     const [synthesisStep, setSynthesisStep] = useState(0);
     const [selections, setSelections] = useState<string[]>(['thesis']);
-    const [formData, setFormData] = useState({ name: '', email: '', phone: '' });
+    const [formData, setFormData] = useState({ name: '', email: '', phone: '', _hp: '' });
+    const [formError, setFormError] = useState('');
     
     const history = personalizationStore.getHistory();
     
@@ -22,17 +32,8 @@ export const BrochureEngine: React.FC = () => {
         { id: 'pricing', label: 'ROI Pricing Matrix', icon: <Zap size={24} />, desc: '2026 appreciation-anchored pricing & yield sheets.' }
     ];
 
-    const synthesisLabels = [
-        "Scanning interaction neural paths...",
-        "Weighting interest in viewed sectors...",
-        "Calculating ROI projections for 2026...",
-        "Mapping solar gain & spatial flow...",
-        "Generating Sovereign QR Identifier...",
-        "Synthesizing your Sovereign Thesis PDF..."
-    ];
-
     useEffect(() => {
-        if (isGenerating && synthesisStep < synthesisLabels.length - 1) {
+        if (isGenerating && synthesisStep < SYNTHESIS_LABELS.length - 1) {
             const timer = setTimeout(() => setSynthesisStep(prev => prev + 1), 1000);
             return () => clearTimeout(timer);
         }
@@ -44,15 +45,16 @@ export const BrochureEngine: React.FC = () => {
 
     const handleDeploy = async (e: React.FormEvent) => {
         e.preventDefault();
+        if (isGenerating) return;
+        setFormError('');
         setIsGenerating(true);
         setSynthesisStep(0);
         try {
-            // First submit to leads API
-            
             await api.leads.create({
-                name: formData.name || 'Valued Partner',
+                name: formData.name,
                 email: formData.email,
-                phone: formData.phone || '',
+                phone: formData.phone,
+                _hp: formData._hp,
                 cluster: 'Sovereign Thesis Monograph',
                 project_id: 'Brochure Synthesis',
                 enquiryType: 'Brochure Synthesis Engine',
@@ -66,8 +68,8 @@ export const BrochureEngine: React.FC = () => {
             setIsGenerating(false);
             setIsComplete(true);
             setTimeout(() => { setIsOpen(false); setIsComplete(false); setSelections(['thesis']); }, 4000);
-        } catch (error) {
-            console.error("Brochure Synthesis Error:", error);
+        } catch (err: unknown) {
+            setFormError(err instanceof Error ? err.message : 'Unable to submit details. Please verify your mobile number.');
             setIsGenerating(false);
         }
     };
@@ -97,9 +99,9 @@ export const BrochureEngine: React.FC = () => {
                             {isComplete ? (
                                 <div className="text-[#202124] space-y-12"><div className="w-48 h-48 bg-accent text-[#202124] rounded-full flex items-center justify-center mx-auto shadow-2xl"><CheckCircle2 size={100} className="animate-bounce" /></div><h3 className="text-5xl font-sans font-bold tracking-tighter leading-none">Thesis <br /><span className="rainbow-text-clip font-bold italic">Deployed.</span></h3><p className="text-[#202124]/40 text-3xl font-medium max-w-2xl mx-auto leading-relaxed">Your Sovereign Portfolio has been synthesized and dispatched to your local archive.</p></div>
                             ) : !isGenerating ? (
-                                <div className="bg-[#151822] border border-white/20 rounded-[5rem] p-20 md:p-32 shadow-2xl text-[#202124] border border-white/20 relative overflow-hidden"><div className="w-28 h-28 bg-white rainbow-text-clip font-bold rounded-[24px] flex items-center justify-center mx-auto mb-12 shadow-2xl"><Users size={48} /></div><h3 className="text-5xl font-sans font-bold mb-8 text-[#202124] tracking-tighter leading-none">Finalize <br /> Coordinates.</h3><p className="text-[#5F6368] text-2xl mb-8 font-medium leading-relaxed max-w-2xl mx-auto">Anchor the Sovereign Portfolio to your digital identity.</p><form onSubmit={handleDeploy} className="space-y-8 max-w-xl mx-auto text-left"><div className="space-y-6"><input required type="text" placeholder="Full Name" value={formData.name} onChange={(e) => setFormData({...formData, name: e.target.value})} className="w-full px-12 py-8 bg-[#F8F9FA] rounded-[24px] border border-white/20 outline-none font-bold text-[#202124] text-xl" /><input required type="tel" placeholder="Mobile Number" value={formData.phone} onChange={(e) => setFormData({...formData, phone: e.target.value})} className="w-full px-12 py-8 bg-[#F8F9FA] rounded-[24px] border border-white/20 outline-none font-bold text-[#202124] text-xl" /><input required type="email" placeholder="Email Address" value={formData.email} onChange={(e) => setFormData({...formData, email: e.target.value})} className="w-full px-12 py-8 bg-[#F8F9FA] rounded-[24px] border border-white/20 outline-none font-bold text-[#202124] text-xl" /></div><p className="text-xs text-[#5F6368] text-center mt-6">🔒 By continuing, you agree to our <Link to="/privacy-policy" onClick={() => setIsOpen(false)} className="text-accent underline font-bold">Privacy Policy</Link> and authorize our authorized sales representatives to contact you via Call, SMS, or WhatsApp.</p><button type="submit" className="w-full py-10 bg-white text-[#202124] rounded-full font-bold text-2xl hover:bg-accent transition-all shadow-2xl mt-8 flex items-center justify-center gap-6">Finalize & Generate Thesis <ArrowUpRight size={32} /></button><button type="button" onClick={() => setIsOpen(false)} className="w-full text-[#5F6368] text-[11px] font-bold tracking-tight font-semibold hover:rainbow-text-clip font-bold transition-all mt-10 text-center">Dismiss Synthesis</button></form></div>
+                                <div className="bg-[#151822] border border-white/20 rounded-[5rem] p-20 md:p-32 shadow-2xl text-[#202124] border border-white/20 relative overflow-hidden"><div className="w-28 h-28 bg-white rainbow-text-clip font-bold rounded-[24px] flex items-center justify-center mx-auto mb-12 shadow-2xl"><Users size={48} /></div><h3 className="text-5xl font-sans font-bold mb-8 text-[#202124] tracking-tighter leading-none">Finalize <br /> Coordinates.</h3><p className="text-[#5F6368] text-2xl mb-8 font-medium leading-relaxed max-w-2xl mx-auto">Anchor the Sovereign Portfolio to your digital identity.</p><form onSubmit={handleDeploy} className="space-y-8 max-w-xl mx-auto text-left"><input type="text" name="_honey" value={formData._hp} onChange={(e) => setFormData({...formData, _hp: e.target.value})} style={{ display: 'none' }} tabIndex={-1} autoComplete="off" /><div className="space-y-6"><input required type="text" placeholder="Full Name" value={formData.name} onChange={(e) => setFormData({...formData, name: e.target.value})} className="w-full px-12 py-8 bg-[#F8F9FA] rounded-[24px] border border-white/20 outline-none font-bold text-[#202124] text-xl" /><input required type="tel" pattern="[+0-9\s\-]{10,16}" placeholder="Mobile Number (10 digits)" value={formData.phone} onChange={(e) => setFormData({...formData, phone: e.target.value})} className="w-full px-12 py-8 bg-[#F8F9FA] rounded-[24px] border border-white/20 outline-none font-bold text-[#202124] text-xl" /><input required type="email" placeholder="Email Address" value={formData.email} onChange={(e) => setFormData({...formData, email: e.target.value})} className="w-full px-12 py-8 bg-[#F8F9FA] rounded-[24px] border border-white/20 outline-none font-bold text-[#202124] text-xl" /></div>{formError && <p className="text-sm text-red-400 bg-red-500/10 border border-red-500/20 rounded-xl px-4 py-3 text-center">{formError}</p>}<p className="text-xs text-[#5F6368] text-center mt-6">🔒 By continuing, you agree to our <Link to="/privacy-policy" onClick={() => setIsOpen(false)} className="text-accent underline font-bold">Privacy Policy</Link> and authorize our authorized sales representatives to contact you via Call, SMS, or WhatsApp.</p><button type="submit" className="w-full py-10 bg-white text-[#202124] rounded-full font-bold text-2xl hover:bg-accent transition-all shadow-2xl mt-8 flex items-center justify-center gap-6">Finalize & Generate Thesis <ArrowUpRight size={32} /></button><button type="button" onClick={() => setIsOpen(false)} className="w-full text-[#5F6368] text-[11px] font-bold tracking-tight font-semibold hover:rainbow-text-clip font-bold transition-all mt-10 text-center">Dismiss Synthesis</button></form></div>
                             ) : (
-                                <div className="text-[#202124] space-y-24"><div className="relative w-80 h-80 mx-auto"><motion.div animate={{ rotate: 360 }} transition={{ duration: 5, repeat: Infinity, ease: "linear" }} className="absolute inset-0 border-[10px] border-accent/20 border-t-accent rounded-full" /><div className="absolute inset-0 flex items-center justify-center"><Network size={120} className="rainbow-text-clip font-bold animate-pulse" /></div></div><div className="space-y-12"><h3 className="text-5xl font-sans font-bold italic tracking-tighter">Synthesizing...</h3><p className="rainbow-text-clip font-bold font-bold tracking-[0.6em] uppercase text-sm h-8 transition-all duration-700">{synthesisLabels[synthesisStep]}</p><div className="w-full max-w-xl h-2.5 bg-[#151822] border border-white/20/5 rounded-full mx-auto overflow-hidden border border-white/20"><motion.div initial={{ width: 0 }} animate={{ width: "100%" }} transition={{ duration: 6, ease: "linear" }} className="h-full bg-accent" /></div></div></div>
+                                <div className="text-[#202124] space-y-24"><div className="relative w-80 h-80 mx-auto"><motion.div animate={{ rotate: 360 }} transition={{ duration: 5, repeat: Infinity, ease: "linear" }} className="absolute inset-0 border-[10px] border-accent/20 border-t-accent rounded-full" /><div className="absolute inset-0 flex items-center justify-center"><Network size={120} className="rainbow-text-clip font-bold animate-pulse" /></div></div><div className="space-y-12"><h3 className="text-5xl font-sans font-bold italic tracking-tighter">Synthesizing...</h3><p className="rainbow-text-clip font-bold font-bold tracking-[0.6em] uppercase text-sm h-8 transition-all duration-700">{SYNTHESIS_LABELS[synthesisStep]}</p><div className="w-full max-w-xl h-2.5 bg-[#151822] border border-white/20/5 rounded-full mx-auto overflow-hidden border border-white/20"><motion.div initial={{ width: 0 }} animate={{ width: "100%" }} transition={{ duration: 6, ease: "linear" }} className="h-full bg-accent" /></div></div></div>
                             )}
                         </motion.div>
                     </motion.div>

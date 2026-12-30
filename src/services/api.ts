@@ -12,15 +12,38 @@ export interface LeadSubmission {
     message?: string;
     source?: string;
     url?: string;
+    _hp?: string;
+}
+
+export function validateAndNormalizePhone(rawPhone: string): string {
+    const digits = String(rawPhone || '').replace(/\D+/g, '');
+    const normalized = digits.length > 10 && digits.startsWith('91') ? digits.slice(-10) : digits;
+    if (normalized.length < 10 || normalized.length > 15) {
+        throw new Error('Please enter a valid 10-digit mobile number.');
+    }
+    const last10 = normalized.slice(-10);
+    if (/^(\d)\1+$/.test(last10) || last10 === '1234567890' || last10 === '0123456789' || last10 === '9876543210') {
+        throw new Error('Please enter an active mobile number.');
+    }
+    return normalized;
 }
 
 export const api = {
     leads: {
         create: async (lead: LeadSubmission) => {
             try {
-                const leadName = lead.name?.trim() || 'Valued Visitor';
-                const leadPhone = lead.phone?.trim() || '';
+                if (lead._hp && String(lead._hp).trim()) {
+                    throw new Error('Invalid submission.');
+                }
+                const leadName = lead.name?.trim() || '';
+                if (leadName.length < 2) {
+                    throw new Error('Please enter your full name.');
+                }
+                const leadPhone = validateAndNormalizePhone(lead.phone || '');
                 const leadEmail = lead.email?.trim() || 'Not Provided';
+                if (leadEmail && !/^not provided$/i.test(leadEmail) && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(leadEmail)) {
+                    throw new Error('Please enter a valid email address.');
+                }
                 const clusterName = lead.cluster || lead.project_id || 'Kolte Patil Life Republic';
                 const config = lead.configuration || '2 / 3 BHK';
                 const purpose = lead.enquiryType || lead.type || 'Site Visit & Pricing Inquiry';
@@ -52,9 +75,10 @@ export const api = {
                 };
 
                 let dispatched = false;
+                let emailOrSheetConfirmed = false;
                 let validationError: string | null = null;
 
-                // TIER 1: Edge Server-Side Cloudflare Function (/api/leads)
+                // TIER 1: Edge Server-Side Cloudflare Function (/api/leads -> D1 + Apps Script CRM/MailApp + FormSubmit)
                 try {
                     const edgeResponse = await fetch('/api/leads', {
                         method: 'POST',
@@ -67,8 +91,13 @@ export const api = {
 
                     if (edgeResponse.ok) {
                         const edgeResult = await edgeResponse.json();
-                        if (edgeResult.success) {
+                        if (edgeResult.success && edgeResult.dispatched !== false) {
                             dispatched = true;
+                            emailOrSheetConfirmed = Boolean(
+                                edgeResult.channels?.email ||
+                                edgeResult.channels?.appsScriptEmail ||
+                                edgeResult.channels?.googleSheet
+                            );
                         }
                     } else if (edgeResponse.status === 400) {
                         const errJson = await edgeResponse.json().catch(() => null);
@@ -82,8 +111,8 @@ export const api = {
                     throw new Error(validationError);
                 }
 
-                // TIER 2: Opaque Fallback Dispatch (only if server-side /api/leads fails, zero email exposure on client)
-                if (!dispatched) {
+                // TIER 2: Opaque Web3Forms Fallback Dispatch (when /api/leads fails OR neither email nor Sheet confirmed)
+                if (!emailOrSheetConfirmed) {
                     try {
                         const web3FormsBody: Record<string, string> = {
                             access_key: 'b28972bc-8e15-4fe5-86b7-82b12ee0e82b',
@@ -114,12 +143,17 @@ export const api = {
                             body: JSON.stringify(web3FormsBody)
                         });
 
-                        if (response.ok) {
+                        const w3Json = await response.json().catch(() => null);
+                        if (response.ok && (!w3Json || w3Json.success !== false)) {
                             dispatched = true;
                         }
                     } catch {
                         // Fail gracefully without exposing relay keys
                     }
+                }
+
+                if (!dispatched) {
+                    throw new Error('Unable to transmit enquiry right now. Please try again or reach us directly on WhatsApp.');
                 }
 
                 // Fire Google Ads & Analytics Conversion Event when gtag is initialized

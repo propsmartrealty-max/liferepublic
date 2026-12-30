@@ -220,19 +220,24 @@ const ContactForm: React.FC = () => {
         email: '',
         cluster: '',
         configuration: '',
-        message: ''
+        message: '',
+        _hp: ''
     });
     const [loading, setLoading] = React.useState(false);
     const [success, setSuccess] = React.useState(false);
+    const [error, setError] = React.useState('');
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
+        if (loading) return;
+        setError('');
         setLoading(true);
         try {
             await api.leads.create({
                 name: formData.name,
                 phone: formData.phone,
                 email: formData.email,
+                _hp: formData._hp,
                 cluster: formData.cluster || "Life Republic General Enquiry",
                 configuration: formData.configuration || "All Typologies",
                 message: formData.message,
@@ -245,13 +250,11 @@ const ContactForm: React.FC = () => {
             setTimeout(() => {
                 const message = encodeURIComponent(`Hi, I'm ${formData.name}. I just sent an enquiry for Kolte Patil Life Republic ${formData.cluster || ''} ${formData.configuration || ''}. Please share brochure and price details.`);
                 window.open(`https://wa.me/919370552525?text=${message}`, '_blank');
-                setFormData({ name: '', phone: '', email: '', cluster: '', configuration: '', message: '' });
+                setFormData({ name: '', phone: '', email: '', cluster: '', configuration: '', message: '', _hp: '' });
                 setSuccess(false);
             }, 1500);
-        } catch (e) {
-            console.error('Contact Form Submission Error:', e);
-            const message = encodeURIComponent(`Hi, I'm ${formData.name}. I'm interested in Kolte Patil Life Republic ${formData.cluster || ''} ${formData.configuration || ''}. ${formData.message || ''}`);
-            window.open(`https://wa.me/919370552525?text=${message}`, '_blank');
+        } catch (err: unknown) {
+            setError(err instanceof Error ? err.message : 'Unable to send request right now. Please check your details.');
         } finally {
             setLoading(false);
         }
@@ -271,6 +274,7 @@ const ContactForm: React.FC = () => {
 
     return (
         <form className="space-y-8 bg-[#0F1115] p-8 md:p-12 rounded-[2rem] border border-white/10 shadow-2xl relative overflow-hidden" onSubmit={handleSubmit}>
+            <input type="text" name="_honey" value={formData._hp} onChange={e => setFormData({ ...formData, _hp: e.target.value })} style={{ display: 'none' }} tabIndex={-1} autoComplete="off" />
             <div className="absolute top-0 right-0 w-64 h-64 bg-accent/10 blur-[100px] pointer-events-none rounded-full"></div>
             
             <div className="relative z-10 grid grid-cols-1 md:grid-cols-2 gap-8">
@@ -286,7 +290,7 @@ const ContactForm: React.FC = () => {
                 </div>
                 <div className="relative group">
                     <input
-                        id="contact-phone" required type="tel" pattern="[0-9]{10}" placeholder=" "
+                        id="contact-phone" required type="tel" pattern="[+0-9\s\-]{10,16}" title="Enter a valid 10-digit mobile number" placeholder=" "
                         className="peer w-full bg-transparent border-b border-white/20 py-3 text-white focus:outline-none focus:border-accent transition-colors placeholder-transparent"
                         value={formData.phone} onChange={e => setFormData({ ...formData, phone: e.target.value })}
                     />
@@ -362,6 +366,12 @@ const ContactForm: React.FC = () => {
                 </Link>{' '}
                 and authorize our authorized sales representatives to contact you via Call, SMS, or WhatsApp (overriding NDNC/DND).
             </p>
+
+            {error && (
+                <div className="relative z-10 p-3.5 rounded-xl bg-red-500/10 border border-red-500/20 text-red-300 text-xs text-center">
+                    {error}
+                </div>
+            )}
 
             <button 
                 type="submit" 

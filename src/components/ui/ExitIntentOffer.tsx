@@ -6,16 +6,16 @@ import { api } from '../../services/api';
 
 export const ExitIntentOffer: React.FC = () => {
     const [isVisible, setIsVisible] = useState(false);
-    const [hasShown, setHasShown] = useState(false);
+    const [hasShown, setHasShown] = useState(() =>
+        typeof window !== 'undefined' ? Boolean(window.sessionStorage?.getItem('lr_exit_intent_shown')) : false
+    );
+    const [isSubmitting, setIsSubmitting] = useState(false);
+    const [error, setError] = useState('');
 
     useEffect(() => {
         if (typeof window === 'undefined' || window.matchMedia('(pointer: coarse)').matches) {
             return;
         }
-
-        // Check if shown in this session
-        const shown = sessionStorage.getItem('lr_exit_intent_shown');
-        if (shown) setHasShown(true);
 
         const handleMouseLeave = (e: MouseEvent) => {
             if (e.clientY <= 0 && !hasShown) {
@@ -33,17 +33,19 @@ export const ExitIntentOffer: React.FC = () => {
 
     const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
+        if (isSubmitting) return;
+        setError('');
+        setIsSubmitting(true);
         const formData = new FormData(e.currentTarget);
-        const name = (formData.get('name') as string)?.trim() || 'Valued Visitor';
-        const mobile = (formData.get('mobile') as string)?.replace(/\D+/g, '').slice(-10) || '';
-        if (mobile.length < 10) {
-            return;
-        }
+        const name = (formData.get('name') as string)?.trim() || '';
+        const mobileRaw = (formData.get('mobile') as string)?.trim() || '';
+        const hp = (formData.get('_honey') as string) || '';
 
         try {
             await api.leads.create({
                 name,
-                phone: mobile,
+                phone: mobileRaw,
+                _hp: hp,
                 cluster: 'Life Republic Township',
                 configuration: '2 / 3 / 4 BHK',
                 enquiryType: 'Exit Intent VIP Price List Request',
@@ -51,13 +53,15 @@ export const ExitIntentOffer: React.FC = () => {
                 source: 'Exit Intent Modal',
                 url: typeof window !== 'undefined' ? window.location.href : 'https://life-republic.in'
             });
-        } catch (err) {
-            console.error('Exit intent dispatch error:', err);
+            const cleanDigits = mobileRaw.replace(/\D+/g, '').slice(-10);
+            const message = `Hello, I would like to access the Private Beta Price List for Life Republic.\n\nName: ${name}\nMobile: ${cleanDigits}`;
+            window.open(`https://wa.me/919370552525?text=${encodeURIComponent(message)}`, '_blank');
+            setIsVisible(false);
+        } catch (err: unknown) {
+            setError(err instanceof Error ? err.message : 'Unable to process request. Please check your details.');
+        } finally {
+            setIsSubmitting(false);
         }
-        
-        const message = `Hello, I would like to access the Private Beta Price List for Life Republic.\n\nName: ${name}\nMobile: ${mobile}`;
-        window.open(`https://wa.me/919370552525?text=${encodeURIComponent(message)}`, '_blank');
-        setIsVisible(false);
     };
 
     return (
@@ -121,6 +125,7 @@ export const ExitIntentOffer: React.FC = () => {
                         </p>
                         
                         <form onSubmit={handleSubmit} className="space-y-8 max-w-md">
+                            <input type="text" name="_honey" style={{ display: 'none' }} tabIndex={-1} autoComplete="off" />
                             {/* Floating Label Input - Name */}
                             <div className="relative group">
                                 <input 
@@ -140,7 +145,7 @@ export const ExitIntentOffer: React.FC = () => {
                                 <input 
                                     type="tel" 
                                     name="mobile"
-                                    pattern="[0-9]{10}"
+                                    pattern="[+0-9\s\-]{10,16}"
                                     title="Please enter a 10-digit mobile number"
                                     placeholder=" "
                                     className="peer w-full bg-transparent border-b border-white/20 py-3 text-white text-lg focus:border-white outline-none transition-all placeholder:text-transparent"
@@ -150,12 +155,19 @@ export const ExitIntentOffer: React.FC = () => {
                                     Mobile Number
                                 </label>
                             </div>
+
+                            {error && (
+                                <p className="text-xs text-red-400 bg-red-500/10 border border-red-500/20 rounded-xl px-4 py-2.5 text-center">
+                                    {error}
+                                </p>
+                            )}
                             
                             <button 
                                 type="submit"
-                                className="w-full mt-8 bg-white text-black py-4 md:py-5 rounded-full font-bold tracking-widest uppercase text-xs hover:bg-gray-200 transition-all duration-300 flex items-center justify-center gap-3 group shadow-[0_0_30px_rgba(255,255,255,0.15)] hover:shadow-[0_0_50px_rgba(255,255,255,0.3)]"
+                                disabled={isSubmitting}
+                                className="w-full mt-8 bg-white text-black py-4 md:py-5 rounded-full font-bold tracking-widest uppercase text-xs hover:bg-gray-200 transition-all duration-300 flex items-center justify-center gap-3 group shadow-[0_0_30px_rgba(255,255,255,0.15)] hover:shadow-[0_0_50px_rgba(255,255,255,0.3)] disabled:opacity-60"
                             >
-                                <Download size={16} /> Download Price List <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
+                                <Download size={16} /> {isSubmitting ? 'Submitting...' : 'Download Price List'} <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
                             </button>
                         </form>
                         

@@ -16,17 +16,19 @@
  * 6. Run `syncPastLeadsFromGmail()` (or use the "Life Republic CRM" menu in Google Sheets) to import all past email leads.
  */
 
-// Optional: paste your Google Sheet ID or full URL (docs.google.com/spreadsheets/d/<ID>/edit) when running standalone.
+// Bound by default to your "Kolte Patil Life Republic — Unified Leads CRM" workbook.
 // Supports BOTH "Unified Leads CRM" workbooks (`Deals` + `Activity Log` tabs) AND simple `Leads` sheets.
-const TARGET_SPREADSHEET_ID = '';
+const TARGET_SPREADSHEET_ID = '1XniNDO3aHGk0V8sUSbk6ct5TYU6irvEEQbyS5O7NuDo';
 const DEFAULT_SPREADSHEET_TITLE = 'Kolte Patil Life Republic — Unified Leads CRM';
 const SHEET_NAME = 'Leads';
 const DEALS_SHEET_NAME = 'Deals';
 const ACTIVITY_SHEET_NAME = 'Activity Log';
 const REP_ROSTER_SHEET_NAME = 'Rep Roster';
 const LOG_SHEET_NAME = 'Sync Log';
+const LEAD_ALERT_EMAIL = 'propsmartrealty@gmail.com';
 const PROP_SECRET = 'WEBHOOK_SECRET';
 const PROP_SPREADSHEET_ID = 'SPREADSHEET_ID';
+const PROP_ALERT_EMAIL = 'LEAD_ALERT_EMAIL';
 const PROP_BACKFILL_OFFSET = 'GMAIL_BACKFILL_OFFSET';
 
 const LEAD_HEADERS = [
@@ -204,7 +206,14 @@ function setupLeadsCrm() {
   const sheet = getPrimaryCrmSheet_(ss);
   getOrCreateLogSheet_();
   const secret = getOrCreateWebhookSecret_();
-  appendSyncLog_('setupLeadsCrm', 'Initialized ' + (isDeals ? 'Deals + Activity Log' : 'Leads') + ' & verified WEBHOOK_SECRET (' + ss.getId() + ')');
+  let emailQuota = 0;
+  try {
+    emailQuota = MailApp.getRemainingDailyQuota();
+  } catch (e) {}
+  appendSyncLog_(
+    'setupLeadsCrm',
+    'Initialized ' + (isDeals ? 'Deals + Activity Log' : 'Leads') + ' & verified WEBHOOK_SECRET (' + ss.getId() + '); MailApp quota=' + emailQuota
+  );
 
   if (!isDeals && sheet.getLastRow() <= 1) {
     PropertiesService.getScriptProperties().deleteProperty(PROP_BACKFILL_OFFSET);
@@ -251,6 +260,123 @@ function showCredentialsInLog() {
 function resetGmailScanCursor() {
   PropertiesService.getScriptProperties().deleteProperty(PROP_BACKFILL_OFFSET);
   appendSyncLog_('resetGmailScanCursor', 'Reset Gmail scan offset to 0');
+}
+
+function isValidLeadPhone_(raw) {
+  const digits = normalizePhoneText_(raw);
+  if (digits.length < 10 || digits.length > 15) return false;
+  const last10 = digits.slice(-10);
+  if (/^(\d)\1+$/.test(last10)) return false;
+  if (last10 === '1234567890' || last10 === '0123456789' || last10 === '9876543210') return false;
+  return true;
+}
+
+function escapeHtml_(value) {
+  return String(value || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function sanitizeHeaderValue_(value) {
+  return String(value || '').replace(/[\r\n\x00-\x1F\x7F]+/g, ' ').trim();
+}
+
+function resolveAlertEmail_() {
+  const propEmail = PropertiesService.getScriptProperties().getProperty(PROP_ALERT_EMAIL);
+  if (propEmail && propEmail.indexOf('@') > 0) return propEmail.trim();
+  if (LEAD_ALERT_EMAIL && LEAD_ALERT_EMAIL.indexOf('@') > 0) return LEAD_ALERT_EMAIL;
+  try {
+    return Session.getEffectiveUser().getEmail() || '';
+  } catch (e) {
+    return '';
+  }
+}
+
+function sendLeadEmailNotification_(lead, dealId) {
+  try {
+    if (MailApp.getRemainingDailyQuota() < 1) {
+      appendSyncLog_('emailAlertSkipped', 'Daily MailApp quota exhausted for ' + String(lead.name || ''));
+      return false;
+    }
+    const recipient = resolveAlertEmail_();
+    if (!recipient) return false;
+
+    const cleanName = sanitizeHeaderValue_(lead.name || 'Website Visitor');
+    const cleanPhone = normalizePhoneText_(lead.phone);
+    const waDigits = cleanPhone.length === 10 ? '91' + cleanPhone : cleanPhone;
+    const cleanEmail = sanitizeHeaderValue_(lead.email || 'Not Provided');
+    const cluster = sanitizeHeaderValue_(lead.cluster || 'Kolte Patil Life Republic');
+    const config = sanitizeHeaderValue_(lead.configuration || 'Not Specified');
+    const enquiryType = sanitizeHeaderValue_(lead.enquiryType || 'Pricing & Brochure');
+    const source = sanitizeHeaderValue_(lead.source || 'life-republic.in');
+    const pageUrl = /^https:\/\//i.test(String(lead.pageUrl || '')) ? String(lead.pageUrl) : 'https://life-republic.in';
+    const message = String(lead.message || '').trim() || 'Requesting cost sheet and site visit walkthrough.';
+    const ts = String(lead.timestamp || Utilities.formatDate(new Date(), 'Asia/Kolkata', 'dd/MM/yyyy, hh:mm:ss a'));
+    const refTag = dealId ? '[' + dealId + '] ' : '';
+    const subject = 'NEW LEAD ' + refTag + ': ' + cleanName + ' — ' + cluster + ' (' + config + ')';
+
+    const plainBody = [
+      'Kolte Patil Life Republic — Verified Website Lead',
+      '==================================================',
+      'Lead Ref       : ' + (dealId || lead.uid || 'Webhook'),
+      'Lead UID       : ' + (lead.uid || '-'),
+      'Customer Name  : ' + cleanName,
+      'Phone / Mobile : ' + cleanPhone,
+      'Email          : ' + cleanEmail,
+      'Cluster        : ' + cluster,
+      'Configuration  : ' + config,
+      'Enquiry Type   : ' + enquiryType,
+      'Source         : ' + source,
+      'Page URL       : ' + pageUrl,
+      'Timestamp (IST): ' + ts,
+      'Message        : ' + message,
+      '',
+      'Quick WhatsApp : https://wa.me/' + waDigits,
+    ].join('\n');
+
+    const htmlBody =
+      '<div style="font-family:Arial,sans-serif;max-width:600px;margin:0 auto;border:1px solid #e5e7eb;border-radius:12px;overflow:hidden;">' +
+      '<div style="background:#0f172a;color:#ffffff;padding:18px 22px;">' +
+      '<div style="font-size:11px;letter-spacing:1.2px;text-transform:uppercase;color:#f59e0b;font-weight:bold;">Verified Website Lead • Apps Script CRM</div>' +
+      '<h2 style="margin:6px 0 0;font-size:19px;">' + escapeHtml_(refTag + cleanName) + '</h2>' +
+      '</div>' +
+      '<table style="width:100%;border-collapse:collapse;font-size:13px;color:#111827;">' +
+      '<tr><td style="padding:10px 16px;border-bottom:1px solid #f1f5f9;font-weight:bold;width:36%;">Mobile</td><td style="padding:10px 16px;border-bottom:1px solid #f1f5f9;"><a href="tel:+' + escapeHtml_(waDigits) + '" style="color:#0f172a;font-weight:bold;text-decoration:none;">' + escapeHtml_(cleanPhone) + '</a></td></tr>' +
+      '<tr><td style="padding:10px 16px;border-bottom:1px solid #f1f5f9;font-weight:bold;">Email</td><td style="padding:10px 16px;border-bottom:1px solid #f1f5f9;">' + escapeHtml_(cleanEmail) + '</td></tr>' +
+      '<tr><td style="padding:10px 16px;border-bottom:1px solid #f1f5f9;font-weight:bold;">Cluster</td><td style="padding:10px 16px;border-bottom:1px solid #f1f5f9;">' + escapeHtml_(cluster) + '</td></tr>' +
+      '<tr><td style="padding:10px 16px;border-bottom:1px solid #f1f5f9;font-weight:bold;">Configuration</td><td style="padding:10px 16px;border-bottom:1px solid #f1f5f9;">' + escapeHtml_(config) + '</td></tr>' +
+      '<tr><td style="padding:10px 16px;border-bottom:1px solid #f1f5f9;font-weight:bold;">Enquiry Type</td><td style="padding:10px 16px;border-bottom:1px solid #f1f5f9;">' + escapeHtml_(enquiryType) + '</td></tr>' +
+      '<tr><td style="padding:10px 16px;border-bottom:1px solid #f1f5f9;font-weight:bold;">Source</td><td style="padding:10px 16px;border-bottom:1px solid #f1f5f9;">' + escapeHtml_(source) + '</td></tr>' +
+      '<tr><td style="padding:10px 16px;border-bottom:1px solid #f1f5f9;font-weight:bold;">Page URL</td><td style="padding:10px 16px;border-bottom:1px solid #f1f5f9;"><a href="' + escapeHtml_(pageUrl) + '">' + escapeHtml_(pageUrl) + '</a></td></tr>' +
+      '<tr><td style="padding:10px 16px;border-bottom:1px solid #f1f5f9;font-weight:bold;">Message</td><td style="padding:10px 16px;border-bottom:1px solid #f1f5f9;">' + escapeHtml_(message) + '</td></tr>' +
+      '<tr><td style="padding:10px 16px;font-weight:bold;">Timestamp (IST)</td><td style="padding:10px 16px;">' + escapeHtml_(ts) + '</td></tr>' +
+      '</table>' +
+      '<div style="padding:16px;background:#f8fafc;display:flex;gap:12px;">' +
+      '<a href="tel:+' + escapeHtml_(waDigits) + '" style="display:inline-block;background:#0f172a;color:#ffffff;padding:10px 16px;border-radius:8px;text-decoration:none;font-size:12px;font-weight:bold;margin-right:8px;">Call Lead</a>' +
+      '<a href="https://wa.me/' + escapeHtml_(waDigits) + '" style="display:inline-block;background:#16a34a;color:#ffffff;padding:10px 16px;border-radius:8px;text-decoration:none;font-size:12px;font-weight:bold;">WhatsApp Lead</a>' +
+      '</div></div>';
+
+    const mailOptions = {
+      to: recipient,
+      subject: subject,
+      body: plainBody,
+      htmlBody: htmlBody,
+      name: 'Life Republic CRM Desk',
+    };
+    if (/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(cleanEmail) && !/not provided/i.test(cleanEmail)) {
+      mailOptions.replyTo = cleanEmail;
+    }
+
+    MailApp.sendEmail(mailOptions);
+    appendSyncLog_('emailAlertSent', 'Dispatched direct Gmail alert for ' + cleanName + ' (' + (dealId || cleanPhone.slice(-4)) + ')');
+    return true;
+  } catch (mailErr) {
+    appendSyncLog_('emailAlertError', String(mailErr));
+    return false;
+  }
 }
 
 function constantTimeEquals_(a, b) {
@@ -485,7 +611,7 @@ function appendLeadRow_(sheetOrState, existingKeys, lead) {
 
     existingKeys.seenUids[uid] = true;
     if (bucketKey) existingKeys.seenPhoneBuckets[bucketKey] = true;
-    return true;
+    return { inserted: true, dealId: dealId };
   }
 
   const sheet = existingKeys.sheet || sheetOrState;
@@ -513,11 +639,13 @@ function appendLeadRow_(sheetOrState, existingKeys, lead) {
 
   existingKeys.seenUids[uid] = true;
   if (bucketKey) existingKeys.seenPhoneBuckets[bucketKey] = true;
-  return true;
+  return { inserted: true, dealId: uid };
 }
 
 /**
  * Real-time HTTP POST Webhook receiver called by Cloudflare `/api/leads`.
+ * Validates secret + honeypot + phone, writes to CRM Sheet, and dispatches
+ * direct first-party email notification via MailApp when `notifyEmail !== false`.
  */
 function doPost(e) {
   const lock = LockService.getScriptLock();
@@ -533,12 +661,23 @@ function doPost(e) {
         .setMimeType(ContentService.MimeType.JSON);
     }
 
+    if (payload.website || payload.company_website || payload._hp) {
+      return ContentService.createTextOutput(JSON.stringify({ ok: false, error: 'Rejected spam payload' }))
+        .setMimeType(ContentService.MimeType.JSON);
+    }
+
+    const cleanName = sanitizeHeaderValue_(payload.name || '');
+    if (cleanName.length < 2 || !isValidLeadPhone_(payload.phone)) {
+      return ContentService.createTextOutput(JSON.stringify({ ok: false, error: 'Invalid lead name or phone number' }))
+        .setMimeType(ContentService.MimeType.JSON);
+    }
+
     const ss = getSpreadsheet_();
     const existingKeys = loadExistingKeys_(ss);
-    const inserted = appendLeadRow_(ss, existingKeys, {
+    const leadRecord = {
       uid: payload.leadUid || payload.id || Utilities.getUuid(),
       timestamp: payload.timestamp,
-      name: payload.name,
+      name: cleanName,
       phone: payload.phone,
       email: payload.email,
       cluster: payload.cluster,
@@ -549,14 +688,25 @@ function doPost(e) {
       message: payload.message,
       channel: 'Live Website Webhook',
       status: 'New',
-    });
+    };
+    const writeResult = appendLeadRow_(ss, existingKeys, leadRecord);
+    const inserted = Boolean(writeResult && writeResult.inserted);
+    const dealId = (writeResult && writeResult.dealId) || '';
 
+    let emailSent = false;
     if (inserted) {
-      appendSyncLog_('doPost', 'Inserted live lead: ' + String(payload.name || '') + ' (' + normalizePhoneKey_(payload.phone) + ')');
+      appendSyncLog_('doPost', 'Inserted live lead ' + (dealId || '') + ': ' + cleanName + ' (' + normalizePhoneKey_(payload.phone) + ')');
+      if (payload.notifyEmail !== false) {
+        emailSent = sendLeadEmailNotification_(leadRecord, dealId);
+      }
     }
 
-    return ContentService.createTextOutput(JSON.stringify({ ok: true, inserted: inserted }))
-      .setMimeType(ContentService.MimeType.JSON);
+    return ContentService.createTextOutput(JSON.stringify({
+      ok: true,
+      inserted: inserted,
+      dealId: dealId || undefined,
+      emailSent: emailSent,
+    })).setMimeType(ContentService.MimeType.JSON);
   } catch (err) {
     appendSyncLog_('doPostError', String(err));
     return ContentService.createTextOutput(JSON.stringify({ ok: false, error: String(err) }))
@@ -734,7 +884,8 @@ function syncPastLeadsFromGmail() {
       for (let m = 0; m < messages.length; m++) {
         scannedMsgs++;
         const parsedLead = parseEmailMessageToLead_(messages[m]);
-        if (parsedLead && appendLeadRow_(ss, existingKeys, parsedLead)) {
+        const writeRes = parsedLead ? appendLeadRow_(ss, existingKeys, parsedLead) : null;
+        if (writeRes && writeRes.inserted) {
           addedCount++;
         }
       }

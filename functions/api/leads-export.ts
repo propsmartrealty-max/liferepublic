@@ -357,6 +357,7 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
                     headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
                     body: JSON.stringify({
                         secret: gasSecret,
+                        notifyEmail: false,
                         leadUid: String(lead.lead_uid || `d1_${lead.id}`),
                         name: String(lead.name || 'Website Visitor'),
                         phone: String(lead.phone || ''),

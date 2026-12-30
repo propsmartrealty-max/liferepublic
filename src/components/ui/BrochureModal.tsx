@@ -13,17 +13,21 @@ interface BrochureModalProps {
 export const BrochureModal: React.FC<BrochureModalProps> = ({ isOpen, onClose, projectName = "Life Republic" }) => {
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [isSuccess, setIsSuccess] = useState(false);
+    const [error, setError] = useState('');
 
     const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
+        if (isSubmitting) return;
         setIsSubmitting(true);
+        setError('');
         const formData = new FormData(e.currentTarget);
-        
+
         try {
             await api.leads.create({
                 name: formData.get('name') as string,
                 phone: formData.get('phone') as string,
                 email: formData.get('email') as string,
+                _hp: formData.get('_honey') as string,
                 cluster: projectName,
                 project_id: projectName,
                 configuration: '2 / 3 / 4 BHK',
@@ -36,9 +40,8 @@ export const BrochureModal: React.FC<BrochureModalProps> = ({ isOpen, onClose, p
             if (window.dataLayer) {
                 window.dataLayer.push({ event: 'brochure_downloaded', project: projectName });
             }
-        } catch (error) {
-            console.error("Failed to submit brochure request:", error);
-            setIsSuccess(true);
+        } catch (err: unknown) {
+            setError(err instanceof Error ? err.message : 'Please check your contact details and try again.');
         } finally {
             setIsSubmitting(false);
         }
@@ -115,6 +118,7 @@ export const BrochureModal: React.FC<BrochureModalProps> = ({ isOpen, onClose, p
                                     </div>
                                     
                                     <form onSubmit={handleSubmit} className="space-y-8">
+                                        <input type="text" name="_honey" style={{ display: 'none' }} tabIndex={-1} autoComplete="off" />
                                         <input type="hidden" name="source" value={`${projectName} - Brochure Download`} />
 
                                         {/* Floating Label Inputs */}
@@ -126,7 +130,7 @@ export const BrochureModal: React.FC<BrochureModalProps> = ({ isOpen, onClose, p
                                         </div>
 
                                         <div className="relative group">
-                                            <input required type="tel" pattern="[0-9]{10}" name="phone" id="b_phone" placeholder=" " className="peer w-full bg-transparent border-b border-white/20 py-3 text-white text-base focus:outline-none focus:border-accent transition-colors placeholder-transparent" />
+                                            <input required type="tel" pattern="[+0-9\s\-]{10,16}" title="Enter a valid 10-digit mobile number (with or without +91)" name="phone" id="b_phone" placeholder=" " className="peer w-full bg-transparent border-b border-white/20 py-3 text-white text-base focus:outline-none focus:border-accent transition-colors placeholder-transparent" />
                                             <label htmlFor="b_phone" className="absolute left-0 top-3 text-white/40 text-base transition-all peer-placeholder-shown:text-base peer-placeholder-shown:top-3 peer-focus:-top-4 peer-focus:text-[10px] peer-focus:text-accent peer-focus:uppercase peer-focus:tracking-widest peer-valid:-top-4 peer-valid:text-[10px] peer-valid:text-white/40 peer-valid:uppercase peer-valid:tracking-widest cursor-text">
                                                 Phone Number *
                                             </label>
@@ -138,6 +142,12 @@ export const BrochureModal: React.FC<BrochureModalProps> = ({ isOpen, onClose, p
                                                 Email Address *
                                             </label>
                                         </div>
+
+                                        {error && (
+                                            <p className="text-xs text-red-400 bg-red-500/10 border border-red-500/20 rounded-xl px-4 py-2.5 text-center">
+                                                {error}
+                                            </p>
+                                        )}
 
                                         <p className="text-[11px] text-white/50 leading-relaxed text-center">
                                             🔒 By requesting the brochure, you agree to our{' '}

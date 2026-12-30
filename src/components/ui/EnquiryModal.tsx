@@ -1,7 +1,7 @@
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, CheckCircle, ArrowRight, MapPin, Building2, Phone, Sparkles, MessageCircle } from 'lucide-react';
+import { X, CheckCircle, ArrowRight, MapPin, Building2, Sparkles, MessageCircle } from 'lucide-react';
 import { api } from '../../services/api';
 
 interface EnquiryModalProps {
@@ -35,57 +35,57 @@ export const EnquiryModal: React.FC<EnquiryModalProps> = ({
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [isSuccess, setIsSuccess] = useState(false);
     const [error, setError] = useState('');
-    const [submittedData, setSubmittedData] = useState<any>(null);
+    const [submittedData, setSubmittedData] = useState<{
+        name: string;
+        phone?: string;
+        cluster: string;
+        configuration: string;
+    } | null>(null);
     const formRef = useRef<HTMLFormElement>(null);
     const honeyRef = useRef<HTMLInputElement>(null);
 
-    // Reset state on open/close
-    useEffect(() => {
-        if (isOpen) {
-            setIsSuccess(false);
-            setError('');
-            setIsSubmitting(false);
-        }
-    }, [isOpen, projectName, enquiryType]);
+    const handleResetAndClose = () => {
+        setIsSuccess(false);
+        setError('');
+        setIsSubmitting(false);
+        onClose();
+    };
 
     const cleanProjectName = projectName && projectName !== 'Life Republic'
         ? projectName.replace(/^kolte-patil-life-republic-/i, '').replace(/^[a-z]/, l => l.toUpperCase())
         : 'Life Republic';
 
+    const defaultClusterOption =
+        CLUSTERS_LIST.find((c) => c.toLowerCase().includes(cleanProjectName.toLowerCase())) ||
+        '390-Acre Master Township';
+
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
-        
+        if (isSubmitting) return;
+
         if (honeyRef.current && honeyRef.current.value) {
             console.warn("Spam detected.");
             return;
         }
-        
+
         setIsSubmitting(true);
         setError('');
-        
+
         try {
             if (!formRef.current) throw new Error("Form reference missing");
             const formData = new FormData(formRef.current);
-            const name = (formData.get('name') as string)?.trim();
-            const mobile = (formData.get('mobile') as string)?.trim();
+            const name = (formData.get('name') as string)?.trim() || '';
+            const mobile = (formData.get('mobile') as string)?.trim() || '';
             const email = (formData.get('email') as string)?.trim() || '';
-            const cluster = (formData.get('cluster') as string) || cleanProjectName;
+            const cluster = (formData.get('cluster') as string) || defaultClusterOption;
             const configuration = (formData.get('configuration') as string) || '2 / 3 BHK';
             const message = (formData.get('message') as string)?.trim() || `Inquiry for ${cluster} - ${enquiryType}`;
 
-            if (!name || !mobile) {
-                throw new Error("Please provide your name and valid phone number.");
-            }
-
-            const cleanPhone = mobile.replace(/[^0-9]/g, '');
-            if (cleanPhone.length < 10) {
-                throw new Error("Please enter a valid 10-digit mobile number.");
-            }
-
             const payload = {
                 name,
-                phone: cleanPhone,
+                phone: mobile,
                 email,
+                _hp: honeyRef.current?.value || '',
                 cluster,
                 configuration,
                 enquiryType,
@@ -95,20 +95,24 @@ export const EnquiryModal: React.FC<EnquiryModalProps> = ({
             };
 
             await api.leads.create(payload);
-            setSubmittedData(payload);
+            setSubmittedData({
+                ...payload,
+                phone: mobile.replace(/\D+/g, '').slice(-10),
+            });
             setIsSuccess(true);
 
-            if (typeof window !== 'undefined' && (window as any).dataLayer) {
-                (window as any).dataLayer.push({
+            const dlWindow = typeof window !== 'undefined' ? (window as Window & { dataLayer?: Record<string, unknown>[] }) : null;
+            if (dlWindow?.dataLayer) {
+                dlWindow.dataLayer.push({
                     event: 'enquiry_form_submitted',
                     project: cluster,
                     configuration,
                     enquiryType
                 });
             }
-        } catch (err: any) {
+        } catch (err: unknown) {
             console.error('Enquiry dispatch error:', err);
-            setError(err.message || 'Submission failed. Please try again or connect directly on WhatsApp.');
+            setError(err instanceof Error ? err.message : 'Submission failed. Please try again or connect directly on WhatsApp.');
         } finally {
             setIsSubmitting(false);
         }
@@ -124,7 +128,7 @@ export const EnquiryModal: React.FC<EnquiryModalProps> = ({
                         animate={{ opacity: 1 }} 
                         exit={{ opacity: 0 }} 
                         className="fixed inset-0 bg-[#050505]/85 backdrop-blur-2xl"
-                        onClick={onClose}
+                        onClick={handleResetAndClose}
                     />
 
                     {/* Modal Box */}
@@ -137,7 +141,7 @@ export const EnquiryModal: React.FC<EnquiryModalProps> = ({
                     >
                         {/* Close button */}
                         <button 
-                            onClick={onClose}
+                            onClick={handleResetAndClose}
                             className="absolute top-5 right-5 z-50 w-11 h-11 bg-white/10 hover:bg-white/20 border border-white/15 rounded-full flex items-center justify-center text-white transition-all cursor-interactive"
                             aria-label="Close Enquiry Dialog"
                         >
@@ -233,7 +237,8 @@ export const EnquiryModal: React.FC<EnquiryModalProps> = ({
                                                     <input 
                                                         required 
                                                         type="tel" 
-                                                        pattern="[0-9]{10}" 
+                                                        pattern="[+0-9\s\-]{10,16}" 
+                                                        title="Enter a valid 10-digit mobile number"
                                                         name="mobile" 
                                                         id="modal_mobile" 
                                                         placeholder="10-digit number" 
@@ -267,7 +272,7 @@ export const EnquiryModal: React.FC<EnquiryModalProps> = ({
                                                     required 
                                                     name="cluster" 
                                                     id="modal_cluster"
-                                                    defaultValue={cleanProjectName} 
+                                                    defaultValue={defaultClusterOption} 
                                                     className="w-full bg-[#090b10] border border-white/15 focus:border-white rounded-xl px-3.5 py-3 text-white text-sm focus:outline-none transition-colors cursor-pointer"
                                                 >
                                                     {CLUSTERS_LIST.map((c) => (
@@ -390,7 +395,7 @@ export const EnquiryModal: React.FC<EnquiryModalProps> = ({
                                         </a>
 
                                         <button 
-                                            onClick={onClose}
+                                            onClick={handleResetAndClose}
                                             className="w-full py-3 px-6 bg-white/5 hover:bg-white/10 border border-white/10 rounded-xl text-white text-xs font-bold uppercase tracking-wider transition-colors"
                                         >
                                             Continue Browsing Website
