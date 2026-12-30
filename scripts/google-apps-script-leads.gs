@@ -17,10 +17,13 @@
  */
 
 // Optional: paste your Google Sheet ID or full URL (docs.google.com/spreadsheets/d/<ID>/edit) when running standalone.
-// Leave empty to bind automatically inside a Sheet or auto-create "Life Republic Leads CRM".
+// Supports BOTH "Unified Leads CRM" workbooks (`Deals` + `Activity Log` tabs) AND simple `Leads` sheets.
 const TARGET_SPREADSHEET_ID = '';
-const DEFAULT_SPREADSHEET_TITLE = 'Life Republic Leads CRM';
+const DEFAULT_SPREADSHEET_TITLE = 'Kolte Patil Life Republic — Unified Leads CRM';
 const SHEET_NAME = 'Leads';
+const DEALS_SHEET_NAME = 'Deals';
+const ACTIVITY_SHEET_NAME = 'Activity Log';
+const REP_ROSTER_SHEET_NAME = 'Rep Roster';
 const LOG_SHEET_NAME = 'Sync Log';
 const PROP_SECRET = 'WEBHOOK_SECRET';
 const PROP_SPREADSHEET_ID = 'SPREADSHEET_ID';
@@ -197,12 +200,13 @@ function appendSyncLog_(action, details) {
 
 function setupLeadsCrm() {
   const ss = getSpreadsheet_();
-  const sheet = getOrCreateLeadsSheet_();
+  const isDeals = isDealsWorkbook_(ss);
+  const sheet = getPrimaryCrmSheet_(ss);
   getOrCreateLogSheet_();
   const secret = getOrCreateWebhookSecret_();
-  appendSyncLog_('setupLeadsCrm', 'Initialized Leads sheet & verified WEBHOOK_SECRET (' + ss.getId() + ')');
+  appendSyncLog_('setupLeadsCrm', 'Initialized ' + (isDeals ? 'Deals + Activity Log' : 'Leads') + ' & verified WEBHOOK_SECRET (' + ss.getId() + ')');
 
-  if (sheet.getLastRow() <= 1) {
+  if (!isDeals && sheet.getLastRow() <= 1) {
     PropertiesService.getScriptProperties().deleteProperty(PROP_BACKFILL_OFFSET);
   }
   const importStats = syncPastLeadsFromGmail();
@@ -270,11 +274,133 @@ function normalizePhoneKey_(raw) {
   return digits;
 }
 
-function loadExistingKeys_(sheet) {
+function isDealsWorkbook_(ss) {
+  return Boolean(ss && ss.getSheetByName(DEALS_SHEET_NAME));
+}
+
+function getPrimaryCrmSheet_(ss) {
+  const deals = ss && ss.getSheetByName(DEALS_SHEET_NAME);
+  if (deals) return deals;
+  return getOrCreateLeadsSheet_();
+}
+
+function getDefaultOwner_(ss) {
+  try {
+    const roster = ss.getSheetByName(REP_ROSTER_SHEET_NAME);
+    if (roster && roster.getLastRow() >= 2) {
+      const owner = String(roster.getRange(2, 1).getValue() || '').trim();
+      if (owner) return owner;
+    }
+  } catch (e) {}
+  return 'Sales Representative';
+}
+
+function normalizeUnitConfigForDeals_(raw) {
+  const v = String(raw || '').toLowerCase();
+  if (/plot|nora|land|bungalow/i.test(v)) return 'Plot';
+  if (/4\s*bhk|4\.5\s*bhk|villa|espada|row\s*house/i.test(v)) return '4BHK';
+  if (/3\s*bhk|3\.5\s*bhk/i.test(v)) return '3BHK';
+  return '2BHK';
+}
+
+function estimateDealValueInr_(unitConfig) {
+  if (unitConfig === 'Plot') return 7500000;
+  if (unitConfig === '4BHK') return 16500000;
+  if (unitConfig === '3BHK') return 11500000;
+  return 7900000;
+}
+
+function setTargetSpreadsheetId(idOrUrl) {
+  const id = extractSpreadsheetId_(idOrUrl);
+  if (!id) throw new Error('Valid Google Sheet ID or URL required.');
+  PropertiesService.getScriptProperties().setProperty(PROP_SPREADSHEET_ID, id);
+  appendSyncLog_('setTargetSpreadsheetId', 'Bound spreadsheet ID: ' + id);
+  return id;
+}
+
+function parseLeadIsoDate_(rawTimestamp) {
+  const s = String(rawTimestamp || '').trim();
+  const isoMatch = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
+  if (isoMatch) {
+    return new Date(Number(isoMatch[1]), Number(isoMatch[2]) - 1, Number(isoMatch[3]));
+  }
+  const dmyMatch = s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/);
+  if (dmyMatch) {
+    const a = Number(dmyMatch[1]);
+    const b = Number(dmyMatch[2]);
+    const monthIdx = b <= 12 ? b - 1 : a - 1;
+    const dayNum = b <= 12 ? a : b;
+    return new Date(Number(dmyMatch[3]), monthIdx, dayNum);
+  }
+  const parsed = Date.parse(s);
+  if (!isNaN(parsed)) {
+    const d = new Date(parsed);
+    return new Date(d.getFullYear(), d.getMonth(), d.getDate());
+  }
+  const now = new Date();
+  return new Date(now.getFullYear(), now.getMonth(), now.getDate());
+}
+
+function formatDateYmd_(d) {
+  return Utilities.formatDate(d, 'Asia/Kolkata', 'yyyy-MM-dd');
+}
+
+function loadExistingKeys_(ssOrSheet) {
+  if (ssOrSheet && typeof ssOrSheet.getSheetByName === 'function' && isDealsWorkbook_(ssOrSheet)) {
+    const deals = ssOrSheet.getSheetByName(DEALS_SHEET_NAME);
+    const activity = ssOrSheet.getSheetByName(ACTIVITY_SHEET_NAME);
+    const dealValues = deals.getRange('A:R').getValues();
+    let maxDealNum = 0;
+    let nextDealRow = 2;
+    const seenUids = {};
+    const seenPhones = {};
+    for (let i = 1; i < dealValues.length; i++) {
+      const id = String(dealValues[i][0] || '').trim();
+      const name = String(dealValues[i][1] || '').trim();
+      if (!id && !name) break;
+      nextDealRow = i + 2;
+      const numMatch = id.match(/^LR-(\d+)$/i);
+      if (numMatch) maxDealNum = Math.max(maxDealNum, Number(numMatch[1]));
+      const pk = normalizePhoneKey_(dealValues[i][2]);
+      const origDate = dealValues[i][12] instanceof Date ? formatDateYmd_(dealValues[i][12]) : String(dealValues[i][12] || '').slice(0, 10);
+      if (pk) seenPhones[pk + '@' + origDate] = true;
+      const notes = String(dealValues[i][17] || '');
+      const uidMatch = notes.match(/UID:\s*([^\s|;]+)/i);
+      if (uidMatch) seenUids[uidMatch[1].trim()] = true;
+    }
+
+    let maxActNum = 0;
+    let nextActRow = 2;
+    if (activity) {
+      const actValues = activity.getRange('A:B').getValues();
+      for (let j = 1; j < actValues.length; j++) {
+        const aid = String(actValues[j][0] || '').trim();
+        if (!aid) break;
+        nextActRow = j + 2;
+        const aMatch = aid.match(/^ACT-(\d+)$/i);
+        if (aMatch) maxActNum = Math.max(maxActNum, Number(aMatch[1]));
+      }
+    }
+
+    return {
+      isDeals: true,
+      ss: ssOrSheet,
+      dealsSheet: deals,
+      activitySheet: activity,
+      maxDealNum: maxDealNum,
+      nextDealRow: nextDealRow,
+      maxActNum: maxActNum,
+      nextActRow: nextActRow,
+      seenUids: seenUids,
+      seenPhoneBuckets: seenPhones,
+    };
+  }
+
+  const sheet = typeof ssOrSheet.getSheetByName === 'function' ? getOrCreateLeadsSheet_() : ssOrSheet;
   const lastRow = sheet.getLastRow();
   const seenUids = {};
   const seenPhoneBuckets = {};
-  if (lastRow < 2) return { seenUids: seenUids, seenPhoneBuckets: seenPhoneBuckets };
+  if (lastRow < 2) return { isDeals: false, sheet: sheet, seenUids: seenUids, seenPhoneBuckets: seenPhoneBuckets };
 
   const data = sheet.getRange(2, 1, lastRow - 1, 4).getValues();
   for (let i = 0; i < data.length; i++) {
@@ -287,15 +413,83 @@ function loadExistingKeys_(sheet) {
       seenPhoneBuckets[pk + '@' + ts.slice(0, 16)] = true;
     }
   }
-  return { seenUids: seenUids, seenPhoneBuckets: seenPhoneBuckets };
+  return { isDeals: false, sheet: sheet, seenUids: seenUids, seenPhoneBuckets: seenPhoneBuckets };
 }
 
-function appendLeadRow_(sheet, existingKeys, lead) {
+function appendLeadRow_(sheetOrState, existingKeys, lead) {
   const uid = String(lead.uid || Utilities.getUuid()).trim();
   const ts = String(lead.timestamp || Utilities.formatDate(new Date(), 'Asia/Kolkata', 'dd/MM/yyyy, hh:mm:ss a')).trim();
   const phoneKey = normalizePhoneKey_(lead.phone);
-  const bucketKey = phoneKey ? phoneKey + '@' + ts.slice(0, 16) : '';
 
+  if (existingKeys.isDeals) {
+    const dealDate = parseLeadIsoDate_(ts);
+    const dealYmd = formatDateYmd_(dealDate);
+    const bucketKey = phoneKey ? phoneKey + '@' + dealYmd : '';
+    if (existingKeys.seenUids[uid] || (bucketKey && existingKeys.seenPhoneBuckets[bucketKey])) {
+      return false;
+    }
+
+    existingKeys.maxDealNum += 1;
+    const dealId = 'LR-' + ('000' + existingKeys.maxDealNum).slice(-3);
+    const rowNum = existingKeys.nextDealRow;
+    existingKeys.nextDealRow += 1;
+
+    const unitConfig = normalizeUnitConfigForDeals_(lead.configuration);
+    const dealVal = estimateDealValueInr_(unitConfig);
+    const owner = getDefaultOwner_(existingKeys.ss);
+    const emailVal = String(lead.email || '').trim();
+    const cleanEmail = emailVal && !/^not provided$/i.test(emailVal) ? emailVal : '';
+    const sourceLabel = lead.channel === 'Live Website Webhook'
+      ? 'Website (' + String(lead.source || 'life-republic.in').trim() + ')'
+      : String(lead.source || lead.channel || 'Gmail Backfill').trim();
+    const noteText =
+      [String(lead.message || '').trim(), String(lead.pageUrl || '').trim(), 'UID: ' + uid]
+        .filter(function (part) { return Boolean(part); })
+        .join(' | ');
+
+    const dealsSheet = existingKeys.dealsSheet;
+    // Write concrete columns only (leave K, L, O, Q empty so ARRAYFORMULAs spill cleanly)
+    dealsSheet.getRange(rowNum, 1, 1, 10).setValues([[
+      dealId,
+      String(lead.name || 'Website Visitor').trim(),
+      normalizePhoneText_(lead.phone),
+      cleanEmail,
+      sourceLabel,
+      String(lead.cluster || 'Life Republic').trim(),
+      unitConfig,
+      'Prospect',
+      'No',
+      dealVal,
+    ]]);
+    dealsSheet.getRange(rowNum, 13, 1, 2).setValues([[dealDate, dealDate]]);
+    dealsSheet.getRange(rowNum, 16, 1, 1).setValues([[owner]]);
+    dealsSheet.getRange(rowNum, 18, 1, 1).setValues([[noteText]]);
+
+    if (existingKeys.activitySheet) {
+      existingKeys.maxActNum += 1;
+      const actId = 'ACT-' + ('000' + existingKeys.maxActNum).slice(-3);
+      const actRow = existingKeys.nextActRow;
+      existingKeys.nextActRow += 1;
+      const followUp = new Date(dealDate.getTime() + 86400000);
+      const outcome = String(lead.cluster || 'Life Republic') + ' ' + unitConfig + ' ' + String(lead.enquiryType || 'Website inquiry') + ' via ' + sourceLabel;
+      existingKeys.activitySheet.getRange(actRow, 1, 1, 7).setValues([[
+        actId,
+        dealId,
+        dealDate,
+        'Website Form',
+        outcome,
+        followUp,
+        owner,
+      ]]);
+    }
+
+    existingKeys.seenUids[uid] = true;
+    if (bucketKey) existingKeys.seenPhoneBuckets[bucketKey] = true;
+    return true;
+  }
+
+  const sheet = existingKeys.sheet || sheetOrState;
+  const bucketKey = phoneKey ? phoneKey + '@' + ts.slice(0, 16) : '';
   if (existingKeys.seenUids[uid] || (bucketKey && existingKeys.seenPhoneBuckets[bucketKey])) {
     return false;
   }
@@ -339,9 +533,9 @@ function doPost(e) {
         .setMimeType(ContentService.MimeType.JSON);
     }
 
-    const sheet = getOrCreateLeadsSheet_();
-    const existingKeys = loadExistingKeys_(sheet);
-    const inserted = appendLeadRow_(sheet, existingKeys, {
+    const ss = getSpreadsheet_();
+    const existingKeys = loadExistingKeys_(ss);
+    const inserted = appendLeadRow_(ss, existingKeys, {
       uid: payload.leadUid || payload.id || Utilities.getUuid(),
       timestamp: payload.timestamp,
       name: payload.name,
@@ -380,8 +574,15 @@ function doGet(e) {
   const lock = LockService.getScriptLock();
   lock.waitLock(15000);
   try {
-    const sheet = getOrCreateLeadsSheet_();
-    const rowCount = Math.max(0, sheet.getLastRow() - 1);
+    const ss = getSpreadsheet_();
+    const sheet = getPrimaryCrmSheet_(ss);
+    const isDeals = isDealsWorkbook_(ss);
+    const colA = sheet.getRange('A:A').getValues();
+    let rowCount = 0;
+    for (let i = 1; i < colA.length; i++) {
+      if (!String(colA[i][0] || '').trim()) break;
+      rowCount++;
+    }
     const expectedSecret = PropertiesService.getScriptProperties().getProperty(PROP_SECRET);
     const suppliedToken = (e && e.parameter && (e.parameter.token || e.parameter.secret)) || '';
     const action = (e && e.parameter && e.parameter.action) || 'status';
@@ -390,13 +591,14 @@ function doGet(e) {
       return ContentService.createTextOutput(JSON.stringify({
         ok: true,
         service: 'Kolte Patil Life Republic Google Apps Script CRM',
+        mode: isDeals ? 'deals' : 'leads',
         totalLeads: rowCount,
         authorized: false,
       })).setMimeType(ContentService.MimeType.JSON);
     }
 
     const format = String((e && e.parameter && e.parameter.format) || 'json').toLowerCase();
-    const values = sheet.getDataRange().getValues();
+    const values = sheet.getRange(1, 1, rowCount + 1, sheet.getLastColumn()).getDisplayValues();
     const headers = values[0] || LEAD_HEADERS;
     const rows = values.slice(1);
 
@@ -421,6 +623,7 @@ function doGet(e) {
 
     return ContentService.createTextOutput(JSON.stringify({
       ok: true,
+      mode: isDeals ? 'deals' : 'leads',
       totalLeads: records.length,
       leads: records,
     }, null, 2)).setMimeType(ContentService.MimeType.JSON);
@@ -514,8 +717,8 @@ function syncPastLeadsFromGmail() {
   const lock = LockService.getScriptLock();
   lock.waitLock(30000);
   try {
-    const sheet = getOrCreateLeadsSheet_();
-    const existingKeys = loadExistingKeys_(sheet);
+    const ss = getSpreadsheet_();
+    const existingKeys = loadExistingKeys_(ss);
     const props = PropertiesService.getScriptProperties();
     const startOffset = Number(props.getProperty(PROP_BACKFILL_OFFSET) || 0);
     const batchSize = 100;
@@ -531,7 +734,7 @@ function syncPastLeadsFromGmail() {
       for (let m = 0; m < messages.length; m++) {
         scannedMsgs++;
         const parsedLead = parseEmailMessageToLead_(messages[m]);
-        if (parsedLead && appendLeadRow_(sheet, existingKeys, parsedLead)) {
+        if (parsedLead && appendLeadRow_(ss, existingKeys, parsedLead)) {
           addedCount++;
         }
       }

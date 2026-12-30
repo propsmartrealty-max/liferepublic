@@ -115,18 +115,18 @@ async function fetchLeadsFromAppsScript(env: Env | undefined): Promise<LeadRow[]
         }
         return data.leads.map((row, idx) => ({
             id: idx + 1,
-            created_at: row['Timestamp (IST)'] || '',
-            lead_uid: row['Lead UID'] || `sheet_${idx + 1}`,
-            name: row['Full Name'] || 'Visitor',
-            phone: row['Phone'] || '',
-            email: row['Email'] || 'Not Provided',
+            created_at: row['Timestamp (IST)'] || row['Original Close Date'] || '',
+            lead_uid: row['Lead UID'] || row['Lead ID'] || `sheet_${idx + 1}`,
+            name: row['Full Name'] || row['Customer Name'] || 'Visitor',
+            phone: row['Phone'] || row['Contact No.'] || '',
+            email: row['Email'] || row['Email ID'] || 'Not Provided',
             project_id: row['Cluster / Project'] || 'Life Republic Township',
-            configuration: row['Configuration'] || 'Not Specified',
-            enquiry_type: row['Inquiry Type'] || row['Channel'] || 'Sheet Record',
-            source: row['Source'] || row['Channel'] || 'Google Sheet CRM',
+            configuration: row['Configuration'] || row['Unit Config'] || 'Not Specified',
+            enquiry_type: row['Inquiry Type'] || row['Channel'] || row['Stage'] || 'Sheet Record',
+            source: row['Source'] || row['Lead Source'] || row['Channel'] || 'Google Sheet CRM',
             page_url: row['Page URL'] || 'https://life-republic.in',
-            message: row['Message'] || '',
-            status: row['Status'] || 'New',
+            message: row['Message'] || row['Notes'] || '',
+            status: row['Status'] || row['Stage'] || 'New',
         })).reverse();
     } catch {
         return null;
