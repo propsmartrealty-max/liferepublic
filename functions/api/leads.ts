@@ -11,6 +11,7 @@ import {
 
 interface Env {
     DB?: D1Database;
+    EMAIL_RELAY?: Fetcher;
     LEAD_RECIPIENT_EMAIL?: string;
     WEB3FORMS_KEY?: string;
     GOOGLE_APPS_SCRIPT_WEBHOOK_URL?: string;
@@ -80,31 +81,13 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
         const leadUid = `lr_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 7)}`;
         const timestamp = new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' });
 
-        // Dispatch D1 persistence, Google Apps Script CRM + first-party MailApp alert, and FormSubmit in parallel
-        const formSubmitPayload: Record<string, string> = {
-            _subject: `NEW LEAD: ${name} - ${cluster} (${configuration})`,
-            _captcha: 'false',
-            _template: 'table',
-            'Lead UID': leadUid,
-            'Applicant Name': name,
-            'Mobile Number': cleanPhone,
-            'Email Address': email || 'Not Provided',
-            'Interested Cluster': cluster,
-            'Configuration': configuration,
-            'Inquiry Type': enquiryType,
-            'Message': message,
-            'Source': source,
-            'Page URL': safeUrl,
-            'Submission Timestamp (IST)': timestamp,
-        };
-
-        if (email && isPlausibleEmail(email) && !/not provided/i.test(email)) {
-            formSubmitPayload._replyto = email;
-        }
-
+        // Dispatch in parallel:
+        // 1. Cloudflare D1 persistence (lr-d1-db)
+        // 2. First-party Cloudflare Email Routing Worker (EMAIL_RELAY -> propsmartrealty@gmail.com)
+        // 3. Google Apps Script CRM + MailApp Gmail alert (when GOOGLE_APPS_SCRIPT_SECRET configured)
+        // 4. Web3Forms backup dispatch (and clear error telemetry if any relay fails)
         const gasWebhookUrl = context.env?.GOOGLE_APPS_SCRIPT_WEBHOOK_URL;
         const gasSecret = context.env?.GOOGLE_APPS_SCRIPT_SECRET || '';
-        const recipientEmail = context.env?.LEAD_RECIPIENT_EMAIL || 'propsmartrealty@gmail.com';
         const web3FormsKey = context.env?.WEB3FORMS_KEY || 'b28972bc-8e15-4fe5-86b7-82b12ee0e82b';
 
         const d1Task = async (): Promise<boolean> => {
@@ -131,6 +114,38 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
                 } catch {
                     return false;
                 }
+            }
+        };
+
+        const cfEmailTask = async (): Promise<{ sent: boolean; error?: string }> => {
+            if (!context.env?.EMAIL_RELAY) {
+                return { sent: false, error: 'EMAIL_RELAY binding not configured' };
+            }
+            try {
+                const res = await context.env.EMAIL_RELAY.fetch('https://email-relay.internal/send', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        leadUid,
+                        name,
+                        phone: cleanPhone,
+                        email: email || 'Not Provided',
+                        cluster,
+                        configuration,
+                        enquiryType,
+                        message,
+                        source,
+                        url: safeUrl,
+                        timestamp,
+                    }),
+                });
+                const json = (await res.json().catch(() => null)) as { ok?: boolean; error?: string } | null;
+                if (res.ok && json?.ok === true) {
+                    return { sent: true };
+                }
+                return { sent: false, error: json?.error || `HTTP ${res.status}` };
+            } catch (err) {
+                return { sent: false, error: err instanceof Error ? err.message : 'Service binding call failed' };
             }
         };
 
@@ -167,40 +182,22 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
             }
         };
 
-        const formSubmitTask = async (): Promise<boolean> => {
-            try {
-                const formSubmitRes = await fetch(`https://formsubmit.co/ajax/${recipientEmail}`, {
-                    method: 'POST',
-                    signal: AbortSignal.timeout(8000),
-                    headers: {
-                        'Content-Type': 'application/json',
-                        Accept: 'application/json',
-                        'User-Agent': 'LifeRepublic-EdgeRelay/2.0',
-                        Origin: 'https://life-republic.in',
-                        Referer: 'https://life-republic.in/',
-                    },
-                    body: JSON.stringify(formSubmitPayload),
-                });
-                const fsData = (await formSubmitRes.json().catch(() => null)) as { success?: boolean | string } | null;
-                return Boolean(formSubmitRes.ok && (fsData?.success === true || fsData?.success === 'true'));
-            } catch {
-                return false;
-            }
-        };
-
-        const [d1Result, gasResult, formSubmitResult] = await Promise.allSettled([
+        const [d1Result, cfEmailResult, gasResult] = await Promise.allSettled([
             d1Task(),
+            cfEmailTask(),
             gasTask(),
-            formSubmitTask(),
         ]);
 
         const dbSaved = d1Result.status === 'fulfilled' && d1Result.value;
+        const cfEmailSent = cfEmailResult.status === 'fulfilled' && cfEmailResult.value.sent;
+        const cfEmailError = cfEmailResult.status === 'fulfilled' ? cfEmailResult.value.error : 'Rejected';
         const googleSheetSynced = gasResult.status === 'fulfilled' && gasResult.value.synced;
         const gasEmailSent = gasResult.status === 'fulfilled' && gasResult.value.emailSent;
-        const formSubmitSuccess = formSubmitResult.status === 'fulfilled' && formSubmitResult.value;
 
+        // Web3Forms backup dispatch (fires only if neither Cloudflare Email nor Apps Script MailApp sent the email)
         let web3FormsSuccess = false;
-        if (!formSubmitSuccess && !gasEmailSent && web3FormsKey) {
+        let web3FormsNote = '';
+        if (!cfEmailSent && !gasEmailSent && web3FormsKey) {
             try {
                 const w3Res = await fetch('https://api.web3forms.com/submit', {
                     method: 'POST',
@@ -208,10 +205,12 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
                     headers: {
                         'Content-Type': 'application/json',
                         Accept: 'application/json',
+                        Origin: 'https://life-republic.in',
+                        Referer: 'https://life-republic.in/',
                     },
                     body: JSON.stringify({
                         access_key: web3FormsKey,
-                        subject: formSubmitPayload._subject,
+                        subject: `NEW LEAD: ${name} - ${cluster} (${configuration})`,
                         from_name: 'Life Republic Portal',
                         'Lead UID': leadUid,
                         'Applicant Name': name,
@@ -226,14 +225,16 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
                         'Submission Timestamp (IST)': timestamp,
                     }),
                 });
-                const w3Data = (await w3Res.json().catch(() => null)) as { success?: boolean } | null;
-                web3FormsSuccess = Boolean(w3Res.ok && w3Data?.success !== false);
-            } catch {
+                const w3Data = (await w3Res.json().catch(() => null)) as { success?: boolean; message?: string } | null;
+                web3FormsSuccess = Boolean(w3Res.ok && w3Data?.success === true);
+                web3FormsNote = w3Data?.message || `HTTP ${w3Res.status}`;
+            } catch (err) {
                 web3FormsSuccess = false;
+                web3FormsNote = err instanceof Error ? err.message : 'Request failed';
             }
         }
 
-        const emailDelivered = gasEmailSent || formSubmitSuccess || web3FormsSuccess;
+        const emailDelivered = cfEmailSent || gasEmailSent || web3FormsSuccess;
         const dispatched = emailDelivered || dbSaved || googleSheetSynced;
 
         return new Response(
@@ -244,9 +245,15 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
                 dispatched,
                 channels: {
                     d1: dbSaved,
+                    cfEmail: cfEmailSent,
                     googleSheet: googleSheetSynced,
                     appsScriptEmail: gasEmailSent,
+                    web3Forms: web3FormsSuccess,
                     email: emailDelivered,
+                },
+                diagnostics: {
+                    cfEmailError: cfEmailSent ? undefined : cfEmailError,
+                    web3FormsNote: web3FormsNote || undefined,
                 },
                 timestamp,
             }),
@@ -270,6 +277,7 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
             relay: 'server-side-secured',
             readiness: {
                 d1Bound: Boolean(context.env?.DB),
+                cfEmailBound: Boolean(context.env?.EMAIL_RELAY),
                 googleSheetWebhookConfigured: Boolean(
                     context.env?.GOOGLE_APPS_SCRIPT_WEBHOOK_URL &&
                         /^https:\/\/script\.google\.com\//i.test(context.env.GOOGLE_APPS_SCRIPT_WEBHOOK_URL)

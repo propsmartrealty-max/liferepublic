@@ -11,6 +11,10 @@ database_id = "8d7a813a-1e49-4829-8b77-a3c406a24385"
 [ai]
 binding = "AI"
 
+[[services]]
+binding = "EMAIL_RELAY"
+service = "lr-email-relay"
+
 [env.production.vars]
 NODE_ENV = "production"
 CF_ENTERPRISE_MODE = "active"
@@ -22,6 +26,10 @@ database_id = "8d7a813a-1e49-4829-8b77-a3c406a24385"
 
 [env.production.ai]
 binding = "AI"
+
+[[env.production.services]]
+binding = "EMAIL_RELAY"
+service = "lr-email-relay"
 
 [placement]
 mode = "smart"

@@ -1,0 +1,8 @@
+name = "lr-email-relay"
+main = "index.ts"
+compatibility_date = "2024-11-01"
+workers_dev = false
+
+[[send_email]]
+name = "SEND_LEAD_EMAIL"
+destination_address = "propsmartrealty@gmail.com"
