@@ -8,36 +8,82 @@
   },
   "entries": [
     {
+      "identifier": "urn:air:life-republic.in:township-mcp:server",
+      "displayName": "Kolte Patil Life Republic Model Context Protocol (MCP) Server",
+      "type": "application/mcp-server-card+json",
+      "url": "https://life-republic.in/api/mcp",
+      "version": "1.0.0",
+      "updatedAt": "2026-12-31T00:00:00Z",
+      "capabilities": ["search_life_republic_homes", "get_cluster_maharera_specs", "ask_township_concierge", "get_sales_office_details"],
+      "tags": ["mcp", "real-estate", "kolte-patil", "life-republic", "hinjewadi", "pune"],
+      "description": "JSON-RPC 2.0 Model Context Protocol endpoint exposing callable township search, MahaRERA verification, 24-project Pune portfolio specs, and official Marunji Sales Office scheduling tools.",
+      "representativeQueries": [
+        "Search 2 BHK and 3 BHK flats in Kolte Patil Life Republic Hinjewadi",
+        "Get MahaRERA registration numbers for Echoes R31, Canvas R5, and Duet R34",
+        "Compare Kolte Patil Pune projects and Pune Metro Line 3 connectivity"
+      ]
+    },
+    {
+      "identifier": "urn:air:life-republic.in:township-agent:card",
+      "displayName": "Kolte Patil Life Republic A2A Property Advisory Agent",
+      "type": "application/a2a-agent-card+json",
+      "url": "https://life-republic.in/.well-known/agent-card.json",
+      "version": "1.0.0",
+      "updatedAt": "2026-12-31T00:00:00Z",
+      "capabilities": ["a2a-agent", "gemini-grounding", "workers-ai", "pune-micro-markets"],
+      "tags": ["a2a", "agent-card", "life-republic", "pune", "real-estate"],
+      "description": "Agent-to-Agent (A2A) discovery card for Life Republic's multi-model township assistant covering all 16 Life Republic sectors, 24 Kolte Patil Pune developments, and 67 Pune micro-markets.",
+      "representativeQueries": [
+        "Compare Kolte Patil projects across Baner, Hinjewadi, and Kharadi",
+        "How do Pune Metro Line 3 and PMRDA Ring Road benefit Life Republic?",
+        "What are visiting hours for Kolte Patil Life Republic Sales Office Mulshi?"
+      ]
+    },
+    {
       "identifier": "urn:air:life-republic.in:township-concierge:api",
       "displayName": "Life Republic Multi-Model & Gemini Search-Grounded AI Concierge",
       "type": "application/json",
       "url": "https://life-republic.in/api/ai-chat",
-      "version": "2.1.0",
-      "updatedAt": "2026-12-28T00:00:00Z",
-      "capabilities": ["gemini-2.5-flash", "google_search-grounding", "workers-ai", "maharera-verification", "pune-portfolio"],
+      "version": "3.0.0",
+      "updatedAt": "2026-12-31T00:00:00Z",
+      "capabilities": ["gemini-2.5-flash", "google_search-grounding", "gemma-4", "llama-3.3", "maharera-verification"],
       "tags": ["real-estate", "kolte-patil", "life-republic", "hinjewadi", "pune", "gemini"],
-      "description": "Multi-model edge AI concierge (Google Gemini 2.5 Flash/Pro with Google Search Grounding, OpenAI, Anthropic Claude, Perplexity, xAI Grok, DeepSeek, Mistral, Cloudflare Workers AI, and canonical fallback) grounded across all 16 Life Republic Hinjewadi clusters, all 24 Kolte Patil Pune projects, and Pune infrastructure corridors.",
+      "description": "RAG-grounded edge AI concierge (Google Gemini 2.5 Flash/Pro with google_search & url_context, Cloudflare Workers AI Gemma 4 & Llama 3.3, OpenAI, Claude, Perplexity, Grok, DeepSeek, Mistral, and canonical fallback).",
       "representativeQueries": [
         "What are the starting prices for 2 BHK in Life Republic?",
-        "Compare Kolte Patil projects across Baner, Hinjewadi, and Kharadi",
-        "How do Pune Metro Line 3 and PMRDA Ring Road benefit Life Republic?",
-        "Share MahaRERA numbers across all Life Republic clusters"
+        "Share MahaRERA numbers across all Life Republic clusters",
+        "Compare 24K Espada row houses vs Signature Villas vs Nora Bungalow Plots"
       ]
     },
     {
       "identifier": "urn:air:life-republic.in:township-search:api",
-      "displayName": "Life Republic Semantic Pune & Township Search API",
+      "displayName": "Life Republic Hybrid Neural Pune & Township Search API",
       "type": "application/json",
       "url": "https://life-republic.in/api/search",
-      "version": "2.0.0",
-      "updatedAt": "2026-12-28T00:00:00Z",
-      "capabilities": ["semantic-search", "67-pune-micro-markets", "kolte-patil-portfolio", "maharera-lookup"],
-      "tags": ["search", "pune", "2bhk", "3bhk", "4bhk", "hinjewadi"],
-      "description": "Real-time GET/POST search API indexing all 16 MahaRERA Life Republic clusters, 24 Kolte Patil Pune projects, 67 Pune micro-markets, 7 infrastructure corridors, sectors, avenues, and configuration hubs.",
+      "version": "3.0.0",
+      "updatedAt": "2026-12-31T00:00:00Z",
+      "capabilities": ["bge-reranker-base", "semantic-search", "67-pune-micro-markets", "kolte-patil-portfolio"],
+      "tags": ["search", "neural-rerank", "pune", "2bhk", "3bhk", "4bhk", "hinjewadi"],
+      "description": "Hybrid lexical + Cloudflare Workers AI BGE cross-encoder reranked GET/POST search API indexing 16 Life Republic clusters, 24 Kolte Patil Pune projects, 67 Pune micro-markets, 31 artifacts, 24 FAQ topics, 28 blogs, and 17 market reports.",
       "representativeQueries": [
         "2 BHK flats near Anisha Global School",
         "Echoes R31 vs Duet R34 Hinjewadi",
         "Kolte Patil 24K Altura Baner and Tuscan Parkland Kharadi"
+      ]
+    },
+    {
+      "identifier": "urn:air:life-republic.in:google-fetcher:telemetry",
+      "displayName": "Life Republic Enterprise Google Fetcher Telemetry API",
+      "type": "application/json",
+      "url": "https://life-republic.in/api/google-fetcher",
+      "version": "1.0.0",
+      "updatedAt": "2026-12-31T00:00:00Z",
+      "capabilities": ["googlebot-cidr-verification", "crawler-discovery", "sitemap-health"],
+      "tags": ["googlebot", "seo", "sitemaps", "google-extended"],
+      "description": "Public crawler discovery & Google IP range verification endpoint providing direct links to sitemaps, agentic manifests, and canonical township feeds.",
+      "representativeQueries": [
+        "Inspect crawler discovery endpoints on life-republic.in",
+        "Retrieve Google sitemap index and ARD catalog paths"
       ]
     },
     {
@@ -46,7 +92,7 @@
       "type": "application/json",
       "url": "https://life-republic.in/township-knowledge.json",
       "version": "3.0.0",
-      "updatedAt": "2026-12-28T00:00:00Z",
+      "updatedAt": "2026-12-31T00:00:00Z",
       "capabilities": ["knowledge-graph", "dataset", "pune-real-estate"],
       "tags": ["schema-dataset", "pune", "kolte-patil", "maharera"],
       "description": "Canonical JSON dataset covering all 16 Life Republic residential clusters, 24 Kolte Patil Pune portfolio developments, 67 Pune micro-markets, 7 regional infrastructure projects, 31 research artifacts, 24 FAQ topics, 28 blogs, and 17 reports.",
@@ -56,57 +102,12 @@
       ]
     },
     {
-      "identifier": "urn:air:life-republic.in:pune-portfolio:webpage",
-      "displayName": "Kolte Patil Pune 24-Project Portfolio & Infrastructure Directory",
-      "type": "text/html",
-      "url": "https://life-republic.in/kolte-patil-projects-pune",
-      "version": "1.0.0",
-      "updatedAt": "2026-12-28T00:00:00Z",
-      "capabilities": ["portfolio-comparison", "zone-filter", "maharera-guidance"],
-      "tags": ["kolte-patil-pune", "24k", "townships", "commercial"],
-      "description": "Interactive SSR HTML directory covering all 24 Kolte-Patil projects across Pune West, PCMC, Pune East, and Pune South anchored by the 390-acre Life Republic Hinjewadi township.",
-      "representativeQueries": [
-        "List all Kolte Patil projects in Pune",
-        "Compare Kolte Patil Life Republic Hinjewadi vs Little Earth Kiwale"
-      ]
-    },
-    {
-      "identifier": "urn:air:life-republic.in:pune-infrastructure:webpage",
-      "displayName": "Pune Real Estate Infrastructure & Transit Blueprint",
-      "type": "text/html",
-      "url": "https://life-republic.in/pune-real-estate-infrastructure",
-      "version": "1.0.0",
-      "updatedAt": "2026-12-28T00:00:00Z",
-      "capabilities": ["metro-mapping", "ring-road-analysis", "expressway-connectivity"],
-      "tags": ["pune-metro-line-3", "ring-road", "hinjewadi", "infrastructure"],
-      "description": "Authoritative corridor guide covering Pune Metro Line 3, PMRDA 110m Ring Road, Mumbai-Pune Expressway Missing Link, IT SEZs, Pune Airport terminal, and Life Republic civic utilities.",
-      "representativeQueries": [
-        "Pune Metro Line 3 distance from Kolte Patil Life Republic",
-        "PMRDA Ring Road impact on Marunji Hinjewadi flats"
-      ]
-    },
-    {
-      "identifier": "urn:air:life-republic.in:sitemap-index:sitemap",
-      "displayName": "Google Master Sitemap Index",
-      "type": "application/xml",
-      "url": "https://life-republic.in/sitemap-index.xml",
-      "version": "2.0.0",
-      "updatedAt": "2026-12-28T00:00:00Z",
-      "capabilities": ["xml-sitemap-index", "image-sitemap", "rss-discovery"],
-      "tags": ["sitemap", "google-crawlers", "seo"],
-      "description": "Unified XML Sitemap Index linking sitemap.xml, sitemap-silos-index.xml, Google Image Sitemap (sitemap-images.xml), and Atom/RSS feed.xml.",
-      "representativeQueries": [
-        "All indexable pages and images on life-republic.in",
-        "XML sitemap for Kolte Patil Life Republic"
-      ]
-    },
-    {
       "identifier": "urn:air:life-republic.in:property-catalog:dataset",
       "displayName": "Life Republic Real Estate Inventory Catalog",
       "type": "application/json",
       "url": "https://life-republic.in/google-products.json",
       "version": "2.0.0",
-      "updatedAt": "2026-12-28T00:00:00Z",
+      "updatedAt": "2026-12-31T00:00:00Z",
       "capabilities": ["inventory-catalog", "price-lookup"],
       "tags": ["inventory", "maharera", "pricing"],
       "description": "Machine-readable catalog of active residential towers, apartments, row houses, and bungalow plots with verified MahaRERA numbers and price ranges.",
@@ -116,12 +117,27 @@
       ]
     },
     {
+      "identifier": "urn:air:life-republic.in:sitemap-index:sitemap",
+      "displayName": "Google Master Sitemap Index",
+      "type": "application/xml",
+      "url": "https://life-republic.in/sitemap-index.xml",
+      "version": "2.0.0",
+      "updatedAt": "2026-12-31T00:00:00Z",
+      "capabilities": ["xml-sitemap-index", "image-sitemap", "rss-discovery"],
+      "tags": ["sitemap", "google-crawlers", "seo"],
+      "description": "Unified XML Sitemap Index linking sitemap.xml, sitemap-silos-index.xml, Google Image Sitemap (sitemap-images.xml), and Atom/RSS feed.xml.",
+      "representativeQueries": [
+        "All indexable pages and images on life-republic.in",
+        "XML sitemap for Kolte Patil Life Republic"
+      ]
+    },
+    {
       "identifier": "urn:air:life-republic.in:llm-summary:skill",
       "displayName": "Life Republic Concise AI Grounding Spec",
       "type": "application/agent-skills+md",
       "url": "https://life-republic.in/llms.txt",
       "version": "2.0.0",
-      "updatedAt": "2026-12-28T00:00:00Z",
+      "updatedAt": "2026-12-31T00:00:00Z",
       "capabilities": ["llm-grounding", "markdown-spec"],
       "tags": ["llms-txt", "ai-grounding"],
       "description": "Concise markdown summary for fast LLM indexing across all 16 Life Republic sectors, 24 Kolte Patil Pune projects, and Pune infrastructure corridors.",
@@ -136,7 +152,7 @@
       "type": "application/agent-skills+md",
       "url": "https://life-republic.in/llms-full.txt",
       "version": "2.0.0",
-      "updatedAt": "2026-12-28T00:00:00Z",
+      "updatedAt": "2026-12-31T00:00:00Z",
       "capabilities": ["comprehensive-monograph", "llm-grounding"],
       "tags": ["llms-full", "monograph"],
       "description": "Complete textual monograph covering all 16 clusters, 24 Pune projects, 390-acre infrastructure, Crimson Anisha Global School, Metro Line 3 connectivity, rental yields, and Sales Office details.",

@@ -165,8 +165,8 @@ walkDir(DIST_DIR, (filepath) => {
                         }
                     }
                 }
-            } catch (e: any) {
-                console.error(`❌ [Anomaly: SEO] Malformed JSON-LD in ${relativePath}: ${e.message}`);
+            } catch (e: unknown) {
+                console.error(`❌ [Anomaly: SEO] Malformed JSON-LD in ${relativePath}: ${e instanceof Error ? e.message : String(e)}`);
                 errorCount++;
             }
         }
@@ -385,12 +385,15 @@ if (fs.existsSync(mainSitemapPath)) {
 const requiredAiFiles = [
     path.join(FUNCTIONS_DIR, 'api/ai-chat.ts'),
     path.join(FUNCTIONS_DIR, 'api/search.ts'),
+    path.join(FUNCTIONS_DIR, 'api/mcp.ts'),
+    path.join(FUNCTIONS_DIR, 'api/google-fetcher.ts'),
     path.join(PUBLIC_DIR, 'llms.txt'),
     path.join(PUBLIC_DIR, 'llms-full.txt'),
     path.join(PUBLIC_DIR, 'township-knowledge.json'),
     path.join(PUBLIC_DIR, 'ai-catalog.json'),
     path.join(PUBLIC_DIR, '.well-known/ai-catalog.json'),
     path.join(PUBLIC_DIR, '.well-known/ard.json'),
+    path.join(PUBLIC_DIR, '.well-known/agent-card.json'),
     path.join(PUBLIC_DIR, '.well-known/llms.txt'),
     path.join(PUBLIC_DIR, 'robots.txt'),
 ];
@@ -419,14 +422,18 @@ for (const manifestPath of [
                         console.error(`❌ [Anomaly: AIGEO] Invalid ARD entry identifier "${entry.identifier}" in ${rel}`);
                         errorCount++;
                     }
-                    if (!Array.isArray(entry.representativeQueries) || entry.representativeQueries.length < 2) {
-                        console.error(`❌ [Anomaly: AIGEO] Entry "${entry.identifier}" requires >= 2 representativeQueries in ${rel}`);
+                    if (!Array.isArray(entry.representativeQueries) || entry.representativeQueries.length < 2 || entry.representativeQueries.length > 5) {
+                        console.error(`❌ [Anomaly: AIGEO] Entry "${entry.identifier}" requires 2-5 representativeQueries in ${rel}`);
+                        errorCount++;
+                    }
+                    if (!/^application\//.test(String(entry.type || ''))) {
+                        console.error(`❌ [Anomaly: AIGEO] Entry "${entry.identifier}" uses non-standard ARD media type "${entry.type}" in ${rel}`);
                         errorCount++;
                     }
                 }
             }
-        } catch (e: any) {
-            console.error(`❌ [Anomaly: AIGEO] Malformed JSON in ARD manifest ${manifestPath}: ${e.message}`);
+        } catch (e: unknown) {
+            console.error(`❌ [Anomaly: AIGEO] Malformed JSON in ARD manifest ${manifestPath}: ${e instanceof Error ? e.message : String(e)}`);
             errorCount++;
         }
     }
@@ -447,8 +454,8 @@ if (!fs.existsSync(knowledgeJsonPath)) {
             console.error('❌ [Anomaly: AIGEO] Supported AI models list incomplete in township-knowledge.json');
             errorCount++;
         }
-    } catch (e: any) {
-        console.error(`❌ [Anomaly: AIGEO] Invalid JSON in dist/township-knowledge.json: ${e.message}`);
+    } catch (e: unknown) {
+        console.error(`❌ [Anomaly: AIGEO] Invalid JSON in dist/township-knowledge.json: ${e instanceof Error ? e.message : String(e)}`);
         errorCount++;
     }
 }
@@ -657,7 +664,9 @@ walkAllFiles(DIST_DIR, (filepath) => {
                     }
                 }
             }
-        } catch {}
+        } catch {
+            // Skip malformed JSON-LD caught earlier in audit pass
+        }
     }
 });
 

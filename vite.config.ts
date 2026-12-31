@@ -50,9 +50,18 @@ export default defineConfig(({ command, ssrBuild }: any) => {
               if (id.includes('/leaflet/') || id.includes('/react-leaflet/')) {
                 return 'vendor-maps';
               }
-              if (id.includes('/canvas-confetti/')) {
-                return 'vendor-effects';
+              if (id.includes('/html2canvas/') || id.includes('/jspdf/') || id.includes('/dompurify/')) {
+                return 'vendor-docs';
               }
+            }
+            if (id.includes('/src/data/blogs.json')) {
+              return 'data-blogs';
+            }
+            if (id.includes('/src/data/seoMatrix.json')) {
+              return 'data-seo-matrix';
+            }
+            if (id.includes('/src/data/pune-real-estate-strategy.ts')) {
+              return 'data-pune-strategy';
             }
           },
           chunkFileNames: 'assets/js/[name]-[hash].js',

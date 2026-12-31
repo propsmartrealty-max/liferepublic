@@ -5,7 +5,6 @@ import {
     ChevronDown, 
     Search, 
     Phone, 
-    Sparkles, 
     ArrowRight, 
     ShieldCheck, 
     Building2, 
@@ -20,7 +19,6 @@ import {
     BookOpen,
     TrendingUp
 } from 'lucide-react';
-import { CLUSTERS } from '../../lib/clusters';
 import { buildProjectImageAlt } from '../../lib/image-seo';
 
 // ─── Verified Featured Clusters for Mega Menu ─────────────────────────────────
@@ -237,7 +235,7 @@ const MagneticNavItem: React.FC<{
 // ─── Main Navbar Component ───────────────────────────────────────────────────
 export const Navbar: React.FC = () => {
     const [menuOpen, setMenuOpen] = useState(false);
-    const [scrolled, setScrolled] = useState(false);
+    const [scrolled, setScrolled] = useState(() => (typeof window !== 'undefined' ? window.scrollY > 40 : false));
     const [activeDropdown, setActiveDropdown] = useState<'projects' | 'township' | 'location' | null>(null);
     const [mobileProjectsExpanded, setMobileProjectsExpanded] = useState(false);
     const dropdownTimeoutRef = useRef<NodeJS.Timeout | null>(null);
@@ -250,14 +248,16 @@ export const Navbar: React.FC = () => {
 
     useEffect(() => {
         window.addEventListener('scroll', handleScroll, { passive: true });
-        handleScroll();
         return () => window.removeEventListener('scroll', handleScroll);
     }, [handleScroll]);
 
-    // Close on route navigation
+    // Close on route navigation (clear asynchronously to satisfy react-hooks/set-state-in-effect)
     useEffect(() => {
-        setMenuOpen(false);
-        setActiveDropdown(null);
+        const timer = window.setTimeout(() => {
+            setMenuOpen(false);
+            setActiveDropdown(null);
+        }, 0);
+        return () => window.clearTimeout(timer);
     }, [location.pathname]);
 
     useEffect(() => {
@@ -277,7 +277,7 @@ export const Navbar: React.FC = () => {
     };
 
     const handleOpenCommandPalette = () => {
-        window.dispatchEvent(new CustomEvent('open-command-palette'));
+        window.dispatchEvent(new CustomEvent('open-neural-search'));
     };
 
     const handleOpenEnquiry = (type = 'General Inquiry') => {
@@ -292,19 +292,18 @@ export const Navbar: React.FC = () => {
             {/* ── Prominent Main Navbar ──────────────────────────────── */}
             <motion.header
                 className="fixed left-0 right-0 z-[110]"
-                style={{ top: '3.5px' }}
+                style={{ top: '3.5px', WebkitBackdropFilter: 'blur(30px) saturate(200%)' }}
                 initial={false}
                 animate={{
                     background: scrolled
                         ? 'rgba(7, 8, 11, 0.95)'
                         : 'rgba(7, 8, 11, 0.82)',
                     backdropFilter: 'blur(30px) saturate(200%)',
-                    WebkitBackdropFilter: 'blur(30px) saturate(200%)',
                     borderBottom: scrolled ? '1px solid rgba(255, 255, 255, 0.12)' : '1px solid rgba(255, 255, 255, 0.08)',
                     boxShadow: scrolled
                         ? '0 20px 50px rgba(0, 0, 0, 0.75), 0 0 1px 1px rgba(255, 255, 255, 0.05)'
                         : '0 10px 30px rgba(0, 0, 0, 0.4)',
-                } as any}
+                }}
                 transition={{ duration: 0.3, ease: [0.4, 0, 0.2, 1] }}
                 onMouseLeave={handleMouseLeaveDropdown}
             >

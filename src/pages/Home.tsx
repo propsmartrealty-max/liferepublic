@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { 
     Building, 
@@ -164,7 +163,6 @@ const CONNECTIVITY_LANDMARKS = [
 ];
 
 export const Home: React.FC = () => {
-    const [openFaq, setOpenFaq] = useState<number | null>(null);
     const [clusterCategory, setClusterCategory] = useState<string>('all');
 
     const filteredProjects = projectsRegistry.filter(project => {
@@ -193,6 +191,9 @@ export const Home: React.FC = () => {
             "@id": "https://life-republic.in/#township-residences",
             "name": "Kolte Patil Life Republic Hinjewadi",
             "description": "390-Acre Integrated Gated Township in Marunji, Hinjewadi, Pune offering premium 2, 2.5, 3 & 4 BHK apartments, luxury row houses, and bungalow plots.",
+            "url": "https://life-republic.in/",
+            "sku": "LR-TOWNSHIP-HINJEWADI",
+            "mpn": "A0321262401295",
             "image": "https://life-republic.in/hero-new.webp",
             "brand": {
                 "@type": "Brand",
@@ -629,7 +630,7 @@ export const Home: React.FC = () => {
                                     <td className="p-4 sm:p-5 text-gray-300">{row.carpet}</td>
                                     <td className="p-4 sm:p-5 text-gray-300">
                                         <span>{row.sectors}</span>
-                                        {(row as any).soldOut && (
+                                        {(row as { soldOut?: boolean }).soldOut && (
                                             <span className="ml-2 inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-red-500/20 text-red-400 border border-red-500/30">
                                                 Sold Out Cluster
                                             </span>
@@ -637,7 +638,7 @@ export const Home: React.FC = () => {
                                     </td>
                                     <td className="p-4 sm:p-5 text-[#E5C07B] font-bold text-base">
                                         <div>{row.price}</div>
-                                        {(row as any).soldOut && (
+                                        {(row as { soldOut?: boolean }).soldOut && (
                                             <span className="block text-[11px] font-semibold text-red-400 uppercase tracking-normal">
                                                 Sold Out Cluster
                                             </span>

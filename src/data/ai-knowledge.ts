@@ -11,18 +11,25 @@ import {
     normalizeRealEstateQuery,
     searchPuneStrategy,
 } from './pune-real-estate-strategy';
+import { RESEARCH_ARTIFACTS } from './artifacts';
+import { FAQ_TOPICS } from './faq-encyclopedia';
+import { INSIGHTS_DATA } from './market-reports';
+import blogs from './blogs.json';
 
 export type AIProviderId =
     | 'auto'
     | 'gemini-search'
     | 'gemini'
+    | 'workers-ai-gemma'
+    | 'workers-ai'
+    | 'workers-ai-deepseek'
+    | 'workers-ai-qwen'
     | 'openai'
     | 'claude'
     | 'perplexity'
     | 'grok'
     | 'deepseek'
     | 'mistral'
-    | 'workers-ai'
     | 'canonical';
 
 export interface AIModelDescriptor {
@@ -34,17 +41,20 @@ export interface AIModelDescriptor {
 }
 
 export const AI_MODEL_CATALOG: AIModelDescriptor[] = [
-    { id: 'auto', label: 'Auto Ensemble Router', modelName: 'multi-model-grounded-v2', vendor: 'Life Republic Edge AI', role: 'Routes across Gemini Google Search Grounding & active models with canonical fallback' },
-    { id: 'gemini-search', label: 'Gemini + Google Search Grounding', modelName: 'gemini-2.5-flash (google_search)', vendor: 'Google DeepMind / Web Search', role: 'Live Google Search grounded reasoning for Pune infrastructure, Metro Line 3 & Kolte Patil Pune portfolio' },
-    { id: 'gemini', label: 'Google Gemini', modelName: 'gemini-2.5-flash', vendor: 'Google DeepMind', role: 'Primary fast reasoning & multimodal real-estate synthesis' },
+    { id: 'auto', label: 'Auto Ensemble Router', modelName: 'enterprise-grounded-ensemble-v3', vendor: 'Life Republic Edge AI', role: 'BGE cross-encoder RAG routing across Gemini Search Grounding & Workers AI models' },
+    { id: 'gemini-search', label: 'Gemini 2.5 + Google Search Grounding', modelName: 'gemini-2.5-flash (google_search + url_context)', vendor: 'Google DeepMind / Web Search', role: 'Live Google Search & URL context grounded reasoning for Pune infrastructure, Metro Line 3 & Kolte Patil portfolio' },
+    { id: 'gemini', label: 'Google Gemini 2.5', modelName: 'gemini-2.5-flash', vendor: 'Google DeepMind', role: 'Primary fast reasoning & multimodal real-estate synthesis' },
+    { id: 'workers-ai-gemma', label: 'Google Gemma 4 (Edge AI)', modelName: '@cf/google/gemma-4-26b-a4b-it', vendor: 'Cloudflare Workers AI / Google', role: 'Edge-hosted Gemma 4 26B with zero external latency' },
+    { id: 'workers-ai', label: 'Meta Llama 3.3 70B (Edge AI)', modelName: '@cf/meta/llama-3.3-70b-instruct-fp8-fast', vendor: 'Cloudflare Workers AI / Meta', role: 'High-throughput 70B FP8 edge synthesis grounded on BGE RAG context' },
+    { id: 'workers-ai-deepseek', label: 'DeepSeek v4.1 Flash (Edge AI)', modelName: '@cf/deepseek-ai/deepseek-v4.1-flash-1214', vendor: 'Cloudflare Workers AI / DeepSeek', role: 'Fast carpet-area & ROI comparison synthesis at the edge' },
+    { id: 'workers-ai-qwen', label: 'Qwen 3.8 27B (Edge AI)', modelName: '@cf/qwen/qwen3.8-27b', vendor: 'Cloudflare Workers AI / Qwen', role: 'Multilingual & analytical real-estate comparison reasoning' },
     { id: 'openai', label: 'OpenAI GPT', modelName: 'gpt-4o-mini', vendor: 'OpenAI', role: 'Structured apartment comparison & NRI advisory' },
     { id: 'claude', label: 'Anthropic Claude', modelName: 'claude-3-5-haiku-latest', vendor: 'Anthropic', role: 'Precision RERA documentation & legal compliance explanations' },
     { id: 'perplexity', label: 'Perplexity Sonar', modelName: 'sonar', vendor: 'Perplexity AI', role: 'Answer-engine citation synthesis & connectivity summaries' },
     { id: 'grok', label: 'xAI Grok', modelName: 'grok-3-mini', vendor: 'xAI', role: 'Concise direct property Q&A' },
-    { id: 'deepseek', label: 'DeepSeek', modelName: 'deepseek-chat', vendor: 'DeepSeek', role: 'Cost-sheet & carpet-area breakdown synthesis' },
+    { id: 'deepseek', label: 'DeepSeek Cloud', modelName: 'deepseek-chat', vendor: 'DeepSeek', role: 'Cost-sheet & carpet-area breakdown synthesis' },
     { id: 'mistral', label: 'Mistral Small', modelName: 'mistral-small-latest', vendor: 'Mistral AI', role: 'European / NRI multilingual buyer assistance' },
-    { id: 'workers-ai', label: 'Cloudflare Workers AI', modelName: '@cf/meta/llama-3.3-70b-instruct-fp8-fast', vendor: 'Cloudflare Edge / Meta Llama', role: 'Zero-egress edge inference inside Cloudflare network' },
-    { id: 'canonical', label: 'Canonical Township Engine', modelName: 'life-republic-canonical-v2', vendor: 'Kolte Patil Life Republic Knowledge Base', role: 'Zero-latency deterministic grounded engine over all 16 MahaRERA clusters' },
+    { id: 'canonical', label: 'Canonical Township Engine', modelName: 'life-republic-canonical-v3', vendor: 'Kolte Patil Life Republic Knowledge Base', role: 'Zero-latency deterministic grounded engine over all 16 MahaRERA clusters' },
 ];
 
 export const TOWNSHIP_CORE_FACTS = {
@@ -132,9 +142,17 @@ export function scoreProjectMatch(project: EcosystemProjectProfile, query: strin
     return score;
 }
 
+function stripControlChars(raw: string): string {
+    let out = '';
+    for (let i = 0; i < raw.length; i++) {
+        const code = raw.charCodeAt(i);
+        out += code < 32 || code === 127 ? ' ' : raw[i];
+    }
+    return out;
+}
+
 export function sanitizeQueryInput(raw: string): string {
-    return String(raw || '')
-        .replace(/[\u0000-\u001F\u007F]/g, ' ')
+    return stripControlChars(String(raw || ''))
         .replace(/\s+/g, ' ')
         .trim()
         .slice(0, 1000);
@@ -406,15 +424,84 @@ export function getCanonicalTownshipAnswer(rawQuery: string): {
     return {
         answer:
             `**Kolte Patil Life Republic** is a **390+ acre** RERA-registered township in Marunji–Hinjewadi, Pune (${TOWNSHIP_CORE_FACTS.residents}) master-planned by **Ar. Hafeez Contractor**. Choose from all **16 clusters** — 2 BHK & 2.5 BHK homes starting **₹78L*–₹79L***, 3 BHK & 4 BHK sky towers (**Canvas R5**), **24K Espada** & **Sound of Soul** row houses, **Signature Villas**, and **Nora Bungalow Plots**. Ask about any sector, MahaRERA ID, carpet area, IT Park commute, or site visit.`,
-        matchedClusters: ALL_ECOSYSTEM_PROJECTS.slice(0, 4),
+        matchedClusters: matchedClusters.length > 0 ? matchedClusters : ALL_ECOSYSTEM_PROJECTS.slice(0, 4),
         suggestedLinks: ECOSYSTEM_HUB_LINKS.slice(0, 4).map((h) => ({ label: h.label, path: h.to })),
     };
 }
 
-export function searchTownshipKnowledge(rawQuery: string, limit = 12): {
-    type: 'project' | 'hub' | 'sector' | 'amenity';
+export interface QueryIntent {
+    normalizedQuery: string;
+    detectedBhk: '2bhk' | '3bhk' | '4bhk' | null;
+    budgetMaxLakhs: number | null;
+    possessionFilter: 'ready' | 'under-construction' | null;
+    isReraIntent: boolean;
+    isConnectivityIntent: boolean;
+    isPriceIntent: boolean;
+    keywords: string[];
+}
+
+const SYNONYM_MAP: Record<string, string[]> = {
+    marungi: ['marunji'],
+    marunji: ['marunji', 'survey 74'],
+    hinjewadi: ['hinjewadi', 'hinjawadi', 'infotech park'],
+    hinjawadi: ['hinjewadi', 'hinjawadi'],
+    maharera: ['rera', 'maharera'],
+    rera: ['maharera', 'rera'],
+    villa: ['row house', 'bungalow', 'espada', 'sound of soul'],
+    villament: ['row house', 'duplex', 'espada'],
+    bungalow: ['nora', 'plot', 'villa'],
+    metro: ['line 3', 'shivaji chowk', 'megapolis'],
+    school: ['anisha', 'crimson'],
+    club: ['crimson clubhouse', 'urban park'],
+};
+
+export function extractQueryIntent(rawQuery: string): QueryIntent {
+    const normalizedQuery = normalizeRealEstateQuery(sanitizeQueryInput(rawQuery));
+    let detectedBhk: '2bhk' | '3bhk' | '4bhk' | null = null;
+    if (/\b4(\.5)?\s*bhk\b|\b5\s*bhk\b|\bvilla|\brow\s*house|\bbungalow|\bpenthouse/.test(normalizedQuery)) {
+        detectedBhk = '4bhk';
+    } else if (/\b3(\.5)?\s*bhk\b|\bduplex/.test(normalizedQuery)) {
+        detectedBhk = '3bhk';
+    } else if (/\b2(\.5)?\s*bhk\b/.test(normalizedQuery)) {
+        detectedBhk = '2bhk';
+    }
+
+    let budgetMaxLakhs: number | null = null;
+    const crMatch = normalizedQuery.match(/(\d+(?:\.\d+)?)\s*(?:cr|crore)/i);
+    const lMatch = normalizedQuery.match(/(\d+(?:\.\d+)?)\s*(?:l|lac|lakh|lakhs)/i);
+    if (crMatch) budgetMaxLakhs = Math.round(parseFloat(crMatch[1]) * 100);
+    else if (lMatch) budgetMaxLakhs = Math.round(parseFloat(lMatch[1]));
+
+    const possessionFilter = /\b(ready|immediate|resale|oc)\b/.test(normalizedQuery)
+        ? 'ready'
+        : /\b(new launch|2028|2029|2030|upcoming|under construction)\b/.test(normalizedQuery)
+          ? 'under-construction'
+          : null;
+
+    const rawTokens = normalizedQuery.split(/\s+/).filter((t) => t.length >= 2);
+    const expanded = new Set<string>(rawTokens);
+    for (const tok of rawTokens) {
+        const syns = SYNONYM_MAP[tok];
+        if (syns) syns.forEach((s) => expanded.add(s));
+    }
+
+    return {
+        normalizedQuery,
+        detectedBhk,
+        budgetMaxLakhs,
+        possessionFilter,
+        isReraIntent: /\b(rera|maharera|approval|sanction|legal)\b/.test(normalizedQuery),
+        isConnectivityIntent: /\b(metro|ring road|expressway|commute|distance|airport|school|it park)\b/.test(normalizedQuery),
+        isPriceIntent: /\b(price|cost|budget|lakhs|crore|cr|emi|stamp duty|gst|roi|yield)\b/.test(normalizedQuery) || budgetMaxLakhs !== null,
+        keywords: Array.from(expanded),
+    };
+}
+
+export interface KnowledgeSearchHit {
+    type: 'project' | 'hub' | 'sector' | 'amenity' | 'artifact' | 'faq' | 'report' | 'blog';
     title: string;
     subtitle: string;
+    snippet?: string;
     url: string;
     path: string;
     sector?: string;
@@ -422,25 +509,35 @@ export function searchTownshipKnowledge(rawQuery: string, limit = 12): {
     rera?: string;
     possession?: string;
     score: number;
-}[] {
-    const query = normalizeRealEstateQuery(sanitizeQueryInput(rawQuery));
-    const results: {
-        type: 'project' | 'hub' | 'sector' | 'amenity';
-        title: string;
-        subtitle: string;
-        url: string;
-        path: string;
-        sector?: string;
-        price?: string;
-        rera?: string;
-        possession?: string;
-        score: number;
-    }[] = [];
+    neuralScore?: number;
+}
+
+function scoreTextOverlap(haystack: string, intent: QueryIntent, baseBoost = 0): number {
+    if (!intent.normalizedQuery) return baseBoost;
+    const h = haystack.toLowerCase();
+    let score = 0;
+    if (h.includes(intent.normalizedQuery)) score += 70;
+    for (const tok of intent.keywords) {
+        if (tok.length >= 3 && h.includes(tok)) score += 16;
+    }
+    return score > 0 ? score + baseBoost : 0;
+}
+
+export function searchTownshipKnowledge(rawQuery: string, limit = 12): KnowledgeSearchHit[] {
+    const intent = extractQueryIntent(rawQuery);
+    const query = intent.normalizedQuery;
+    const results: KnowledgeSearchHit[] = [];
 
     for (const p of ALL_ECOSYSTEM_PROJECTS) {
-        let score = query ? scoreProjectMatch(p, query) : 50;
+        let score = query ? scoreProjectMatch(p, query) : 55;
         if (query && (p.idealFor.toLowerCase().includes(query) || p.typologyLabel.toLowerCase().includes(query))) {
             score += 20;
+        }
+        if (intent.possessionFilter === 'ready' && (p.status === 'Ready to Move' || p.status === 'Sold Out / Resale')) {
+            score += 22;
+        }
+        if (intent.possessionFilter === 'under-construction' && p.status === 'New Launch') {
+            score += 22;
         }
         if (score > 0 || !query) {
             const path = `/projects/${p.slug}`;
@@ -448,6 +545,7 @@ export function searchTownshipKnowledge(rawQuery: string, limit = 12): {
                 type: 'project',
                 title: `${p.name} (${p.sector})`,
                 subtitle: `${p.typologyLabel} • ${p.carpetRange} • ${p.price} • RERA: ${p.rera}`,
+                snippet: `${p.name} in ${p.sector} offers ${p.typologyLabel} (${p.carpetRange}) from ${p.price}, possession ${p.possession}, status ${p.status}, MahaRERA ${p.rera}. ${p.idealFor}`,
                 url: `${TOWNSHIP_CORE_FACTS.canonicalDomain}${path}`,
                 path,
                 sector: p.sector,
@@ -460,35 +558,114 @@ export function searchTownshipKnowledge(rawQuery: string, limit = 12): {
     }
 
     for (const hub of ECOSYSTEM_HUB_LINKS) {
-        const hay = `${hub.label} ${hub.badge} ${hub.to}`.toLowerCase();
-        if (!query || query.split(' ').some((tok) => tok.length >= 2 && hay.includes(tok))) {
+        const hay = `${hub.label} ${hub.badge} ${hub.to}`;
+        const score = scoreTextOverlap(hay, intent, 15);
+        if (!query || score > 0) {
             results.push({
                 type: 'hub',
                 title: hub.label,
                 subtitle: hub.badge,
+                snippet: `${hub.label} — ${hub.badge}`,
                 url: `${TOWNSHIP_CORE_FACTS.canonicalDomain}${hub.to}`,
                 path: hub.to,
-                score: hay.includes(query) ? 85 : 30,
+                score: Math.max(score, !query ? 30 : 0),
             });
         }
     }
 
     for (const cat of TOWNSHIP_AMENITIES_CATALOG) {
-        const hay = `${cat.category} ${cat.summary} ${cat.items.map((i) => i.name).join(' ')}`.toLowerCase();
-        if (query && hay.includes(query)) {
+        const hay = `${cat.category} ${cat.summary} ${cat.items.map((i) => i.name).join(' ')}`;
+        const score = scoreTextOverlap(hay, intent, 18);
+        if (query && score > 0) {
             results.push({
                 type: 'amenity',
                 title: cat.category,
                 subtitle: cat.summary,
+                snippet: `${cat.category} (${cat.sectorCoverage}): ${cat.items.map((i) => i.name).join(', ')}`,
                 url: `${TOWNSHIP_CORE_FACTS.canonicalDomain}/amenities`,
                 path: '/amenities',
-                score: 65,
+                score,
             });
         }
     }
 
-    // 4. Match Pune Typology Hubs, Life Republic Precincts, Pune Portfolio & 67 Pune Micro-Markets
     if (query) {
+        // Research Artifacts (31)
+        for (const art of RESEARCH_ARTIFACTS) {
+            const hay = `${art.title} ${art.shortTitle} ${art.category} ${art.summary}`;
+            const score = scoreTextOverlap(hay, intent, 14);
+            if (score >= 28) {
+                const path = `/artifacts/${art.slug}`;
+                results.push({
+                    type: 'artifact',
+                    title: art.shortTitle || art.title,
+                    subtitle: `${art.category} Research Artifact • Updated ${art.updatedDate}`,
+                    snippet: art.summary,
+                    url: `${TOWNSHIP_CORE_FACTS.canonicalDomain}${path}`,
+                    path,
+                    score,
+                });
+            }
+        }
+
+        // FAQ Encyclopedia Topics (24)
+        for (const topic of FAQ_TOPICS) {
+            const faqText = topic.faqs.map((f) => `${f.question} ${f.answer}`).join(' ').slice(0, 800);
+            const hay = `${topic.title} ${topic.shortLabel} ${topic.sectorOrScope} ${topic.summary} ${topic.reraTag} ${faqText}`;
+            const score = scoreTextOverlap(hay, intent, 12);
+            if (score >= 28) {
+                const path = `/faqs/${topic.slug}`;
+                results.push({
+                    type: 'faq',
+                    title: topic.shortLabel,
+                    subtitle: `${topic.sectorOrScope} • ${topic.priceRange} • ${topic.reraTag}`,
+                    snippet: topic.summary,
+                    url: `${TOWNSHIP_CORE_FACTS.canonicalDomain}${path}`,
+                    path,
+                    rera: topic.reraTag,
+                    price: topic.priceRange,
+                    score,
+                });
+            }
+        }
+
+        // Market Research Reports (17)
+        for (const rep of INSIGHTS_DATA) {
+            const hay = `${rep.title} ${rep.category} ${rep.excerpt}`;
+            const score = scoreTextOverlap(hay, intent, 10);
+            if (score >= 26) {
+                const path = `/market-reports/${rep.slug}`;
+                results.push({
+                    type: 'report',
+                    title: rep.title,
+                    subtitle: `${rep.category} • ${rep.readTime}`,
+                    snippet: rep.excerpt,
+                    url: `${TOWNSHIP_CORE_FACTS.canonicalDomain}${path}`,
+                    path,
+                    score,
+                });
+            }
+        }
+
+        // Media Center Editorial Guides (28)
+        for (const b of blogs as { slug: string; title: string; category?: string; excerpt?: string; tags?: string[] }[]) {
+            const hay = `${b.title} ${b.category || ''} ${b.excerpt || ''} ${(b.tags || []).join(' ')}`;
+            const score = scoreTextOverlap(hay, intent, 10);
+            if (score >= 26) {
+                const path = `/media-center/${b.slug}`;
+                results.push({
+                    type: 'blog',
+                    title: b.title,
+                    subtitle: `${b.category || 'Township Guide'} • Editorial Feature`,
+                    snippet: b.excerpt || b.title,
+                    url: `${TOWNSHIP_CORE_FACTS.canonicalDomain}${path}`,
+                    path,
+                    score,
+                });
+            }
+        }
+
+        // Pune Typology Hubs, Precincts, Pune Portfolio & 67 Micro-Markets
         const strategyHits = searchPuneStrategy(query);
         if (strategyHits.detectedBhk) {
             const hub = PUNE_TYPOLOGY_HUBS[strategyHits.detectedBhk];
@@ -497,6 +674,7 @@ export function searchTownshipKnowledge(rawQuery: string, limit = 12): {
                 type: 'hub',
                 title: `${bhkLabel} Flats in Pune — Kolte Patil Life Republic & 67 Micro-Markets`,
                 subtitle: `${hub.priceBand} • ${hub.carpetBand} • Compares all 67 Pune localities & Life Republic sectors`,
+                snippet: hub.answerText,
                 url: `${TOWNSHIP_CORE_FACTS.canonicalDomain}${hub.path}`,
                 path: hub.path,
                 score: 96,
@@ -509,6 +687,7 @@ export function searchTownshipKnowledge(rawQuery: string, limit = 12): {
                         type: 'project',
                         title: `${proj.name} (${proj.sector})`,
                         subtitle: `${proj.typologyLabel} • ${proj.carpetRange} • ${proj.price} • RERA: ${proj.rera}`,
+                        snippet: `${proj.name}: ${proj.idealFor} (${proj.price}, RERA: ${proj.rera})`,
                         url: `${TOWNSHIP_CORE_FACTS.canonicalDomain}${pPath}`,
                         path: pPath,
                         sector: proj.sector,
@@ -525,6 +704,7 @@ export function searchTownshipKnowledge(rawQuery: string, limit = 12): {
                 type: 'sector',
                 title: `${pr.term} (${pr.mappedSectors})`,
                 subtitle: `${pr.primaryClusters.join(', ')} • ${pr.description}`,
+                snippet: pr.description,
                 url: `${TOWNSHIP_CORE_FACTS.canonicalDomain}${pr.targetPath}`,
                 path: pr.targetPath,
                 sector: pr.mappedSectors,
@@ -536,22 +716,25 @@ export function searchTownshipKnowledge(rawQuery: string, limit = 12): {
                 type: 'project',
                 title: p.name,
                 subtitle: `${p.microMarket} (${p.zone}) • ${p.configurations} • ${p.verificationNote}`,
+                snippet: `${p.name} in ${p.microMarket} (${p.zone}): ${p.configurations}. ${p.summary}`,
                 url: `${TOWNSHIP_CORE_FACTS.canonicalDomain}/kolte-patil-projects-pune#${p.id}`,
-                path: `/kolte-patil-projects-pune`,
+                path: `/kolte-patil-projects-pune#${p.id}`,
                 rera: p.verifiedRera || undefined,
                 score: 78,
             });
         }
         for (const inf of PUNE_INFRASTRUCTURE_PROJECTS) {
-            const hay = `${inf.name} ${inf.corridor} ${inf.category} ${inf.impactSummary}`.toLowerCase();
-            if (query.split(' ').some((tok) => tok.length >= 3 && hay.includes(tok))) {
+            const hay = `${inf.name} ${inf.corridor} ${inf.category} ${inf.impactSummary}`;
+            const score = scoreTextOverlap(hay, intent, 22);
+            if (score > 0) {
                 results.push({
                     type: 'hub',
                     title: inf.name,
                     subtitle: `${inf.category} • ${inf.commuteImpact}`,
-                    url: `${TOWNSHIP_CORE_FACTS.canonicalDomain}/pune-real-estate-infrastructure`,
-                    path: '/pune-real-estate-infrastructure',
-                    score: 82,
+                    snippet: `${inf.impactSummary} Connected projects: ${inf.connectedKoltePatilProjects.join(', ')}`,
+                    url: `${TOWNSHIP_CORE_FACTS.canonicalDomain}/pune-real-estate-infrastructure#${inf.id}`,
+                    path: `/pune-real-estate-infrastructure#${inf.id}`,
+                    score: Math.max(score, 82),
                 });
             }
         }
@@ -560,7 +743,8 @@ export function searchTownshipKnowledge(rawQuery: string, limit = 12): {
                 type: 'sector',
                 title: `${m.name} Real Estate (${m.zone})`,
                 subtitle: `${m.demandAnchor} • ${m.commuteVsLifeRepublic} • ${m.koltePatilTouchpoints[0]}`,
-                url: `${TOWNSHIP_CORE_FACTS.canonicalDomain}/locations-directory`,
+                snippet: `${m.name} (${m.zone}): ${m.infrastructureProfile}. ${m.commuteVsLifeRepublic}`,
+                url: `${TOWNSHIP_CORE_FACTS.canonicalDomain}/locations-directory#${m.id}`,
                 path: `/locations-directory#${m.id}`,
                 score: 62,
             });
@@ -573,7 +757,23 @@ export function searchTownshipKnowledge(rawQuery: string, limit = 12): {
         .slice(0, limit);
 }
 
+export function buildDynamicRagContext(rawQuery: string, limit = 6): {
+    hits: KnowledgeSearchHit[];
+    intent: QueryIntent;
+    contextBlock: string;
+} {
+    const intent = extractQueryIntent(rawQuery);
+    const hits = searchTownshipKnowledge(rawQuery, limit);
+    const contextBlock = hits
+        .map(
+            (h, i) =>
+                `[${i + 1}] (${h.type.toUpperCase()}) ${h.title}: ${h.snippet || h.subtitle} | Canonical URL: ${h.url}`
+        )
+        .join('\n');
+    return { hits, intent, contextBlock };
+}
+
 export function scrubOutboundText(text: string): string {
     return text
-        .replace(/\b(AIza[0-9A-Za-z_-]{20,}|sk-[0-9A-Za-z_-]{20,}|sk-ant-[0-9A-Za-z_-]{20,}|pplx-[0-9A-Za-z_-]{16,}|xai-[0-9A-Za-z_-]{16,})\b/g, '[redacted]');
+        .replace(/\b(AIza[0-9A-Za-z_-]{20,}|sk-[0-9A-Za-z_-]{20,}|sk-ant-[0-9A-Za-z_-]{20,}|pplx-[0-9A-Za-z_-]{16,}|xai-[0-9A-Za-z_-]{16,}|ghp_[0-9A-Za-z]{20,})\b/g, '[redacted]');
 }

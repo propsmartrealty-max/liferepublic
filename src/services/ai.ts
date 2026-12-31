@@ -43,14 +43,14 @@ export const aiService = {
             return {
                 answer: fallback.answer,
                 provider: 'canonical',
-                model: 'life-republic-canonical-v2',
+                model: 'life-republic-canonical-v3',
                 suggestedLinks: fallback.suggestedLinks,
             };
         }
 
         if (typeof window !== 'undefined' && provider !== 'canonical') {
             const controller = new AbortController();
-            const timeout = window.setTimeout(() => controller.abort(), 9000);
+            const timeout = window.setTimeout(() => controller.abort(), 15000);
             try {
                 const res = await fetch('/api/ai-chat', {
                     method: 'POST',
@@ -67,12 +67,19 @@ export const aiService = {
                 });
 
                 if (res.ok) {
-                    const data: any = await res.json();
+                    const data = (await res.json()) as {
+                        success?: boolean;
+                        answer?: string;
+                        provider?: AIProviderId;
+                        model?: string;
+                        suggestedLinks?: { label: string; path: string }[];
+                        webGrounding?: AgentReply['webGrounding'];
+                    };
                     if (data?.success && typeof data?.answer === 'string' && data.answer.trim()) {
                         return {
                             answer: scrubOutboundText(data.answer.trim()),
                             provider: (data.provider || 'canonical') as AIProviderId,
-                            model: typeof data.model === 'string' ? data.model : 'life-republic-canonical-v2',
+                            model: typeof data.model === 'string' ? data.model : 'life-republic-canonical-v3',
                             suggestedLinks: Array.isArray(data.suggestedLinks) && data.suggestedLinks.length > 0
                                 ? data.suggestedLinks
                                 : fallback.suggestedLinks,
@@ -90,7 +97,7 @@ export const aiService = {
         return {
             answer: fallback.answer,
             provider: 'canonical',
-            model: 'life-republic-canonical-v2',
+            model: 'life-republic-canonical-v3',
             suggestedLinks: fallback.suggestedLinks,
         };
     },

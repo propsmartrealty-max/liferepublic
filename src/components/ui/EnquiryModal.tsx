@@ -209,7 +209,13 @@ export const EnquiryModal: React.FC<EnquiryModalProps> = ({
                                         </p>
                                     </div>
                                     
-                                    <form ref={formRef} onSubmit={handleSubmit} className="space-y-6">
+                                    <form
+                                        ref={formRef}
+                                        onSubmit={handleSubmit}
+                                        className="space-y-6"
+                                        toolname="submit_life_republic_enquiry"
+                                        tooldescription="Submit a site visit, pricing, floor plan, or callback enquiry for Kolte Patil Life Republic Hinjewadi."
+                                    >
                                         <input type="text" name="_honey" ref={honeyRef} style={{ display: 'none' }} tabIndex={-1} autoComplete="off" />
 
                                         {/* Name & Phone */}
@@ -222,8 +228,9 @@ export const EnquiryModal: React.FC<EnquiryModalProps> = ({
                                                     required 
                                                     type="text" 
                                                     name="name" 
-                                                    id="modal_name" 
-                                                    placeholder="Enter your name" 
+                                                    id="modal_name"
+                                                    placeholder="Enter your name"
+                                                    toolparamdescription="Full name of the prospective homebuyer"
                                                     className="w-full bg-white/[0.04] border border-white/15 focus:border-white rounded-xl px-4 py-3 text-white text-sm focus:outline-none transition-colors placeholder:text-white/20"
                                                 />
                                             </div>
@@ -240,8 +247,9 @@ export const EnquiryModal: React.FC<EnquiryModalProps> = ({
                                                         pattern="[+0-9\s\-]{10,16}" 
                                                         title="Enter a valid 10-digit mobile number"
                                                         name="mobile" 
-                                                        id="modal_mobile" 
-                                                        placeholder="10-digit number" 
+                                                        id="modal_mobile"
+                                                        placeholder="10-digit number"
+                                                        toolparamdescription="10-digit Indian mobile number or international phone number"
                                                         className="w-full bg-white/[0.04] border border-white/15 focus:border-white rounded-xl pl-12 pr-4 py-3 text-white text-sm focus:outline-none transition-colors placeholder:text-white/20"
                                                     />
                                                 </div>
@@ -271,8 +279,9 @@ export const EnquiryModal: React.FC<EnquiryModalProps> = ({
                                                 <select 
                                                     required 
                                                     name="cluster" 
-                                                    id="modal_cluster"
-                                                    defaultValue={defaultClusterOption} 
+                                                id="modal_cluster"
+                                                defaultValue={defaultClusterOption}
+                                                toolparamdescription="Preferred residential cluster or sector inside Kolte Patil Life Republic"
                                                     className="w-full bg-[#090b10] border border-white/15 focus:border-white rounded-xl px-3.5 py-3 text-white text-sm focus:outline-none transition-colors cursor-pointer"
                                                 >
                                                     {CLUSTERS_LIST.map((c) => (
@@ -290,8 +299,9 @@ export const EnquiryModal: React.FC<EnquiryModalProps> = ({
                                                 <select 
                                                     required 
                                                     name="configuration" 
-                                                    id="modal_config"
-                                                    defaultValue="2 BHK" 
+                                                id="modal_config"
+                                                defaultValue="2 BHK"
+                                                toolparamdescription="Preferred apartment, row house, or villa configuration"
                                                     className="w-full bg-[#090b10] border border-white/15 focus:border-white rounded-xl px-3.5 py-3 text-white text-sm focus:outline-none transition-colors cursor-pointer"
                                                 >
                                                     <option value="2 BHK" className="bg-[#090b10] text-white">2 BHK Premium</option>

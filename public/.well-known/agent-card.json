@@ -1,0 +1,38 @@
+{
+  "name": "Kolte Patil Life Republic AI Property Advisor",
+  "description": "Official grounded property & MahaRERA advisory agent for the 390-acre Kolte Patil Life Republic township in Hinjewadi-Marunji and Kolte-Patil's 24-project Pune portfolio.",
+  "url": "https://life-republic.in/api/ai-chat",
+  "documentationUrl": "https://life-republic.in/township-guide",
+  "version": "3.0.0",
+  "provider": {
+    "organization": "Kolte Patil Life Republic Advisory Desk (MahaRERA Agent A0321262401295)",
+    "url": "https://life-republic.in"
+  },
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false,
+    "stateTransitionHistory": false
+  },
+  "defaultInputModes": ["text", "application/json"],
+  "defaultOutputModes": ["text", "application/json"],
+  "skills": [
+    {
+      "id": "search-township-inventory",
+      "name": "Search Life Republic & 67 Pune Micro-Markets",
+      "description": "Hybrid lexical and neural cross-encoder search across 16 Life Republic sectors, 24 Kolte Patil Pune projects, and 67 Pune localities.",
+      "tags": ["search", "2bhk", "3bhk", "4bhk", "maharera", "hinjewadi"]
+    },
+    {
+      "id": "maharera-verification",
+      "name": "Verify MahaRERA IDs & Carpet Specifications",
+      "description": "Returns verified MahaRERA IDs, RERA carpet area bands, starting prices, and possession schedules across all township clusters.",
+      "tags": ["maharera", "pricing", "floor-plans"]
+    },
+    {
+      "id": "pune-infrastructure-advisor",
+      "name": "Pune Metro Line 3 & Ring Road Corridor Analysis",
+      "description": "Maps Pune Metro Line 3, PMRDA 110m Ring Road, and Mumbai-Pune Expressway Missing Link impact on Kolte Patil Life Republic.",
+      "tags": ["metro", "ring-road", "infrastructure"]
+    }
+  ]
+}

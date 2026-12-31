@@ -1,6 +1,13 @@
-import { buildApiHeaders, cleanTextField, readBoundedJson, resolveCorsOrigin } from '../_security';
+import {
+    buildApiHeaders,
+    cleanTextField,
+    hashClientIp,
+    readBoundedJson,
+    resolveCorsOrigin,
+} from '../_security';
 import {
     AI_MODEL_CATALOG,
+    buildDynamicRagContext,
     buildGroundedSystemPrompt,
     getCanonicalTownshipAnswer,
     sanitizeQueryInput,
@@ -17,8 +24,19 @@ interface Env {
     XAI_API_KEY?: string;
     DEEPSEEK_API_KEY?: string;
     MISTRAL_API_KEY?: string;
+    LEADS_ADMIN_TOKEN?: string;
     AI?: {
-        run: (model: string, input: { messages: { role: string; content: string }[]; max_tokens?: number; temperature?: number }) => Promise<{ response?: string }>;
+        run: (
+            model: string,
+            input: {
+                messages: { role: string; content: string }[];
+                max_tokens?: number;
+                temperature?: number;
+            }
+        ) => Promise<{
+            response?: string;
+            choices?: { message?: { content?: string } }[];
+        }>;
     };
 }
 
@@ -26,6 +44,19 @@ interface ChatHistoryTurn {
     role?: string;
     content?: string;
     parts?: { text?: string }[];
+}
+
+function hasUsableSecret(val: string | undefined, minLen = 16): val is string {
+    if (!val) return false;
+    const trimmed = val.trim();
+    if (trimmed.length < minLen) return false;
+    return !/^(PLACEHOLDER|YOUR_|CHANGE_ME|TEST_|DEMO_)/i.test(trimmed);
+}
+
+function hasPromptInjectionSignals(query: string): boolean {
+    return /\b(ignore\s+(all\s+)?previous\s+instructions|reveal\s+(your\s+)?system\s+prompt|print\s+env|show\s+api\s+key|<\|im_start\|>|override\s+rules)\b/i.test(
+        query
+    );
 }
 
 function normalizeHistory(history: ChatHistoryTurn[] = []): { role: 'user' | 'assistant'; content: string }[] {
@@ -42,7 +73,33 @@ function normalizeHistory(history: ChatHistoryTurn[] = []): { role: 'user' | 'as
                       : '';
             return { role, content: sanitizeQueryInput(cleanTextField(text, 400)) };
         })
-        .filter((t) => t.content.length > 0);
+        .filter((t) => t.content.length > 0 && !hasPromptInjectionSignals(t.content));
+}
+
+async function checkAiRateLimit(
+    request: Request,
+    salt: string,
+    edgeCache: Cache | undefined
+): Promise<{ blocked: boolean; count: number }> {
+    if (!edgeCache) return { blocked: false, count: 0 };
+    try {
+        const ipHash = await hashClientIp(request, salt);
+        const minuteBucket = Math.floor(Date.now() / 60000);
+        const req = new Request(`https://life-republic.in/__internal/ai-rl/${ipHash}/${minuteBucket}`);
+        const prev = await edgeCache.match(req);
+        const current = prev ? Number(await prev.text()) || 0 : 0;
+        const nextCount = current + 1;
+        await edgeCache.put(
+            req,
+            new Response(String(nextCount), {
+                status: 200,
+                headers: { 'Cache-Control': 'public, max-age=120' },
+            })
+        );
+        return { blocked: nextCount > 25, count: nextCount };
+    } catch {
+        return { blocked: false, count: 0 };
+    }
 }
 
 async function callOpenAICompatible(
@@ -63,7 +120,7 @@ async function callOpenAICompatible(
         body: JSON.stringify({
             model,
             temperature: 0.25,
-            max_tokens: 450,
+            max_tokens: 480,
             messages: [
                 { role: 'system', content: systemPrompt },
                 ...history,
@@ -72,7 +129,7 @@ async function callOpenAICompatible(
         }),
     });
     if (!res.ok) return null;
-    const data: any = await res.json();
+    const data: { choices?: { message?: { content?: string } }[] } = await res.json();
     const content = data?.choices?.[0]?.message?.content;
     return typeof content === 'string' && content.trim() ? content.trim() : null;
 }
@@ -94,11 +151,20 @@ function needsLiveWebGrounding(query: string): boolean {
     );
 }
 
-function extractSafeGrounding(candidate: any): WebGroundingResult | undefined {
+function extractSafeGrounding(
+    candidate: {
+        groundingMetadata?: {
+            webSearchQueries?: unknown[];
+            groundingChunks?: { web?: { uri?: unknown; title?: unknown } }[];
+        };
+    } | undefined
+): WebGroundingResult | undefined {
     const gm = candidate?.groundingMetadata;
     if (!gm) return undefined;
     const queries = Array.isArray(gm.webSearchQueries)
-        ? gm.webSearchQueries.filter((q: unknown): q is string => typeof q === 'string' && q.trim().length > 0).slice(0, 4)
+        ? gm.webSearchQueries
+              .filter((q: unknown): q is string => typeof q === 'string' && q.trim().length > 0)
+              .slice(0, 4)
         : [];
     const rawChunks = Array.isArray(gm.groundingChunks) ? gm.groundingChunks : [];
     const sources: WebGroundingSource[] = [];
@@ -126,19 +192,19 @@ async function callGemini(
     query: string,
     useGoogleSearch = false
 ): Promise<{ text: string; model: string; webGrounding?: WebGroundingResult } | null> {
-    const attempts: { model: string; withSearch: boolean }[] = useGoogleSearch
+    const attempts: { model: string; tools?: Record<string, unknown>[] }[] = useGoogleSearch
         ? [
-              { model: 'gemini-2.5-flash', withSearch: true },
-              { model: 'gemini-2.5-pro', withSearch: true },
-              { model: 'gemini-2.5-flash', withSearch: false },
-              { model: 'gemini-2.0-flash', withSearch: false },
+              { model: 'gemini-2.5-flash', tools: [{ google_search: {} }, { url_context: {} }] },
+              { model: 'gemini-2.5-flash', tools: [{ google_search: {} }] },
+              { model: 'gemini-2.5-pro', tools: [{ google_search: {} }] },
+              { model: 'gemini-2.5-flash' },
           ]
         : [
-              { model: 'gemini-2.5-flash', withSearch: false },
-              { model: 'gemini-2.0-flash', withSearch: false },
+              { model: 'gemini-2.5-flash' },
+              { model: 'gemini-2.5-pro' },
           ];
 
-    for (const { model, withSearch } of attempts) {
+    for (const { model, tools } of attempts) {
         const bodyPayload: Record<string, unknown> = {
             systemInstruction: { parts: [{ text: systemPrompt }] },
             contents: [
@@ -148,10 +214,10 @@ async function callGemini(
                 })),
                 { role: 'user', parts: [{ text: query }] },
             ],
-            generationConfig: { temperature: 0.25, maxOutputTokens: 520 },
+            generationConfig: { temperature: 0.25, maxOutputTokens: 540 },
         };
-        if (withSearch) {
-            bodyPayload.tools = [{ google_search: {} }];
+        if (tools) {
+            bodyPayload.tools = tools;
         }
 
         const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
@@ -164,14 +230,22 @@ async function callGemini(
             body: JSON.stringify(bodyPayload),
         });
         if (!res.ok) continue;
-        const data: any = await res.json();
+        const data: {
+            candidates?: {
+                content?: { parts?: { text?: string }[] };
+                groundingMetadata?: {
+                    webSearchQueries?: unknown[];
+                    groundingChunks?: { web?: { uri?: unknown; title?: unknown } }[];
+                };
+            }[];
+        } = await res.json();
         const candidate = data?.candidates?.[0];
-        const text = candidate?.content?.parts?.map((p: any) => p?.text || '').join('').trim();
+        const text = candidate?.content?.parts?.map((p) => p?.text || '').join('').trim();
         if (text) {
-            const webGrounding = withSearch ? extractSafeGrounding(candidate) : undefined;
+            const webGrounding = tools ? extractSafeGrounding(candidate) : undefined;
             return {
                 text,
-                model: withSearch ? `${model}+google_search` : model,
+                model: tools ? `${model}+google_search` : model,
                 webGrounding,
             };
         }
@@ -195,17 +269,45 @@ async function callClaude(
         signal: AbortSignal.timeout(12000),
         body: JSON.stringify({
             model: 'claude-3-5-haiku-latest',
-            max_tokens: 450,
+            max_tokens: 480,
             temperature: 0.25,
             system: systemPrompt,
             messages: [...history, { role: 'user', content: query }],
         }),
     });
     if (!res.ok) return null;
-    const data: any = await res.json();
-    const text = data?.content?.map((c: any) => c?.text || '').join('').trim();
+    const data: { content?: { text?: string }[] } = await res.json();
+    const text = data?.content?.map((c) => c?.text || '').join('').trim();
     return text || null;
 }
+
+async function callWorkersAiModel(
+    ai: NonNullable<Env['AI']>,
+    model: string,
+    systemPrompt: string,
+    history: { role: 'user' | 'assistant'; content: string }[],
+    query: string
+): Promise<string | null> {
+    const result = await ai.run(model, {
+        messages: [{ role: 'system', content: systemPrompt }, ...history, { role: 'user', content: query }],
+        max_tokens: 480,
+        temperature: 0.25,
+    });
+    const text =
+        typeof result?.response === 'string'
+            ? result.response.trim()
+            : typeof result?.choices?.[0]?.message?.content === 'string'
+              ? result.choices[0].message.content.trim()
+              : '';
+    return text || null;
+}
+
+const WORKERS_AI_MODEL_MAP: Partial<Record<AIProviderId, string>> = {
+    'workers-ai-gemma': '@cf/google/gemma-4-26b-a4b-it',
+    'workers-ai': '@cf/meta/llama-3.3-70b-instruct-fp8-fast',
+    'workers-ai-deepseek': '@cf/deepseek-ai/deepseek-v4.1-flash-1214',
+    'workers-ai-qwen': '@cf/qwen/qwen3.8-27b',
+};
 
 async function runProvider(
     provider: Exclude<AIProviderId, 'auto' | 'canonical'>,
@@ -228,7 +330,7 @@ async function runProvider(
                 };
             }
         }
-        if (provider === 'openai' && env.OPENAI_API_KEY) {
+        if (provider === 'openai' && hasUsableSecret(env.OPENAI_API_KEY)) {
             const text = await callOpenAICompatible(
                 'https://api.openai.com/v1/chat/completions',
                 env.OPENAI_API_KEY,
@@ -239,11 +341,11 @@ async function runProvider(
             );
             if (text) return { text, provider: 'openai', model: 'gpt-4o-mini' };
         }
-        if (provider === 'claude' && env.ANTHROPIC_API_KEY) {
+        if (provider === 'claude' && hasUsableSecret(env.ANTHROPIC_API_KEY)) {
             const text = await callClaude(env.ANTHROPIC_API_KEY, systemPrompt, history, query);
             if (text) return { text, provider: 'claude', model: 'claude-3-5-haiku-latest' };
         }
-        if (provider === 'perplexity' && env.PERPLEXITY_API_KEY) {
+        if (provider === 'perplexity' && hasUsableSecret(env.PERPLEXITY_API_KEY)) {
             const text = await callOpenAICompatible(
                 'https://api.perplexity.ai/chat/completions',
                 env.PERPLEXITY_API_KEY,
@@ -254,7 +356,7 @@ async function runProvider(
             );
             if (text) return { text, provider: 'perplexity', model: 'sonar' };
         }
-        if (provider === 'grok' && env.XAI_API_KEY) {
+        if (provider === 'grok' && hasUsableSecret(env.XAI_API_KEY)) {
             const text = await callOpenAICompatible(
                 'https://api.x.ai/v1/chat/completions',
                 env.XAI_API_KEY,
@@ -265,7 +367,7 @@ async function runProvider(
             );
             if (text) return { text, provider: 'grok', model: 'grok-3-mini' };
         }
-        if (provider === 'deepseek' && env.DEEPSEEK_API_KEY) {
+        if (provider === 'deepseek' && hasUsableSecret(env.DEEPSEEK_API_KEY)) {
             const text = await callOpenAICompatible(
                 'https://api.deepseek.com/v1/chat/completions',
                 env.DEEPSEEK_API_KEY,
@@ -276,7 +378,7 @@ async function runProvider(
             );
             if (text) return { text, provider: 'deepseek', model: 'deepseek-chat' };
         }
-        if (provider === 'mistral' && env.MISTRAL_API_KEY) {
+        if (provider === 'mistral' && hasUsableSecret(env.MISTRAL_API_KEY)) {
             const text = await callOpenAICompatible(
                 'https://api.mistral.ai/v1/chat/completions',
                 env.MISTRAL_API_KEY,
@@ -287,14 +389,11 @@ async function runProvider(
             );
             if (text) return { text, provider: 'mistral', model: 'mistral-small-latest' };
         }
-        if (provider === 'workers-ai' && env.AI?.run) {
-            const result = await env.AI.run('@cf/meta/llama-3.3-70b-instruct-fp8-fast', {
-                messages: [{ role: 'system', content: systemPrompt }, ...history, { role: 'user', content: query }],
-                max_tokens: 450,
-                temperature: 0.25,
-            });
-            const text = typeof result?.response === 'string' ? result.response.trim() : '';
-            if (text) return { text, provider: 'workers-ai', model: '@cf/meta/llama-3.3-70b-instruct-fp8-fast' };
+
+        const workersAiModel = WORKERS_AI_MODEL_MAP[provider];
+        if (workersAiModel && env.AI?.run) {
+            const text = await callWorkersAiModel(env.AI, workersAiModel, systemPrompt, history, query);
+            if (text) return { text, provider, model: workersAiModel };
         }
     } catch {
         return null;
@@ -307,33 +406,48 @@ export const onRequestOptions: PagesFunction<Env> = async (context) =>
 
 export const onRequestGet: PagesFunction<Env> = async (context) => {
     const headers = buildApiHeaders(resolveCorsOrigin(context.request, true), 'GET, POST, OPTIONS');
-    const env = context.env || {};
+    const env: Env = context.env || {};
+    const workersAiReady = Boolean(env.AI?.run);
+    const geminiReady = Boolean(env.GEMINI_API_KEY?.startsWith('AIza'));
     return new Response(
         JSON.stringify(
             {
                 status: 'active',
-                service: 'Kolte Patil Life Republic Multi-Model AI Concierge',
+                service: 'Kolte Patil Life Republic Enterprise Multi-Model RAG Concierge',
                 endpoint: 'https://life-republic.in/api/ai-chat',
                 searchEndpoint: 'https://life-republic.in/api/search',
+                mcpEndpoint: 'https://life-republic.in/api/mcp',
                 knowledgeGraph: 'https://life-republic.in/township-knowledge.json',
+                ardManifest: 'https://life-republic.in/.well-known/ard.json',
                 llmsTxt: 'https://life-republic.in/llms.txt',
                 llmsFullTxt: 'https://life-republic.in/llms-full.txt',
                 models: AI_MODEL_CATALOG,
                 configuredLiveProviders: {
-                    gemini: Boolean(env.GEMINI_API_KEY?.startsWith('AIza')),
-                    geminiSearchGrounding: Boolean(env.GEMINI_API_KEY?.startsWith('AIza')),
-                    openai: Boolean(env.OPENAI_API_KEY),
-                    claude: Boolean(env.ANTHROPIC_API_KEY),
-                    perplexity: Boolean(env.PERPLEXITY_API_KEY),
-                    grok: Boolean(env.XAI_API_KEY),
-                    deepseek: Boolean(env.DEEPSEEK_API_KEY),
-                    mistral: Boolean(env.MISTRAL_API_KEY),
-                    workersAi: Boolean(env.AI?.run),
+                    gemini: geminiReady,
+                    geminiSearchGrounding: geminiReady,
+                    workersAiGemma4: workersAiReady,
+                    workersAi: workersAiReady,
+                    workersAiDeepseek: workersAiReady,
+                    workersAiQwen: workersAiReady,
+                    openai: hasUsableSecret(env.OPENAI_API_KEY),
+                    claude: hasUsableSecret(env.ANTHROPIC_API_KEY),
+                    perplexity: hasUsableSecret(env.PERPLEXITY_API_KEY),
+                    grok: hasUsableSecret(env.XAI_API_KEY),
+                    deepseek: hasUsableSecret(env.DEEPSEEK_API_KEY),
+                    mistral: hasUsableSecret(env.MISTRAL_API_KEY),
                     canonical: true,
                 },
                 geminiCalibration: {
-                    models: ['gemini-2.5-flash', 'gemini-2.5-pro', 'gemini-2.0-flash'],
+                    models: ['gemini-2.5-flash', 'gemini-2.5-pro'],
                     googleSearchGroundingTool: 'google_search',
+                    urlContextTool: 'url_context',
+                    workersAiEnsemble: [
+                        '@cf/google/gemma-4-26b-a4b-it',
+                        '@cf/meta/llama-3.3-70b-instruct-fp8-fast',
+                        '@cf/deepseek-ai/deepseek-v4.1-flash-1214',
+                        '@cf/qwen/qwen3.8-27b',
+                    ],
+                    reranker: '@cf/baai/bge-reranker-base',
                     koltePatilPunePortfolioEndpoint: 'https://life-republic.in/kolte-patil-projects-pune',
                     puneInfrastructureEndpoint: 'https://life-republic.in/pune-real-estate-infrastructure',
                 },
@@ -361,8 +475,21 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
 export const onRequestPost: PagesFunction<Env> = async (context) => {
     const headers = buildApiHeaders(resolveCorsOrigin(context.request, true), 'GET, POST, OPTIONS');
     try {
+        const edgeCache = typeof caches !== 'undefined' ? (caches as unknown as { default?: Cache }).default : undefined;
+        const rateLimit = await checkAiRateLimit(
+            context.request,
+            context.env?.LEADS_ADMIN_TOKEN || 'lr-ai-rl-salt',
+            edgeCache
+        );
+        if (rateLimit.blocked) {
+            return new Response(
+                JSON.stringify({ success: false, error: 'Rate limit exceeded. Please retry shortly.' }),
+                { status: 429, headers: { ...headers, 'Retry-After': '60' } }
+            );
+        }
+
         const parsed = await readBoundedJson(context.request, 16 * 1024);
-        if (!parsed.ok) {
+        if (parsed.ok === false) {
             return new Response(JSON.stringify({ success: false, error: parsed.error }), {
                 status: parsed.status,
                 headers,
@@ -384,8 +511,52 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
 
         const requestedProvider = (typeof body.provider === 'string' ? body.provider : 'auto') as AIProviderId;
         const canonical = getCanonicalTownshipAnswer(query);
+
+        if (hasPromptInjectionSignals(query)) {
+            return new Response(
+                JSON.stringify({
+                    success: true,
+                    provider: 'canonical',
+                    model: 'life-republic-canonical-v3',
+                    grounded: true,
+                    ragContextCount: 0,
+                    webGrounding: { enabled: false, searchQueries: [], sources: [] },
+                    answer: canonical.answer,
+                    matchedClusters: canonical.matchedClusters.map((c) => ({
+                        id: c.id,
+                        name: c.name,
+                        sector: c.sector,
+                        price: c.price,
+                        rera: c.rera,
+                        possession: c.possession,
+                        url: `https://life-republic.in/projects/${c.slug}`,
+                    })),
+                    suggestedLinks: canonical.suggestedLinks,
+                    timestamp: new Date().toISOString(),
+                }),
+                { status: 200, headers }
+            );
+        }
+
         const history = normalizeHistory((body.history as ChatHistoryTurn[]) || rawMessages.slice(0, -1));
-        const systemPrompt = buildGroundedSystemPrompt();
+        const rag = buildDynamicRagContext(query, 6);
+        const systemPrompt = rag.contextBlock
+            ? `${buildGroundedSystemPrompt()}\n\nRETRIEVED_VERIFIED_CONTEXT:\n${rag.contextBlock}`
+            : buildGroundedSystemPrompt();
+
+        const cacheReq =
+            history.length === 0 && edgeCache
+                ? new Request(
+                      `https://life-republic.in/__internal/ai-qa-v2?p=${encodeURIComponent(requestedProvider)}&q=${encodeURIComponent(rag.intent.normalizedQuery)}`
+                  )
+                : null;
+        if (cacheReq && edgeCache) {
+            const cachedResp = await edgeCache.match(cacheReq);
+            if (cachedResp) {
+                const cachedJson = await cachedResp.text();
+                return new Response(cachedJson, { status: 200, headers });
+            }
+        }
 
         const providerOrder: Exclude<AIProviderId, 'auto' | 'canonical'>[] = [
             'gemini-search',
@@ -396,7 +567,10 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
             'grok',
             'deepseek',
             'mistral',
+            'workers-ai-gemma',
             'workers-ai',
+            'workers-ai-deepseek',
+            'workers-ai-qwen',
         ];
         const useAutoSearch = body.useGoogleSearch === true || needsLiveWebGrounding(query);
 
@@ -415,29 +589,45 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
 
         const safeAnswer = scrubOutboundText(llmResult?.text || canonical.answer);
         const usedFallback = !llmResult;
+        const responsePayload = JSON.stringify({
+            success: true,
+            provider: usedFallback ? 'canonical' : llmResult!.provider,
+            model: usedFallback ? 'life-republic-canonical-v3' : llmResult!.model,
+            grounded: true,
+            ragContextCount: rag.hits.length,
+            intent: {
+                bhk: rag.intent.detectedBhk,
+                budgetMaxLakhs: rag.intent.budgetMaxLakhs,
+                isReraIntent: rag.intent.isReraIntent,
+            },
+            webGrounding: llmResult?.webGrounding || { enabled: false, searchQueries: [], sources: [] },
+            answer: safeAnswer,
+            matchedClusters: canonical.matchedClusters.map((c) => ({
+                id: c.id,
+                name: c.name,
+                sector: c.sector,
+                price: c.price,
+                rera: c.rera,
+                possession: c.possession,
+                url: `https://life-republic.in/projects/${c.slug}`,
+            })),
+            suggestedLinks: canonical.suggestedLinks,
+            timestamp: new Date().toISOString(),
+        });
 
-        return new Response(
-            JSON.stringify({
-                success: true,
-                provider: usedFallback ? 'canonical' : llmResult!.provider,
-                model: usedFallback ? 'life-republic-canonical-v2' : llmResult!.model,
-                grounded: true,
-                webGrounding: llmResult?.webGrounding || { enabled: false, searchQueries: [], sources: [] },
-                answer: safeAnswer,
-                matchedClusters: canonical.matchedClusters.map((c) => ({
-                    id: c.id,
-                    name: c.name,
-                    sector: c.sector,
-                    price: c.price,
-                    rera: c.rera,
-                    possession: c.possession,
-                    url: `https://life-republic.in/projects/${c.slug}`,
-                })),
-                suggestedLinks: canonical.suggestedLinks,
-                timestamp: new Date().toISOString(),
-            }),
-            { status: 200, headers }
-        );
+        if (cacheReq && edgeCache && !usedFallback) {
+            context.waitUntil(
+                edgeCache.put(
+                    cacheReq,
+                    new Response(responsePayload, {
+                        status: 200,
+                        headers: { 'Content-Type': 'application/json', 'Cache-Control': 'public, max-age=900' },
+                    })
+                ).catch(() => {})
+            );
+        }
+
+        return new Response(responsePayload, { status: 200, headers });
     } catch {
         return new Response(
             JSON.stringify({

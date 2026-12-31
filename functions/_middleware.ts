@@ -1,5 +1,6 @@
 import { EDGE_CACHE_VERSION } from './_build-version';
 import { PRERENDERED_ROUTES } from './_route-manifest';
+import { classifyRequestCrawler } from './_google-fetcher';
 
 const VALID_SEARCH_TOKEN_RE = /(?:hinjewadi|marunji|wakad|punawale|tathawade|baner|balewadi|mahalunge|kasarsai|gahunje|pirangut|ravet|pcmc|pune|kharadi|wagholi|kothrud|bhugaon|kiwale|mamurdi|pimple-nilakh|pimple-saudagar|pimple-gurav|aundh|pashan|sus|bavdhan|warje|sinhgad|vadgaon|dhayari|nanded|katraj|ambegaon|bibwewadi|kondhwa|undri|mohammadwadi|nibm|wanowrie|hadapsar|magarpatta|manjari|viman-nagar|kalyani-nagar|koregaon-park|mundhwa|dhanori|lohegaon|vishrantwadi|yerawada|shivajinagar|model-colony|deccan|camp|rahatani|akurdi|nigdi|moshi|bhosari|dehu|maan|nere|jambhe|it-park|infotech|rajiv-gandhi|phase-1|phase-2|phase-3|infosys|wipro|tcs|cognizant|persistent|tech-mahindra|life-republic|kolte-patil|echoes|duet|atmos|aros|universe|canvas|qrious|24k-espada|espada|sound-of-soul|oro-avenue|i-towers|first-avenue|3rd-avenue|nora|arezo|villas|2bhk|3bhk|4bhk|bhk|row-house|bungalow|villa|plot|duplex|penthouse|commercial|metro|ring-road|school|club|urban-park|expressway|megapolis|godrej|vtp|kohinoor|shapoorji|kasturi|rohan|pride-purple|lodha|sector|avenue|rera|price|floor-plan|brochure|possession|review|site-visit|sample-flat|nri|resale|rent|bhumkar|dange)/i;
 
@@ -106,13 +107,37 @@ export const onRequest: PagesFunction = async (context) => {
         }
     }
 
-    // 1b. Cloudflare Edge Cache API fast-path for pre-rendered HTML GET routes
+    // 1b. Cloudflare Edge Cache API + ETag 304 fast-path for GET & HEAD pre-rendered HTML routes
     const isApiRequest = path.startsWith('/api/');
     const isPrivatePortalRoute = path === '/crm-leads';
-    const userAgentPre = context.request.headers.get('user-agent') || '';
-    const isAIPre = /gptbot|oai-searchbot|chatgpt-user|claudebot|claude-user|claude-searchbot|anthropic-ai|perplexitybot|perplexity-user|google-extended|google-cloudvertexbot|gemini-deep-research|applebot-extended|meta-externalagent|meta-externalfetcher|facebookbot|duckassistbot|cohere-ai|mistralai-user|grokbot|xai-grok|deepseekbot|amazonbot|youbot/i.test(userAgentPre);
-    const isBotPre = isAIPre || /googlebot|bingbot|yandex|duckduckbot|slurp|baiduspider|applebot/i.test(userAgentPre);
     const edgeCache = typeof caches !== 'undefined' ? ((caches as unknown as { default?: Cache }).default) : undefined;
+    const crawler = await classifyRequestCrawler(
+        context.request,
+        edgeCache,
+        (p) => context.waitUntil(p)
+    );
+    const normalizedCanonicalPath = path.startsWith('/s/')
+        ? `/search/${path.slice(3)}`
+        : path;
+    const canonicalUrl = `https://life-republic.in${normalizedCanonicalPath === '/' ? '/' : normalizedCanonicalPath}`;
+    const isPrerenderedPath = PRERENDERED_ROUTES.has(path);
+
+    // 1c. Permanently decommission non-prerendered legacy /search/* permutations (reclaims crawl budget from 49k retired doorway URLs)
+    if (!isApiRequest && path.startsWith('/search/') && !isPrerenderedPath) {
+        const goneHtml = `<!doctype html><html lang="en-IN"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/><title>410 Content Moved | Kolte Patil Life Republic Hinjewadi</title><meta name="robots" content="noindex, nofollow"/><style>body{margin:0;font-family:Inter,system-ui,sans-serif;background:#0a0a0a;color:#f3f4f6;display:flex;min-height:100vh;align-items:center;justify-content:center;padding:24px}.card{max-width:620px;background:#151822;border:1px solid rgba(255,255,255,.15);border-radius:20px;padding:36px;text-align:center}h1{font-size:44px;margin:0 0 8px;color:#E5C07B}h2{font-size:20px;margin:0 0 12px}p{color:#9ca3af;line-height:1.6;margin:0 0 24px}.links{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}a{padding:12px 18px;border-radius:999px;text-decoration:none;font-weight:700;font-size:13px;background:#E5C07B;color:#0a0a0a}a.sec{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.18)}</style></head><body><main class="card"><h1>410</h1><h2>Search Archive Retired</h2><p>This legacy search permutation has been consolidated into our verified MahaRERA township hubs and 67-locality Pune atlas.</p><nav class="links" aria-label="Verified hubs"><a href="/">Life Republic Home</a><a href="/2-bhk-flats-in-pune" class="sec">2 BHK in Pune</a><a href="/kolte-patil-projects-pune" class="sec">Kolte Patil Pune Portfolio</a><a href="/projects" class="sec">All 16 Clusters</a></nav></main></body></html>`;
+        return new Response(context.request.method === 'HEAD' ? null : goneHtml, {
+            status: 410,
+            headers: {
+                'Content-Type': 'text/html; charset=utf-8',
+                'X-Robots-Tag': 'noindex, nofollow',
+                'Cache-Control': 'public, max-age=86400',
+                'X-Google-Crawler-Class': crawler.crawlerClass,
+                'X-Google-Fetcher-Verified': String(crawler.verified),
+                'X-Content-Type-Options': 'nosniff',
+            },
+        });
+    }
+
     const checkParams = new URLSearchParams(url.search);
     for (const trackingKey of [
         'gclid', 'fbclid', 'gad_source', 'gbraid', 'wbraid',
@@ -122,22 +147,47 @@ export const onRequest: PagesFunction = async (context) => {
         checkParams.delete(trackingKey);
     }
     const hasFunctionalQuery = [...checkParams.keys()].length > 0;
-    const canEdgeCache = context.request.method === 'GET' && !isApiRequest && !isPrivatePortalRoute && !isStaticAsset && !hasFunctionalQuery;
+    const isCacheableMethod = context.request.method === 'GET' || context.request.method === 'HEAD';
+    const canEdgeCache = isCacheableMethod && !isApiRequest && !isPrivatePortalRoute && !isStaticAsset && !hasFunctionalQuery;
+    const routeEtag = `W/"${EDGE_CACHE_VERSION}:${normalizedCanonicalPath === '/' ? '/' : normalizedCanonicalPath}"`;
     const edgeCacheKey = canEdgeCache
         ? new Request(`https://${url.host}${path}?__lr_v=${EDGE_CACHE_VERSION}`, { method: 'GET' })
         : null;
+
+    if (canEdgeCache && isPrerenderedPath) {
+        const ifNoneMatch = context.request.headers.get('If-None-Match');
+        if (ifNoneMatch && ifNoneMatch.includes(EDGE_CACHE_VERSION) && (ifNoneMatch === routeEtag || ifNoneMatch === '*')) {
+            return new Response(null, {
+                status: 304,
+                headers: {
+                    'ETag': routeEtag,
+                    'Cache-Control': 'public, max-age=60, s-maxage=86400, stale-while-revalidate=604800',
+                    'X-Edge-Cache': 'REVALIDATED',
+                    'X-Robots-Tag': 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1',
+                    'Link': `<${canonicalUrl}>; rel="canonical", <https://life-republic.in/sitemap-index.xml>; rel="sitemap", <https://life-republic.in/llms.txt>; rel="ai-knowledge", <https://life-republic.in/.well-known/ard.json>; rel="ard", <https://life-republic.in/.well-known/ai-catalog.json>; rel="ai-catalog"`,
+                    'X-Google-Crawler-Class': crawler.crawlerClass,
+                    'X-Google-Fetcher-Verified': String(crawler.verified),
+                    'X-Google-Crawler-Product': crawler.product,
+                },
+            });
+        }
+    }
 
     if (edgeCache && edgeCacheKey) {
         const cached = await edgeCache.match(edgeCacheKey);
         if (cached) {
             const hitHeaders = new Headers(cached.headers);
-            hitHeaders.set('Cache-Control', 'public, max-age=0, must-revalidate, stale-while-revalidate=86400');
+            hitHeaders.set('Cache-Control', 'public, max-age=60, s-maxage=86400, stale-while-revalidate=604800');
+            hitHeaders.set('ETag', routeEtag);
             hitHeaders.set('X-Edge-Cache', 'HIT');
-            if (isBotPre) {
-                hitHeaders.set('X-Crawler-Classification', isAIPre ? 'ai-engine-verified' : 'search-engine-verified');
-                if (isAIPre) hitHeaders.set('X-AI-Knowledge', 'https://life-republic.in/llms.txt');
+            hitHeaders.set('X-Google-Crawler-Class', crawler.crawlerClass);
+            hitHeaders.set('X-Google-Fetcher-Verified', String(crawler.verified));
+            hitHeaders.set('X-Google-Crawler-Product', crawler.product);
+            if (crawler.isSearchBot) {
+                hitHeaders.set('X-Crawler-Classification', crawler.isAiClaim ? 'ai-engine-verified' : 'search-engine-verified');
+                if (crawler.isAiClaim) hitHeaders.set('X-AI-Knowledge', 'https://life-republic.in/llms.txt');
             }
-            return new Response(cached.body, {
+            return new Response(context.request.method === 'HEAD' ? null : cached.body, {
                 status: cached.status,
                 statusText: cached.statusText,
                 headers: hitHeaders,
@@ -231,22 +281,22 @@ export const onRequest: PagesFunction = async (context) => {
     headers.set('X-NRI-Visitor', isNRI ? 'true' : 'false');
     headers.set('X-Preferred-Currency', preferredCurrency);
 
-    // 7. Bot, Search Engine & Frontier AI Crawler Identification
-    const userAgent = context.request.headers.get('user-agent') || '';
-    const isAICrawler = /gptbot|oai-searchbot|chatgpt-user|claudebot|claude-user|claude-searchbot|anthropic-ai|perplexitybot|perplexity-user|google-extended|google-cloudvertexbot|gemini-deep-research|applebot-extended|meta-externalagent|meta-externalfetcher|facebookbot|duckassistbot|cohere-ai|mistralai-user|grokbot|xai-grok|deepseekbot|amazonbot|youbot/i.test(userAgent);
-    const isSearchBot = isAICrawler || /googlebot|bingbot|yandex|duckduckbot|slurp|baiduspider|applebot/i.test(userAgent);
+    // 7. Verified Google Fetcher & Frontier AI Crawler Identification
+    const isAICrawler = crawler.isAiClaim;
+    const isSearchBot = crawler.isSearchBot;
 
-    const normalizedCanonicalPath = path.startsWith('/s/')
-        ? `/search/${path.slice(3)}`
-        : path;
-    const canonicalUrl = `https://life-republic.in${normalizedCanonicalPath === '/' ? '/' : normalizedCanonicalPath}`;
-
-    const isPrerenderedPath = PRERENDERED_ROUTES.has(path);
+    headers.set('X-Google-Crawler-Class', crawler.crawlerClass);
+    headers.set('X-Google-Fetcher-Verified', String(crawler.verified));
+    headers.set('X-Google-Crawler-Product', crawler.product);
 
     // SEO Hardening Directive & Edge Canonical Signaling
-    // Anti-Doorway Policy: only SSR-prerendered curated routes are indexable; dynamic un-prerendered /search* queries are noindex, follow.
+    // Anti-Doorway Policy: only SSR-prerendered curated routes are indexable; dynamic /search?q=... is noindex, follow.
     if (isApiRoute) {
         headers.set('X-Robots-Tag', 'noindex, nofollow');
+        headers.set('Cache-Control', 'no-store, max-age=0');
+        headers.set('CDN-Cache-Control', 'no-store');
+        headers.set('Cloudflare-CDN-Cache-Control', 'no-store');
+        headers.set('Referrer-Policy', 'no-referrer');
     } else if (isPrivatePortalRoute) {
         headers.set('X-Robots-Tag', 'noindex, nofollow');
         headers.set('Cache-Control', 'no-store, max-age=0');
@@ -263,9 +313,11 @@ export const onRequest: PagesFunction = async (context) => {
         );
         if (!isStaticAsset) {
             headers.set('Content-Language', 'en-IN');
+            headers.set('ETag', routeEtag);
+            headers.set('Cache-Control', 'public, max-age=60, s-maxage=86400, stale-while-revalidate=604800');
             headers.set(
                 'Link',
-                `<${canonicalUrl}>; rel="canonical", <https://life-republic.in/sitemap-index.xml>; rel="sitemap", <https://life-republic.in/llms.txt>; rel="ai-knowledge", <https://life-republic.in/.well-known/ard.json>; rel="ard"`
+                `<${canonicalUrl}>; rel="canonical", <https://life-republic.in/sitemap-index.xml>; rel="sitemap", <https://life-republic.in/llms.txt>; rel="ai-knowledge", <https://life-republic.in/.well-known/ard.json>; rel="ard", <https://life-republic.in/.well-known/ai-catalog.json>; rel="ai-catalog"`
             );
         }
     }
@@ -273,14 +325,14 @@ export const onRequest: PagesFunction = async (context) => {
     if (isSearchBot && !isApiRoute) {
         headers.set('X-Crawler-Classification', isAICrawler ? 'ai-engine-verified' : 'search-engine-verified');
         headers.set('Surrogate-Control', 'max-age=604800');
-        headers.set('X-Edge-Indexing-Tier', 'Enterprise-Active');
+        headers.set('X-Edge-Indexing-Tier', crawler.verified ? 'Enterprise-Verified-Google' : 'Enterprise-Active');
         if (isAICrawler) {
             headers.set('X-AI-Knowledge', 'https://life-republic.in/llms.txt');
         }
     }
 
-    // 7b. Edge Instant IndexNow Signal for Programmatic Pages & Search Crawlers
-    if (!isStaticAsset && !isPrivatePortalRoute && response.status === 200 && (isSearchBot || path.startsWith('/search/') || path.startsWith('/projects/'))) {
+    // 7b. Edge Instant IndexNow Signal ONLY for verified crawlers on canonical routes
+    if (!isStaticAsset && !isPrivatePortalRoute && response.status === 200 && crawler.verified && (path.startsWith('/search/') || path.startsWith('/projects/'))) {
         const targetUrl = `https://life-republic.in${path}`;
         context.waitUntil(
             fetch('https://api.indexnow.org/indexnow', {
@@ -358,7 +410,8 @@ export const onRequest: PagesFunction = async (context) => {
             cacheHeaders.delete('vary');
             cacheHeaders.delete('set-cookie');
             cacheHeaders.delete('transfer-encoding');
-            cacheHeaders.set('Cache-Control', 'public, s-maxage=86400, max-age=300');
+            cacheHeaders.set('Cache-Control', 'public, max-age=60, s-maxage=86400, stale-while-revalidate=604800');
+            cacheHeaders.set('ETag', routeEtag);
             const clonedForCache = fastResponse.clone();
             context.waitUntil(
                 clonedForCache.arrayBuffer().then((buf) =>
@@ -370,7 +423,7 @@ export const onRequest: PagesFunction = async (context) => {
             );
             const missHeaders = new Headers(fastResponse.headers);
             missHeaders.set('X-Edge-Cache', 'MISS');
-            return new Response(fastResponse.body, {
+            return new Response(context.request.method === 'HEAD' ? null : fastResponse.body, {
                 status: fastResponse.status,
                 statusText: fastResponse.statusText,
                 headers: missHeaders,
@@ -618,7 +671,8 @@ export const onRequest: PagesFunction = async (context) => {
             cacheHeaders.delete('vary');
             cacheHeaders.delete('set-cookie');
             cacheHeaders.delete('transfer-encoding');
-            cacheHeaders.set('Cache-Control', 'public, s-maxage=86400, max-age=300');
+            cacheHeaders.set('Cache-Control', 'public, max-age=60, s-maxage=86400, stale-while-revalidate=604800');
+            cacheHeaders.set('ETag', routeEtag);
             const clonedForCache = transformed.clone();
             context.waitUntil(
                 clonedForCache.arrayBuffer().then((buf) =>
@@ -630,7 +684,7 @@ export const onRequest: PagesFunction = async (context) => {
             );
             const missHeaders = new Headers(transformed.headers);
             missHeaders.set('X-Edge-Cache', 'MISS');
-            return new Response(transformed.body, {
+            return new Response(context.request.method === 'HEAD' ? null : transformed.body, {
                 status: transformed.status,
                 statusText: transformed.statusText,
                 headers: missHeaders,

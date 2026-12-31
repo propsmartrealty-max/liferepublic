@@ -63,9 +63,15 @@ export const TownshipAgent: React.FC<{ defaultOpen?: boolean }> = ({ defaultOpen
     }, [messages, isTyping]);
 
     useEffect(() => {
-        const handleOpen = () => setIsOpen(true);
-        window.addEventListener('open-sovereign-ai', handleOpen);
-        return () => window.removeEventListener('open-sovereign-ai', handleOpen);
+        const handleOpen = (evt: Event) => {
+            setIsOpen(true);
+            const detail = (evt as CustomEvent<{ query?: string }>).detail;
+            if (detail?.query && detail.query.trim()) {
+                setInput(detail.query.trim());
+            }
+        };
+        window.addEventListener('open-sovereign-ai', handleOpen as EventListener);
+        return () => window.removeEventListener('open-sovereign-ai', handleOpen as EventListener);
     }, []);
 
     const handleSend = async (forcedQuery?: string) => {

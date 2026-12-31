@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Search, X, Command, ArrowRight, Sparkles, MapPin, Building, Info } from 'lucide-react';
+import { Search, X, Command, ArrowRight, Sparkles, MapPin, Building, Info, FileText, HelpCircle, BookOpen } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { searchSynthesis, type SearchResult } from '../../lib/search-synthesis';
 import { personalizationStore } from '../../lib/personalizationStore';
@@ -16,11 +16,13 @@ export const NeuralSearch: React.FC<{ isOpen: boolean; onClose: () => void }> = 
     const history = personalizationStore.getHistory();
 
     useEffect(() => {
-        if (isOpen) {
-            setTimeout(() => inputRef.current?.focus(), 100);
+        if (!isOpen) return;
+        const timer = window.setTimeout(() => {
             setQuery('');
             setResults([]);
-        }
+            inputRef.current?.focus();
+        }, 60);
+        return () => window.clearTimeout(timer);
     }, [isOpen]);
 
     useEffect(() => {
@@ -101,15 +103,23 @@ export const NeuralSearch: React.FC<{ isOpen: boolean; onClose: () => void }> = 
                                         >
                                             <div className={`p-3 rounded-xl ${idx === selectedIndex ? 'bg-[#202124] text-white' : 'bg-[#F8F9FA] text-[#5F6368] border border-gray-200'}`}>
                                                 {result.type === 'project' && <Building size={20} />}
-                                                {result.type === 'sector' && <MapPin size={20} />}
-                                                {result.type === 'config' && <Sparkles size={20} />}
-                                                {(result.type === 'avenue' || result.type === 'locality') && <Info size={20} />}
+                                                {(result.type === 'sector' || result.type === 'locality') && <MapPin size={20} />}
+                                                {(result.type === 'config' || result.type === 'hub' || result.type === 'amenity') && <Sparkles size={20} />}
+                                                {(result.type === 'artifact' || result.type === 'report') && <FileText size={20} />}
+                                                {result.type === 'faq' && <HelpCircle size={20} />}
+                                                {result.type === 'blog' && <BookOpen size={20} />}
+                                                {result.type === 'avenue' && <Info size={20} />}
                                             </div>
-                                            <div className="flex-1">
-                                                <h4 className="font-bold text-[#202124] transition-colors">
-                                                    {result.title}
-                                                </h4>
-                                                <p className="text-xs text-[#5F6368]">{result.subtitle}</p>
+                                            <div className="flex-1 min-w-0">
+                                                <div className="flex items-center gap-2">
+                                                    <h4 className="font-bold text-[#202124] transition-colors truncate">
+                                                        {result.title}
+                                                    </h4>
+                                                    <span className="shrink-0 px-2 py-0.5 rounded bg-gray-100 text-[#5F6368] text-[9px] font-bold uppercase tracking-wider">
+                                                        {result.type}
+                                                    </span>
+                                                </div>
+                                                <p className="text-xs text-[#5F6368] line-clamp-1">{result.subtitle}</p>
                                             </div>
                                             <ArrowRight className={`text-[#202124] transition-all ${idx === selectedIndex ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-4'}`} size={16} />
                                         </button>
@@ -184,7 +194,7 @@ export const NeuralSearch: React.FC<{ isOpen: boolean; onClose: () => void }> = 
                             </div>
                             <div className="flex items-center gap-1">
                                 <Sparkles size={10} className="rainbow-text-clip font-bold" />
-                                Neural Search v1.0
+                                {results[0]?.neuralMode === 'hybrid-neural' ? 'BGE Neural Rerank Active' : 'Enterprise Grounded Search v2.0'}
                             </div>
                         </div>
                     </motion.div>

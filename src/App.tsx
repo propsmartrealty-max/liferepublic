@@ -178,6 +178,9 @@ function App() {
     if (!sessionStorage.getItem('lr_entry_page')) {
       sessionStorage.setItem('lr_entry_page', window.location.pathname);
     }
+    if ('modelContext' in navigator) {
+      void import('./utils/webmcp').then((m) => m.registerWebMcpTools());
+    }
     const activateOverlays = () => {
       startTransition(() => {
         setIsFinePointer(window.matchMedia('(pointer: fine)').matches);

@@ -273,7 +273,12 @@ const ContactForm: React.FC = () => {
     }
 
     return (
-        <form className="space-y-8 bg-[#0F1115] p-8 md:p-12 rounded-[2rem] border border-white/10 shadow-2xl relative overflow-hidden" onSubmit={handleSubmit}>
+        <form
+            className="space-y-8 bg-[#0F1115] p-8 md:p-12 rounded-[2rem] border border-white/10 shadow-2xl relative overflow-hidden"
+            onSubmit={handleSubmit}
+            toolname="contact_life_republic_sales"
+            tooldescription="Send an official buyer enquiry, cluster availability request, or site visit request to Kolte Patil Life Republic Hinjewadi."
+        >
             <input type="text" name="_honey" value={formData._hp} onChange={e => setFormData({ ...formData, _hp: e.target.value })} style={{ display: 'none' }} tabIndex={-1} autoComplete="off" />
             <div className="absolute top-0 right-0 w-64 h-64 bg-accent/10 blur-[100px] pointer-events-none rounded-full"></div>
             
@@ -281,6 +286,7 @@ const ContactForm: React.FC = () => {
                 <div className="relative group">
                     <input
                         id="contact-name" required type="text" placeholder=" "
+                        toolparamdescription="Full name of the prospective buyer"
                         className="peer w-full bg-transparent border-b border-white/20 py-3 text-white focus:outline-none focus:border-accent transition-colors placeholder-transparent"
                         value={formData.name} onChange={e => setFormData({ ...formData, name: e.target.value })}
                     />
@@ -291,6 +297,7 @@ const ContactForm: React.FC = () => {
                 <div className="relative group">
                     <input
                         id="contact-phone" required type="tel" pattern="[+0-9\s\-]{10,16}" title="Enter a valid 10-digit mobile number" placeholder=" "
+                        toolparamdescription="10-digit contact mobile number"
                         className="peer w-full bg-transparent border-b border-white/20 py-3 text-white focus:outline-none focus:border-accent transition-colors placeholder-transparent"
                         value={formData.phone} onChange={e => setFormData({ ...formData, phone: e.target.value })}
                     />

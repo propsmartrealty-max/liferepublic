@@ -3,7 +3,6 @@ import { BrainCircuit } from 'lucide-react';
 import { Navbar } from './Navbar';
 import { Footer } from './Footer';
 import { FloatingContact } from '../ui/FloatingContact';
-import { WhatsAppWidget } from '../ui/WhatsAppWidget';
 import { Breadcrumbs } from '../seo/Breadcrumbs';
 import { NRIBar } from '../ui/NRIBar';
 
@@ -27,7 +26,7 @@ export const Layout: React.FC<LayoutProps> = ({ children, ariaLabel }) => {
   const [exitIntentMounted, setExitIntentMounted] = useState(false);
 
   useEffect(() => {
-    const handleEnquiryOpen = (e: any) => {
+    const handleEnquiryOpen = (e: CustomEvent<{ project?: string; projectName?: string; cluster?: string; type?: string; source?: string }>) => {
         const proj = e.detail?.project || e.detail?.projectName || e.detail?.cluster;
         const typ = e.detail?.type || e.detail?.source || 'Priority Site Visit';
         setEnquiryProject(proj);
@@ -40,8 +39,9 @@ export const Layout: React.FC<LayoutProps> = ({ children, ariaLabel }) => {
         setAgentMounted(true);
     };
 
-    window.addEventListener('open-enquiry-modal', handleEnquiryOpen as any);
+    window.addEventListener('open-enquiry-modal', handleEnquiryOpen as EventListener);
     window.addEventListener('open-neural-search', handleSearchOpen);
+    window.addEventListener('open-command-palette', handleSearchOpen);
     window.addEventListener('open-sovereign-ai', handleAgentOpen);
 
     let exitTimer: number | undefined;
@@ -68,8 +68,9 @@ export const Layout: React.FC<LayoutProps> = ({ children, ariaLabel }) => {
     return () => {
       if (exitTimer) window.clearTimeout(exitTimer);
       window.removeEventListener('mousemove', onPointerMove);
-      window.removeEventListener('open-enquiry-modal', handleEnquiryOpen);
+      window.removeEventListener('open-enquiry-modal', handleEnquiryOpen as EventListener);
       window.removeEventListener('open-neural-search', handleSearchOpen);
+      window.removeEventListener('open-command-palette', handleSearchOpen);
       window.removeEventListener('open-sovereign-ai', handleAgentOpen);
       window.removeEventListener('keydown', handleKeyDown);
     };

@@ -4,11 +4,18 @@ import { RERA_REGISTRY } from '../../data/rera';
 import { Facebook, Instagram, Twitter, Linkedin, Phone, MapPin, ArrowUpRight } from 'lucide-react';
 import { pseoSlugs, pseoRegistry } from '../../data/pseo-registry';
 import { seoClusters } from '../../data/seo-clusters';
-import { EnquiryModal } from '../ui/EnquiryModal';
 import { KeywordEcosystem } from '../seo/KeywordEcosystem';
 
 export const Footer: React.FC = () => {
-    const [isEnquiryOpen, setIsEnquiryOpen] = React.useState(false);
+    const openEnquiryModal = () => {
+        if (typeof window !== 'undefined') {
+            window.dispatchEvent(
+                new CustomEvent('open-enquiry-modal', {
+                    detail: { project: 'Life Republic Township', type: 'VIP Site Visit & Callback' },
+                })
+            );
+        }
+    };
 
     return (
         <>
@@ -172,7 +179,7 @@ export const Footer: React.FC = () => {
                                 <div>
                                     <p className="text-[#202124] font-medium">Sales Desk & Site Visits</p>
                                     <button 
-                                        onClick={() => setIsEnquiryOpen(true)}
+                                        onClick={openEnquiryModal}
                                         className="text-sm text-[#4B5563] hover:text-[#202124] font-bold transition-colors cursor-pointer"
                                     >
                                         Schedule Free VIP Cab & Visit
@@ -302,11 +309,6 @@ export const Footer: React.FC = () => {
             </div>
             
         </footer>
-        <EnquiryModal 
-            isOpen={isEnquiryOpen} 
-            onClose={() => setIsEnquiryOpen(false)} 
-            projectName="Request Callback"
-        />
         </>
     );
 };

@@ -124,7 +124,12 @@ export const ExitIntentOffer: React.FC = () => {
                             Enter your details to receive the digital brochure and current price list instantly on WhatsApp.
                         </p>
                         
-                        <form onSubmit={handleSubmit} className="space-y-8 max-w-md">
+                        <form
+                            onSubmit={handleSubmit}
+                            className="space-y-8 max-w-md"
+                            toolname="request_life_republic_price_list"
+                            tooldescription="Request the 2026 Life Republic Township price list and digital brochure."
+                        >
                             <input type="text" name="_honey" style={{ display: 'none' }} tabIndex={-1} autoComplete="off" />
                             {/* Floating Label Input - Name */}
                             <div className="relative group">

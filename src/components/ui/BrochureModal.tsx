@@ -117,27 +117,32 @@ export const BrochureModal: React.FC<BrochureModalProps> = ({ isOpen, onClose, p
                                         <p className="text-white/50 text-sm">Access the official master plan for {projectName}.</p>
                                     </div>
                                     
-                                    <form onSubmit={handleSubmit} className="space-y-8">
+                                    <form
+                                        onSubmit={handleSubmit}
+                                        className="space-y-8"
+                                        toolname="download_life_republic_brochure"
+                                        tooldescription="Request the official PDF brochure and master plan for Kolte Patil Life Republic Hinjewadi."
+                                    >
                                         <input type="text" name="_honey" style={{ display: 'none' }} tabIndex={-1} autoComplete="off" />
                                         <input type="hidden" name="source" value={`${projectName} - Brochure Download`} />
 
                                         {/* Floating Label Inputs */}
                                         <div className="relative group">
-                                            <input required type="text" name="name" id="b_name" placeholder=" " className="peer w-full bg-transparent border-b border-white/20 py-3 text-white text-base focus:outline-none focus:border-accent transition-colors placeholder-transparent" />
+                                            <input required type="text" name="name" id="b_name" placeholder=" " toolparamdescription="Buyer full name" className="peer w-full bg-transparent border-b border-white/20 py-3 text-white text-base focus:outline-none focus:border-accent transition-colors placeholder-transparent" />
                                             <label htmlFor="b_name" className="absolute left-0 top-3 text-white/40 text-base transition-all peer-placeholder-shown:text-base peer-placeholder-shown:top-3 peer-focus:-top-4 peer-focus:text-[10px] peer-focus:text-accent peer-focus:uppercase peer-focus:tracking-widest peer-valid:-top-4 peer-valid:text-[10px] peer-valid:text-white/40 peer-valid:uppercase peer-valid:tracking-widest cursor-text">
                                                 Full Name *
                                             </label>
                                         </div>
 
                                         <div className="relative group">
-                                            <input required type="tel" pattern="[+0-9\s\-]{10,16}" title="Enter a valid 10-digit mobile number (with or without +91)" name="phone" id="b_phone" placeholder=" " className="peer w-full bg-transparent border-b border-white/20 py-3 text-white text-base focus:outline-none focus:border-accent transition-colors placeholder-transparent" />
+                                            <input required type="tel" pattern="[+0-9\s\-]{10,16}" title="Enter a valid 10-digit mobile number (with or without +91)" name="phone" id="b_phone" placeholder=" " toolparamdescription="Buyer phone number" className="peer w-full bg-transparent border-b border-white/20 py-3 text-white text-base focus:outline-none focus:border-accent transition-colors placeholder-transparent" />
                                             <label htmlFor="b_phone" className="absolute left-0 top-3 text-white/40 text-base transition-all peer-placeholder-shown:text-base peer-placeholder-shown:top-3 peer-focus:-top-4 peer-focus:text-[10px] peer-focus:text-accent peer-focus:uppercase peer-focus:tracking-widest peer-valid:-top-4 peer-valid:text-[10px] peer-valid:text-white/40 peer-valid:uppercase peer-valid:tracking-widest cursor-text">
                                                 Phone Number *
                                             </label>
                                         </div>
 
                                         <div className="relative group">
-                                            <input required type="email" name="email" id="b_email" placeholder=" " className="peer w-full bg-transparent border-b border-white/20 py-3 text-white text-base focus:outline-none focus:border-accent transition-colors placeholder-transparent" />
+                                            <input required type="email" name="email" id="b_email" placeholder=" " toolparamdescription="Buyer email address for digital brochure delivery" className="peer w-full bg-transparent border-b border-white/20 py-3 text-white text-base focus:outline-none focus:border-accent transition-colors placeholder-transparent" />
                                             <label htmlFor="b_email" className="absolute left-0 top-3 text-white/40 text-base transition-all peer-placeholder-shown:text-base peer-placeholder-shown:top-3 peer-focus:-top-4 peer-focus:text-[10px] peer-focus:text-accent peer-focus:uppercase peer-focus:tracking-widest peer-valid:-top-4 peer-valid:text-[10px] peer-valid:text-white/40 peer-valid:uppercase peer-valid:tracking-widest cursor-text">
                                                 Email Address *
                                             </label>

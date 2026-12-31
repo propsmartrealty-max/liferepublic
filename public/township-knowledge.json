@@ -19,11 +19,14 @@
   "endpoints": {
     "aiChat": "https://life-republic.in/api/ai-chat",
     "search": "https://life-republic.in/api/search",
+    "mcp": "https://life-republic.in/api/mcp",
+    "googleFetcher": "https://life-republic.in/api/google-fetcher",
     "leads": "https://life-republic.in/api/leads",
     "llmsTxt": "https://life-republic.in/llms.txt",
     "llmsFullTxt": "https://life-republic.in/llms-full.txt",
     "aiCatalog": "https://life-republic.in/.well-known/ai-catalog.json",
     "ardManifest": "https://life-republic.in/.well-known/ard.json",
+    "agentCard": "https://life-republic.in/.well-known/agent-card.json",
     "sitemapIndex": "https://life-republic.in/sitemap-index.xml",
     "sitemap": "https://life-republic.in/sitemap.xml",
     "sitemapImages": "https://life-republic.in/sitemap-images.xml",
@@ -34,23 +37,51 @@
     {
       "id": "auto",
       "label": "Auto Ensemble Router",
-      "modelName": "multi-model-grounded-v2",
+      "modelName": "enterprise-grounded-ensemble-v3",
       "vendor": "Life Republic Edge AI",
-      "role": "Routes across Gemini Google Search Grounding & active models with canonical fallback"
+      "role": "BGE cross-encoder RAG routing across Gemini Search Grounding & Workers AI models"
     },
     {
       "id": "gemini-search",
-      "label": "Gemini + Google Search Grounding",
-      "modelName": "gemini-2.5-flash (google_search)",
+      "label": "Gemini 2.5 + Google Search Grounding",
+      "modelName": "gemini-2.5-flash (google_search + url_context)",
       "vendor": "Google DeepMind / Web Search",
-      "role": "Live Google Search grounded reasoning for Pune infrastructure, Metro Line 3 & Kolte Patil Pune portfolio"
+      "role": "Live Google Search & URL context grounded reasoning for Pune infrastructure, Metro Line 3 & Kolte Patil portfolio"
     },
     {
       "id": "gemini",
-      "label": "Google Gemini",
+      "label": "Google Gemini 2.5",
       "modelName": "gemini-2.5-flash",
       "vendor": "Google DeepMind",
       "role": "Primary fast reasoning & multimodal real-estate synthesis"
+    },
+    {
+      "id": "workers-ai-gemma",
+      "label": "Google Gemma 4 (Edge AI)",
+      "modelName": "@cf/google/gemma-4-26b-a4b-it",
+      "vendor": "Cloudflare Workers AI / Google",
+      "role": "Edge-hosted Gemma 4 26B with zero external latency"
+    },
+    {
+      "id": "workers-ai",
+      "label": "Meta Llama 3.3 70B (Edge AI)",
+      "modelName": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+      "vendor": "Cloudflare Workers AI / Meta",
+      "role": "High-throughput 70B FP8 edge synthesis grounded on BGE RAG context"
+    },
+    {
+      "id": "workers-ai-deepseek",
+      "label": "DeepSeek v4.1 Flash (Edge AI)",
+      "modelName": "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
+      "vendor": "Cloudflare Workers AI / DeepSeek",
+      "role": "Fast carpet-area & ROI comparison synthesis at the edge"
+    },
+    {
+      "id": "workers-ai-qwen",
+      "label": "Qwen 3.8 27B (Edge AI)",
+      "modelName": "@cf/qwen/qwen3.8-27b",
+      "vendor": "Cloudflare Workers AI / Qwen",
+      "role": "Multilingual & analytical real-estate comparison reasoning"
     },
     {
       "id": "openai",
@@ -82,7 +113,7 @@
     },
     {
       "id": "deepseek",
-      "label": "DeepSeek",
+      "label": "DeepSeek Cloud",
       "modelName": "deepseek-chat",
       "vendor": "DeepSeek",
       "role": "Cost-sheet & carpet-area breakdown synthesis"
@@ -95,16 +126,9 @@
       "role": "European / NRI multilingual buyer assistance"
     },
     {
-      "id": "workers-ai",
-      "label": "Cloudflare Workers AI",
-      "modelName": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
-      "vendor": "Cloudflare Edge / Meta Llama",
-      "role": "Zero-egress edge inference inside Cloudflare network"
-    },
-    {
       "id": "canonical",
       "label": "Canonical Township Engine",
-      "modelName": "life-republic-canonical-v2",
+      "modelName": "life-republic-canonical-v3",
       "vendor": "Kolte Patil Life Republic Knowledge Base",
       "role": "Zero-latency deterministic grounded engine over all 16 MahaRERA clusters"
     }
