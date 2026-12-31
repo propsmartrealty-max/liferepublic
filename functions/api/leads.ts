@@ -1,10 +1,12 @@
 import {
     buildApiHeaders,
     cleanTextField,
+    hashClientIp,
     isPlausibleEmail,
     isValidPhoneDigits,
     normalizePhoneDigits,
     readBoundedJson,
+    recordLeadAudit,
     resolveCorsOrigin,
     verifySameOriginRequest,
 } from '../_security';
@@ -78,11 +80,87 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
             });
         }
 
-        const leadUid = `lr_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 7)}`;
         const timestamp = new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' });
+        const ipHash = await hashClientIp(
+            context.request,
+            context.env?.LEADS_ADMIN_TOKEN || 'lr-d1-ip-salt-2026'
+        );
+
+        // Pre-flight database rate-limiting and replay deduplication (non-blocking if D1 quota tight)
+        if (context.env?.DB) {
+            try {
+                if (ipHash !== 'unknown') {
+                    const rateRow = await context.env.DB.prepare(
+                        `SELECT COUNT(*) AS cnt FROM leads WHERE ip_hash = ?1 AND created_at >= datetime('now', '-10 minutes')`
+                    )
+                        .bind(ipHash)
+                        .first<{ cnt?: number }>();
+                    if (Number(rateRow?.cnt || 0) >= 5) {
+                        context.waitUntil(
+                            recordLeadAudit(context.env.DB, {
+                                action: 'RATE_LIMIT_BLOCK',
+                                actorIpHash: ipHash,
+                                details: `Blocked burst (>5/10m) for cluster ${cluster}`,
+                            })
+                        );
+                        return new Response(
+                            JSON.stringify({
+                                success: false,
+                                error: 'Too many submissions in a short window. Please try again in a few minutes or connect on WhatsApp.',
+                            }),
+                            { status: 429, headers: { ...headers, 'Retry-After': '600' } }
+                        );
+                    }
+                }
+
+                const existing = await context.env.DB.prepare(
+                    `SELECT id, lead_uid FROM leads
+                     WHERE phone = ?1 AND LOWER(COALESCE(project_id, '')) = LOWER(?2)
+                       AND created_at >= datetime('now', '-5 minutes')
+                     ORDER BY id DESC LIMIT 1`
+                )
+                    .bind(cleanPhone, cluster)
+                    .first<{ id?: number; lead_uid?: string }>();
+
+                if (existing?.lead_uid) {
+                    context.waitUntil(
+                        recordLeadAudit(context.env.DB, {
+                            action: 'DEDUP_SKIP',
+                            leadId: existing.id ?? null,
+                            leadUid: existing.lead_uid,
+                            actorIpHash: ipHash,
+                            details: `Deduplicated repeat submission within 5m for ${cluster}`,
+                        })
+                    );
+                    return new Response(
+                        JSON.stringify({
+                            success: true,
+                            deduplicated: true,
+                            message: 'Lead already received and queued.',
+                            leadUid: existing.lead_uid,
+                            dispatched: true,
+                            channels: {
+                                d1: true,
+                                cfEmail: false,
+                                googleSheet: false,
+                                appsScriptEmail: false,
+                                web3Forms: false,
+                                email: true,
+                            },
+                            timestamp,
+                        }),
+                        { status: 200, headers }
+                    );
+                }
+            } catch {
+                // Allow lead delivery to continue even if pre-flight check errors
+            }
+        }
+
+        const leadUid = `lr_${Date.now().toString(36)}_${crypto.randomUUID().replace(/-/g, '').slice(0, 10)}`;
 
         // Dispatch in parallel:
-        // 1. Cloudflare D1 persistence (lr-d1-db)
+        // 1. Cloudflare D1 persistence (lr-d1-db + immutable audit log)
         // 2. First-party Cloudflare Email Routing Worker (EMAIL_RELAY -> propsmartrealty@gmail.com)
         // 3. Google Apps Script CRM + MailApp Gmail alert (when GOOGLE_APPS_SCRIPT_SECRET configured)
         // 4. Web3Forms backup dispatch (and clear error telemetry if any relay fails)
@@ -95,24 +173,44 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
             const richProjectContext = `${cluster} [${configuration} | ${enquiryType}]`;
             const richMessage = `${message} (Source: ${source} | URL: ${safeUrl} | UID: ${leadUid})`;
             try {
-                await context.env.DB.prepare(
-                    `INSERT INTO leads (name, phone, email, project_id, configuration, enquiry_type, source, page_url, lead_uid, message, status)
-                     VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, 'New')`
+                const insertRes = await context.env.DB.prepare(
+                    `INSERT INTO leads (name, phone, email, project_id, configuration, enquiry_type, source, page_url, lead_uid, message, status, ip_hash, updated_at)
+                     VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, 'New', ?11, CURRENT_TIMESTAMP)`
                 )
-                    .bind(name, cleanPhone, email || 'Not Provided', cluster, configuration, enquiryType, source, safeUrl, leadUid, message)
+                    .bind(name, cleanPhone, email || 'Not Provided', cluster, configuration, enquiryType, source, safeUrl, leadUid, message, ipHash)
                     .run();
+                const insertedId = Number(insertRes.meta?.last_row_id || 0) || null;
+                context.waitUntil(
+                    recordLeadAudit(context.env.DB, {
+                        action: 'CREATE',
+                        leadId: insertedId,
+                        leadUid,
+                        actorIpHash: ipHash,
+                        details: `Created lead for ${cluster} (${configuration}) via ${source}`,
+                    })
+                );
                 return true;
             } catch {
                 try {
                     await context.env.DB.prepare(
-                        `INSERT INTO leads (name, phone, email, project_id, message, status)
-                         VALUES (?1, ?2, ?3, ?4, ?5, 'New')`
+                        `INSERT INTO leads (name, phone, email, project_id, configuration, enquiry_type, source, page_url, lead_uid, message, status)
+                         VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, 'New')`
                     )
-                        .bind(name, cleanPhone, email || 'Not Provided', richProjectContext, richMessage)
+                        .bind(name, cleanPhone, email || 'Not Provided', cluster, configuration, enquiryType, source, safeUrl, leadUid, message)
                         .run();
                     return true;
                 } catch {
-                    return false;
+                    try {
+                        await context.env.DB.prepare(
+                            `INSERT INTO leads (name, phone, email, project_id, message, status)
+                             VALUES (?1, ?2, ?3, ?4, ?5, 'New')`
+                        )
+                            .bind(name, cleanPhone, email || 'Not Provided', richProjectContext, richMessage)
+                            .run();
+                        return true;
+                    } catch {
+                        return false;
+                    }
                 }
             }
         };

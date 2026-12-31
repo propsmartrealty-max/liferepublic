@@ -86,11 +86,81 @@ export async function readBoundedJson(
 
 export function cleanTextField(value: unknown, maxLen: number): string {
     if (typeof value !== 'string') return '';
-    return value
-        .replace(/[\r\n\t\x00-\x1F\x7F]+/g, ' ')
-        .replace(/\s+/g, ' ')
-        .trim()
-        .slice(0, maxLen);
+    let sanitized = '';
+    for (let i = 0; i < value.length; i++) {
+        const code = value.charCodeAt(i);
+        sanitized += code < 32 || code === 127 ? ' ' : value[i];
+    }
+    return sanitized.replace(/\s+/g, ' ').trim().slice(0, maxLen);
+}
+
+export async function constantTimeCompare(a: string, b: string): Promise<boolean> {
+    if (!a || !b) return false;
+    const enc = new TextEncoder();
+    const [hashA, hashB] = await Promise.all([
+        crypto.subtle.digest('SHA-256', enc.encode(a)),
+        crypto.subtle.digest('SHA-256', enc.encode(b)),
+    ]);
+    const viewA = new Uint8Array(hashA);
+    const viewB = new Uint8Array(hashB);
+    let diff = 0;
+    for (let i = 0; i < viewA.length; i++) {
+        diff |= viewA[i] ^ viewB[i];
+    }
+    return diff === 0;
+}
+
+export async function hashClientIp(request: Request, salt: string): Promise<string> {
+    const rawIp =
+        request.headers.get('CF-Connecting-IP') ||
+        (request.headers.get('X-Forwarded-For') || '').split(',')[0].trim();
+    if (!rawIp) return 'unknown';
+    const digest = await crypto.subtle.digest(
+        'SHA-256',
+        new TextEncoder().encode(`${rawIp}|${salt}`)
+    );
+    return Array.from(new Uint8Array(digest))
+        .slice(0, 16)
+        .map((b) => b.toString(16).padStart(2, '0'))
+        .join('');
+}
+
+export function csvSafeCell(val: unknown): string {
+    let s = cleanTextField(String(val ?? ''), 1000);
+    if (/^[=+\-@\t\r]/.test(s)) {
+        s = `'${s}`;
+    }
+    return `"${s.replace(/"/g, '""')}"`;
+}
+
+export async function recordLeadAudit(
+    db: D1Database | undefined,
+    entry: {
+        action: string;
+        leadId?: number | null;
+        leadUid?: string | null;
+        actorIpHash?: string | null;
+        details?: string;
+    }
+): Promise<void> {
+    if (!db) return;
+    try {
+        await db
+            .prepare(
+                `INSERT INTO lead_audit_log (action, lead_id, lead_uid, actor_ip_hash, details)
+                 VALUES (?1, ?2, ?3, ?4, ?5)`
+            )
+            .bind(
+                cleanTextField(entry.action, 48),
+                entry.leadId ?? null,
+                entry.leadUid ? cleanTextField(entry.leadUid, 80) : null,
+                entry.actorIpHash ? cleanTextField(entry.actorIpHash, 40) : null,
+                entry.details ? cleanTextField(entry.details, 240) : null
+            )
+            .run();
+    } catch {
+        // Never allow audit logging failures or daily free-tier limits to break request handling
+    }
 }
 
 export function normalizePhoneDigits(value: unknown): string {

@@ -1,4 +1,16 @@
-import { buildApiHeaders, cleanTextField, readBoundedJson, resolveCorsOrigin } from '../_security';
+import {
+    buildApiHeaders,
+    cleanTextField,
+    constantTimeCompare,
+    csvSafeCell,
+    hashClientIp,
+    readBoundedJson,
+    recordLeadAudit,
+    resolveCorsOrigin,
+} from '../_security';
+
+const SAFE_LEAD_COLUMNS =
+    'id, created_at, lead_uid, name, phone, email, project_id, configuration, enquiry_type, source, page_url, message, status';
 
 interface Env {
     DB?: D1Database;
@@ -35,21 +47,13 @@ interface LeadRow extends Record<string, unknown> {
     status?: string;
 }
 
-function constantTimeEquals(a: string, b: string): boolean {
-    if (!a || a.length !== b.length) return false;
-    let diff = 0;
-    for (let i = 0; i < a.length; i++) {
-        diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
-    }
-    return diff === 0;
-}
-
-function csvEscape(val: unknown): string {
-    const s = String(val ?? '').replace(/"/g, '""');
-    return `"${s}"`;
-}
-
-function authenticateAdmin(request: Request, env: Env | undefined, headers: HeadersInit): Response | null {
+async function authenticateAdmin(
+    request: Request,
+    env: Env | undefined,
+    headers: HeadersInit,
+    actorIpHash: string,
+    waitUntil?: (p: Promise<unknown>) => void
+): Promise<Response | null> {
     const expectedToken = env?.LEADS_ADMIN_TOKEN || '';
     if (!expectedToken) {
         return new Response(
@@ -61,9 +65,40 @@ function authenticateAdmin(request: Request, env: Env | undefined, headers: Head
         );
     }
 
+    if (env?.DB && actorIpHash !== 'unknown') {
+        try {
+            const failRow = await env.DB.prepare(
+                `SELECT COUNT(*) AS cnt FROM lead_audit_log WHERE action = 'ADMIN_AUTH_FAIL' AND actor_ip_hash = ?1 AND created_at >= datetime('now', '-15 minutes')`
+            )
+                .bind(actorIpHash)
+                .first<{ cnt?: number }>();
+            if (Number(failRow?.cnt || 0) >= 10) {
+                return new Response(
+                    JSON.stringify({
+                        success: false,
+                        error: 'Too many failed authentication attempts. Please retry in 15 minutes.',
+                    }),
+                    { status: 429, headers: { ...headers, 'Retry-After': '900' } }
+                );
+            }
+        } catch {
+            // Continue auth verification if audit table check fails
+        }
+    }
+
     const authHeader = request.headers.get('Authorization') || '';
     const bearer = authHeader.startsWith('Bearer ') ? authHeader.slice(7).trim() : '';
-    if (!constantTimeEquals(bearer, expectedToken)) {
+    const isValid = await constantTimeCompare(bearer, expectedToken);
+    if (!isValid) {
+        if (env?.DB) {
+            const auditPromise = recordLeadAudit(env.DB, {
+                action: 'ADMIN_AUTH_FAIL',
+                actorIpHash,
+                details: 'Rejected invalid bearer token on /api/leads-export',
+            });
+            if (waitUntil) waitUntil(auditPromise);
+            else await auditPromise;
+        }
         return new Response(JSON.stringify({ success: false, error: 'Unauthorized' }), {
             status: 401,
             headers,
@@ -137,7 +172,17 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
     const corsOrigin = resolveCorsOrigin(context.request, false);
     const headers = buildApiHeaders(corsOrigin, 'GET, POST, OPTIONS');
 
-    const authError = authenticateAdmin(context.request, context.env, headers);
+    const actorIpHash = await hashClientIp(
+        context.request,
+        context.env?.LEADS_ADMIN_TOKEN || 'lr-d1-ip-salt-2026'
+    );
+    const authError = await authenticateAdmin(
+        context.request,
+        context.env,
+        headers,
+        actorIpHash,
+        (p) => context.waitUntil(p)
+    );
     if (authError) return authError;
 
     const db = context.env!.DB!;
@@ -151,7 +196,10 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
     let allRows: LeadRow[] = [];
     let servedFrom: 'd1' | 'google_sheets_fallback' = 'd1';
     try {
-        const rowsResult = await db.prepare(`SELECT * FROM leads ORDER BY id DESC LIMIT ?1`).bind(limit).all();
+        const rowsResult = await db
+            .prepare(`SELECT ${SAFE_LEAD_COLUMNS} FROM leads ORDER BY id DESC LIMIT ?1`)
+            .bind(limit)
+            .all();
         allRows = (rowsResult.results || []) as LeadRow[];
     } catch (err) {
         const sheetRows = await fetchLeadsFromAppsScript(context.env);
@@ -215,8 +263,15 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
         ];
         const lines = [
             columns.join(','),
-            ...rows.map((r) => columns.map((c) => csvEscape(r[c])).join(',')),
+            ...rows.map((r) => columns.map((c) => csvSafeCell(r[c])).join(',')),
         ];
+        context.waitUntil(
+            recordLeadAudit(db, {
+                action: 'EXPORT_CSV',
+                actorIpHash,
+                details: `Exported ${rows.length} rows (filter=${statusFilter || 'ALL'})`,
+            })
+        );
         return new Response(lines.join('\r\n'), {
             status: 200,
             headers: {
@@ -256,7 +311,17 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
     const corsOrigin = resolveCorsOrigin(context.request, false);
     const headers = buildApiHeaders(corsOrigin, 'GET, POST, OPTIONS');
 
-    const authError = authenticateAdmin(context.request, context.env, headers);
+    const actorIpHash = await hashClientIp(
+        context.request,
+        context.env?.LEADS_ADMIN_TOKEN || 'lr-d1-ip-salt-2026'
+    );
+    const authError = await authenticateAdmin(
+        context.request,
+        context.env,
+        headers,
+        actorIpHash,
+        (p) => context.waitUntil(p)
+    );
     if (authError) return authError;
 
     const parsed = await readBoundedJson(context.request, 32 * 1024);
@@ -287,7 +352,22 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
             });
         }
         try {
-            await db.prepare(`UPDATE leads SET status = ?1 WHERE id = ?2`).bind(status, id).run();
+            try {
+                await db
+                    .prepare(`UPDATE leads SET status = ?1, updated_at = CURRENT_TIMESTAMP, last_status_by = 'CRM Admin' WHERE id = ?2`)
+                    .bind(status, id)
+                    .run();
+            } catch {
+                await db.prepare(`UPDATE leads SET status = ?1 WHERE id = ?2`).bind(status, id).run();
+            }
+            context.waitUntil(
+                recordLeadAudit(db, {
+                    action: 'STATUS_CHANGE',
+                    leadId: id,
+                    actorIpHash,
+                    details: `Updated status -> ${status}`,
+                })
+            );
             return new Response(JSON.stringify({ success: true, id, status }), { status: 200, headers });
         } catch (err) {
             return d1ErrorResponse(err, headers);
@@ -303,7 +383,17 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
             );
         }
         try {
+            const target = await db.prepare(`SELECT lead_uid FROM leads WHERE id = ?1`).bind(id).first<{ lead_uid?: string }>();
             await db.prepare(`DELETE FROM leads WHERE id = ?1`).bind(id).run();
+            context.waitUntil(
+                recordLeadAudit(db, {
+                    action: 'DELETE',
+                    leadId: id,
+                    leadUid: target?.lead_uid || null,
+                    actorIpHash,
+                    details: `Deleted lead #${id}`,
+                })
+            );
             return new Response(JSON.stringify({ success: true, deletedId: id }), { status: 200, headers });
         } catch (err) {
             return d1ErrorResponse(err, headers);
@@ -333,7 +423,10 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
         const limit = Number.isFinite(limitParam) ? Math.min(Math.max(1, limitParam), 500) : 200;
         let rows: LeadRow[];
         try {
-            const rowsResult = await db.prepare(`SELECT * FROM leads ORDER BY id DESC LIMIT ?1`).bind(limit).all();
+            const rowsResult = await db
+                .prepare(`SELECT ${SAFE_LEAD_COLUMNS} FROM leads ORDER BY id DESC LIMIT ?1`)
+                .bind(limit)
+                .all();
             rows = (rowsResult.results || []) as LeadRow[];
         } catch (err) {
             return d1ErrorResponse(err, headers);
