@@ -95,9 +95,19 @@ export const onRequest: PagesFunction = async (context) => {
             return Response.redirect(`https://life-republic.in${path.toLowerCase()}${url.search}`, 301);
         }
 
-        // Consolidate short /s/* routes cleanly onto canonical /search/* URLs
+        // Consolidate short /s/* routes cleanly onto canonical verified routes (never 301 -> 410)
         if (path.startsWith('/s/') && path.length > 3) {
-            return Response.redirect(`https://life-republic.in/search/${path.slice(3)}${url.search}`, 301);
+            const slug = path.slice(3);
+            if (PRERENDERED_ROUTES.has(`/search/${slug}`)) {
+                return Response.redirect(`https://life-republic.in/search/${slug}${url.search}`, 301);
+            }
+            const hubTarget =
+                slug.includes('4-bhk') || slug.includes('villa') || slug.includes('row-house') || slug.includes('plot')
+                    ? '/4-bhk-flats-in-pune'
+                    : slug.includes('3-bhk')
+                        ? '/3-bhk-flats-in-pune'
+                        : '/2-bhk-flats-in-hinjewadi';
+            return Response.redirect(`https://life-republic.in${hubTarget}${url.search}`, 301);
         }
 
         // Edge 301 Consolidation for legacy aliases before static/404 gate
