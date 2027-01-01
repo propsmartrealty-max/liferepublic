@@ -45,7 +45,7 @@ export const FourBHK: React.FC = () => {
     return (
         <div className="bg-transparent">
             <SEO
-                title="4 BHK Flats, Villas & Row Houses in Hinjewadi | Life Republic"
+                title="4 BHK Flats, Villas & Row Houses | Life Republic Pune"
                 description="Explore ultra-luxury 4 BHK flats, villas and row houses in Kolte Patil Life Republic Hinjewadi. 24K Espada, Sound of Soul & Canvas 4 BHK homes from ₹1.59 Cr*."
                 keywords="4bhk in hinjewadi, 4bhk villa in hinjewadi, 4bhk bungalow in hinjewadi, luxury row houses pune, kolte patil life republic 24k espada"
                 canonical="/4-bhk-flats-in-hinjewadi"

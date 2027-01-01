@@ -1,9 +1,9 @@
-import jsPDF from 'jspdf';
 import { projectsRegistry as projects } from '../data/projects';
 import type { Project } from '../lib/types';
 
 export const brochureGenerator = {
     async generateCustomBrochure(userName: string = 'Valued Partner') {
+        const { default: jsPDF } = await import('jspdf');
         const doc = new jsPDF('p', 'mm', 'a4');
         const viewedIds = JSON.parse(localStorage.getItem('lr_recently_viewed') || '[]');
         

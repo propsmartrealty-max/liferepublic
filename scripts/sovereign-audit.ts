@@ -200,10 +200,16 @@ walkDir(DIST_DIR, (filepath) => {
         }
     }
     if (!/^(404|thank-you|index-template)\.html$/i.test(relativePath)) {
+        const decodeEntities = (s: string) =>
+            s.replace(/&amp;/g, '&').replace(/&#x27;|&#39;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>');
         const rawTitle = titles[0]?.[1]?.trim() || '';
-        const decodedTitle = rawTitle.replace(/&amp;/g, '&');
-        if (decodedTitle.length > 65) {
-            console.error(`❌ [Anomaly: HTML5Title] Title exceeds 65 chars (${decodedTitle.length}) in ${relativePath}: ${decodedTitle}`);
+        const decodedTitle = decodeEntities(rawTitle);
+        if (decodedTitle.length < 30 || decodedTitle.length > 60) {
+            console.error(`❌ [Anomaly: HTML5Title] Title out of 30-60 chars (${decodedTitle.length}) in ${relativePath}: ${decodedTitle}`);
+            errorCount++;
+        }
+        if (/\([^)]*$/.test(decodedTitle)) {
+            console.error(`❌ [Anomaly: HTML5Title] Unclosed parenthesis in ${relativePath}: ${decodedTitle}`);
             errorCount++;
         }
         const prevTitleFile = seenTitles.get(decodedTitle);
@@ -215,7 +221,11 @@ walkDir(DIST_DIR, (filepath) => {
         }
 
         const rawDesc = descs[0]?.[1]?.trim() || '';
-        const decodedDesc = rawDesc.replace(/&amp;/g, '&');
+        const decodedDesc = decodeEntities(rawDesc);
+        if (decodedDesc.length < 110 || decodedDesc.length > 160) {
+            console.error(`❌ [Anomaly: HTML5Desc] Description out of 110-160 chars (${decodedDesc.length}) in ${relativePath}: ${decodedDesc}`);
+            errorCount++;
+        }
         const prevDescFile = seenDescriptions.get(decodedDesc);
         if (prevDescFile) {
             console.error(`❌ [Anomaly: HTML5Desc] Duplicate description "${decodedDesc}" across ${prevDescFile} and ${relativePath}`);
@@ -875,6 +885,28 @@ if (manifestMatch) {
             console.error(`❌ [Anomaly: OrphanURL] Zero inbound HTML links across dist for ${r}`);
             errorCount++;
         }
+    }
+}
+
+// Verify entry bundle & homepage do not synchronously import heavy document/motion vendors
+const jsAssetsDir = path.join(DIST_DIR, 'assets', 'js');
+if (fs.existsSync(jsAssetsDir)) {
+    const entryJsFiles = fs.readdirSync(jsAssetsDir).filter((f) => /^index-.*\.js$/.test(f));
+    for (const entryFile of entryJsFiles) {
+        const entryCode = fs.readFileSync(path.join(jsAssetsDir, entryFile), 'utf8');
+        const staticImports = entryCode.match(/\bfrom\s*["']([^"']+)["']|\bimport\s*["']([^"']+)["']/g) || [];
+        if (staticImports.some((imp) => /vendor-docs|jspdf|vendor-framer/.test(imp))) {
+            console.error(`❌ [Anomaly: CWVBundle] Entry bundle ${entryFile} synchronously imports heavy vendor chunk: ${staticImports.join(', ')}`);
+            errorCount++;
+        }
+    }
+}
+const homeHtmlPath = path.join(DIST_DIR, 'index.html');
+if (fs.existsSync(homeHtmlPath)) {
+    const homeHtml = fs.readFileSync(homeHtmlPath, 'utf8');
+    if (/vendor-docs|jspdf|vendor-framer/.test(homeHtml)) {
+        console.error('❌ [Anomaly: CWVBundle] Homepage dist/index.html preloads or references vendor-docs/jspdf/vendor-framer');
+        errorCount++;
     }
 }
 

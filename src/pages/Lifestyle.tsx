@@ -89,7 +89,7 @@ export const Lifestyle: React.FC = () => {
 
     return (
         <div ref={containerRef} className="bg-transparent">
-            <SEO title="Sovereign Lifestyle & Community Monograph | Life Republic 2026" description="Experience the 15-Minute City at Life Republic. Integrated schooling, 7,700+ trees, and a community of 12,000+ families in Hinjewadi's premier township." />
+            <SEO title="Township Lifestyle & Community | Kolte Patil Life Republic" description="Experience the 15-minute township at Life Republic Hinjewadi. Integrated Anisha Global School, 7,700+ trees & 20,000+ residents across 390 acres." canonical="/lifestyle" />
             
             <section className="relative h-[50vh] flex items-center justify-center overflow-hidden bg-white">
                 <motion.div style={{ scale: useTransform(smoothScroll, [0, 0.2], [1, 1.3]), y: useTransform(smoothScroll, [0, 0.2], [0, 100]) }} className="absolute inset-0">

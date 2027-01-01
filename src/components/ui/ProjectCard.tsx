@@ -107,6 +107,8 @@ export const ProjectCard = ({ project, priority }: { project: ProjectData, prior
                     <img 
                         src={displayImage} 
                         alt={buildProjectImageAlt({ name: displayName, category: displayCategory, configuration: config, sector: project.sector, rera: displayRera }, 'card')} 
+                        width={400}
+                        height={500}
                         loading={priority ? "eager" : "lazy"}
                         className="w-full h-full object-cover transform scale-110 group-hover:scale-125 transition-transform duration-1000 ease-[cubic-bezier(0.25,1,0.5,1)]" 
                     />

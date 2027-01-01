@@ -86,8 +86,8 @@ export const MediaCenter: React.FC = () => {
     return (
         <div className="bg-[#08090C] min-h-screen text-white">
             <SEO
-                title={`Kolte Patil Life Republic Media Center & ${localBlogs.length} Township Blogs | Hinjewadi Pune`}
-                description="Read 24 detailed blogs covering every Kolte Patil Life Republic project (Echoes, Canvas, Duet, Qrious, Atmos, Aros, 24K Espada, Sound of Soul, Nora Plots), Metro Line 3, and Hinjewadi ROI."
+                title="Township Blogs & Media Center | Life Republic Hinjewadi"
+                description={`Read ${localBlogs.length} detailed blogs covering Kolte Patil Life Republic projects (Echoes, Canvas, Duet, Qrious, Atmos, Aros, 24K Espada, Nora Plots) and Hinjewadi Metro ROI.`}
                 keywords="Kolte Patil Life Republic blog, Life Republic reviews Hinjewadi, Echoes R31 review, Canvas R5 blog, Hinjewadi Metro Line 3 impact"
                 canonical="/media-center"
                 schema={collectionSchema}

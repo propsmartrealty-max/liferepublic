@@ -820,19 +820,19 @@ export const Home: React.FC = () => {
                         to="/artifacts"
                         className="inline-flex items-center gap-2 px-6 py-4 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-sm border border-white/15 transition-all"
                     >
-                        <span>29 Spec Artifacts</span>
+                        <span>31 Spec Artifacts</span>
                     </Link>
                     <Link
                         to="/media-center"
                         className="inline-flex items-center gap-2 px-6 py-4 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-sm border border-white/15 transition-all"
                     >
-                        <span>26 Sector Blogs</span>
+                        <span>28 Sector Blogs</span>
                     </Link>
                     <Link
                         to="/market-reports"
                         className="inline-flex items-center gap-2 px-6 py-4 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-sm border border-white/15 transition-all"
                     >
-                        <span>15 Valuation Reports</span>
+                        <span>17 Valuation Reports</span>
                     </Link>
                 </div>
             </section>
@@ -855,7 +855,7 @@ export const Home: React.FC = () => {
                             to="/faqs"
                             className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#E5C07B] hover:underline"
                         >
-                            <span>Open All 110+ Cluster &amp; RERA FAQs</span>
+                            <span>Open All 120+ Cluster &amp; RERA FAQs</span>
                             <ArrowRight size={14} />
                         </Link>
                     </div>

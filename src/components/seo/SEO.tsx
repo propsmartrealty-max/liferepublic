@@ -2,7 +2,7 @@ import React, { useContext, useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import { generateGlobalSchema, generateSiteNavigationSchema, generateBreadcrumbSchema } from '../../utils/schemaGenerator';
 import { generateCanonicalURL } from '../../lib/seo-utils';
-import { VERIFIED_CONTENT_DATE } from '../../data/editorial-eeat';
+import { VERIFIED_CONTENT_DATE, formatSerpTitle, formatSerpDescription } from '../../data/editorial-eeat';
 import seoMatrix from '../../data/seoMatrix.json';
 import { SSRHeadContext } from './SSRHeadContext';
 
@@ -96,24 +96,15 @@ export const SEO: React.FC<SEOProps> = ({
     const ssrHead = useContext(SSRHeadContext);
     const location = useLocation();
 
-    // SERP-Engineered Title Synthesis (Target: 45-62 characters, zero truncation)
-    let finalTitle = '';
-    if (title) {
-        const trimmedTitle = title.trim();
-        if (trimmedTitle.length <= 62) {
-            finalTitle = trimmedTitle;
-        } else {
-            const sub = trimmedTitle.substring(0, 60);
-            const lastSpace = sub.lastIndexOf(' ');
-            finalTitle = (lastSpace > 35 ? sub.substring(0, lastSpace) : sub).replace(/[\s|:@&,\-]+$/, '');
-        }
-    } else {
-        finalTitle = 'Kolte Patil Life Republic Hinjewadi | 390-Acre Township';
-    }
+    // SERP-Engineered Title Synthesis (Strict 30-60 characters, zero truncation or unclosed parens)
+    const rawTitle = (title || '').replace(/\s+/g, ' ').trim();
+    const finalTitle = !rawTitle
+        ? 'Kolte Patil Life Republic Hinjewadi | 390-Acre Township'
+        : rawTitle.length >= 30 && rawTitle.length <= 60 && !/\([^)]*$/.test(rawTitle)
+            ? rawTitle
+            : formatSerpTitle(rawTitle, ' | Life Republic Hinjewadi');
 
-    const defaultDescription =
-        'Explore Kolte Patil Life Republic Hinjewadi, a 390-acre integrated township in Pune. RERA-registered 2, 3 & 4 BHK luxury residences near Hinjewadi IT Park.';
-    const metaDescription = description || defaultDescription;
+    const metaDescription = formatSerpDescription(description);
 
     const currentPath = location.pathname + location.search;
     const fullCanonical = generateCanonicalURL(canonical || currentPath);
@@ -173,61 +164,64 @@ export const SEO: React.FC<SEOProps> = ({
         return [...new Set(cluster)].join(', ');
     };
 
-    const pathKeywords = getPathSpecificKeywords(location.pathname);
-    const combinedTerms = (keywords ? `${keywords}, ${pathKeywords}` : pathKeywords)
-        .split(',')
-        .map(t => t.trim())
-        .filter(Boolean);
-    const metaKeywords = [...new Set(combinedTerms)].slice(0, 6).join(', ');
+    const buildHeadPayload = () => {
+        const pathKeywords = getPathSpecificKeywords(location.pathname);
+        const combinedTerms = (keywords ? `${keywords}, ${pathKeywords}` : pathKeywords)
+            .split(',')
+            .map(t => t.trim())
+            .filter(Boolean);
+        const metaKeywords = [...new Set(combinedTerms)].slice(0, 6).join(', ');
 
-    const globalSchema = generateGlobalSchema(location.pathname);
-    const navSchema = generateSiteNavigationSchema();
+        const navSchema = generateSiteNavigationSchema();
 
-    const breadcrumbSchema = breadcrumbItems
-        ? generateBreadcrumbSchema(breadcrumbItems)
-        : location.pathname !== '/'
-            ? generateBreadcrumbSchema(
-                  location.pathname
-                      .split('/')
-                      .filter(Boolean)
-                      .reduce(
-                          (acc, curr, idx, arr) => {
-                              const p = '/' + arr.slice(0, idx + 1).join('/');
-                              acc.push({
-                                  name: curr.replace(/-/g, ' ').replace(/\b\w/g, l => l.toUpperCase()),
-                                  item: p,
-                              });
-                              return acc;
-                          },
-                          [{ name: 'Home', item: '/' }]
-                      )
-              )
-            : null;
+        const breadcrumbSchema = breadcrumbItems
+            ? generateBreadcrumbSchema(breadcrumbItems)
+            : location.pathname !== '/'
+                ? generateBreadcrumbSchema(
+                      location.pathname
+                          .split('/')
+                          .filter(Boolean)
+                          .reduce(
+                              (acc, curr, idx, arr) => {
+                                  const p = '/' + arr.slice(0, idx + 1).join('/');
+                                  acc.push({
+                                      name: curr.replace(/-/g, ' ').replace(/\b\w/g, l => l.toUpperCase()),
+                                      item: p,
+                                  });
+                                  return acc;
+                              },
+                              [{ name: 'Home', item: '/' }]
+                          )
+                  )
+                : null;
 
-    const robotsContent = noindex
-        ? 'noindex, nofollow'
-        : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
-    const fullImage = image.startsWith('http') ? image : DOMAIN + image;
-    const resolvedImageAlt = (imageAlt && imageAlt.trim())
-        ? imageAlt.trim()
-        : `${finalTitle} – Architectural Showcase at Kolte Patil Life Republic Hinjewadi, Pune`;
-    const calibratedGlobalSchema = generateGlobalSchema(location.pathname, {
-        title: finalTitle,
-        description: metaDescription,
-        image: fullImage,
-        imageAlt: resolvedImageAlt,
-        dateModified: VERIFIED_CONTENT_DATE,
-    });
-    const calibratedSchemas: Record<string, unknown>[] = [calibratedGlobalSchema as Record<string, unknown>, navSchema as Record<string, unknown>];
-    if (breadcrumbSchema) calibratedSchemas.push(breadcrumbSchema as Record<string, unknown>);
-    if (schema) {
-        if (Array.isArray(schema)) calibratedSchemas.push(...schema);
-        else calibratedSchemas.push(schema);
-    }
-    const serializedSchemas = calibratedSchemas.map(s => JSON.stringify(s));
+        const robotsContent = noindex
+            ? 'noindex, nofollow'
+            : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
+        const fullImage = image.startsWith('http') ? image : DOMAIN + image;
+        const resolvedImageAlt = (imageAlt && imageAlt.trim())
+            ? imageAlt.trim()
+            : `${finalTitle} – Architectural Showcase at Kolte Patil Life Republic Hinjewadi, Pune`;
+        const calibratedGlobalSchema = generateGlobalSchema(location.pathname, {
+            title: finalTitle,
+            description: metaDescription,
+            image: fullImage,
+            imageAlt: resolvedImageAlt,
+            dateModified: VERIFIED_CONTENT_DATE,
+        });
+        const calibratedSchemas: Record<string, unknown>[] = [calibratedGlobalSchema as Record<string, unknown>, navSchema as Record<string, unknown>];
+        if (breadcrumbSchema) calibratedSchemas.push(breadcrumbSchema as Record<string, unknown>);
+        if (schema) {
+            if (Array.isArray(schema)) calibratedSchemas.push(...schema);
+            else calibratedSchemas.push(schema);
+        }
+        const serializedSchemas = calibratedSchemas.map(s => JSON.stringify(s));
+        return { metaKeywords, robotsContent, fullImage, resolvedImageAlt, serializedSchemas };
+    };
 
     // SSR Synchronous Head Collection (prevents React 19 hydration duplication)
     if (ssrHead) {
+        const { metaKeywords, robotsContent, fullImage, resolvedImageAlt, serializedSchemas } = buildHeadPayload();
         ssrHead.title = finalTitle;
         ssrHead.route = fullCanonical;
         ssrHead.metas = [
@@ -266,9 +260,17 @@ export const SEO: React.FC<SEOProps> = ({
         ssrHead.schemas = serializedSchemas;
     }
 
-    // Client-Side Head Synchronization (single authoritative copy in <head>, zero duplicates)
+    // Client-Side Head Synchronization (skips redundant initial mount work when SSR head matches canonical)
     useEffect(() => {
         if (typeof document === 'undefined') return;
+        const currentSsrCanonical = document.head
+            ?.querySelector('meta[name="ssr-canonical"]')
+            ?.getAttribute('content');
+        if (currentSsrCanonical === fullCanonical) {
+            return;
+        }
+
+        const { metaKeywords, robotsContent, fullImage, resolvedImageAlt, serializedSchemas } = buildHeadPayload();
 
         // Ensure single <title>
         const titles = Array.from(document.head.querySelectorAll('title'));
@@ -281,6 +283,7 @@ export const SEO: React.FC<SEOProps> = ({
         upsertCanonical(fullCanonical);
         upsertHreflang('en-IN', fullCanonical);
         upsertHreflang('x-default', fullCanonical);
+        upsertMeta('name', 'ssr-canonical', fullCanonical);
         upsertMeta('name', 'google-site-verification', 'IAyC1c_sDzY_uqhpy2gKk-M0IlkQdxdM_UMA9ukAIWQ');
         upsertMeta('name', 'description', metaDescription);
         upsertMeta('name', 'keywords', metaKeywords);
@@ -331,7 +334,8 @@ export const SEO: React.FC<SEOProps> = ({
                 document.head.appendChild(script);
             }
         }
-    }, [finalTitle, metaDescription, metaKeywords, robotsContent, fullCanonical, type, fullImage, resolvedImageAlt, serializedSchemas]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [finalTitle, metaDescription, fullCanonical, keywords, image, imageAlt, type, noindex, location.pathname]);
 
     return null;
 };

@@ -50,9 +50,6 @@ export default defineConfig(({ command, ssrBuild }: any) => {
               if (id.includes('/leaflet/') || id.includes('/react-leaflet/')) {
                 return 'vendor-maps';
               }
-              if (id.includes('/html2canvas/') || id.includes('/jspdf/') || id.includes('/dompurify/')) {
-                return 'vendor-docs';
-              }
             }
             if (id.includes('/src/data/blogs.json')) {
               return 'data-blogs';

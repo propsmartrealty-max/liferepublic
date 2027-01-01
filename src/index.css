@@ -166,7 +166,6 @@ p a, span a {
 img {
   max-width: 100%;
   height: auto;
-  content-visibility: auto; /* Defer off-screen rendering */
 }
 
 /* Utility for hiding scrollbars on specific horizontal lists/carousels */

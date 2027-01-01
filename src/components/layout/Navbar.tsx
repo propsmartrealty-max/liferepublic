@@ -1,6 +1,5 @@
 import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { motion, AnimatePresence } from 'framer-motion';
 import { 
     ChevronDown, 
     Search, 
@@ -210,22 +209,18 @@ const MagneticNavItem: React.FC<{
                 </span>
 
                 {hasDropdown && (
-                    <motion.div
-                        animate={{ rotate: isOpen ? 180 : 0 }}
-                        transition={{ duration: 0.25 }}
-                        className="text-white/50 group-hover:text-white"
+                    <div
+                        className={`text-white/50 group-hover:text-white transition-transform duration-200 ${
+                            isOpen ? 'rotate-180' : 'rotate-0'
+                        }`}
                     >
                         <ChevronDown size={14} />
-                    </motion.div>
+                    </div>
                 )}
 
                 {/* Active Indicator Underline */}
                 {isActive && (
-                    <motion.div
-                        layoutId="nav-active-pill"
-                        className="absolute bottom-0 left-3 right-3 h-[2.5px] bg-rainbow rounded-full"
-                        transition={{ type: 'spring', stiffness: 380, damping: 30 }}
-                    />
+                    <div className="absolute bottom-0 left-3 right-3 h-[2.5px] bg-rainbow rounded-full transition-all duration-300" />
                 )}
             </button>
         </div>
@@ -290,21 +285,22 @@ export const Navbar: React.FC = () => {
             <div className="fixed top-0 left-0 w-full h-[3.5px] bg-rainbow z-[120]" />
 
             {/* ── Prominent Main Navbar ──────────────────────────────── */}
-            <motion.header
-                className="fixed left-0 right-0 z-[110]"
-                style={{ top: '3.5px', WebkitBackdropFilter: 'blur(30px) saturate(200%)' }}
-                initial={false}
-                animate={{
+            <header
+                className="fixed left-0 right-0 z-[110] transition-all duration-300 ease-[cubic-bezier(0.4,0,0.2,1)]"
+                style={{
+                    top: '3.5px',
+                    WebkitBackdropFilter: 'blur(30px) saturate(200%)',
+                    backdropFilter: 'blur(30px) saturate(200%)',
                     background: scrolled
                         ? 'rgba(7, 8, 11, 0.95)'
                         : 'rgba(7, 8, 11, 0.82)',
-                    backdropFilter: 'blur(30px) saturate(200%)',
-                    borderBottom: scrolled ? '1px solid rgba(255, 255, 255, 0.12)' : '1px solid rgba(255, 255, 255, 0.08)',
+                    borderBottom: scrolled
+                        ? '1px solid rgba(255, 255, 255, 0.12)'
+                        : '1px solid rgba(255, 255, 255, 0.08)',
                     boxShadow: scrolled
                         ? '0 20px 50px rgba(0, 0, 0, 0.75), 0 0 1px 1px rgba(255, 255, 255, 0.05)'
                         : '0 10px 30px rgba(0, 0, 0, 0.4)',
                 }}
-                transition={{ duration: 0.3, ease: [0.4, 0, 0.2, 1] }}
                 onMouseLeave={handleMouseLeaveDropdown}
             >
                 <div
@@ -340,10 +336,10 @@ export const Navbar: React.FC = () => {
                                 <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
                             </span>
                             <span className="font-semibold text-white/90 tracking-wider uppercase text-[10px]">
-                                150+ Acres Master Township
+                                390+ Acres Master Township
                             </span>
                             <span className="text-white/20">•</span>
-                            <span className="text-white/60">14,000+ Happy Families</span>
+                            <span className="text-white/60">20,000+ Residents</span>
                         </div>
                     </div>
 
@@ -411,17 +407,16 @@ export const Navbar: React.FC = () => {
                     {/* ── Right-Side Prominent Action Hub ──────────────── */}
                     <div className="flex items-center gap-2.5 sm:gap-3.5">
                         {/* Command Palette / Search Trigger */}
-                        <motion.button
+                        <button
+                            type="button"
                             onClick={handleOpenCommandPalette}
-                            whileHover={{ scale: 1.05 }}
-                            whileTap={{ scale: 0.95 }}
-                            className="hidden sm:flex items-center gap-2 px-3.5 py-2.5 rounded-full bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-white/70 hover:text-white transition-all text-xs font-bold uppercase tracking-wider cursor-interactive"
+                            className="hidden sm:flex items-center gap-2 px-3.5 py-2.5 rounded-full bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 text-white/70 hover:text-white transition-all duration-200 hover:scale-105 active:scale-95 text-xs font-bold uppercase tracking-wider cursor-interactive"
                             aria-label="Search Township Clusters ⌘K"
                             title="Quick Search (⌘K / Ctrl+K)"
                         >
                             <Search size={14} className="text-white/80" />
                             <span aria-hidden="true" className="hidden xl:inline text-[11px] font-mono opacity-60">⌘K</span>
-                        </motion.button>
+                        </button>
 
                         {/* Phone Consultation Icon Trigger (Number sits behind icon) */}
                         <a
@@ -434,11 +429,10 @@ export const Navbar: React.FC = () => {
                         </a>
 
                         {/* Prominent High-Impact "Enquire Now" CTA */}
-                        <motion.button
+                        <button
+                            type="button"
                             onClick={() => handleOpenEnquiry('Site Visit Booking')}
-                            whileHover={{ scale: 1.03 }}
-                            whileTap={{ scale: 0.97 }}
-                            className="relative overflow-hidden group cursor-interactive px-5 sm:px-7 py-3 rounded-full text-white font-black text-xs uppercase tracking-[0.16em] shadow-2xl flex items-center gap-2 border border-white/20"
+                            className="relative overflow-hidden group cursor-interactive px-5 sm:px-7 py-3 rounded-full text-white font-black text-xs uppercase tracking-[0.16em] shadow-2xl flex items-center gap-2 border border-white/20 transition-transform duration-200 hover:scale-[1.03] active:scale-[0.97]"
                             style={{
                                 background: '#ffffff',
                                 color: '#050505',
@@ -451,39 +445,31 @@ export const Navbar: React.FC = () => {
                                 Enquire Now
                             </span>
                             <ArrowRight size={14} className="relative z-10 group-hover:text-white transition-all group-hover:translate-x-1" />
-                        </motion.button>
+                        </button>
 
                         {/* Mobile / Tablet Hamburger Toggle */}
                         <button
+                            type="button"
                             onClick={() => setMenuOpen((v) => !v)}
                             className="lg:hidden cursor-interactive flex items-center justify-center relative w-12 h-12 rounded-2xl bg-white/[0.08] hover:bg-white/[0.15] border border-white/15 transition-all"
                             aria-label={menuOpen ? 'Close navigation' : 'Open navigation'}
                             aria-expanded={menuOpen}
                         >
                             <div className="flex flex-col justify-center items-center gap-[5.5px] w-5">
-                                <motion.span
-                                    animate={menuOpen
-                                        ? { rotate: 45, y: 7.5, backgroundColor: '#050505' }
-                                        : { rotate: 0, y: 0, backgroundColor: '#ffffff' }
-                                    }
-                                    className="block w-5 h-[2px] rounded-full origin-center"
-                                    transition={{ duration: 0.25 }}
+                                <span
+                                    className={`block w-5 h-[2px] rounded-full origin-center bg-white transition-transform duration-200 ${
+                                        menuOpen ? 'rotate-45 translate-y-[7.5px]' : ''
+                                    }`}
                                 />
-                                <motion.span
-                                    animate={menuOpen
-                                        ? { opacity: 0, scaleX: 0, backgroundColor: '#050505' }
-                                        : { opacity: 1, scaleX: 1, backgroundColor: '#ffffff' }
-                                    }
-                                    className="block w-5 h-[2px] rounded-full"
-                                    transition={{ duration: 0.2 }}
+                                <span
+                                    className={`block w-5 h-[2px] rounded-full bg-white transition-all duration-200 ${
+                                        menuOpen ? 'opacity-0 scale-x-0' : 'opacity-100 scale-x-100'
+                                    }`}
                                 />
-                                <motion.span
-                                    animate={menuOpen
-                                        ? { rotate: -45, y: -7.5, backgroundColor: '#050505' }
-                                        : { rotate: 0, y: 0, backgroundColor: '#ffffff' }
-                                    }
-                                    className="block w-5 h-[2px] rounded-full origin-center"
-                                    transition={{ duration: 0.25 }}
+                                <span
+                                    className={`block w-5 h-[2px] rounded-full origin-center bg-white transition-transform duration-200 ${
+                                        menuOpen ? '-rotate-45 -translate-y-[7.5px]' : ''
+                                    }`}
                                 />
                             </div>
                         </button>
@@ -491,18 +477,13 @@ export const Navbar: React.FC = () => {
                 </div>
 
                 {/* ── DESKTOP MEGA MENU: PROJECTS ──────────────────────────── */}
-                <AnimatePresence>
-                    {activeDropdown === 'projects' && (
-                        <motion.div
-                            initial={{ opacity: 0, y: -10 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            exit={{ opacity: 0, y: -10 }}
-                            transition={{ duration: 0.25, ease: [0.4, 0, 0.2, 1] }}
-                            className="hidden lg:block border-t border-white/10 bg-[#07080b]/98 backdrop-blur-3xl shadow-2xl overflow-hidden"
-                            onMouseEnter={() => handleMouseEnterDropdown('projects')}
-                            onMouseLeave={handleMouseLeaveDropdown}
-                        >
-                            <div className="max-w-[1540px] mx-auto px-8 lg:px-12 py-8">
+                {activeDropdown === 'projects' && (
+                    <div
+                        className="hidden lg:block border-t border-white/10 bg-[#07080b]/98 backdrop-blur-3xl shadow-2xl overflow-hidden"
+                        onMouseEnter={() => handleMouseEnterDropdown('projects')}
+                        onMouseLeave={handleMouseLeaveDropdown}
+                    >
+                        <div className="max-w-[1540px] mx-auto px-8 lg:px-12 py-8">
                                 <div className="flex items-center justify-between mb-6 pb-4 border-b border-white/10">
                                     <div className="flex items-center gap-3">
                                         <div className="p-2 rounded-xl bg-white/10 text-white">
@@ -539,6 +520,8 @@ export const Navbar: React.FC = () => {
                                             <div className="relative aspect-[4/3] rounded-xl overflow-hidden mb-3 bg-black/60">
                                                 <img
                                                     src={cluster.image}
+                                                    width={320}
+                                                    height={240}
                                                     loading="lazy"
                                                     alt={buildProjectImageAlt({ name: cluster.name, sector: cluster.sector, configuration: cluster.typology }, 'card')}
                                                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
@@ -589,20 +572,14 @@ export const Navbar: React.FC = () => {
                                     </button>
                                 </div>
                             </div>
-                        </motion.div>
-                    )}
-                </AnimatePresence>
+                        </div>
+                )}
 
                 {/* ── DESKTOP MEGA MENU: TOWNSHIP ──────────────────────────── */}
-                <AnimatePresence>
-                    {activeDropdown === 'township' && (
-                        <motion.div
-                            initial={{ opacity: 0, y: -10 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            exit={{ opacity: 0, y: -10 }}
-                            transition={{ duration: 0.25, ease: [0.4, 0, 0.2, 1] }}
-                            className="hidden lg:block border-t border-white/10 bg-[#07080b]/98 backdrop-blur-3xl shadow-2xl overflow-hidden"
-                            onMouseEnter={() => handleMouseEnterDropdown('township')}
+                {activeDropdown === 'township' && (
+                    <div
+                        className="hidden lg:block border-t border-white/10 bg-[#07080b]/98 backdrop-blur-3xl shadow-2xl overflow-hidden"
+                        onMouseEnter={() => handleMouseEnterDropdown('township')}
                             onMouseLeave={handleMouseLeaveDropdown}
                         >
                             <div className="max-w-[1540px] mx-auto px-8 lg:px-12 py-8">
@@ -629,70 +606,57 @@ export const Navbar: React.FC = () => {
                                     })}
                                 </div>
                             </div>
-                        </motion.div>
-                    )}
-                </AnimatePresence>
+                        </div>
+                )}
 
                 {/* ── DESKTOP MEGA MENU: LOCATION ──────────────────────────── */}
-                <AnimatePresence>
-                    {activeDropdown === 'location' && (
-                        <motion.div
-                            initial={{ opacity: 0, y: -10 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            exit={{ opacity: 0, y: -10 }}
-                            transition={{ duration: 0.25, ease: [0.4, 0, 0.2, 1] }}
-                            className="hidden lg:block border-t border-white/10 bg-[#07080b]/98 backdrop-blur-3xl shadow-2xl overflow-hidden"
-                            onMouseEnter={() => handleMouseEnterDropdown('location')}
-                            onMouseLeave={handleMouseLeaveDropdown}
-                        >
-                            <div className="max-w-[1540px] mx-auto px-8 lg:px-12 py-8">
-                                <div className="grid grid-cols-3 gap-6">
-                                    {LOCATION_HIGHLIGHTS.map((item) => (
-                                        <Link
-                                            key={item.title}
-                                            to={item.path}
-                                            className="group p-5 rounded-2xl bg-white/[0.03] hover:bg-white/[0.08] border border-white/10 hover:border-white/30 transition-all duration-300"
-                                        >
-                                            <div className="flex items-center justify-between mb-3">
-                                                <span className="p-2 rounded-xl bg-white/10 text-white">
-                                                    <MapPin size={16} />
-                                                </span>
-                                                <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-400 bg-emerald-500/10 px-2.5 py-0.5 rounded-full border border-emerald-500/20">
-                                                    {item.tag}
-                                                </span>
-                                            </div>
-                                            <h4 className="text-sm font-black text-white mb-1 group-hover:text-rainbow-hover transition-colors">
-                                                {item.title}
-                                            </h4>
-                                            <p className="text-xs text-white/50 leading-relaxed">
-                                                {item.desc}
-                                            </p>
-                                        </Link>
-                                    ))}
-                                </div>
+                {activeDropdown === 'location' && (
+                    <div
+                        className="hidden lg:block border-t border-white/10 bg-[#07080b]/98 backdrop-blur-3xl shadow-2xl overflow-hidden"
+                        onMouseEnter={() => handleMouseEnterDropdown('location')}
+                        onMouseLeave={handleMouseLeaveDropdown}
+                    >
+                        <div className="max-w-[1540px] mx-auto px-8 lg:px-12 py-8">
+                            <div className="grid grid-cols-3 gap-6">
+                                {LOCATION_HIGHLIGHTS.map((item) => (
+                                    <Link
+                                        key={item.title}
+                                        to={item.path}
+                                        className="group p-5 rounded-2xl bg-white/[0.03] hover:bg-white/[0.08] border border-white/10 hover:border-white/30 transition-all duration-300"
+                                    >
+                                        <div className="flex items-center justify-between mb-3">
+                                            <span className="p-2 rounded-xl bg-white/10 text-white">
+                                                <MapPin size={16} />
+                                            </span>
+                                            <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-400 bg-emerald-500/10 px-2.5 py-0.5 rounded-full border border-emerald-500/20">
+                                                {item.tag}
+                                            </span>
+                                        </div>
+                                        <h4 className="text-sm font-black text-white mb-1 group-hover:text-rainbow-hover transition-colors">
+                                            {item.title}
+                                        </h4>
+                                        <p className="text-xs text-white/50 leading-relaxed">
+                                            {item.desc}
+                                        </p>
+                                    </Link>
+                                ))}
                             </div>
-                        </motion.div>
-                    )}
-                </AnimatePresence>
+                        </div>
+                    </div>
+                )}
 
                 {/* Subtle rainbow indicator glow line */}
                 <div className="absolute bottom-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-white/15 to-transparent pointer-events-none" />
-            </motion.header>
+            </header>
 
             {/* ── MOBILE FULL-SCREEN RESPONSIVE DRAWER ─────────────────── */}
-            <AnimatePresence>
-                {menuOpen && (
-                    <motion.div
-                        id="mobile-menu"
-                        key="mobile-menu"
-                        role="dialog"
-                        aria-modal="true"
-                        initial={{ opacity: 0, y: -20 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        exit={{ opacity: 0, y: -20 }}
-                        transition={{ duration: 0.35, ease: [0.4, 0, 0.2, 1] }}
-                        className="fixed inset-0 z-[105] flex flex-col bg-[#07080b] overflow-y-auto"
-                        style={{ paddingTop: '105px' }}
+            {menuOpen && (
+                <div
+                    id="mobile-menu"
+                    role="dialog"
+                    aria-modal="true"
+                    className="fixed inset-0 z-[105] flex flex-col bg-[#07080b] overflow-y-auto"
+                    style={{ paddingTop: '105px' }}
                     >
                         {/* Background Ambient Glow */}
                         <div className="absolute inset-0 pointer-events-none overflow-hidden">
@@ -716,45 +680,38 @@ export const Navbar: React.FC = () => {
                                         />
                                     </button>
 
-                                    <AnimatePresence>
-                                        {mobileProjectsExpanded && (
-                                            <motion.div
-                                                initial={{ height: 0, opacity: 0 }}
-                                                animate={{ height: 'auto', opacity: 1 }}
-                                                exit={{ height: 0, opacity: 0 }}
-                                                className="overflow-hidden py-3 grid grid-cols-2 gap-3"
-                                            >
-                                                {FEATURED_CLUSTERS.map((c) => (
-                                                    <Link
-                                                        key={c.name}
-                                                        to={`/projects/${c.slug}`}
-                                                        onClick={() => setMenuOpen(false)}
-                                                        className="p-3 rounded-xl bg-white/[0.04] border border-white/10 flex flex-col gap-1"
-                                                    >
-                                                        <span className="text-xs font-black text-white">{c.name}</span>
-                                                        <span className="text-[10px] text-white/50">{c.typology}</span>
-                                                        <span className="text-[11px] font-bold text-emerald-400">{c.price}</span>
-                                                    </Link>
-                                                ))}
+                                    {mobileProjectsExpanded && (
+                                        <div className="overflow-hidden py-3 grid grid-cols-2 gap-3">
+                                            {FEATURED_CLUSTERS.map((c) => (
                                                 <Link
-                                                    to="/projects"
+                                                    key={c.name}
+                                                    to={`/projects/${c.slug}`}
                                                     onClick={() => setMenuOpen(false)}
-                                                    className="col-span-2 text-center py-2 text-xs font-bold uppercase tracking-wider text-white bg-white/10 rounded-xl"
+                                                    className="p-3 rounded-xl bg-white/[0.04] border border-white/10 flex flex-col gap-1"
                                                 >
-                                                    View All 15+ Clusters →
+                                                    <span className="text-xs font-black text-white">{c.name}</span>
+                                                    <span className="text-[10px] text-white/50">{c.typology}</span>
+                                                    <span className="text-[11px] font-bold text-emerald-400">{c.price}</span>
                                                 </Link>
-                                            </motion.div>
-                                        )}
-                                    </AnimatePresence>
+                                            ))}
+                                            <Link
+                                                to="/projects"
+                                                onClick={() => setMenuOpen(false)}
+                                                className="col-span-2 text-center py-2 text-xs font-bold uppercase tracking-wider text-white bg-white/10 rounded-xl"
+                                            >
+                                                View All 15+ Clusters →
+                                            </Link>
+                                        </div>
+                                    )}
                                 </div>
 
                                 {/* Standard Nav Links */}
                                 {[
                                     { name: 'Township Guide', path: '/township-guide' },
-                                    { name: 'Spec Artifacts (26)', path: '/artifacts' },
-                                    { name: '110+ Cluster FAQs', path: '/faqs' },
+                                    { name: 'Spec Artifacts (31)', path: '/artifacts' },
+                                    { name: '120+ Cluster FAQs', path: '/faqs' },
                                     { name: 'Blogs & Media Center', path: '/media-center' },
-                                    { name: 'Market Reports (14)', path: '/market-reports' },
+                                    { name: 'Market Reports (17)', path: '/market-reports' },
                                     { name: 'Amenities', path: '/amenities' },
                                     { name: 'Location & IT Park', path: '/location' },
                                     { name: 'Lifestyle & Community', path: '/lifestyle' },
@@ -796,9 +753,8 @@ export const Navbar: React.FC = () => {
                                 </p>
                             </div>
                         </div>
-                    </motion.div>
-                )}
-            </AnimatePresence>
+                    </div>
+            )}
         </>
     );
 };

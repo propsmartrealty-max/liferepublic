@@ -55,7 +55,7 @@ export const FAQHub: React.FC = () => {
     return (
         <div className="bg-[#08090C] min-h-screen text-white pt-6 pb-20">
             <SEO
-                title="Kolte Patil Life Republic FAQs (16 Projects, Price, MahaRERA & Metro) | 2026 Encyclopedia"
+                title="Kolte Patil Life Republic FAQs | 16 Sectors & RERA Guide"
                 description="Complete verified FAQ encyclopedia for Kolte Patil Life Republic Hinjewadi and all 16 internal projects: Echoes, Canvas, Duet, Qrious, Atmos, Aros, 24K Espada, Sound of Soul, Nora Plots, prices, floor plans, possession, and MahaRERA."
                 keywords="Kolte Patil Life Republic FAQ, Life Republic Hinjewadi questions, Echoes R31 FAQ, Canvas R5 FAQ, Duet R34 FAQ, Life Republic MahaRERA numbers, Life Republic price list 2026"
                 canonical="/faqs"

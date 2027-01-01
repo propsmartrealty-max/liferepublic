@@ -12,6 +12,7 @@ import { ALL_ECOSYSTEM_PROJECTS } from '../data/ecosystem-content';
 import { RERA_REGISTRY } from '../data/rera';
 import { generateClusterProductSchema, generateFAQSchema } from '../utils/schemaGenerator';
 import { buildProjectImageAlt, buildAmenityImageAlt } from '../lib/image-seo';
+import { formatSerpTitle } from '../data/editorial-eeat';
 import { CheckCircle, Download, Calendar, Layers, ShieldCheck, ChevronLeft, ChevronRight, X, ZoomIn } from 'lucide-react';
 
 // ─── Lightbox ────────────────────────────────────────────────────────────────
@@ -235,9 +236,11 @@ const ProjectDetails: React.FC = () => {
 
     const rawName = project.name || project.title?.split('|')[0]?.trim() || 'Residences';
     const cleanName = rawName.toLowerCase().includes('kolte patil') ? rawName : `Kolte Patil ${rawName}`;
-    const clusterTitle = project.price && !project.price.includes('Sold Out')
-        ? `${cleanName} Life Republic Hinjewadi @ ${project.price}`.replace('*', '').trim()
-        : `${cleanName} Life Republic Hinjewadi | Luxury Residences`;
+    const cleanPrice = project.price ? project.price.replace(/\*|onwards/gi, '').trim() : '';
+    const candidateTitle = cleanPrice && !cleanPrice.includes('Sold Out')
+        ? `${cleanName} Life Republic @ ${cleanPrice}`
+        : `${cleanName} Life Republic Hinjewadi`;
+    const clusterTitle = formatSerpTitle(candidateTitle, ' | Pune');
 
     const clusterDesc = `Official Portal: ${cleanName} at Kolte Patil Life Republic Hinjewadi Pune. ${project.configurations?.map((c: any) => c.type).join(', ') || project.category} starting ${project.price}. MahaRERA: ${project.rera}. Verified Floor Plans, Brochure & Pricing.`;
 

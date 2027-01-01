@@ -303,7 +303,7 @@ function App() {
           <Route path="/row-houses-in-life-republic" element={
             <Layout ariaLabel="Row Houses in Life Republic">
               <Projects
-                title="Row Houses in Kolte Patil Life Republic | 24K Espada & Villas"
+                title="Row Houses in Hinjewadi | 24K Espada & Life Republic"
                 description="Explore 4 & 5 BHK luxury row houses in Kolte Patil Life Republic Hinjewadi. Featuring 24K Espada & Sound of Soul with private lawns from ₹3.40 Cr*."
                 keywords="row houses in life republic, 24k espada life republic, row houses in hinjewadi, kolte patil row houses pune"
                 canonical="/row-houses-in-life-republic"

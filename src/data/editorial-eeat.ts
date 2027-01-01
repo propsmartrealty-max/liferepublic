@@ -84,48 +84,227 @@ export function resolveAuthorForCategory(category?: string): EditorialAuthorProf
     return EDITORIAL_AUTHORS.architecture;
 }
 
+const TRAILING_NOISE_RE = /(?:\s+(?:vs|and|or|for|of|in|on|at|to|from|the|with|by|a|an|is|are|kolte|patil|life|\d+))+$/i;
+
+function cleanTitleFragment(raw: string): string {
+    let s = raw
+        .replace(/\([^)]*$/, '')
+        .replace(/\[[^\]]*$/, '')
+        .replace(/[,:;|\-–—&@]+$/, '')
+        .trim();
+    for (let i = 0; i < 4; i++) {
+        const next = s.replace(TRAILING_NOISE_RE, '').replace(/[\s|:@&,\-–—]+$/, '').trim();
+        if (next === s || next.length < 18) break;
+        s = next;
+    }
+    return s;
+}
+
+function getTitleSuffixCandidates(leadStr: string, defaultSuffix: string): string[] {
+    const hasBrand = /life republic/i.test(leadStr);
+    const hasHinjewadi = /hinjewadi/i.test(leadStr);
+    const hasPune = /\bpune\b/i.test(leadStr);
+
+    if (/life republic/i.test(defaultSuffix)) {
+        if (hasBrand) {
+            return [
+                !hasHinjewadi ? ' | Hinjewadi Pune' : '',
+                !hasHinjewadi ? ' | Hinjewadi' : '',
+                !hasPune ? ' | Pune' : '',
+            ].filter(Boolean);
+        }
+        if (hasHinjewadi) {
+            return [' | Life Republic Pune', ' | Life Republic'];
+        }
+        if (/hinjewadi/i.test(defaultSuffix) && /\bpune\b/i.test(defaultSuffix)) {
+            return [' | Life Republic Hinjewadi Pune', ' | Life Republic Hinjewadi', ' | Life Republic'];
+        }
+        if (/hinjewadi/i.test(defaultSuffix)) {
+            return [' | Life Republic Hinjewadi', ' | Life Republic Pune', ' | Life Republic'];
+        }
+        return [defaultSuffix, ' | Life Republic'];
+    }
+    return [defaultSuffix, ''].filter((v, i, arr) => arr.indexOf(v) === i);
+}
+
 /**
- * Keeps page <title> values <= 62 characters without cutting mid-phrase or repeating "Life Republic".
+ * Keeps page <title> values strictly in 30-60 characters without cutting mid-phrase or unclosed parens.
  */
 export function formatSerpTitle(headline: string, defaultSuffix: string = ' | Life Republic Hinjewadi'): string {
     const clean = headline.replace(/\s+/g, ' ').trim();
-    const hasBrand = /life republic/i.test(clean);
-    const hasHinjewadi = /hinjewadi/i.test(clean);
+    const hasBrandInput = /life republic/i.test(clean);
 
-    let suffix = defaultSuffix;
-    if (hasBrand && /life republic/i.test(defaultSuffix)) {
-        suffix = hasHinjewadi ? ' | Pune' : ' | Hinjewadi Pune';
-    } else if (hasHinjewadi && /hinjewadi/i.test(defaultSuffix) && !hasBrand) {
-        suffix = ' | Life Republic';
-    }
+    const pickFit = (lead: string, prefSuffix: string): string | null => {
+        for (const suf of getTitleSuffixCandidates(lead, prefSuffix)) {
+            const candidate = lead + suf;
+            if (candidate.length >= 30 && candidate.length <= 60) {
+                return candidate;
+            }
+        }
+        if (lead.length >= 30 && lead.length <= 60 && (/life republic/i.test(lead) || !hasBrandInput)) {
+            return lead;
+        }
+        return null;
+    };
 
     if (clean.length <= 60) {
-        if (clean.length + suffix.length <= 62) {
-            return clean + suffix;
-        }
-        if (hasBrand) {
-            return clean;
-        }
+        const direct = pickFit(clean, defaultSuffix);
+        if (direct) return direct;
     }
 
     // Prefer clean architectural clause before ":" when length fits naturally
     const colonIdx = clean.indexOf(':');
-    if (colonIdx >= 22 && colonIdx <= 58) {
-        const beforeColon = clean.slice(0, colonIdx).trim();
-        const colonSuffix = /life republic/i.test(beforeColon)
-            ? (/hinjewadi/i.test(beforeColon) ? ' | Pune' : ' | Hinjewadi')
-            : suffix;
-        if (beforeColon.length + colonSuffix.length <= 62) {
-            return beforeColon + colonSuffix;
-        }
-        return beforeColon;
+    if (colonIdx >= 20 && colonIdx <= 56) {
+        const beforeColon = cleanTitleFragment(clean.slice(0, colonIdx));
+        const colonFit = pickFit(beforeColon, defaultSuffix);
+        if (colonFit) return colonFit;
     }
 
-    const maxLead = Math.max(24, 62 - suffix.length);
-    const sub = clean.slice(0, maxLead);
-    const lastSpace = sub.lastIndexOf(' ');
-    const lead = (lastSpace > 18 ? sub.slice(0, lastSpace) : sub)
-        .replace(/(?:\s+(?:vs|and|or|for|of|in|on|at|to|from|the|with|by|\d+))+$/i, '')
-        .replace(/[\s|:@&,\-]+$/, '');
-    return lead + suffix;
+    // Prefer complete clause before "(" when parenthetical pushes length over 60
+    const parenIdx = clean.indexOf('(');
+    if (parenIdx >= 22 && parenIdx <= 56) {
+        const beforeParen = cleanTitleFragment(clean.slice(0, parenIdx));
+        const parenFit = pickFit(beforeParen, defaultSuffix);
+        if (parenFit) return parenFit;
+    }
+
+    // Progressive word-boundary fit across shortest acceptable suffix down to ' | Life Republic'
+    const fallbackSuffixes = getTitleSuffixCandidates('', defaultSuffix);
+    const orderedTry = [...fallbackSuffixes].sort((a, b) => a.length - b.length);
+    for (const suf of orderedTry) {
+        const maxLead = Math.max(22, 60 - suf.length);
+        const sub = clean.slice(0, maxLead);
+        const lastSpace = sub.lastIndexOf(' ');
+        const rawLead = lastSpace > 18 ? sub.slice(0, lastSpace) : sub;
+        const lead = cleanTitleFragment(rawLead);
+        const finalSuf = /life republic/i.test(lead)
+            ? (/hinjewadi/i.test(lead) ? (/\bpune\b/i.test(lead) ? '' : ' | Pune') : ' | Hinjewadi')
+            : suf;
+        const result = (lead + finalSuf).trim();
+        if (result.length >= 30 && result.length <= 60) {
+            return result;
+        }
+    }
+
+    let forced = cleanTitleFragment(clean.slice(0, 60));
+    if (forced.length > 60) {
+        const sp = forced.slice(0, 58).lastIndexOf(' ');
+        forced = cleanTitleFragment(sp > 20 ? forced.slice(0, sp) : forced.slice(0, 58));
+    }
+    if (forced.length < 30 && forced.length + 16 <= 60 && !/life republic/i.test(forced)) {
+        forced = `${forced} | Life Republic`;
+    } else if (forced.length < 30 && forced.length + 7 <= 60 && !/\bpune\b/i.test(forced)) {
+        forced = `${forced} | Pune`;
+    }
+    return forced;
+}
+
+const DEFAULT_META_DESCRIPTION =
+    'Explore Kolte Patil Life Republic Hinjewadi, a 390-acre integrated township in Pune. RERA-registered 2, 3 & 4 BHK flats near Hinjewadi IT Park.';
+
+function enrichShortDescription(raw: string): string {
+    let base = raw.replace(/[.!?\s]+$/, '').trim();
+    const additions: string[] = [];
+    if (!/life republic/i.test(base)) {
+        additions.push('Explore Kolte Patil Life Republic in Hinjewadi, Pune');
+    } else if (!/maharera|rera/i.test(base)) {
+        additions.push('Check MahaRERA IDs, carpet sizes & 2026 pricing in Hinjewadi');
+    } else {
+        additions.push('Compare floor plans, carpet sizes & possession in Hinjewadi');
+    }
+    if (!/pune/i.test(base) && !/pune/i.test(additions[0])) {
+        additions.push('Official 390-acre township guide, Pune');
+    }
+    additions.push('Compare 2, 3 & 4 BHK pricing & RERA specs');
+
+    for (const extra of additions) {
+        if (base.length + 1 >= 115) break;
+        const candidate = `${base}. ${extra}`.replace(/\.\.+/g, '.').trim();
+        if (candidate.length + 1 <= 158) {
+            base = candidate;
+        } else {
+            const remain = 157 - base.length - 2;
+            if (remain >= 16) {
+                const sub = extra.slice(0, remain);
+                const sp = sub.lastIndexOf(' ');
+                const cut = (sp > 10 ? sub.slice(0, sp) : sub).replace(/[,:;|\-–—&\s]+$/, '');
+                if (cut) base = `${base}. ${cut}`;
+            }
+            break;
+        }
+    }
+
+    let enriched = `${base.replace(/[.!?\s]+$/, '')}.`;
+    if (enriched.length < 115) {
+        const tail = !/pune/i.test(enriched) ? ' in Hinjewadi, Pune.' : ' at Life Republic, Hinjewadi.';
+        if (enriched.length - 1 + tail.length <= 158) {
+            enriched = `${enriched.slice(0, -1)}${tail}`;
+        }
+    }
+    return enriched;
+}
+
+/**
+ * Normalizes meta description length strictly into 115-158 characters at clean clause boundaries.
+ */
+export function formatSerpDescription(rawDescription?: string): string {
+    let text = (rawDescription || '').replace(/\s+/g, ' ').trim();
+    if (!text) return DEFAULT_META_DESCRIPTION;
+
+    if (text.length >= 115 && text.length <= 158) {
+        return text;
+    }
+
+    if (text.length < 115) {
+        const enriched = enrichShortDescription(text);
+        if (enriched.length >= 115 && enriched.length <= 158) {
+            return enriched;
+        }
+        text = enriched;
+    }
+
+    // Over 158 chars: prefer rightmost complete sentence inside [115..158]
+    const sentenceMatches = Array.from(text.slice(0, 158).matchAll(/[.!?](?=\s|$)/g));
+    for (let i = sentenceMatches.length - 1; i >= 0; i--) {
+        const idx = sentenceMatches[i].index;
+        if (typeof idx === 'number' && idx + 1 >= 115 && idx + 1 <= 158) {
+            return text.slice(0, idx + 1).trim();
+        }
+    }
+
+    const sliceLimit = text.slice(0, 157);
+    const clauseBreak = Math.max(sliceLimit.lastIndexOf(', '), sliceLimit.lastIndexOf('; '), sliceLimit.lastIndexOf(' — '));
+    let cutPoint = clauseBreak >= 114 ? clauseBreak : sliceLimit.lastIndexOf(' ');
+    if (cutPoint < 105) cutPoint = 154;
+
+    let lead = text.slice(0, cutPoint)
+        .replace(/\([^)]*$/, '')
+        .replace(/\[[^\]]*$/, '')
+        .trim();
+
+    lead = lead
+        .replace(/(?:\s+(?:vs|and|or|for|of|in|on|at|to|from|the|with|by|a|an|is|are|\d+))+$/i, '')
+        .replace(/[\s,:;|\-–—•&@]+$/, '')
+        .trim();
+
+    if (lead.length < 114) {
+        const altCut = sliceLimit.lastIndexOf(' ');
+        lead = text.slice(0, altCut >= 114 ? altCut : 154)
+            .replace(/[\s,:;|\-–—•&@]+$/, '')
+            .trim();
+        if (/\([^)]*$/.test(lead)) {
+            lead = lead.replace(/\s*\([^)]*$/, '').trim();
+        }
+    }
+
+    let result = /[.!?*]$/.test(lead) ? lead : `${lead}.`;
+    if (result.length < 115) {
+        result = enrichShortDescription(result);
+    }
+    if (result.length > 158) {
+        const sp = result.slice(0, 156).lastIndexOf(' ');
+        const safe = result.slice(0, sp > 110 ? sp : 156).replace(/[\s,:;|\-–—•&@.]+$/, '');
+        result = `${safe}.`;
+    }
+    return result;
 }

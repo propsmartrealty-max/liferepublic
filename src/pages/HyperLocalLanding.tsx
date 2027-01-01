@@ -114,7 +114,8 @@ export const HyperLocalLanding: React.FC = () => {
     ], [config, serpProfile.faqs, matchingEcoClusters.length, slug]);
 
     const headlineClean = config.title.split('|')[0].trim();
-    const serpTitle = formatSerpTitle(headlineClean, ' | Life Republic');
+    const locSuffix = /hinjewadi/i.test(headlineClean) ? ' | Life Republic Pune' : ' | Life Republic Hinjewadi Pune';
+    const serpTitle = formatSerpTitle(headlineClean, locSuffix);
 
     return (
         <div className="pt-4 pb-20 bg-[#0a0a0a] text-white selection:bg-[#E5C07B] selection:text-black">

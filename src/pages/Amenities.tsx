@@ -47,7 +47,7 @@ export const Amenities: React.FC = () => {
     return (
         <div className="bg-[#F8F9FA]">
             <SEO
-                title="Kolte Patil Life Republic Amenities | 390-Acre Master Township"
+                title="Amenities & Clubs | Kolte Patil Life Republic Hinjewadi"
                 description="Explore 50+ world-class lifestyle amenities at Kolte Patil Life Republic Hinjewadi: 3.5-acre Urban Park, Anisha Global School, sports clubs, swimming pool & high-street retail."
                 keywords="Life Republic Amenities, Clubhouse in Hinjewadi, School in Life Republic, Integrated Township Amenities, Swimming Pool, Gymnasium, Parks in Hinjewadi, Gated Community Facilities"
                 canonical="/amenities"
