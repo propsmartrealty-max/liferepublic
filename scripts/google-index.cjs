@@ -232,6 +232,15 @@ async function main() {
     const prioritizedAllUrls = prioritizeUrls(allUrls);
     const refreshCore = process.argv.includes('--refresh-core');
     const refreshAll = process.argv.includes('--refresh-all');
+    const onlyUnindexed = process.argv.includes('--unindexed');
+    let unindexedQueue = [];
+    const unindexedFile = path.resolve(__dirname, '../logs/unindexed-urls.json');
+    if (onlyUnindexed && fs.existsSync(unindexedFile)) {
+        try {
+            const parsed = JSON.parse(fs.readFileSync(unindexedFile, 'utf8'));
+            if (Array.isArray(parsed)) unindexedQueue = prioritizeUrls(parsed);
+        } catch (_) {}
+    }
     let coreUrls = [];
     if (refreshCore && fs.existsSync(CONFIG.sitemapPath)) {
         const smContent = fs.readFileSync(CONFIG.sitemapPath, 'utf-8');
@@ -240,11 +249,13 @@ async function main() {
     }
     const pendingNewUrls = prioritizedAllUrls.filter(u => !cache.successfulUrls.includes(u));
     const activeSubmittedCount = prioritizedAllUrls.filter(u => cache.successfulUrls.includes(u)).length;
-    const remainingUrls = refreshAll
-        ? prioritizedAllUrls
-        : refreshCore
-            ? [...coreUrls, ...pendingNewUrls.filter(u => !coreUrls.includes(u))]
-            : pendingNewUrls;
+    const remainingUrls = onlyUnindexed && unindexedQueue.length > 0
+        ? unindexedQueue
+        : refreshAll
+            ? prioritizedAllUrls
+            : refreshCore
+                ? [...coreUrls, ...pendingNewUrls.filter(u => !coreUrls.includes(u))]
+                : pendingNewUrls;
 
     const uniqueProjects = new Set(rawAccounts.map(a => a.projectId));
     console.log(`📦 Discovered ${rawAccounts.length} Service Account(s) across ${uniqueProjects.size} GCP project(s):`);

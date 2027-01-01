@@ -18,7 +18,24 @@ const CANONICAL_EDGE_REDIRECTS: Record<string, string> = {
     '/reviews': '/testimonials',
     '/life-republic-reviews': '/testimonials',
     '/community-forum': '/community-hub',
+    '/location/kolte-patil-life-republic-oro-avenue-smart-1-2-bhk-hinjewadi': '/location/kolte-patil-life-republic-oro-avenue-smart-2-bhk-hinjewadi',
+    '/search/walk-to-work-1-bhk-flats-in-hinjewadi-phase-1-life-republic-township': '/search/walk-to-work-homes-hinjewadi-phase-1-it-park',
+    '/search/walk-to-work-1-bhk-flats-in-hinjewadi-phase-2-life-republic-township': '/search/it-professionals-housing-hinjewadi-phase-2-tcs-wipro-infosys',
+    '/search/investment-1-bhk-flats-in-pune-west-kolte-patil-life-republic': '/search/nri-investment-guide-life-republic-pune',
+    '/search/site-visit-plots-in-hinjewadi-villas': '/search/site-visit-villas-in-hinjewadi-villas',
 };
+
+function resolveLegacySearchCanonical(pathname: string): string | null {
+    if (pathname.endsWith('-life-republic-township')) {
+        const candidate = `${pathname.slice(0, -'-life-republic-township'.length)}-kolte-patil-life-republic`;
+        if (PRERENDERED_ROUTES.has(candidate)) return candidate;
+    }
+    if (pathname.endsWith('-luxury-residences-in-hinjewadi-villas')) {
+        const candidate = `${pathname.slice(0, -'-luxury-residences-in-hinjewadi-villas'.length)}-villas-in-hinjewadi-villas`;
+        if (PRERENDERED_ROUTES.has(candidate)) return candidate;
+    }
+    return null;
+}
 
 function isValidDynamicSiloPath(pathname: string): boolean {
     if (pathname === '/search' || pathname === '/search/') return true;
@@ -132,8 +149,12 @@ export const onRequest: PagesFunction = async (context) => {
     const canonicalUrl = `https://life-republic.in${normalizedCanonicalPath === '/' ? '/' : normalizedCanonicalPath}`;
     const isPrerenderedPath = PRERENDERED_ROUTES.has(path);
 
-    // 1c. Permanently decommission non-prerendered legacy /search/* permutations (reclaims crawl budget from 49k retired doorway URLs)
+    // 1c. Permanently decommission non-prerendered legacy /search/* permutations (after consolidating known GSC canonicals via 301)
     if (!isApiRequest && path.startsWith('/search/') && !isPrerenderedPath) {
+        const legacyRedirect = resolveLegacySearchCanonical(path);
+        if (legacyRedirect) {
+            return Response.redirect(`https://life-republic.in${legacyRedirect}${url.search}`, 301);
+        }
         const goneHtml = `<!doctype html><html lang="en-IN"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/><title>410 Content Moved | Kolte Patil Life Republic Hinjewadi</title><meta name="robots" content="noindex, nofollow"/><style>body{margin:0;font-family:Inter,system-ui,sans-serif;background:#0a0a0a;color:#f3f4f6;display:flex;min-height:100vh;align-items:center;justify-content:center;padding:24px}.card{max-width:620px;background:#151822;border:1px solid rgba(255,255,255,.15);border-radius:20px;padding:36px;text-align:center}h1{font-size:44px;margin:0 0 8px;color:#E5C07B}h2{font-size:20px;margin:0 0 12px}p{color:#9ca3af;line-height:1.6;margin:0 0 24px}.links{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}a{padding:12px 18px;border-radius:999px;text-decoration:none;font-weight:700;font-size:13px;background:#E5C07B;color:#0a0a0a}a.sec{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.18)}</style></head><body><main class="card"><h1>410</h1><h2>Search Archive Retired</h2><p>This legacy search permutation has been consolidated into our verified MahaRERA township hubs and 67-locality Pune atlas.</p><nav class="links" aria-label="Verified hubs"><a href="/">Life Republic Home</a><a href="/2-bhk-flats-in-pune" class="sec">2 BHK in Pune</a><a href="/kolte-patil-projects-pune" class="sec">Kolte Patil Pune Portfolio</a><a href="/projects" class="sec">All 16 Clusters</a></nav></main></body></html>`;
         return new Response(context.request.method === 'HEAD' ? null : goneHtml, {
             status: 410,
