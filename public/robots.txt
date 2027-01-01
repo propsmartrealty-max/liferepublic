@@ -39,6 +39,7 @@ User-agent: Googlebot-News
 Allow: /
 Allow: /feed.xml
 Allow: /rss.xml
+Allow: /atom.xml
 
 User-agent: Storebot-Google
 Allow: /
@@ -285,6 +286,7 @@ Sitemap: https://life-republic.in/sitemap-silos-index.xml
 Sitemap: https://life-republic.in/sitemap-images.xml
 Sitemap: https://life-republic.in/feed.xml
 Sitemap: https://life-republic.in/rss.xml
+Sitemap: https://life-republic.in/atom.xml
 
 # Agentic Resource Discovery & AI Browsing
 Agentmap: https://life-republic.in/.well-known/ard.json

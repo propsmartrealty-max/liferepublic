@@ -29,6 +29,7 @@ function walkDir(dir: string, callback: (filepath: string) => void) {
 }
 
 const seenTitles = new Map<string, string>();
+const seenDescriptions = new Map<string, string>();
 
 const titleRegex = /<title>(.*?)<\/title>/gi;
 const descRegex = /<meta name="description" content="(.*?)"/gi;
@@ -185,7 +186,7 @@ walkDir(DIST_DIR, (filepath) => {
     }
     const pageCanonical = canonicals[0]?.[1]?.trim() || '';
     const hreflangMatches = [...content.matchAll(hreflangRegex)];
-    if (pageCanonical && !/^(404|search|thank-you)\.html$/i.test(relativePath)) {
+    if (pageCanonical && !/^(404|thank-you)\.html$/i.test(relativePath)) {
         if (hreflangMatches.length < 2) {
             console.error(`❌ [Anomaly: HTML5Hreflang] Missing self-referencing hreflang en-IN/x-default in ${relativePath}`);
             errorCount++;
@@ -205,18 +206,26 @@ walkDir(DIST_DIR, (filepath) => {
             console.error(`❌ [Anomaly: HTML5Title] Title exceeds 65 chars (${decodedTitle.length}) in ${relativePath}: ${decodedTitle}`);
             errorCount++;
         }
-        if (!relativePath.startsWith('search/')) {
-            const prevFile = seenTitles.get(decodedTitle);
-            if (prevFile) {
-                console.error(`❌ [Anomaly: HTML5Title] Duplicate title "${decodedTitle}" across ${prevFile} and ${relativePath}`);
-                errorCount++;
-            } else {
-                seenTitles.set(decodedTitle, relativePath);
-            }
+        const prevTitleFile = seenTitles.get(decodedTitle);
+        if (prevTitleFile) {
+            console.error(`❌ [Anomaly: HTML5Title] Duplicate title "${decodedTitle}" across ${prevTitleFile} and ${relativePath}`);
+            errorCount++;
+        } else {
+            seenTitles.set(decodedTitle, relativePath);
+        }
+
+        const rawDesc = descs[0]?.[1]?.trim() || '';
+        const decodedDesc = rawDesc.replace(/&amp;/g, '&');
+        const prevDescFile = seenDescriptions.get(decodedDesc);
+        if (prevDescFile) {
+            console.error(`❌ [Anomaly: HTML5Desc] Duplicate description "${decodedDesc}" across ${prevDescFile} and ${relativePath}`);
+            errorCount++;
+        } else {
+            seenDescriptions.set(decodedDesc, relativePath);
         }
     }
 
-    if (content.includes('noindex') && !/^(404|search|thank-you)\.html$/i.test(relativePath)) {
+    if (content.includes('noindex') && !/^(404|thank-you)\.html$/i.test(relativePath)) {
         console.error(`❌ [Anomaly: Indexing] Page contains noindex directive in ${relativePath}`);
         errorCount++;
     }
@@ -803,6 +812,70 @@ const puneStrategyPath = path.join(SRC_DIR, 'data', 'pune-real-estate-strategy.t
 if (!fs.existsSync(puneStrategyPath)) {
     console.error('❌ [Anomaly: DataIntegrity] Missing src/data/pune-real-estate-strategy.ts');
     errorCount++;
+}
+
+// Verify 100% URL Parity across PRERENDERED_ROUTES, Sitemaps, RSS/Atom feeds, and zero orphan / zero dead internal links
+const routeManifestSrc = fs.existsSync(path.resolve(process.cwd(), 'functions/_route-manifest.ts'))
+    ? fs.readFileSync(path.resolve(process.cwd(), 'functions/_route-manifest.ts'), 'utf8')
+    : '';
+const manifestMatch = routeManifestSrc.match(/new Set<string>\((\[[\s\S]*?\])\)/);
+if (manifestMatch) {
+    const manifestRoutes: string[] = JSON.parse(manifestMatch[1]);
+    const manifestSet = new Set(manifestRoutes);
+    const sitemapSet = new Set<string>();
+    for (const smFile of ['sitemap.xml', 'sitemap-silos-1.xml']) {
+        const smPath = path.join(PUBLIC_DIR, smFile);
+        if (fs.existsSync(smPath)) {
+            const xml = fs.readFileSync(smPath, 'utf8');
+            for (const m of xml.matchAll(/<loc>(https:\/\/life-republic\.in[^<]*)<\/loc>/g)) {
+                if (!m[1].endsWith('.xml')) {
+                    sitemapSet.add(m[1].replace('https://life-republic.in', '') || '/');
+                }
+            }
+        }
+    }
+    for (const r of manifestRoutes) {
+        if (!sitemapSet.has(r)) {
+            console.error(`❌ [Anomaly: SitemapParity] Prerendered route missing from sitemaps: ${r}`);
+            errorCount++;
+        }
+    }
+
+    const feedPath = path.join(PUBLIC_DIR, 'feed.xml');
+    if (fs.existsSync(feedPath)) {
+        const feedXml = fs.readFileSync(feedPath, 'utf8');
+        const feedLinks = new Set([...feedXml.matchAll(/<link>(https:\/\/life-republic\.in[^<]*)<\/link>/g)].map((m) => m[1].replace('https://life-republic.in', '') || '/'));
+        for (const r of manifestRoutes) {
+            if (!feedLinks.has(r)) {
+                console.error(`❌ [Anomaly: FeedParity] Route missing from feed.xml/rss.xml: ${r}`);
+                errorCount++;
+            }
+        }
+    }
+
+    const inboundMap = new Map<string, number>(manifestRoutes.map((r) => [r, 0]));
+    walkDir(DIST_DIR, (filepath) => {
+        const rel = path.relative(DIST_DIR, filepath);
+        if (/^(404|thank-you|index-template)\.html$/i.test(rel) || rel.startsWith('server/')) return;
+        const selfRoute = rel === 'index.html' ? '/' : `/${rel.replace(/\.html$/i, '')}`;
+        const html = fs.readFileSync(filepath, 'utf8');
+        const hrefs = [...html.matchAll(/<a\b[^>]*\bhref\s*=\s*(?:"(\/[^"#?]*)"|'(\/[^'#?]*)')/gi)].map((m) => (m[1] || m[2] || '/').replace(/\/+$/, '') || '/');
+        for (const h of new Set(hrefs)) {
+            if (h.startsWith('/assets/') || h.startsWith('/images/') || h.startsWith('/google') || /\.(pdf|xml|txt|json|png|jpg|webp|avif)$/i.test(h)) continue;
+            if (!manifestSet.has(h)) {
+                console.error(`❌ [Anomaly: DeadLink] Internal link points to unprerendered/404/410 URL "${h}" from ${selfRoute}`);
+                errorCount++;
+            } else if (h !== selfRoute) {
+                inboundMap.set(h, (inboundMap.get(h) || 0) + 1);
+            }
+        }
+    });
+    for (const [r, count] of inboundMap.entries()) {
+        if (count === 0) {
+            console.error(`❌ [Anomaly: OrphanURL] Zero inbound HTML links across dist for ${r}`);
+            errorCount++;
+        }
+    }
 }
 
 console.log(`\n📊 Sovereign Audit Summary:`);

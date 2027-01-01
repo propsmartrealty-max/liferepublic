@@ -231,6 +231,7 @@ async function main() {
     const allUrls = extractUrls();
     const prioritizedAllUrls = prioritizeUrls(allUrls);
     const refreshCore = process.argv.includes('--refresh-core');
+    const refreshAll = process.argv.includes('--refresh-all');
     let coreUrls = [];
     if (refreshCore && fs.existsSync(CONFIG.sitemapPath)) {
         const smContent = fs.readFileSync(CONFIG.sitemapPath, 'utf-8');
@@ -238,9 +239,12 @@ async function main() {
         coreUrls = prioritizeUrls(matches.map(m => m[1].trim()).filter(u => !u.endsWith('.xml')));
     }
     const pendingNewUrls = prioritizedAllUrls.filter(u => !cache.successfulUrls.includes(u));
-    const remainingUrls = refreshCore
-        ? [...coreUrls, ...pendingNewUrls.filter(u => !coreUrls.includes(u))]
-        : pendingNewUrls;
+    const activeSubmittedCount = prioritizedAllUrls.filter(u => cache.successfulUrls.includes(u)).length;
+    const remainingUrls = refreshAll
+        ? prioritizedAllUrls
+        : refreshCore
+            ? [...coreUrls, ...pendingNewUrls.filter(u => !coreUrls.includes(u))]
+            : pendingNewUrls;
 
     const uniqueProjects = new Set(rawAccounts.map(a => a.projectId));
     console.log(`📦 Discovered ${rawAccounts.length} Service Account(s) across ${uniqueProjects.size} GCP project(s):`);
@@ -289,7 +293,7 @@ async function main() {
     }
 
     console.log(`\n📊 Total Submitted Today (PT ${cache.pacificDate || todayPT}): ${cache.submittedCount}`);
-    console.log(`📡 Sitemaps Architecture: ${allUrls.length} total URLs`);
+    console.log(`📡 Sitemaps Architecture: ${allUrls.length} canonical URLs (${activeSubmittedCount}/${allUrls.length} active queued in cache)`);
     console.log(`📋 URLs Pending Submission: ${remainingUrls.length}`);
     console.log(`⏳ Next Google Quota Reset: ${istResetStr} IST (in ~${hoursUntilReset}h)\n`);
 

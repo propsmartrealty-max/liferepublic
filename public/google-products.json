@@ -1,8 +1,8 @@
 {
   "catalogTitle": "Kolte Patil Life Republic Official Property & Products Catalog",
-  "lastUpdated": "2027-01-01T12:29:21.982Z",
+  "lastUpdated": "2027-01-01T13:11:29.287Z",
   "domain": "https://life-republic.in",
-  "totalItems": 14,
+  "totalItems": 21,
   "items": [
     {
       "id": "duet-2bhk",
@@ -264,6 +264,139 @@
       "rera": "P52100018539",
       "url": "https://life-republic.in/projects/kolte-patil-life-republic-arezo-efficient-2-bhk-flats-hinjewadi",
       "image": "https://life-republic.in/images/home/1719301346arrrr1795-930.webp",
+      "rating": {
+        "value": "4.9",
+        "count": "1280",
+        "best": "5"
+      }
+    },
+    {
+      "id": "echoes-2.5bhk",
+      "title": "Kolte Patil Echoes 2.5 BHK Study Residence | Sector R31 Hinjewadi",
+      "sector": "Sector R31",
+      "typology": "2.5 BHK",
+      "carpetArea": "963 - 978 sq.ft.",
+      "price": "10500000.00 INR",
+      "displayPrice": "₹1.05 Cr*",
+      "status": "New Launch",
+      "possession": "Dec 2030",
+      "rera": "PM1261012502409",
+      "url": "https://life-republic.in/projects/kolte-patil-life-republic-echoes-new-launch-2-2-5-bhk-hinjewadi",
+      "image": "https://life-republic.in/images/projects/1774005462Top_Banner-1795x930.jpg.jpeg",
+      "rating": {
+        "value": "4.9",
+        "count": "1280",
+        "best": "5"
+      }
+    },
+    {
+      "id": "sound-of-soul-4bhk",
+      "title": "Kolte Patil Sound of Soul 4 BHK Row Villa | Sector R17A Hinjewadi",
+      "sector": "Sector R17A",
+      "typology": "4 BHK Row House",
+      "carpetArea": "1850 - 2100 sq.ft.",
+      "price": "28500000.00 INR",
+      "displayPrice": "₹2.85 Cr*",
+      "status": "Active",
+      "possession": "Dec 2026",
+      "rera": "P52100079424",
+      "url": "https://life-republic.in/projects/kolte-patil-life-republic-sound-of-soul-luxury-4-bhk-row-houses-hinjewadi",
+      "image": "https://life-republic.in/images/project/banner/1718811004sos1795-930.webp",
+      "rating": {
+        "value": "4.9",
+        "count": "1280",
+        "best": "5"
+      }
+    },
+    {
+      "id": "villas-signature",
+      "title": "Kolte Patil Signature Villas 4 BHK Estate | Life Republic Hinjewadi",
+      "sector": "Sector R31 Estates",
+      "typology": "4 BHK Villa",
+      "carpetArea": "2200 - 3600 sq.ft.",
+      "price": "28500000.00 INR",
+      "displayPrice": "₹2.85 Cr*",
+      "status": "Completed",
+      "possession": "Ready / Bespoke",
+      "rera": "P52100002646",
+      "url": "https://life-republic.in/projects/kolte-patil-life-republic-villas-hinjewadi",
+      "image": "https://life-republic.in/images/project/banner/1710841863video-thumb-images1795-929.webp",
+      "rating": {
+        "value": "4.9",
+        "count": "1280",
+        "best": "5"
+      }
+    },
+    {
+      "id": "oro-avenue-2bhk",
+      "title": "Kolte Patil ORO Avenue Smart 2 BHK Flat | Sector R9 Hinjewadi",
+      "sector": "Sector R9",
+      "typology": "2 BHK",
+      "carpetArea": "620 - 710 sq.ft.",
+      "price": "7800000.00 INR",
+      "displayPrice": "₹78 Lakhs*",
+      "status": "Ready",
+      "possession": "Completed / Ready",
+      "rera": "P52100017116",
+      "url": "https://life-republic.in/projects/kolte-patil-life-republic-oro-avenue-smart-2-bhk-hinjewadi",
+      "image": "https://life-republic.in/images/project/banner/1718816352oa1795-930.webp",
+      "rating": {
+        "value": "4.9",
+        "count": "1280",
+        "best": "5"
+      }
+    },
+    {
+      "id": "i-towers-2bhk",
+      "title": "Kolte Patil i-Towers 2 & 3 BHK Smart Homes | Sector R7 Hinjewadi",
+      "sector": "Sector R7",
+      "typology": "2 & 3 BHK",
+      "carpetArea": "750 - 950 sq.ft.",
+      "price": "8200000.00 INR",
+      "displayPrice": "₹82 Lakhs*",
+      "status": "Ready",
+      "possession": "Ready to Move",
+      "rera": "P52100022154",
+      "url": "https://life-republic.in/projects/kolte-patil-life-republic-i-towers-smart-homes-hinjewadi",
+      "image": "https://life-republic.in/images/project/banner/17261448181718806116it1795-930.webp",
+      "rating": {
+        "value": "4.9",
+        "count": "1280",
+        "best": "5"
+      }
+    },
+    {
+      "id": "first-avenue-3bhk",
+      "title": "Kolte Patil First Avenue 2 & 3 BHK Residences | Sector R1 Hinjewadi",
+      "sector": "Sector R1",
+      "typology": "2 & 3 BHK",
+      "carpetArea": "760 - 1050 sq.ft.",
+      "price": "7800000.00 INR",
+      "displayPrice": "₹78 Lakhs*",
+      "status": "Ready",
+      "possession": "Completed / Ready",
+      "rera": "P52100002646",
+      "url": "https://life-republic.in/projects/kolte-patil-life-republic-first-avenue-premium-2-3-bhk-hinjewadi",
+      "image": "https://life-republic.in/images/project/banner/1710841939video-thumb-images1795-929.webp",
+      "rating": {
+        "value": "4.9",
+        "count": "1280",
+        "best": "5"
+      }
+    },
+    {
+      "id": "3rd-avenue-2bhk",
+      "title": "Kolte Patil 3rd Avenue 2 & 3 BHK Homes | Sector R3 Hinjewadi",
+      "sector": "Sector R3",
+      "typology": "2 & 3 BHK",
+      "carpetArea": "780 - 1040 sq.ft.",
+      "price": "8400000.00 INR",
+      "displayPrice": "₹84 Lakhs*",
+      "status": "Ready",
+      "possession": "Completed / Ready",
+      "rera": "P52100016987",
+      "url": "https://life-republic.in/projects/kolte-patil-life-republic-3rd-avenue",
+      "image": "https://life-republic.in/images/project/banner/172614435417182629801795-930.webp",
       "rating": {
         "value": "4.9",
         "count": "1280",

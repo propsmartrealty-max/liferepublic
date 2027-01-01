@@ -2,6 +2,221 @@ import { projectsRegistry } from '../data/projects';
 import { CLUSTERS } from '../lib/clusters';
 import type { Project } from '../lib/types';
 
+import { ID_TO_SLUG } from '../data/slug-registry';
+
+export interface CuratedSearchItem {
+    slug: string;
+    title: string;
+    category: 'Comparison' | 'Infrastructure' | 'Price' | 'Floor Plans' | 'Brochure' | 'MahaRERA' | 'Possession' | 'Reviews' | 'Site Visit' | 'Offers';
+}
+
+const COMPETITOR_PROFILES: Record<string, {
+    name: string;
+    scale: string;
+    entryPrice: string;
+    locationNote: string;
+    schoolAccess: string;
+    edgeAdvantage: string;
+}> = {
+    'life-republic-vs-megapolis-hinjewadi': {
+        name: 'Megapolis Hinjewadi',
+        scale: '150+ Acres (Hinjewadi Phase 3)',
+        entryPrice: '₹76L* – ₹1.40 Cr*',
+        locationNote: 'Hinjewadi Phase 3 end of IT corridor vs Life Republic Marunji Spine Gate',
+        schoolAccess: 'Pawnanagar / Pawar Public outside Phase 3 cluster vs on-campus Crimson Anisha Global School',
+        edgeAdvantage: '390+ acres integrated scale (2.6x larger), Pune’s tallest 40-storey Canvas towers, and faster Wakad/Expressway access without Phase 3 traffic bottlenecks.',
+    },
+    'life-republic-vs-godrej-woodsville-hinjewadi': {
+        name: 'Godrej Woodsville',
+        scale: '4.5 Acres (Maan Road)',
+        entryPrice: '₹79L* – ₹1.28 Cr*',
+        locationNote: 'Compact stand-alone cluster near Maan-Hinjewadi Ph 1 vs 390-acre integrated township',
+        schoolAccess: 'Relies on off-campus transport vs walkable 4.5-acre Crimson Anisha Global School inside gates',
+        edgeAdvantage: '50+ internal sector & township amenities, 3.5-acre Central Urban Park, captive fire station, and proven 10-year 12,500+ family ecosystem.',
+    },
+    'life-republic-vs-vtp-bellissimo-hinjewadi': {
+        name: 'VTP Bellissimo',
+        scale: '5.5 Acres (Hinjewadi Phase 1)',
+        entryPrice: '₹82L* – ₹1.38 Cr*',
+        locationNote: 'Dense single-plot towers in Phase 1 vs low-congestion 150-ft Spine Road boulevard',
+        schoolAccess: 'External school commutes across Phase 1 vs safe zero-highway-crossing K-12 campus school',
+        edgeAdvantage: '70% open green reserves, multiple active configurations from 2 BHK Duet/Echoes to 4 BHK Canvas & 24K Espada villas, and 2.5 MLD ESG infrastructure.',
+    },
+    'life-republic-vs-kohinoor-coral-hinjewadi': {
+        name: 'Kohinoor Coral',
+        scale: '3.2 Acres (Hinjewadi Phase 3)',
+        entryPrice: '₹74L* – ₹95L*',
+        locationNote: 'Outer Phase 3 pocket vs central Marunji–Hinjewadi Phase 1/2 gateway',
+        schoolAccess: 'Limited on-site kid spaces vs operational Anisha Global School, Olympic pool, and sports academy',
+        edgeAdvantage: '10–15 minutes faster commute to Hinjewadi Phase 1, Wakad & Mumbai–Pune Expressway, plus higher 6.2%–7.1% township rental yield liquidity.',
+    },
+    'life-republic-vs-shapoorji-joyville-hinjewadi': {
+        name: 'Shapoorji Joyville Hinjewadi',
+        scale: '8.1 Acres (Maan–Hinjewadi)',
+        entryPrice: '₹78L* – ₹1.18 Cr*',
+        locationNote: 'Maan–Hinjewadi Phase 1 pocket vs 390-acre multi-avenue township across R1–R34',
+        schoolAccess: 'Single clubhouse & lawn vs 3.5-acre botanical park, multiple clubhouses, cricket & fire safety civic grid',
+        edgeAdvantage: 'Larger master township appreciation track record, luxury upgrade path into 40-storey Canvas & 24K Espada row villas, and wider carpet bands up to 2,023 sq.ft.',
+    },
+    'life-republic-vs-kasturi-balmoral-hinjewadi': {
+        name: 'Kasturi Balmoral',
+        scale: '5.5 Acres (Balewadi–Hinjewadi Belt)',
+        entryPrice: '₹1.90 Cr* – ₹3.90 Cr*',
+        locationNote: 'Standalone Balewadi boutique enclave vs full-service 390-acre integrated township',
+        schoolAccess: 'Off-site city school drop-offs vs self-sustained school, retail high street, and 4 km spine loop',
+        edgeAdvantage: 'Comparable luxury via 4 BHK Canvas & 24K Espada row villas at sharper value per sq.ft., deeper parkland ratio (70% open space), and private gated avenues.',
+    },
+    'life-republic-vs-rohan-nidita-hinjewadi': {
+        name: 'Rohan Nidita',
+        scale: '4 Acres (Maan–Hinjewadi)',
+        entryPrice: '₹77L* – ₹1.12 Cr*',
+        locationNote: 'Boutique mid-rise cluster vs established 390-acre township with operational hospitals/retail',
+        schoolAccess: 'No on-premise school vs operational K-12 Crimson Anisha Global School & retail pharmacies',
+        edgeAdvantage: 'Over 20,000+ current township residents proving social vibrancy, multi-sector choice (Echoes R31, Duet R34, Qrious R14), and higher resale velocity.',
+    },
+};
+
+const LANDMARK_PROFILES: Record<string, {
+    h1: string;
+    metaTitle: string;
+    metaDescription: string;
+    category: CuratedSearchItem['category'];
+    badge: string;
+    entity: string;
+    rera: string;
+}> = {
+    'pune-metro-line-3-connectivity-life-republic': {
+        h1: 'Pune Metro Line 3 Connectivity to Kolte Patil Life Republic',
+        metaTitle: 'Pune Metro Line 3 to Life Republic | Distance & Impact',
+        metaDescription: 'Check Pune Metro Line 3 (Hinjewadi Phase 3–Shivajinagar) distance (4.2 km) to Life Republic via 150-ft Spine Road, station feeders, and 2026–2030 price impact.',
+        category: 'Infrastructure',
+        badge: 'Metro Transit Corridor',
+        entity: 'Pune Metro Line 3 Gateway',
+        rera: 'PM1261012502409',
+    },
+    'pmrda-ring-road-marunji-life-republic': {
+        h1: 'PMRDA 110m Ring Road Impact on Kolte Patil Life Republic Marunji',
+        metaTitle: 'PMRDA Ring Road Marunji | Life Republic Growth Guide',
+        metaDescription: 'See how Pune PMRDA 110m Inner/Outer Ring Road near Marunji-Kasarsai cuts airport & Expressway travel times and boosts Kolte Patil Life Republic values.',
+        category: 'Infrastructure',
+        badge: 'PMRDA Ring Road',
+        entity: 'Marunji–Ring Road Growth Hub',
+        rera: 'P52100079424',
+    },
+    'anisha-global-school-life-republic-campus': {
+        h1: 'Crimson Anisha Global School at Life Republic Hinjewadi',
+        metaTitle: 'Crimson Anisha Global School Life Republic | Campus Guide',
+        metaDescription: 'Explore operational 4.5-acre Crimson Anisha Global School (CBSE/ICSE) inside Kolte Patil Life Republic Hinjewadi—walk-to-school residences from ₹79L*.',
+        category: 'Infrastructure',
+        badge: 'On-Campus K-12 School',
+        entity: 'Anisha Global School Zone',
+        rera: 'P52100077008',
+    },
+    'crimson-club-sports-academy-life-republic': {
+        h1: 'Crimson Clubhouse & Multi-Sport Arena at Life Republic',
+        metaTitle: 'Crimson Clubhouse & Sports Arena | Life Republic Pune',
+        metaDescription: 'Tour Olympic swimming pool, padel & pickleball courts, fitness studios, and sector clubhouses inside 390-acre Kolte Patil Life Republic Hinjewadi.',
+        category: 'Infrastructure',
+        badge: 'Clubhouse & Sports Hub',
+        entity: 'Crimson Club & Sports Campus',
+        rera: 'P52100047921',
+    },
+    '3.5-acre-urban-park-botanical-gardens': {
+        h1: '3.5-Acre Central Urban Park & Botanical Greens in Life Republic',
+        metaTitle: '3.5-Acre Urban Park Life Republic | 70% Open Greens',
+        metaDescription: 'Discover the 3.5-acre Central Urban Park, 7,700+ native trees, and 4 km cycling trail anchoring Aros (R13) & Echoes (R31) inside Life Republic Hinjewadi.',
+        category: 'Infrastructure',
+        badge: '3.5-Acre Botanical Park',
+        entity: 'Urban Park Precinct',
+        rera: 'PM1261012502409',
+    },
+    'mumbai-pune-expressway-gahunje-exit-connectivity': {
+        h1: 'Mumbai–Pune Expressway & Gahunje Connectivity to Life Republic',
+        metaTitle: 'Mumbai–Pune Expy Connectivity | Life Republic Gahunje',
+        metaDescription: 'Evaluate 12-min access from Kolte Patil Life Republic to Mumbai–Pune Expressway via Gahunje-Marunji road and Dehu Link—ideal for Mumbai-Pune commuters.',
+        category: 'Infrastructure',
+        badge: 'Expressway Access',
+        entity: 'Expressway–Gahunje Belt',
+        rera: 'P52100051765',
+    },
+    'walk-to-work-homes-hinjewadi-phase-1-it-park': {
+        h1: 'Walk-to-Work Flats Near Hinjewadi Phase 1 IT Park',
+        metaTitle: 'Walk-to-Work Homes Near Hinjewadi Phase 1 | From ₹79L*',
+        metaDescription: 'Cut daily commute to 10 mins from Infosys, Wipro, Cognizant & Quadron Ph 1—explore 2 & 3 BHK smart homes in Life Republic via 150-ft Spine Road.',
+        category: 'Infrastructure',
+        badge: 'IT Park Commute',
+        entity: 'Hinjewadi Ph 1 Commute Homes',
+        rera: 'P52100079623',
+    },
+    'it-professionals-housing-hinjewadi-phase-2-tcs-wipro-infosys': {
+        h1: 'IT Professionals Flats Near TCS, Infosys & Wipro Hinjewadi Ph 2',
+        metaTitle: 'IT Professionals Homes Near Hinjewadi Ph 2 | TCS & Infosys',
+        metaDescription: 'Top 2 & 2.5 BHK WFH homes near TCS, Wipro & Infosys in Hinjewadi Phase 2—compare Echoes, Qrious, Duet & Atmos with 6.2%–7.1% rental yield.',
+        category: 'Infrastructure',
+        badge: 'Phase 2 Tech Workforce',
+        entity: 'Hinjewadi Ph 2 IT Residences',
+        rera: 'PM1261012502409',
+    },
+    'nri-investment-guide-life-republic-pune': {
+        h1: 'NRI Property Investment Guide for Life Republic Hinjewadi (2026)',
+        metaTitle: 'NRI Investment Guide Life Republic Pune | FEMA & ROI',
+        metaDescription: '2026 NRI buying handbook for Kolte Patil Life Republic Pune—FEMA NRE/NRO rules, 12% appreciation benchmarks, digital booking & managed leasing.',
+        category: 'Infrastructure',
+        badge: 'NRI FEMA Desk',
+        entity: 'NRI Township Desk',
+        rera: 'P52100077008',
+    },
+};
+
+const CURATED_CORRIDOR_SHORT_META: Record<string, { shortTarget: string; label: string; sector: string; price: string; carpet: string; possession: string; rera: string }> = {
+    '2-bhk-flats-in-hinjewadi-kolte-patil-life-republic': { shortTarget: 'LR 2 BHK', label: 'Life Republic 2 BHK Flats (Hinjewadi)', sector: 'Township Sectors R14–R34', price: '₹78 Lakhs* – ₹95 Lakhs*', carpet: '610 – 880 sq.ft.', possession: 'Ready to Dec 2030', rera: 'PM1261012502409' },
+    '2.5-bhk-flats-in-hinjewadi-echoes': { shortTarget: 'Echoes 2.5 BHK', label: 'Echoes 2.5 BHK (Sector R31)', sector: 'Sector R31', price: '₹85 Lakhs* – ₹1.09 Cr*', carpet: '837 – 978 sq.ft.', possession: 'Dec 2030', rera: 'PM1261012502409' },
+    '3-bhk-flats-in-hinjewadi-kolte-patil-life-republic': { shortTarget: 'LR 3 BHK', label: 'Life Republic 3 BHK Flats (Hinjewadi)', sector: 'Sectors R5, R13, R14, R22', price: '₹1.15 Cr* – ₹1.75 Cr*', carpet: '1,007 – 1,496 sq.ft.', possession: 'Jun 2028 – Dec 2030', rera: 'P52100051765' },
+    '4-bhk-flats-in-hinjewadi-kolte-patil-life-republic': { shortTarget: 'LR 4 BHK', label: 'Life Republic 4 BHK Flats (Canvas & Espada)', sector: 'Sectors R5 & R31', price: '₹2.59 Cr* – ₹3.50 Cr*', carpet: '1,876 – 2,274 sq.ft.', possession: 'Dec 2027 – Dec 2030', rera: 'P52100077008' },
+    'row-houses-in-hinjewadi-24k-espada': { shortTarget: '24K Espada', label: '24K Espada Row Houses (Sector R31)', sector: 'Sector R31', price: '₹3.40 Cr*', carpet: '1,876 – 2,274 sq.ft.', possession: 'Ready / Dec 2027', rera: 'P52100002646' },
+    'villas-in-hinjewadi-villas': { shortTarget: 'Signature Villas', label: 'Signature Villas (Life Republic)', sector: 'Sector R31 Estates', price: '₹2.85 Cr* – ₹4.50 Cr*', carpet: '2,200 – 3,600 sq.ft.', possession: 'Completed / Custom', rera: 'P52100002646' },
+    'plots-in-hinjewadi-nora': { shortTarget: 'Nora Plots', label: 'Nora NA Bungalow Plots (R17B)', sector: 'Sector R17B', price: '₹1.80 Cr*', carpet: '1,500 – 4,000 sq.ft.', possession: 'Infrastructure Ready', rera: 'P52100022278' },
+    '2-bhk-flats-in-marunji-duet': { shortTarget: 'Duet 2 BHK', label: 'Duet 2 BHK Flats (Sector R34)', sector: 'Sector R34', price: '₹79 Lakhs*', carpet: '740 – 766 sq.ft.', possession: 'Dec 2030', rera: 'P52100079424' },
+    '3-bhk-flats-in-marunji-atmos': { shortTarget: 'Atmos 3 BHK', label: 'Atmos 3 BHK Towers (Sector R22)', sector: 'Sector R22', price: '₹1.15 Cr*', carpet: '1,007 – 1,032 sq.ft.', possession: 'Dec 2028', rera: 'P52100051765' },
+    '2-bhk-flats-in-wakad-aros': { shortTarget: 'Aros 2 BHK', label: 'Aros Parkside 2 BHK (Sector R13)', sector: 'Sector R13', price: '₹92 Lakhs*', carpet: '836 sq.ft.', possession: 'June 2028', rera: 'P52100047921' },
+    '2-bhk-flats-in-hinjewadi-universe': { shortTarget: 'Universe 2 BHK', label: 'Universe 2 BHK (Sector R10)', sector: 'Sector R10', price: '₹78 Lakhs* (Resale)', carpet: '560 – 629 sq.ft.', possession: 'Dec 2027', rera: 'P52100027629' },
+    '3-bhk-flats-in-hinjewadi-canvas': { shortTarget: 'Canvas 3 BHK', label: 'Canvas 3 & 3.5 BHK (Sector R5)', sector: 'Sector R5', price: '₹1.59 Cr*', carpet: '1,332 – 1,496 sq.ft.', possession: 'Dec 2030', rera: 'P52100077008' },
+    '2-bhk-flats-in-hinjewadi-qrious': { shortTarget: 'Qrious 2 BHK', label: 'Qrious Smart 2 BHK (Sector R14)', sector: 'Sector R14', price: '₹89 Lakhs*', carpet: '710 – 765 sq.ft.', possession: 'Dec 2028', rera: 'P52100079623' },
+};
+
+const CURATED_INTENT_SHORT_META: Record<string, { shortLabel: string; category: CuratedSearchItem['category']; angle: string }> = {
+    price: { shortLabel: 'Price Sheet', category: 'Price', angle: 'Download tower-wise cost sheet, stamp duty, GST & 20:80 payment plan' },
+    'floor-plans': { shortLabel: 'Floor Plans', category: 'Floor Plans', angle: 'Inspect RERA carpet dimensions, room sizes, balconies & master layout' },
+    brochure: { shortLabel: 'Brochure PDF', category: 'Brochure', angle: 'Access official architectural brochure PDF, elevation renders & amenity specs' },
+    'rera-number': { shortLabel: 'MahaRERA ID', category: 'MahaRERA', angle: 'Verify MahaRERA registration number, legal title approvals & bank tie-ups' },
+    'possession-date': { shortLabel: 'Possession', category: 'Possession', angle: 'Track tower-wise RERA possession timeline & live construction progress' },
+    reviews: { shortLabel: 'Reviews', category: 'Reviews', angle: 'Read verified homeowner ratings (4.8★), residency pros & livability insights' },
+    'site-visit': { shortLabel: 'Site Visit', category: 'Site Visit', angle: 'Schedule a complimentary guided site tour with AC pickup & model flat visit' },
+    'booking-offers': { shortLabel: 'Offers 2026', category: 'Offers', angle: 'Unlock zero-brokerage builder booking offers, EOI priority & flexi milestones' },
+};
+
+export const ALL_CURATED_SEARCH_ITEMS: CuratedSearchItem[] = [
+    ...Object.entries(COMPETITOR_PROFILES).map(([slug, c]) => ({
+        slug,
+        title: `Life Republic vs ${c.name}`,
+        category: 'Comparison' as const,
+    })),
+    ...Object.entries(LANDMARK_PROFILES).map(([slug, l]) => ({
+        slug,
+        title: l.h1,
+        category: l.category,
+    })),
+    ...Object.entries(CURATED_INTENT_SHORT_META).flatMap(([intentKey, intentMeta]) =>
+        Object.entries(CURATED_CORRIDOR_SHORT_META).map(([corridorKey, corridorMeta]) => ({
+            slug: `${intentKey}-${corridorKey}`,
+            title: `${corridorMeta.shortTarget} — ${intentMeta.shortLabel}`,
+            category: intentMeta.category,
+        }))
+    ),
+];
+
+export const CURATED_SEARCH_SLUGS_SET = new Set(ALL_CURATED_SEARCH_ITEMS.map((i) => i.slug));
+
 export const pSEOMatrix = {
     intents: [
         { key: 'price', title: 'Price & Cost Sheet', aliases: ['price', 'pricing', 'cost', 'rate', 'rates', 'payment-plan', 'cost-sheet', 'budget', 'emi'] },
@@ -131,6 +346,7 @@ export interface SiloData {
     commuteTime: string;
     distance: string;
     matchingProjects: Project[];
+    canonicalProjectId?: string;
     faqs: SiloFAQ[];
     relatedSearches: RelatedSearch[];
 }
@@ -149,22 +365,22 @@ export const extractSiloData = (rawSlug: string): SiloData => {
     }
 
     // 1. Match Intent
-    let intentMatch = pSEOMatrix.intents.find(i => 
+    const intentMatch = pSEOMatrix.intents.find(i => 
         cleaned.includes(i.key) || i.aliases.some(a => cleaned.includes(a))
     );
 
     // 2. Match Configuration
-    let configMatch = pSEOMatrix.configurations.find(c => 
+    const configMatch = pSEOMatrix.configurations.find(c => 
         cleaned.includes(c.key) || c.aliases.some(a => cleaned.includes(a))
     );
 
     // 3. Match Location
-    let locationMatch = pSEOMatrix.locations.find(l => 
+    const locationMatch = pSEOMatrix.locations.find(l => 
         cleaned.includes(l.key) || l.aliases.some(a => cleaned.includes(a))
     );
 
     // 4. Match Entity / Cluster
-    let entityMatch = pSEOMatrix.entities.find(e => 
+    const entityMatch = pSEOMatrix.entities.find(e => 
         cleaned.includes(e.key) || e.aliases.some(a => cleaned.includes(a))
     );
 
@@ -189,71 +405,90 @@ export const extractSiloData = (rawSlug: string): SiloData => {
     const highPriceNum = configObj.highPriceNum;
     const priceRangeText = `${minPrice} - ${maxPrice}`;
 
-    // Dynamic H1 & Meta Titles tailored to user search psychology
+    // Dynamic H1, Title (strictly <= 60 chars & 100% unique) & Meta Description (strictly <= 158 chars & 100% unique)
     let h1 = `${intent} ${config} in ${location}`;
     let metaTitle = `${config} in ${location} | ${entity}`;
+    let metaDescription = `${config} in ${location} at ${entity} (${sector}) from ${minPrice}. MahaRERA ${rera}. Book VIP site tour & cost sheet.`.slice(0, 158);
+    let customComparisonHtml = '';
 
-    if (intentObj.key === 'price') {
-        h1 = `${config} Price List & Payment Plans - ${entity} ${location}`;
-        metaTitle = `${config} Price & Cost Sheet | Life Republic Hinjewadi`;
-    } else if (intentObj.key === 'floor-plans') {
-        h1 = `${config} Floor Plans & Master Layout - ${entity} ${location}`;
-        metaTitle = `${config} Floor Plans & Carpet Area | Life Republic`;
-    } else if (intentObj.key === 'brochure') {
-        h1 = `Download Official ${config} Brochure PDF - ${entity} ${location}`;
-        metaTitle = `${config} Brochure PDF Download | Life Republic Hinjewadi`;
-    } else if (intentObj.key === 'rera-number') {
-        h1 = `${entity} MahaRERA Number & Legal Title Approvals - ${location}`;
-        metaTitle = `${entity} MahaRERA Registration & Title | Hinjewadi`;
-    } else if (intentObj.key === 'reviews') {
-        h1 = `${entity} Homeowner Reviews & Resident Ratings - ${location}`;
-        metaTitle = `${entity} Reviews & Ratings (4.9★) | Hinjewadi Pune`;
-    } else if (intentObj.key === 'possession-date') {
-        h1 = `${config} Possession Dates & Construction Updates - ${entity} ${location}`;
-        metaTitle = `${config} Possession Date & Status | Life Republic`;
-    } else if (intentObj.key === 'site-visit') {
-        h1 = `Book Guided VIP Site Visit for ${config} - ${entity} ${location}`;
-        metaTitle = `Book Free Cab Site Visit | Life Republic Hinjewadi`;
-    } else if (intentObj.key === 'contact-number') {
-        h1 = `Official Sales Office & Direct Contact Desk - ${entity} ${location}`;
-        metaTitle = `Official Contact Desk & Sales Office | Life Republic`;
+    const competitorSpec = COMPETITOR_PROFILES[cleaned];
+    const landmarkSpec = LANDMARK_PROFILES[cleaned];
+    const matchedCuratedCorridor = Object.entries(CURATED_CORRIDOR_SHORT_META).find(
+        ([corridorKey]) => cleaned === `${intentObj.key}-${corridorKey}`
+    );
+    const curatedIntentMeta = CURATED_INTENT_SHORT_META[intentObj.key];
+
+    if (competitorSpec) {
+        h1 = `Kolte Patil Life Republic vs ${competitorSpec.name} (2026 Comparison)`;
+        metaTitle = `Life Republic vs ${competitorSpec.name} | 2026 Guide`.slice(0, 60);
+        metaDescription = `Compare Kolte Patil Life Republic (390 acres, ₹78L*+) vs ${competitorSpec.name} (${competitorSpec.scale}, ${competitorSpec.entryPrice}): connectivity, schools & ROI.`.slice(0, 158);
+        customComparisonHtml = `
+            <div class="my-8 not-prose overflow-x-auto rounded-2xl border border-gray-200 bg-white shadow-sm">
+                <table class="w-full text-left border-collapse text-sm min-w-[620px]">
+                    <thead>
+                        <tr class="bg-gray-100 text-[#202124] border-b border-gray-200">
+                            <th class="p-3.5 font-bold">Benchmark Factor</th>
+                            <th class="p-3.5 font-bold text-emerald-800">Kolte Patil Life Republic (Marunji–Hinjewadi)</th>
+                            <th class="p-3.5 font-bold">${competitorSpec.name}</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-gray-200">
+                        <tr><td class="p-3.5 font-semibold">Master Township Scale</td><td class="p-3.5 font-bold text-emerald-700">390+ Acres · 16 RERA Sectors</td><td class="p-3.5 text-[#5F6368]">${competitorSpec.scale}</td></tr>
+                        <tr><td class="p-3.5 font-semibold">Indicative Price Band</td><td class="p-3.5 font-bold text-emerald-700">₹78 Lakhs* – ₹3.50 Cr* (2–4 BHK &amp; Villas)</td><td class="p-3.5 text-[#5F6368]">${competitorSpec.entryPrice}</td></tr>
+                        <tr><td class="p-3.5 font-semibold">Micro-Location Axis</td><td class="p-3.5">Survey No. 74, 150-ft Spine Rd (5–10m IT Ph 1)</td><td class="p-3.5 text-[#5F6368]">${competitorSpec.locationNote}</td></tr>
+                        <tr><td class="p-3.5 font-semibold">Education &amp; Park Ratio</td><td class="p-3.5">On-Campus Crimson Anisha Global School + 3.5-Acre Park</td><td class="p-3.5 text-[#5F6368]">${competitorSpec.schoolAccess}</td></tr>
+                        <tr><td class="p-3.5 font-semibold">Key Structural Verdict</td><td class="p-3.5" colspan="2"><strong>Life Republic Edge:</strong> ${competitorSpec.edgeAdvantage}</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        `;
+    } else if (landmarkSpec) {
+        h1 = landmarkSpec.h1;
+        metaTitle = landmarkSpec.metaTitle.slice(0, 60);
+        metaDescription = landmarkSpec.metaDescription.slice(0, 158);
+    } else if (matchedCuratedCorridor && curatedIntentMeta) {
+        const [, cMeta] = matchedCuratedCorridor;
+        const intentHeadingMap: Record<string, string> = {
+            price: `${cMeta.label} — 2026 Price List & Cost Sheet`,
+            'floor-plans': `${cMeta.label} — RERA Carpet Floor Plans & Dimensions`,
+            brochure: `${cMeta.label} — Official Brochure PDF & Specs`,
+            'rera-number': `${cMeta.label} — MahaRERA ${cMeta.rera} & Approvals`,
+            'possession-date': `${cMeta.label} — Possession Timeline (${cMeta.possession})`,
+            reviews: `${cMeta.label} — Homeowner Reviews & Livability Rating`,
+            'site-visit': `${cMeta.label} — Book VIP Cab Site Visit & Sample Flat Tour`,
+            'booking-offers': `${cMeta.label} — Direct Developer Offers & Payment Plans (2026)`,
+        };
+        h1 = intentHeadingMap[intentObj.key] || `${cMeta.label} | ${curatedIntentMeta.shortLabel}`;
+        metaTitle = `${cMeta.shortTarget} ${curatedIntentMeta.shortLabel} | Life Republic`.length <= 60
+            ? `${cMeta.shortTarget} ${curatedIntentMeta.shortLabel} | Life Republic`
+            : `${cMeta.shortTarget} ${curatedIntentMeta.shortLabel} | Pune`.slice(0, 60);
+        metaDescription = `${cMeta.label} (${cMeta.sector}): ${curatedIntentMeta.angle}. Carpet ${cMeta.carpet}, ${cMeta.price}, RERA ${cMeta.rera}.`.slice(0, 158);
+    } else {
+        metaTitle = `${config} in ${location} | Life Republic`.slice(0, 60);
     }
 
-    // Special Programmatic Handlers: Competitor Comparisons & Infrastructure Landmarks
-    if (cleaned.includes('-vs-')) {
-        const parts = cleaned.split('-vs-');
-        const rawComp = parts[1] ? parts[1].replace(/-/g, ' ').replace(/hinjewadi/i, '').trim() : 'Competitors';
-        const compFormatted = rawComp.split(' ').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
-        h1 = `Kolte Patil Life Republic vs ${compFormatted} Hinjewadi | Detailed Comparison`;
-        metaTitle = `Life Republic vs ${compFormatted} | Price & Specs`;
-    } else if (cleaned.includes('metro')) {
-        h1 = `Pune Metro Line 3 Connectivity to Kolte Patil Life Republic Hinjewadi`;
-        metaTitle = `Pune Metro Line 3 to Life Republic | Distance & Route`;
-    } else if (cleaned.includes('anisha-global-school') || cleaned.includes('school')) {
-        h1 = `Anisha Global School at Kolte Patil Life Republic Hinjewadi Campus`;
-        metaTitle = `Anisha Global School Life Republic | Campus & Admissions`;
-    } else if (cleaned.includes('ring-road')) {
-        h1 = `PMRDA Ring Road Connectivity to Kolte Patil Life Republic Marunji`;
-        metaTitle = `PMRDA Ring Road to Life Republic | Expressway Corridor`;
-    }
+    // Related Internal Permutations (strictly curated 200-OK links — zero 410 dead links)
+    const relatedCandidates: RelatedSearch[] = matchedCuratedCorridor
+        ? Object.entries(CURATED_INTENT_SHORT_META)
+              .filter(([k]) => k !== intentObj.key)
+              .map(([k, iMeta]) => ({
+                  title: `${matchedCuratedCorridor[1].shortTarget} ${iMeta.shortLabel}`,
+                  slug: `${k}-${matchedCuratedCorridor[0]}`,
+              }))
+        : ALL_CURATED_SEARCH_ITEMS.filter((item) => item.slug !== cleaned).slice(0, 8);
 
-    if (metaTitle.length > 60) {
-        metaTitle = `${config} in ${location} | Life Republic`;
-    }
-    if (metaTitle.length > 60) {
-        metaTitle = `${config} ${location} - Kolte Patil`;
-    }
+    const extraComparisons = Object.entries(COMPETITOR_PROFILES)
+        .filter(([slug]) => slug !== cleaned)
+        .slice(0, 4)
+        .map(([slug, comp]) => ({ title: `Life Republic vs ${comp.name}`, slug }));
 
-    let metaDescription = `★ 4.9/5 (1,840+ Reviews). ${config} in ${location} at ${entity}. From ${minPrice}. MahaRERA ${rera}. Get Price Sheet & Free Cab Visit!`.slice(0, 158);
-    if (cleaned.includes('-vs-')) {
-        metaDescription = `Comprehensive comparison of Kolte Patil Life Republic vs other Hinjewadi projects. Compare price, floor plans, carpet area, 390-acre amenities & RERA approvals.`.slice(0, 158);
-    } else if (cleaned.includes('metro')) {
-        metaDescription = `Direct high-speed connectivity from Kolte Patil Life Republic to Pune Metro Line 3 (Hinjewadi-Shivajinagar). 5-min drive to Phase 1 & Megapolis metro stations.`.slice(0, 158);
-    }
+    const relatedSearches: RelatedSearch[] = [...relatedCandidates, ...extraComparisons]
+        .filter((item, idx, arr) => CURATED_SEARCH_SLUGS_SET.has(item.slug) && item.slug !== cleaned && arr.findIndex((o) => o.slug === item.slug) === idx)
+        .slice(0, 8);
 
     // Matching Projects from both registries
     const matchingProjects: Project[] = [];
-    
+
     // Check specific cluster first
     const clusterMatch = CLUSTERS.find(c => c.id.toLowerCase() === entityObj.key || c.slug.toLowerCase().includes(entityObj.key));
     if (clusterMatch) {
@@ -304,59 +539,14 @@ export const extractSiloData = (rawSlug: string): SiloData => {
         }
     ];
 
-    // Related Internal Permutations (PageRank Link Graph)
-    const relatedSearches: RelatedSearch[] = [
-        {
-            title: `2 BHK Smart Flats in ${location}`,
-            slug: `smart-2-bhk-flats-in-${locationObj.key}-kolte-patil-life-republic`
-        },
-        {
-            title: `2 BHK Flats in ${location}`,
-            slug: `premium-2-bhk-flats-in-${locationObj.key}-kolte-patil-life-republic`
-        },
-        {
-            title: `3 BHK Luxury Flats in ${location}`,
-            slug: `luxury-3-bhk-flats-in-${locationObj.key}-kolte-patil-life-republic`
-        },
-        {
-            title: `4 BHK & Row Houses in ${location}`,
-            slug: `luxury-4-bhk-flats-in-${locationObj.key}-kolte-patil-life-republic`
-        },
-        {
-            title: `Ready Possession Flats in ${location}`,
-            slug: `ready-possession-2-bhk-flats-in-${locationObj.key}-kolte-patil-life-republic`
-        },
-        {
-            title: `New Launch 2026 at Life Republic Echoes`,
-            slug: `new-launch-2.5-bhk-flats-in-hinjewadi-echoes`
-        },
-        {
-            title: `Space-Efficient 2 BHK at Life Republic Duet`,
-            slug: `premium-2-bhk-flats-in-hinjewadi-duet`
-        },
-        {
-            title: `High-Rise 3 BHK at Life Republic Atmos`,
-            slug: `luxury-3-bhk-flats-in-hinjewadi-atmos`
-        },
-        {
-            title: `Bungalow Plots at Life Republic Nora`,
-            slug: `investment-plots-in-hinjewadi-kolte-patil-life-republic`
-        },
-        {
-            title: `Ultra-Luxury Row Houses at 24K Espada`,
-            slug: `luxury-row-houses-in-hinjewadi-24k-espada`
-        }
-    ];
-
     const content = `
         <div class="space-y-8">
             <div class="bg-gray-50 p-6 rounded-2xl border border-gray-100">
                 <p class="text-base sm:text-lg leading-relaxed text-[#5F6368] m-0">
-                    Searching for <strong>${intent.toLowerCase()} ${config.toLowerCase()}</strong> in <strong>${location}</strong>? 
-                    <strong>${entity}</strong> (${sector}) delivers an unmatched residential enclave inside Western Pune's foremost 390-acre gated smart township. 
-                    Engineered by <strong>Kolte-Patil Developers Ltd.</strong> with over 3 decades of architectural trust, this development offers optimal spatial layout, zero space wastage, and direct access to IT employment hubs.
+                    ${customComparisonHtml ? `Side-by-side 2026 buyer comparison for <strong>${h1}</strong>. Evaluate township scale, carpet dimensions, school proximity, connectivity, and rental yield inside Kolte Patil Life Republic's 390-acre Marunji–Hinjewadi campus.` : `Explore <strong>${h1}</strong> (${sector}). Engineered by <strong>Kolte-Patil Developers Ltd.</strong> across a 390-acre gated smart township in Marunji–Hinjewadi, Pune with MahaRERA transparency (${rera}) and direct access to Hinjewadi IT Park.`}
                 </p>
             </div>
+            ${customComparisonHtml}
 
             <h2 class="text-2xl font-bold text-[#202124] tracking-tight">Strategic Advantages of ${config} in ${location}</h2>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4 not-prose my-6">
@@ -452,6 +642,7 @@ export const extractSiloData = (rawSlug: string): SiloData => {
         highPriceNum,
         commuteTime,
         distance,
+        canonicalProjectId: ID_TO_SLUG[entityObj.key] || ID_TO_SLUG[finalProjects[0]?.id || ''] || 'kolte-patil-life-republic-echoes-new-launch-2-2-5-bhk-hinjewadi',
         matchingProjects: finalProjects,
         faqs,
         relatedSearches

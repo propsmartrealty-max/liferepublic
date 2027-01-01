@@ -35,8 +35,33 @@ function getActiveSitemaps() {
         }
     }
 
-    active.push(`${DOMAIN}/feed.xml`, `${DOMAIN}/rss.xml`);
+    active.push(`${DOMAIN}/feed.xml`, `${DOMAIN}/rss.xml`, `${DOMAIN}/atom.xml`);
     return active;
+}
+
+async function pingWebSubHub(feedUrls) {
+    console.log('📣 Broadcasting real-time WebSub (PubSubHubbub) updates to Google Hub...');
+    const results = [];
+    for (const feedUrl of feedUrls) {
+        try {
+            const body = new URLSearchParams({
+                'hub.mode': 'publish',
+                'hub.url': feedUrl,
+            }).toString();
+            const res = await fetch('https://pubsubhubbub.appspot.com/', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body,
+                signal: AbortSignal.timeout(8000),
+            });
+            results.push({ feedUrl, status: res.status });
+            console.log(`  🔔 [WebSub ${res.status}] Pinged Google Hub: ${feedUrl}`);
+        } catch (err) {
+            results.push({ feedUrl, status: 0, error: err.message });
+            console.warn(`  ⚠️ WebSub ping warning for ${feedUrl}: ${err.message}`);
+        }
+    }
+    return results;
 }
 
 const NON_SITEMAP_FEEDS = [
@@ -144,6 +169,8 @@ async function syncGSC() {
     } catch (listErr) {
         console.error('Failed to query registered sitemaps:', listErr.message);
     }
+
+    await pingWebSubHub([`${DOMAIN}/feed.xml`, `${DOMAIN}/rss.xml`, `${DOMAIN}/atom.xml`]);
 
     console.log('\n' + '═'.repeat(75));
     console.log(`🎉 GSC Sync Completed: ${successCount}/${activeSitemaps.length} sitemaps active in Google Search Console.`);

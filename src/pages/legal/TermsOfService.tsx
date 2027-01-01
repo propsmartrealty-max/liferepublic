@@ -32,11 +32,14 @@ export const TermsOfService: React.FC = () => {
                         <h2>4. Limitations</h2>
                         <p>In no event shall Kolte Patil Developers Ltd or its suppliers be liable for any damages (including, without limitation, damages for loss of data or profit, or due to business interruption) arising out of the use or inability to use the materials on this website.</p>
 
-                        <h2>5. Lead Generation & Communication</h2>
-                        <p>By submitting your contact information on this website, you expressly consent to receive communications from our sales team via phone calls, SMS, WhatsApp, and email regarding real estate projects, overriding any NDNC/DND registration.</p>
+                        <h2>5. Lead Generation &amp; Communication</h2>
+                        <p>By submitting your contact information on this website, you expressly consent to receive communications from our authorized sales team via phone calls, SMS, WhatsApp, and email regarding Kolte Patil Life Republic and affiliated real estate projects, overriding any NDNC/DND registration.</p>
 
-                        <h2>6. Governing Law</h2>
-                        <p>Any claim relating to this website shall be governed by the laws of India without regard to its conflict of law provisions. The courts in Pune shall have exclusive jurisdiction.</p>
+                        <h2>6. MahaRERA Disclosures &amp; Project Specifications</h2>
+                        <p>All residential and plotted clusters inside Kolte Patil Life Republic (Marunji–Hinjewadi, Pune) carry independent MahaRERA registrations (including PM1261012502409, P52100077008, P52100079424, P52100079623, P52100051765, P52100047921, P52100027629, P52100022278, and P52100002646). Indicative prices exclude statutory stamp duty, registration, GST, and maintenance charges, which are payable as per Maharashtra government norms and the final Agreement for Sale.</p>
+
+                        <h2>7. Governing Law &amp; Statutory Jurisdiction</h2>
+                        <p>Any claim or dispute relating to this website or digital inquiry portal shall be governed exclusively by the laws of India without regard to conflict-of-law principles, and the competent courts and RERA adjudicating authorities in Pune, Maharashtra shall exercise exclusive jurisdiction. Authorized MahaRERA Channel Partner ID: A0321262401295.</p>
                     </div>
                 </div>
             </div>

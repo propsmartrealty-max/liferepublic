@@ -1,6 +1,5 @@
 import fs from 'fs';
 import path from 'path';
-import { fileURLToPath } from 'url';
 import { ID_TO_SLUG } from '../src/data/slug-registry';
 import { projectsRegistry } from '../src/data/projects';
 import { generateLongTailKeywords } from '../src/data/seo-clusters';
@@ -45,6 +44,7 @@ const staticRoutes = [
     '/insights',
     '/artifacts',
     '/faqs',
+    '/search',
     '/sitemap',
     '/township-guide',
     // BHK & Property Type Landing Pages
@@ -100,11 +100,14 @@ const staticRoutes = [
     '/location/kolte-patil-hinjewadi-pune',
 ];
 
+interface SectorEntry { slug: string }
+interface BlogEntry { slug: string; image?: string; title: string; excerpt?: string }
+
 // Sector-based routes from sectors.json
 const sectorRoutes = [
-    ...(sectorsData.sectors || []).map((s: any) => `/location/${s.slug}`),
-    ...(sectorsData.avenues || []).map((a: any) => `/location/${a.slug}`),
-    ...(sectorsData.localities || []).map((l: any) => `/location/${l.slug}`),
+    ...(sectorsData.sectors || []).map((s: SectorEntry) => `/location/${s.slug}`),
+    ...(sectorsData.avenues || []).map((a: SectorEntry) => `/location/${a.slug}`),
+    ...(sectorsData.localities || []).map((l: SectorEntry) => `/location/${l.slug}`),
 ];
 
 // Market Reports, Artifacts & FAQ Topic routes
@@ -127,7 +130,7 @@ async function generateSitemap() {
 
     // Resolve Media / Blog Routes
     const blogRoutes: string[] = [];
-    (localBlogsData || []).forEach((lb: any) => {
+    (localBlogsData || []).forEach((lb: BlogEntry) => {
         const route = `/media-center/${lb.slug}`;
         if (!blogRoutes.includes(route)) {
             blogRoutes.push(route);
@@ -197,7 +200,7 @@ async function generateSitemap() {
                     });
                 }
                 if (Array.isArray(proj.gallery)) {
-                    proj.gallery.slice(0, 8).forEach((g: any, gIdx: number) => {
+                    proj.gallery.slice(0, 8).forEach((g: string | { url?: string }, gIdx: number) => {
                         const gUrl = typeof g === 'string' ? g : g?.url;
                         if (gUrl) {
                             imgs.push({
@@ -209,7 +212,7 @@ async function generateSitemap() {
                     });
                 }
                 if (Array.isArray(proj.floorPlans)) {
-                    proj.floorPlans.forEach((fp: any, idx: number) => {
+                    proj.floorPlans.forEach((fp: string | { image?: string; type?: string; size?: string }, idx: number) => {
                         const fpImage = typeof fp === 'string' ? fp : fp?.image;
                         const fpType = typeof fp === 'string' ? `Floor Plan ${idx + 1}` : `${fp.type} Floor Plan (${fp.size || ''})`;
                         if (fpImage) {
@@ -224,7 +227,7 @@ async function generateSitemap() {
             }
         } else if (route.startsWith('/media-center/')) {
             const slug = route.replace('/media-center/', '');
-            const blog = (localBlogsData || []).find((b: any) => b.slug === slug);
+            const blog = (localBlogsData || []).find((b: BlogEntry) => b.slug === slug);
             if (blog && blog.image) {
                 imgs.push({
                     loc: blog.image.startsWith('http') ? blog.image : `${DOMAIN}${blog.image}`,
@@ -277,6 +280,21 @@ async function generateSitemap() {
                 { loc: `${DOMAIN}/images/home/slider-1.webp`, title: 'Pune Metro Line 3 & Ring Road Corridor', caption: 'Pune Metro Line 3, PMRDA 110m Ring Road & Mumbai-Pune Missing Link impact on Kolte Patil Life Republic' },
                 { loc: `${DOMAIN}/images/home/master-township.webp`, title: 'Life Republic 390-Acre On-Campus Civic Infrastructure', caption: '150-ft Spine Road, Crimson Anisha Global School, Captive Fire Station & 3.5-acre Urban Park' }
             );
+        } else if (route.startsWith('/faqs/') || route === '/faqs') {
+            const slug = route.replace('/faqs/', '');
+            const topic = FAQ_TOPICS.find((t) => t.slug === slug);
+            imgs.push({
+                loc: `${DOMAIN}/images/gallery/clubhouse.webp`,
+                title: topic ? topic.shortLabel : 'Kolte Patil Life Republic Master FAQ Guide',
+                caption: topic ? topic.summary.slice(0, 160) : 'Verified answers on MahaRERA, floor plans, pricing, school, and Pune Metro connectivity at Life Republic'
+            });
+        } else if (route.startsWith('/location/') || route.startsWith('/insights/') || route === '/locations-directory' || route === '/2-bhk-flats-in-pune' || route === '/3-bhk-flats-in-pune' || route === '/4-bhk-flats-in-pune' || route === '/testimonials' || route === '/nri-corner' || route === '/connectivity') {
+            const label = route.split('/').filter(Boolean).pop()?.replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase()) || 'Life Republic';
+            imgs.push({
+                loc: `${DOMAIN}/images/home/overview-img.jpg`,
+                title: `${label} — Kolte Patil Life Republic Hinjewadi`,
+                caption: `${label} residences, connectivity, and MahaRERA corridor intelligence inside 390-acre Kolte Patil Life Republic Hinjewadi Pune`
+            });
         }
         return imgs;
     };

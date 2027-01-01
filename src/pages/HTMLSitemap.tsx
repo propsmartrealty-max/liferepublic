@@ -8,13 +8,19 @@ import { supabase } from '../lib/supabase';
 import { RESEARCH_ARTIFACTS } from '../data/artifacts';
 import { FAQ_TOPICS } from '../data/faq-encyclopedia';
 import localBlogs from '../data/blogs.json';
+import sectorsData from '../data/sectors.json';
 import { INSIGHTS_DATA } from '../data/market-reports';
 import { pseoRegistry } from '../data/pseo-registry';
+import { ALL_CURATED_SEARCH_ITEMS } from '../lib/pSEO-engine';
+import { generateLongTailKeywords } from '../data/seo-clusters';
 
 const pseoSlugs = Object.keys(pseoRegistry);
+const insightKeywords = generateLongTailKeywords();
+
+interface SitemapBlogEntry { slug: string; title: string }
 
 export const HTMLSitemap: React.FC = () => {
-    const [posts, setPosts] = React.useState<any[]>([]);
+    const [posts, setPosts] = React.useState<SitemapBlogEntry[]>([]);
 
     React.useEffect(() => {
         const fetchPosts = async () => {
@@ -107,14 +113,14 @@ export const HTMLSitemap: React.FC = () => {
                         <h2 className="text-xl font-bold text-[#202124] border-b border-white/20 pb-2 mb-4 tracking-tight font-medium text-[10px]">Media Center</h2>
                         <ul className="space-y-3">
                             <li><Link to="/media-center" className="text-gray-600 hover:rainbow-text-clip font-bold transition-colors font-medium">Latest News &amp; 28 Township Blogs</Link></li>
-                            {(localBlogs as any[]).map(post => (
+                            {(localBlogs as SitemapBlogEntry[]).map(post => (
                                 <li key={post.slug}>
                                     <Link to={`/media-center/${post.slug}`} className="text-gray-600 hover:rainbow-text-clip font-bold transition-colors text-xs font-medium line-clamp-1">
                                         {post.title}
                                     </Link>
                                 </li>
                             ))}
-                            {posts.filter(p => !(localBlogs as any[]).some(lb => lb.slug === p.slug)).map(post => (
+                            {posts.filter(p => !(localBlogs as SitemapBlogEntry[]).some(lb => lb.slug === p.slug)).map(post => (
                                 <li key={post.slug}>
                                     <Link to={`/media-center/${post.slug}`} className="text-gray-600 hover:rainbow-text-clip font-bold transition-colors text-xs font-medium line-clamp-1">
                                         {post.title}
@@ -217,52 +223,61 @@ export const HTMLSitemap: React.FC = () => {
                         </div>
                     </div>
 
-                    {/* Programmatic Search Corridors (High Intent Ecosystem) */}
+                    {/* Sector Intelligence & Avenue Guides */}
                     <div className="md:col-span-2 lg:col-span-3">
-                        <h2 className="text-xl font-bold text-[#202124] border-b border-white/20 pb-2 mb-4 mt-8 tracking-tight font-medium text-[10px]">High Intent Search Corridors</h2>
-                        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-                            {[
-                                { title: 'Life Republic Price List 2026', slug: 'price-2-bhk-flats-in-hinjewadi-kolte-patil-life-republic' },
-                                { title: '2 BHK Flats in Universe Hinjewadi', slug: 'price-2-bhk-flats-in-hinjewadi-universe' },
-                                { title: '2 BHK Flats in Duet Hinjewadi', slug: 'price-2-bhk-flats-in-hinjewadi-duet' },
-                                { title: '2 & 3 BHK Flats in Atmos', slug: 'price-3-bhk-flats-in-hinjewadi-atmos' },
-                                { title: '2 & 3 BHK Flats in Aros', slug: 'price-2-bhk-flats-in-hinjewadi-aros' },
-                                { title: 'New Launch 2.5 BHK Echoes', slug: 'price-2.5-bhk-flats-in-hinjewadi-echoes' },
-                                { title: 'Luxury 3 & 4 BHK Canvas', slug: 'price-4-bhk-flats-in-hinjewadi-canvas' },
-                                { title: 'Tech Smart Homes Qrious', slug: 'price-2-bhk-flats-in-hinjewadi-qrious' },
-                                { title: 'Luxury Row Houses 24K Espada', slug: 'price-row-houses-in-hinjewadi-24k-espada' },
-                                { title: '4 BHK Row Houses Sound of Soul', slug: 'price-row-houses-in-hinjewadi-sound-of-soul' },
-                                { title: 'Signature Luxury Villas Hinjewadi', slug: 'price-villas-in-hinjewadi-villas' },
-                                { title: 'Bungalow Plots at Nora', slug: 'price-plots-in-hinjewadi-nora' },
-                                { title: 'Official Brochure PDF Download', slug: 'brochure-2-bhk-flats-in-hinjewadi-kolte-patil-life-republic' },
-                                { title: 'Atmos Brochure Download', slug: 'brochure-3-bhk-flats-in-hinjewadi-atmos' },
-                                { title: 'Canvas Luxury Brochure', slug: 'brochure-4-bhk-flats-in-hinjewadi-canvas' },
-                                { title: 'Echoes New Launch Brochure', slug: 'brochure-2.5-bhk-flats-in-hinjewadi-echoes' },
-                                { title: 'Township Master Floor Plans', slug: 'floor-plans-2-bhk-flats-in-hinjewadi-kolte-patil-life-republic' },
-                                { title: 'Atmos 2 & 3 BHK Floor Plans', slug: 'floor-plans-3-bhk-flats-in-hinjewadi-atmos' },
-                                { title: 'Aros High Rise Floor Plans', slug: 'floor-plans-2-bhk-flats-in-hinjewadi-aros' },
-                                { title: 'MahaRERA Numbers & Approvals', slug: 'rera-number-2-bhk-flats-in-hinjewadi-kolte-patil-life-republic' },
-                                { title: 'Atmos MahaRERA Number', slug: 'rera-number-3-bhk-flats-in-hinjewadi-atmos' },
-                                { title: 'Canvas MahaRERA Approvals', slug: 'rera-number-4-bhk-flats-in-hinjewadi-canvas' },
-                                { title: 'Echoes MahaRERA Details', slug: 'rera-number-2.5-bhk-flats-in-hinjewadi-echoes' },
-                                { title: 'Possession Dates & Construction Updates', slug: 'possession-date-2-bhk-flats-in-hinjewadi-kolte-patil-life-republic' },
-                                { title: 'Homeowner Reviews & Ratings (4.9★)', slug: 'reviews-2-bhk-flats-in-hinjewadi-kolte-patil-life-republic' },
-                                { title: 'Schedule VIP Cab Site Visit', slug: 'site-visit-2-bhk-flats-in-hinjewadi-kolte-patil-life-republic' },
-                                { title: 'Sales Office & Experience Centre', slug: 'contact-number-2-bhk-flats-in-hinjewadi-kolte-patil-life-republic' },
-                                { title: 'Pune Metro Line 3 Transit Route', slug: 'pune-metro-line-3-connectivity-life-republic' },
-                                { title: 'PMRDA Ring Road Connectivity', slug: 'pmrda-ring-road-marunji-life-republic' },
-                                { title: 'Crimson Anisha Global School', slug: 'anisha-global-school-life-republic-campus' },
-                                { title: '3.5-Acre Central Urban Park', slug: '3.5-acre-urban-park-botanical-gardens' },
-                                { title: 'Life Republic vs Megapolis', slug: 'life-republic-vs-megapolis-hinjewadi' },
-                                { title: 'Life Republic vs Godrej Woodsville', slug: 'life-republic-vs-godrej-woodsville-hinjewadi' },
-                                { title: 'Life Republic vs VTP Bellissimo', slug: 'life-republic-vs-vtp-bellissimo-hinjewadi' },
-                                { title: 'Life Republic vs Shapoorji Joyville', slug: 'life-republic-vs-shapoorji-joyville-hinjewadi' },
-                                { title: 'Life Republic vs Lodha Panache', slug: 'life-republic-vs-lodha-panache-hinjewadi' }
-                            ].map(item => (
+                        <h2 className="text-xl font-bold text-[#202124] border-b border-gray-200 pb-2 mb-4 mt-8 tracking-tight">
+                            Life Republic 16 Sector Briefs &amp; Avenue Location Hubs ({(sectorsData.sectors?.length || 0) + (sectorsData.avenues?.length || 0) + (sectorsData.localities?.length || 0)})
+                        </h2>
+                        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3">
+                            {[...(sectorsData.sectors || []), ...(sectorsData.avenues || []), ...(sectorsData.localities || [])].map((item: { slug: string; name: string }) => (
+                                <Link
+                                    key={item.slug}
+                                    to={`/location/${item.slug}`}
+                                    className="text-xs text-[#5F6368] hover:text-[#202124] transition-colors block truncate font-medium"
+                                    title={`${item.name} | Kolte Patil Life Republic`}
+                                >
+                                    {item.name}
+                                </Link>
+                            ))}
+                        </div>
+                    </div>
+
+                    {/* Buyer Insights & Keyword Guides */}
+                    <div className="md:col-span-2 lg:col-span-3">
+                        <h2 className="text-xl font-bold text-[#202124] border-b border-gray-200 pb-2 mb-4 mt-8 tracking-tight">
+                            Hinjewadi &amp; Pune Buyer Insights ({insightKeywords.length})
+                        </h2>
+                        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3">
+                            <Link to="/insights" className="text-xs text-amber-700 font-bold hover:underline block">
+                                All Hinjewadi &amp; Pune Insights Hub
+                            </Link>
+                            {insightKeywords.map((kw) => (
+                                <Link
+                                    key={kw.slug}
+                                    to={`/insights/${kw.slug}`}
+                                    className="text-xs text-[#5F6368] hover:text-[#202124] transition-colors block truncate font-medium"
+                                    title={kw.name}
+                                >
+                                    {kw.name}
+                                </Link>
+                            ))}
+                        </div>
+                    </div>
+
+                    {/* Programmatic Search Corridors (All 120 Curated Guides) */}
+                    <div className="md:col-span-2 lg:col-span-3">
+                        <h2 className="text-xl font-bold text-[#202124] border-b border-gray-200 pb-2 mb-4 mt-8 tracking-tight">
+                            Verified Cluster Guides, Price Sheets &amp; Comparisons ({ALL_CURATED_SEARCH_ITEMS.length})
+                        </h2>
+                        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3">
+                            <Link to="/search" className="text-xs text-amber-700 font-bold hover:underline block">
+                                Interactive Search &amp; Guide Portal
+                            </Link>
+                            {ALL_CURATED_SEARCH_ITEMS.map((item) => (
                                 <Link
                                     key={item.slug}
                                     to={`/search/${item.slug}`}
-                                    className="text-xs text-[#5F6368] hover:rainbow-text-clip font-bold transition-colors block truncate font-medium"
+                                    className="text-xs text-[#5F6368] hover:text-[#202124] transition-colors block truncate font-medium"
                                     title={item.title}
                                 >
                                     {item.title}

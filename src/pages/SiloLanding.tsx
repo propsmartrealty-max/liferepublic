@@ -1,6 +1,7 @@
 import React from 'react';
 import { useParams, Link, useLocation } from 'react-router-dom';
-import { extractSiloData } from '../lib/pSEO-engine';
+import { ALL_CURATED_SEARCH_ITEMS, CURATED_SEARCH_SLUGS_SET, extractSiloData } from '../lib/pSEO-engine';
+import { ID_TO_SLUG } from '../data/slug-registry';
 import { SEO } from '../components/seo/SEO';
 import { buildProjectImageAlt } from '../lib/image-seo';
 import { 
@@ -11,45 +12,6 @@ import {
 import { Button } from '../components/ui/Button';
 import { EMICalculator } from '../components/ui/EMICalculator';
 
-const CURATED_LANDMARKS = new Set([
-    'life-republic-vs-megapolis-hinjewadi',
-    'life-republic-vs-godrej-woodsville-hinjewadi',
-    'life-republic-vs-vtp-bellissimo-hinjewadi',
-    'life-republic-vs-kohinoor-coral-hinjewadi',
-    'life-republic-vs-shapoorji-joyville-hinjewadi',
-    'life-republic-vs-kasturi-balmoral-hinjewadi',
-    'life-republic-vs-rohan-nidita-hinjewadi',
-    'pune-metro-line-3-connectivity-life-republic',
-    'pmrda-ring-road-marunji-life-republic',
-    'anisha-global-school-life-republic-campus',
-    'crimson-club-sports-academy-life-republic',
-    '3.5-acre-urban-park-botanical-gardens',
-    'mumbai-pune-expressway-gahunje-exit-connectivity',
-    'walk-to-work-homes-hinjewadi-phase-1-it-park',
-    'it-professionals-housing-hinjewadi-phase-2-tcs-wipro-infosys',
-    'nri-investment-guide-life-republic-pune',
-]);
-const CURATED_INTENTS = ['price', 'floor-plans', 'brochure', 'rera-number', 'possession-date', 'reviews', 'site-visit', 'booking-offers'];
-const CURATED_CORRIDORS = [
-    '2-bhk-flats-in-hinjewadi-kolte-patil-life-republic',
-    '2.5-bhk-flats-in-hinjewadi-echoes',
-    '3-bhk-flats-in-hinjewadi-kolte-patil-life-republic',
-    '4-bhk-flats-in-hinjewadi-kolte-patil-life-republic',
-    'row-houses-in-hinjewadi-24k-espada',
-    'villas-in-hinjewadi-villas',
-    'plots-in-hinjewadi-nora',
-    '2-bhk-flats-in-marunji-duet',
-    '3-bhk-flats-in-marunji-atmos',
-    '2-bhk-flats-in-wakad-aros',
-    '2-bhk-flats-in-hinjewadi-universe',
-    '3-bhk-flats-in-hinjewadi-canvas',
-    '2-bhk-flats-in-hinjewadi-qrious',
-];
-const CURATED_SILO_SLUGS = new Set([
-    ...CURATED_LANDMARKS,
-    ...CURATED_INTENTS.flatMap((i) => CURATED_CORRIDORS.map((c) => `${i}-${c}`)),
-]);
-
 export const SiloLanding: React.FC = () => {
     const { siloSlug } = useParams<{ siloSlug?: string }>();
     const location = useLocation();
@@ -57,11 +19,21 @@ export const SiloLanding: React.FC = () => {
                        new URLSearchParams(location.search).get('query') || 
                        new URLSearchParams(location.search).get('keyword') || '';
     const activeSlug = siloSlug || queryParam || 'kolte-patil-life-republic-township-hinjewadi';
-    const isCuratedIndexable = Boolean(siloSlug && CURATED_SILO_SLUGS.has(siloSlug.toLowerCase()));
+    const isHubDirectory = !siloSlug && !queryParam;
+    const isCuratedIndexable = isHubDirectory || Boolean(siloSlug && CURATED_SEARCH_SLUGS_SET.has(siloSlug.toLowerCase()));
     const siloData = extractSiloData(activeSlug);
 
-    const canonicalPath = siloSlug ? `/search/${siloSlug}` : `/search/${activeSlug}`;
+    const canonicalPath = siloSlug ? `/search/${siloSlug}` : '/search';
     const currentUrl = `https://life-republic.in${canonicalPath}`;
+    const pageTitle = isHubDirectory
+        ? 'Search Projects, Price Sheets & Guides | Life Republic'
+        : siloData.metaTitle;
+    const pageDesc = isHubDirectory
+        ? 'Browse all 120 verified Kolte Patil Life Republic Hinjewadi price lists, floor plans, brochures, MahaRERA IDs, Metro Line 3 hubs & project comparisons.'
+        : siloData.metaDescription;
+    const pageH1 = isHubDirectory
+        ? 'Kolte Patil Life Republic Search & Buyer Guides Directory'
+        : siloData.h1;
 
     const listingSchema: Record<string, unknown> = {
         '@context': 'https://schema.org',
@@ -158,16 +130,16 @@ export const SiloLanding: React.FC = () => {
     return (
         <div className="pt-2 bg-gradient-to-b from-gray-50/50 to-white min-h-screen">
             <SEO
-                title={siloData.metaTitle}
-                description={siloData.metaDescription}
+                title={pageTitle}
+                description={pageDesc}
                 canonical={canonicalPath}
                 image="/images/projects/walkthrough.jpg"
                 schema={siloSchemas}
                 noindex={!isCuratedIndexable}
                 breadcrumbItems={[
                     { name: 'Home', item: '/' },
-                    { name: 'Search', item: '/locations-directory' },
-                    { name: siloData.h1, item: canonicalPath }
+                    { name: 'Search', item: '/search' },
+                    ...(siloSlug ? [{ name: pageH1, item: canonicalPath }] : [])
                 ]}
             />
 
@@ -207,11 +179,11 @@ export const SiloLanding: React.FC = () => {
                             </div>
 
                             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-sans font-bold text-[#202124] tracking-tight leading-[1.15] mb-4">
-                                {siloData.h1}
+                                {pageH1}
                             </h1>
 
                             <p className="text-base sm:text-lg text-[#5F6368] mb-6 leading-relaxed">
-                                {siloData.metaDescription}
+                                {pageDesc}
                             </p>
 
                             {/* Quick Metrics Strip */}
@@ -285,7 +257,7 @@ export const SiloLanding: React.FC = () => {
                                         {siloData.matchingProjects.map((project) => (
                                             <Link 
                                                 key={project.id} 
-                                                to={`/projects/${project.id}`}
+                                                to={`/projects/${ID_TO_SLUG[project.id] || project.id}`}
                                                 className="group bg-white rounded-2xl border border-gray-200 overflow-hidden shadow-sm hover:shadow-md transition-all flex flex-col"
                                             >
                                                 <div className="aspect-[16/10] relative overflow-hidden bg-gray-100">
@@ -372,16 +344,18 @@ export const SiloLanding: React.FC = () => {
                             </div>
 
                             {/* Internal Links Graph: Related Programmatic Searches */}
-                            {siloData.relatedSearches && siloData.relatedSearches.length > 0 && (
+                            {(isHubDirectory || (siloData.relatedSearches && siloData.relatedSearches.length > 0)) && (
                                 <div className="border-t border-gray-200 pt-10 mt-12 mb-8">
                                     <h3 className="text-xl font-bold text-[#202124] mb-2 tracking-tight">
-                                        Popular Property Searches in {siloData.location}
+                                        {isHubDirectory
+                                            ? `All ${ALL_CURATED_SEARCH_ITEMS.length} Curated Township Buyer Guides & Comparisons`
+                                            : `Popular Property Searches in ${siloData.location}`}
                                     </h3>
                                     <p className="text-xs text-[#5F6368] mb-6">
-                                        Explore related configurations, cluster phases, and investment typologies across Kolte Patil Life Republic
+                                        Explore verified configurations, MahaRERA IDs, floor plans, competitor comparisons, and transit hubs across Kolte Patil Life Republic
                                     </p>
                                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                                        {siloData.relatedSearches.map((item, idx) => (
+                                        {(isHubDirectory ? ALL_CURATED_SEARCH_ITEMS : siloData.relatedSearches).map((item, idx) => (
                                             <Link
                                                 key={idx}
                                                 to={`/search/${item.slug}`}

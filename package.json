@@ -18,7 +18,9 @@
     "index": "npm run index:google && npm run index:bing",
     "harden:cf": "node scripts/cloudflare-harden.cjs",
     "leads": "node scripts/leads-crm.mjs",
-    "fetcher": "node scripts/google-fetcher.cjs"
+    "fetcher": "node scripts/google-fetcher.cjs",
+    "audit:indexing": "node scripts/audit-gsc-indexing.cjs",
+    "feed:google": "node scripts/gsc-sync.cjs && node scripts/google-fetcher.cjs && node scripts/audit-gsc-indexing.cjs --inspect"
   },
   "dependencies": {
     "@cloudflare/workers-types": "^5.20260927.1",
