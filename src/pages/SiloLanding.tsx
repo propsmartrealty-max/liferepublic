@@ -208,15 +208,22 @@ export const SiloLanding: React.FC = () => {
             {(!siloSlug) && (
                 <section aria-label="AI & Neural Search Bar" className="container mx-auto px-4 sm:px-6 pt-6">
                     <div className="bg-white rounded-2xl border border-gray-200 shadow-sm p-4 sm:p-6 space-y-4">
-                        <form onSubmit={handleSearchSubmit} className="flex flex-col sm:flex-row gap-3">
+                        <form
+                            onSubmit={handleSearchSubmit}
+                            className="flex flex-col sm:flex-row gap-3"
+                            toolname="search_life_republic_catalog"
+                            tooldescription="Run semantic vector and BGE neural search across Kolte Patil Life Republic sectors, MahaRERA IDs, and 67 Pune localities."
+                        >
                             <div className="relative flex-1">
                                 <Search size={18} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#5F6368]" />
                                 <input
                                     type="search"
+                                    name="q"
                                     value={searchInput}
                                     onChange={(e) => setSearchDraft(e.target.value)}
                                     placeholder="Search clusters, MahaRERA IDs, 2/3/4 BHK Pune localities or Metro Line 3..."
                                     aria-label="Search Kolte Patil Life Republic and Pune Portfolio"
+                                    toolparamdescription="Property configuration, cluster name, Pune locality, or MahaRERA query"
                                     className="w-full pl-10 pr-4 py-3 rounded-xl border border-gray-300 bg-[#F8F9FA] text-sm text-[#202124] focus:bg-white focus:outline-none focus:border-gray-500"
                                 />
                             </div>
@@ -242,9 +249,11 @@ export const SiloLanding: React.FC = () => {
                                                     <span className="inline-flex items-center gap-1.5">
                                                         <Sparkles size={13} /> AI Overview ({aiOverview.model})
                                                     </span>
-                                                    {aiOverview.ragMode === 'hybrid-neural' && (
+                                                    {(aiOverview.ragMode === 'vector-hybrid-neural' || aiOverview.ragMode === 'hybrid-neural') && (
                                                         <span className="px-2 py-0.5 rounded bg-white border border-amber-300 text-[10px]">
-                                                            BGE Neural RAG
+                                                            {aiOverview.ragMode === 'vector-hybrid-neural'
+                                                                ? 'Vectorize + BGE Neural RAG'
+                                                                : 'BGE Neural RAG'}
                                                         </span>
                                                     )}
                                                 </div>

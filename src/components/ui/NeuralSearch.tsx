@@ -223,7 +223,11 @@ export const NeuralSearch: React.FC<{ isOpen: boolean; onClose: () => void }> = 
                             </div>
                             <div className="flex items-center gap-1">
                                 <Sparkles size={10} className="rainbow-text-clip font-bold" />
-                                {results[0]?.neuralMode === 'hybrid-neural' ? 'BGE Neural Rerank Active' : 'Enterprise Grounded Search v2.0'}
+                                {results[0]?.neuralMode === 'vector-hybrid-neural'
+                                    ? 'Vectorize + BGE Neural RAG'
+                                    : results[0]?.neuralMode === 'hybrid-neural'
+                                      ? 'BGE Neural Rerank Active'
+                                      : 'Enterprise Grounded Search v2.0'}
                             </div>
                         </div>
                     </motion.div>

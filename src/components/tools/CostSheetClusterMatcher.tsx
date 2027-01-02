@@ -1,10 +1,12 @@
 import React, { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Calculator, ArrowRight, CheckCircle2 } from 'lucide-react';
+import { Calculator, ArrowRight, CheckCircle2, ArrowLeftRight } from 'lucide-react';
 import { CLUSTER_SUMMARIES } from '../../data/sectors-summary';
 
 interface CostSheetClusterMatcherProps {
     defaultConfig?: 'all' | '2bhk' | '3bhk' | '4bhk' | 'row-house' | 'plot';
+    initialBudgetLakhs?: number;
+    currentClusterId?: string;
     theme?: 'dark' | 'light';
 }
 
@@ -32,24 +34,35 @@ function formatInr(lakhs: number): string {
  */
 export const CostSheetClusterMatcher: React.FC<CostSheetClusterMatcherProps> = ({
     defaultConfig = 'all',
+    initialBudgetLakhs,
+    currentClusterId,
     theme = 'dark',
 }) => {
     const isDark = theme === 'dark';
     const initialBudget =
-        defaultConfig === '3bhk'
-            ? 115
-            : defaultConfig === '4bhk'
-              ? 259
-              : defaultConfig === 'row-house'
-                ? 340
-                : defaultConfig === 'plot'
-                  ? 180
-                  : 85;
+        typeof initialBudgetLakhs === 'number' && initialBudgetLakhs >= 75 && initialBudgetLakhs <= 360
+            ? Math.round(initialBudgetLakhs / 5) * 5
+            : defaultConfig === '3bhk'
+              ? 115
+              : defaultConfig === '4bhk'
+                ? 259
+                : defaultConfig === 'row-house'
+                  ? 340
+                  : defaultConfig === 'plot'
+                    ? 180
+                    : 85;
 
     const [agreementLakhs, setAgreementLakhs] = useState<number>(initialBudget);
     const [configFilter, setConfigFilter] = useState<typeof defaultConfig>(defaultConfig);
     const [isFemaleOwner, setIsFemaleOwner] = useState<boolean>(true);
     const [isReadyOC, setIsReadyOC] = useState<boolean>(false);
+    const defaultPrimary =
+        CLUSTER_SUMMARIES.find((c) => currentClusterId && (c.id === currentClusterId || currentClusterId.includes(c.id))) ||
+        CLUSTER_SUMMARIES[0];
+    const defaultPeer =
+        CLUSTER_SUMMARIES.find((c) => c.id !== defaultPrimary.id && c.tags.some((t) => defaultPrimary.tags.includes(t))) ||
+        CLUSTER_SUMMARIES[2];
+    const [compareClusterId, setCompareClusterId] = useState<string>(defaultPeer.id);
 
     const taxBreakdown = useMemo(() => {
         const stampDutyRate = isFemaleOwner ? 0.06 : 0.07;
@@ -294,6 +307,59 @@ export const CostSheetClusterMatcher: React.FC<CostSheetClusterMatcherProps> = (
                             ))}
                         </div>
                     </div>
+
+                    {(() => {
+                        const peer = CLUSTER_SUMMARIES.find((c) => c.id === compareClusterId) || defaultPeer;
+                        return (
+                            <div
+                                className={`rounded-xl border p-3.5 space-y-2.5 ${
+                                    isDark ? 'bg-white/[0.03] border-white/10' : 'bg-white border-gray-200'
+                                }`}
+                            >
+                                <div className="flex flex-wrap items-center justify-between gap-2 text-[11px]">
+                                    <span className="font-bold uppercase tracking-wider flex items-center gap-1.5">
+                                        <ArrowLeftRight size={12} className={isDark ? 'text-[#E5C07B]' : 'text-amber-700'} />
+                                        Compare {defaultPrimary.name.replace('Kolte Patil ', '')} vs Peer Sector
+                                    </span>
+                                    <select
+                                        aria-label="Compare against cluster"
+                                        value={compareClusterId}
+                                        onChange={(e) => setCompareClusterId(e.target.value)}
+                                        className={`rounded-lg px-2 py-1 text-[11px] font-semibold border focus:outline-none ${
+                                            isDark
+                                                ? 'bg-[#12151C] border-white/15 text-white'
+                                                : 'bg-[#F8F9FA] border-gray-300 text-[#202124]'
+                                        }`}
+                                    >
+                                        {CLUSTER_SUMMARIES.filter((c) => c.id !== defaultPrimary.id).map((c) => (
+                                            <option key={c.id} value={c.id}>
+                                                {c.name.replace('Kolte Patil ', '')} ({c.sector} · {c.price})
+                                            </option>
+                                        ))}
+                                    </select>
+                                </div>
+                                <div className="grid grid-cols-2 gap-2 text-[11px]">
+                                    {[defaultPrimary, peer].map((item) => (
+                                        <div
+                                            key={item.id}
+                                            className={`p-2.5 rounded-lg border space-y-1 ${
+                                                isDark ? 'border-white/10 bg-black/30' : 'border-gray-200 bg-[#F8F9FA]'
+                                            }`}
+                                        >
+                                            <Link to={`/projects/${item.slug}`} className="font-bold hover:underline block truncate">
+                                                {item.name}
+                                            </Link>
+                                            <div className="opacity-80">{item.sector} • {item.status}</div>
+                                            <div className={isDark ? 'font-bold text-[#E5C07B]' : 'font-bold text-amber-800'}>
+                                                {item.price}
+                                            </div>
+                                            <div className="font-mono text-[10px] opacity-75">RERA: {item.rera}</div>
+                                        </div>
+                                    ))}
+                                </div>
+                            </div>
+                        );
+                    })()}
 
                     <p className="text-[11px] opacity-70 leading-relaxed">
                         *Indicative statutory estimation excluding tower-specific floor-rise, PLC, society corpus, or legal charges. Request an official tower Cost Sheet via the{' '}

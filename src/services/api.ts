@@ -1,4 +1,5 @@
 import { projectsRegistry } from '../data/projects';
+import { captureAttributionContext } from '../utils/buyer-session';
 
 export interface LeadSubmission {
     name: string;
@@ -62,6 +63,8 @@ export const api = {
                     // Ignore storage restrictions in private browsing
                 }
 
+                const attribution = captureAttributionContext();
+
                 const leadPayload = {
                     name: leadName,
                     phone: leadPhone,
@@ -71,7 +74,8 @@ export const api = {
                     enquiryType: purpose,
                     message: lead.message || 'Requesting brochure, pricing, and site visit details.',
                     source: lead.source || 'Website Modal',
-                    url: currentUrl
+                    url: currentUrl,
+                    attribution
                 };
 
                 let dispatched = false;
@@ -163,6 +167,9 @@ export const api = {
                         gtagFn('event', 'generate_lead', {
                             event_category: 'Lead Generation',
                             event_label: `${clusterName} - ${config}`,
+                            utm_source: attribution.utm_source || undefined,
+                            utm_campaign: attribution.utm_campaign || undefined,
+                            gclid: attribution.gclid || undefined,
                             value: 1.0,
                             currency: 'INR'
                         });

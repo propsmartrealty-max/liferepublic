@@ -4,6 +4,7 @@ import {
     calculateTownshipCostSheet,
     TOWNSHIP_CORE_FACTS,
 } from '../data/ai-knowledge';
+import { getShortlistedClusters, toggleShortlistedCluster } from './buyer-session';
 
 interface WebMcpToolDefinition {
     name: string;
@@ -127,6 +128,21 @@ export function registerWebMcpTools(): void {
                 properties: {},
             },
             execute: async () => TOWNSHIP_CORE_FACTS,
+        },
+        {
+            name: 'manage_shortlist',
+            description: 'Read or toggle shortlisted Kolte Patil Life Republic clusters saved in the buyer browser session.',
+            inputSchema: {
+                type: 'object',
+                properties: {
+                    clusterId: { type: 'string', description: 'Optional cluster ID/name to toggle in the session shortlist' },
+                },
+            },
+            execute: async (input) => {
+                const clusterId = typeof input?.clusterId === 'string' ? input.clusterId.trim() : '';
+                const shortlist = clusterId ? toggleShortlistedCluster(clusterId) : getShortlistedClusters();
+                return { shortlistedClusters: shortlist };
+            },
         },
     ];
 

@@ -46,9 +46,9 @@
       "url": "https://life-republic.in/api/ai-chat",
       "version": "3.0.0",
       "updatedAt": "2026-12-31T00:00:00Z",
-      "capabilities": ["bge-neural-rag", "gemma-4-26b", "llama-3.3-70b", "llama-4-scout", "gpt-oss-120b", "qwen-3.8-27b", "mistral-small-3.1", "gemini-google-search-grounding", "maharera-verification"],
-      "tags": ["real-estate", "kolte-patil", "life-republic", "hinjewadi", "pune", "gemini"],
-      "description": "2-stage BGE neural RAG-grounded edge AI concierge (6 live Cloudflare Workers AI LLMs: Gemma 4, Llama 3.3, Llama 4 Scout, GPT-OSS 120B, Qwen 3.8, Mistral 3.1 + @cf/baai/bge-reranker-base, plus optional Gemini 2.5 google_search & url_context, external APIs, and canonical fallback).",
+      "capabilities": ["vectorize-semantic-search", "bge-base-en-v1.5", "bge-neural-rag", "gemma-4-26b", "llama-3.3-70b", "llama-4-scout", "gpt-oss-120b", "qwen-3.8-27b", "mistral-small-3.1", "gemini-google-search-grounding", "maharera-verification"],
+      "tags": ["real-estate", "kolte-patil", "life-republic", "hinjewadi", "pune", "gemini", "vectorize"],
+      "description": "3-stage Vectorize (@cf/baai/bge-base-en-v1.5) + BGE cross-encoder neural RAG edge AI concierge (6 live Cloudflare Workers AI LLMs: Gemma 4, Llama 3.3, Llama 4 Scout, GPT-OSS 120B, Qwen 3.8, Mistral 3.1 + @cf/baai/bge-reranker-base, plus optional Gemini 2.5 google_search & url_context, and canonical fallback).",
       "representativeQueries": [
         "What are the starting prices for 2 BHK in Life Republic?",
         "Share MahaRERA numbers across all Life Republic clusters",

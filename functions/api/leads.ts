@@ -34,7 +34,7 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
         }
 
         const parsed = await readBoundedJson(context.request, 16 * 1024);
-        if (!parsed.ok) {
+        if (parsed.ok === false) {
             return new Response(JSON.stringify({ success: false, error: parsed.error }), {
                 status: parsed.status,
                 headers,
@@ -60,6 +60,23 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
         const source = cleanTextField(body.source, 120) || 'life-republic.in';
         const rawUrl = cleanTextField(body.url, 300) || 'https://life-republic.in';
         const safeUrl = /^https:\/\/life-republic\.in(\/|$)/i.test(rawUrl) ? rawUrl : 'https://life-republic.in';
+        const rawAttribution = body.attribution && typeof body.attribution === 'object' ? (body.attribution as Record<string, unknown>) : null;
+        const safeAttribution: Record<string, string | string[]> = {};
+        if (rawAttribution) {
+            for (const key of ['gclid', 'fbclid', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'entry_page', 'referrer_host'] as const) {
+                const v = cleanTextField(rawAttribution[key], 120);
+                if (v) safeAttribution[key] = v;
+            }
+            if (Array.isArray(rawAttribution.shortlisted_clusters) && rawAttribution.shortlisted_clusters.length > 0) {
+                safeAttribution.shortlisted_clusters = rawAttribution.shortlisted_clusters
+                    .slice(0, 6)
+                    .map((s) => cleanTextField(s, 60))
+                    .filter(Boolean);
+            }
+        }
+        const attributionJson = Object.keys(safeAttribution).length > 0 ? JSON.stringify(safeAttribution) : '';
+        const attrNote = attributionJson ? ` [Attr: ${cleanTextField(attributionJson, 220)}]` : '';
+        const enrichedMessage = cleanTextField(`${message}${attrNote}`, 750);
 
         if (name.length < 2) {
             return new Response(JSON.stringify({ success: false, error: 'Please enter a valid full name.' }), {
@@ -171,13 +188,26 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
         const d1Task = async (): Promise<boolean> => {
             if (!context.env?.DB) return false;
             const richProjectContext = `${cluster} [${configuration} | ${enquiryType}]`;
-            const richMessage = `${message} (Source: ${source} | URL: ${safeUrl} | UID: ${leadUid})`;
+            const richMessage = `${enrichedMessage} (Source: ${source} | URL: ${safeUrl} | UID: ${leadUid})`;
             try {
                 const insertRes = await context.env.DB.prepare(
-                    `INSERT INTO leads (name, phone, email, project_id, configuration, enquiry_type, source, page_url, lead_uid, message, status, ip_hash, updated_at)
-                     VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, 'New', ?11, CURRENT_TIMESTAMP)`
+                    `INSERT INTO leads (name, phone, email, project_id, configuration, enquiry_type, source, page_url, lead_uid, message, status, ip_hash, attribution_json, updated_at)
+                     VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, 'New', ?11, ?12, CURRENT_TIMESTAMP)`
                 )
-                    .bind(name, cleanPhone, email || 'Not Provided', cluster, configuration, enquiryType, source, safeUrl, leadUid, message, ipHash)
+                    .bind(
+                        name,
+                        cleanPhone,
+                        email || 'Not Provided',
+                        cluster,
+                        configuration,
+                        enquiryType,
+                        source,
+                        safeUrl,
+                        leadUid,
+                        enrichedMessage,
+                        ipHash,
+                        attributionJson || null
+                    )
                     .run();
                 const insertedId = Number(insertRes.meta?.last_row_id || 0) || null;
                 context.waitUntil(
@@ -231,7 +261,7 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
                         cluster,
                         configuration,
                         enquiryType,
-                        message,
+                        message: enrichedMessage,
                         source,
                         url: safeUrl,
                         timestamp,
@@ -266,7 +296,7 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
                         cluster,
                         configuration,
                         enquiryType,
-                        message,
+                        message: enrichedMessage,
                         source,
                         url: safeUrl,
                         timestamp,

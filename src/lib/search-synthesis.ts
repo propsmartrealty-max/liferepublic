@@ -1,13 +1,15 @@
 import sectorsData from '../data/sectors.json';
 import { searchTownshipKnowledge } from '../data/ai-knowledge';
 
+import type { NeuralRagMode } from '../services/ai';
+
 export interface SearchResult {
     type: 'sector' | 'project' | 'avenue' | 'locality' | 'config' | 'artifact' | 'faq' | 'report' | 'blog' | 'hub' | 'amenity';
     title: string;
     subtitle: string;
     slug: string;
     relevance: number;
-    neuralMode?: 'hybrid-neural' | 'lexical';
+    neuralMode?: NeuralRagMode;
 }
 
 export const searchSynthesis = {
@@ -30,7 +32,7 @@ export const searchSynthesis = {
                 if (res.ok) {
                     const data = (await res.json()) as {
                         success?: boolean;
-                        mode?: 'hybrid-neural' | 'lexical';
+                        mode?: NeuralRagMode;
                         results?: { type?: SearchResult['type']; title: string; subtitle: string; path?: string; score?: number }[];
                     };
                     if (data?.success && Array.isArray(data.results) && data.results.length > 0) {

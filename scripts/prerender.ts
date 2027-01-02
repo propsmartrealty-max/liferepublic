@@ -228,9 +228,10 @@ async function prerender() {
 
     const buildVersionFile = path.resolve(process.cwd(), 'functions/_build-version.ts');
     const buildTag = `v${Date.now().toString(36)}`;
+    const matchedCss = template.match(/href="(\/assets\/css\/index-[^"]+\.css)"/i)?.[1] || '';
     fs.writeFileSync(
         buildVersionFile,
-        `// Auto-stamped by scripts/prerender.ts so Cloudflare Edge Cache invalidates across builds\nexport const EDGE_CACHE_VERSION = '${buildTag}';\n`
+        `// Auto-stamped by scripts/prerender.ts so Cloudflare Edge Cache invalidates across builds\nexport const EDGE_CACHE_VERSION = '${buildTag}';\nexport const CRITICAL_CSS_PATH: string = '${matchedCss}';\n`
     );
     console.log(`🏷️ Stamped EDGE_CACHE_VERSION=${buildTag}`);
 

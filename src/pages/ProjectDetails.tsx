@@ -7,13 +7,15 @@ import { projectsRegistry } from '../data/projects';
 import { ID_TO_SLUG, getProjectSlug } from '../data/slug-registry';
 import { SEO } from '../components/seo/SEO';
 import { ProjectDeepDiveContent } from '../components/seo/ProjectDeepDiveContent';
+import { CostSheetClusterMatcher } from '../components/tools/CostSheetClusterMatcher';
+import { getShortlistedClusters, toggleShortlistedCluster } from '../utils/buyer-session';
 import { getMobileHeroPath } from '../lib/mobile-hero';
 import { ALL_ECOSYSTEM_PROJECTS } from '../data/ecosystem-content';
 import { RERA_REGISTRY } from '../data/rera';
 import { generateClusterProductSchema, generateFAQSchema } from '../utils/schemaGenerator';
 import { buildProjectImageAlt, buildAmenityImageAlt } from '../lib/image-seo';
 import { formatSerpTitle } from '../data/editorial-eeat';
-import { CheckCircle, Download, Calendar, Layers, ShieldCheck, ChevronLeft, ChevronRight, X, ZoomIn } from 'lucide-react';
+import { CheckCircle, Download, Calendar, Layers, ShieldCheck, ChevronLeft, ChevronRight, X, ZoomIn, Bookmark, BookmarkCheck } from 'lucide-react';
 
 // ─── Lightbox ────────────────────────────────────────────────────────────────
 const Lightbox: React.FC<{ images: string[]; alts?: string[]; startIndex: number; projectName?: string; onClose: () => void }> = ({
@@ -185,6 +187,7 @@ const ProjectDetails: React.FC = () => {
     const [lightboxAlts, setLightboxAlts] = useState<string[]>([]);
     const [lightboxStart, setLightboxStart] = useState(0);
     const [activeTab, setActiveTab] = useState('pricing');
+    const [shortlistedIds, setShortlistedIds] = useState<string[]>(() => getShortlistedClusters());
     const navigate = useNavigate();
 
     useEffect(() => {
@@ -229,6 +232,25 @@ const ProjectDetails: React.FC = () => {
     const clusterProfile = ALL_ECOSYSTEM_PROJECTS.find(
         (p) => p.slug === canonicalSlug || p.id === project.id || canonicalSlug.includes(p.id)
     );
+    const isShortlisted = shortlistedIds.includes(clusterProfile?.name || project.name);
+    const rawPriceText = String(project.configurations?.[0]?.price || project.price || '');
+    const crMatch = rawPriceText.match(/([\d.]+)\s*Cr/i);
+    const lakhMatch = rawPriceText.match(/([\d.]+)\s*(?:L|Lakhs?)/i);
+    const initialBudgetLakhs = crMatch
+        ? Math.min(Math.max(Math.round(Number(crMatch[1]) * 100), 75), 360)
+        : lakhMatch
+          ? Math.min(Math.max(Math.round(Number(lakhMatch[1])), 75), 360)
+          : undefined;
+    const defaultMatcherConfig: 'all' | '2bhk' | '3bhk' | '4bhk' | 'row-house' | 'plot' =
+        clusterProfile?.tags.includes('plot')
+            ? 'plot'
+            : clusterProfile?.tags.includes('row-house') || clusterProfile?.tags.includes('villa')
+              ? 'row-house'
+              : clusterProfile?.tags.includes('4bhk')
+                ? '4bhk'
+                : clusterProfile?.tags.includes('3bhk')
+                  ? '3bhk'
+                  : '2bhk';
     const projectSchemas: Record<string, unknown>[] = [
         ...(clusterSchema ? [clusterSchema as Record<string, unknown>] : []),
         ...(clusterProfile?.faqs?.length ? [generateFAQSchema(clusterProfile.faqs)] : []),
@@ -347,9 +369,7 @@ const ProjectDetails: React.FC = () => {
                                     <ChevronLeft size={14} /> All Projects
                                 </Link>
 
-                                <motion.div
-                                    initial={false}
-                                    animate={{ opacity: 1, y: 0 }}
+                                <div
                                     className="flex flex-wrap items-center gap-2 mb-6"
                                 >
                                     <div className="inline-flex items-center gap-2 px-3 py-1 bg-white/10 rounded-full border border-white/20 backdrop-blur-md">
@@ -372,31 +392,22 @@ const ProjectDetails: React.FC = () => {
                                             <span className="text-xs font-bold tracking-widest uppercase text-amber-300">Possession: {project.possession}</span>
                                         </div>
                                     )}
-                                </motion.div>
+                                </div>
 
-                                <motion.h1
-                                    initial={false}
-                                    animate={{ opacity: 1, y: 0 }}
-                                    transition={{ delay: 0.1 }}
+                                <h1
                                     className="text-4xl sm:text-5xl md:text-6xl font-sans font-bold text-white mb-6 tracking-tight leading-tight"
                                 >
                                     {cleanName} <span className="block text-xl sm:text-2xl font-medium text-[#E5C07B] mt-2">Kolte Patil Life Republic, Hinjewadi Pune</span>
-                                </motion.h1>
+                                </h1>
 
-                                <motion.p
-                                    initial={false}
-                                    animate={{ opacity: 1, y: 0 }}
-                                    transition={{ delay: 0.2 }}
+                                <p
                                     className="text-xl md:text-2xl text-white/70 max-w-2xl font-light"
                                 >
                                     {project.description}
-                                </motion.p>
+                                </p>
                             </div>
 
-                            <motion.div
-                                initial={false}
-                                animate={{ opacity: 1, x: 0 }}
-                                transition={{ delay: 0.3 }}
+                            <div
                                 className="flex flex-col gap-4 min-w-[300px]"
                             >
                                 <div className="p-6 bg-white/5 border border-white/10 rounded-3xl backdrop-blur-md">
@@ -410,6 +421,18 @@ const ProjectDetails: React.FC = () => {
                                     <Download size={18} className="group-hover:animate-bounce" />
                                     Download Brochure
                                 </button>
+                                <button
+                                    type="button"
+                                    onClick={() => setShortlistedIds(toggleShortlistedCluster(clusterProfile?.name || project.name))}
+                                    className={`w-full py-3.5 rounded-full font-bold uppercase tracking-widest text-xs transition-all flex items-center justify-center gap-2 border ${
+                                        isShortlisted
+                                            ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40'
+                                            : 'bg-white/5 text-white border-white/15 hover:bg-white/10'
+                                    }`}
+                                >
+                                    {isShortlisted ? <BookmarkCheck size={15} /> : <Bookmark size={15} />}
+                                    <span>{isShortlisted ? 'Shortlisted for AI Compare' : 'Shortlist to Compare'}</span>
+                                </button>
 
                                 {/* View all photos */}
                                 {allImages.length > 1 && (
@@ -421,7 +444,7 @@ const ProjectDetails: React.FC = () => {
                                         View All Photos ({allImages.length})
                                     </button>
                                 )}
-                            </motion.div>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -828,6 +851,15 @@ const ProjectDetails: React.FC = () => {
                     </div>
 
                 </div>
+            </div>
+
+            <div className="container mx-auto px-4 lg:px-8 pb-12">
+                <CostSheetClusterMatcher
+                    defaultConfig={defaultMatcherConfig}
+                    initialBudgetLakhs={initialBudgetLakhs}
+                    currentClusterId={clusterProfile?.id}
+                    theme="dark"
+                />
             </div>
 
             <ProjectDeepDiveContent

@@ -1,6 +1,25 @@
-import { EDGE_CACHE_VERSION } from './_build-version';
+import { EDGE_CACHE_VERSION, CRITICAL_CSS_PATH } from './_build-version';
 import { PRERENDERED_ROUTES } from './_route-manifest';
 import { classifyRequestCrawler } from './_google-fetcher';
+
+function buildLinkHeader(canonicalUrl: string, path: string): string {
+    const parts = [
+        `<${canonicalUrl}>; rel="canonical"`,
+        `<https://life-republic.in/sitemap-index.xml>; rel="sitemap"`,
+        `<https://life-republic.in/llms.txt>; rel="ai-knowledge"`,
+        `<https://life-republic.in/.well-known/ard.json>; rel="ard"`,
+        `<https://life-republic.in/.well-known/ai-catalog.json>; rel="ai-catalog"`,
+        `<https://life-republic.in/api/mcp>; rel="mcp-server"`,
+        `<https://life-republic.in/.well-known/agent-card.json>; rel="agent-card"`,
+    ];
+    if (CRITICAL_CSS_PATH && CRITICAL_CSS_PATH.startsWith('/assets/css/')) {
+        parts.push(`<${CRITICAL_CSS_PATH}>; rel="preload"; as="style"`);
+    }
+    if (path === '/') {
+        parts.push(`</hero-new-mobile.avif?v=3>; rel="preload"; as="image"`);
+    }
+    return parts.join(', ');
+}
 
 const VALID_SEARCH_TOKEN_RE = /(?:hinjewadi|marunji|wakad|punawale|tathawade|baner|balewadi|mahalunge|kasarsai|gahunje|pirangut|ravet|pcmc|pune|kharadi|wagholi|kothrud|bhugaon|kiwale|mamurdi|pimple-nilakh|pimple-saudagar|pimple-gurav|aundh|pashan|sus|bavdhan|warje|sinhgad|vadgaon|dhayari|nanded|katraj|ambegaon|bibwewadi|kondhwa|undri|mohammadwadi|nibm|wanowrie|hadapsar|magarpatta|manjari|viman-nagar|kalyani-nagar|koregaon-park|mundhwa|dhanori|lohegaon|vishrantwadi|yerawada|shivajinagar|model-colony|deccan|camp|rahatani|akurdi|nigdi|moshi|bhosari|dehu|maan|nere|jambhe|it-park|infotech|rajiv-gandhi|phase-1|phase-2|phase-3|infosys|wipro|tcs|cognizant|persistent|tech-mahindra|life-republic|kolte-patil|echoes|duet|atmos|aros|universe|canvas|qrious|24k-espada|espada|sound-of-soul|oro-avenue|i-towers|first-avenue|3rd-avenue|nora|arezo|villas|2bhk|3bhk|4bhk|bhk|row-house|bungalow|villa|plot|duplex|penthouse|commercial|metro|ring-road|school|club|urban-park|expressway|megapolis|godrej|vtp|kohinoor|shapoorji|kasturi|rohan|pride-purple|lodha|sector|avenue|rera|price|floor-plan|brochure|possession|review|site-visit|sample-flat|nri|resale|rent|bhumkar|dange)/i;
 
@@ -195,7 +214,7 @@ export const onRequest: PagesFunction = async (context) => {
                     'Cache-Control': 'public, max-age=60, s-maxage=86400, stale-while-revalidate=604800',
                     'X-Edge-Cache': 'REVALIDATED',
                     'X-Robots-Tag': 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1',
-                    'Link': `<${canonicalUrl}>; rel="canonical", <https://life-republic.in/sitemap-index.xml>; rel="sitemap", <https://life-republic.in/llms.txt>; rel="ai-knowledge", <https://life-republic.in/.well-known/ard.json>; rel="ard", <https://life-republic.in/.well-known/ai-catalog.json>; rel="ai-catalog", <https://life-republic.in/api/mcp>; rel="mcp-server", <https://life-republic.in/.well-known/agent-card.json>; rel="agent-card"`,
+                    'Link': buildLinkHeader(canonicalUrl, path),
                     'X-Google-Crawler-Class': crawler.crawlerClass,
                     'X-Google-Fetcher-Verified': String(crawler.verified),
                     'X-Google-Crawler-Product': crawler.product,
@@ -245,7 +264,7 @@ export const onRequest: PagesFunction = async (context) => {
         'Content-Security-Policy',
         "default-src 'self' https: data: blob: 'unsafe-inline'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' https: data: blob:; font-src 'self' https: data: https://fonts.gstatic.com; connect-src 'self' https: wss:; media-src 'self' https: data: blob:; worker-src 'self' blob:; frame-src 'self' https:; object-src 'none'; base-uri 'self'; frame-ancestors 'self'; form-action 'self' https://wa.me https://api.web3forms.com; upgrade-insecure-requests;"
     );
-    headers.set('Permissions-Policy', 'accelerometer=(), camera=(), geolocation=(self), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=(), display-capture=()');
+    headers.set('Permissions-Policy', 'accelerometer=(), camera=(), geolocation=(self), gyroscope=(), magnetometer=(), microphone=(self), payment=(), usb=(), display-capture=()');
 
 
 
@@ -346,10 +365,7 @@ export const onRequest: PagesFunction = async (context) => {
             headers.set('Content-Language', 'en-IN');
             headers.set('ETag', routeEtag);
             headers.set('Cache-Control', 'public, max-age=60, s-maxage=86400, stale-while-revalidate=604800');
-            headers.set(
-                'Link',
-                `<${canonicalUrl}>; rel="canonical", <https://life-republic.in/sitemap-index.xml>; rel="sitemap", <https://life-republic.in/llms.txt>; rel="ai-knowledge", <https://life-republic.in/.well-known/ard.json>; rel="ard", <https://life-republic.in/.well-known/ai-catalog.json>; rel="ai-catalog", <https://life-republic.in/api/mcp>; rel="mcp-server", <https://life-republic.in/.well-known/agent-card.json>; rel="agent-card"`
-            );
+            headers.set('Link', buildLinkHeader(canonicalUrl, path));
         }
     }
 

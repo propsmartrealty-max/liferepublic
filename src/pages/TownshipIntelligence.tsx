@@ -1,59 +1,82 @@
 import React from 'react';
-import { motion } from 'framer-motion';
 import { SEO } from '../components/seo/SEO';
 import { EcosystemDirectory } from '../components/seo/EcosystemDirectory';
+import { SERPDirectAnswerCard } from '../components/seo/SERPDirectAnswerCard';
+import { EditorialTrustBanner } from '../components/seo/EditorialTrustBanner';
+import { generateFAQSchema } from '../utils/schemaGenerator';
 import { Link } from 'react-router-dom';
 import { Zap, School, Shield, Car } from 'lucide-react';
 import townshipData from '../data/township_kb.json';
 import { Button } from '../components/ui/Button';
 
+const intelFaqs = [
+    {
+        question: "What smart civic infrastructure is operational inside Kolte Patil Life Republic?",
+        answer: "Kolte Patil Life Republic features a 150-ft concrete Spine Road, operational Crimson Anisha Global School, a dedicated township fire station, a 3.5-acre Urban Park with 7,700+ native trees, a 2.5 MLD water treatment & STP grid, and a 750 kW solar offset network serving 20,000+ residents."
+    },
+    {
+        question: "How many sectors and avenues does Kolte Patil Life Republic encompass?",
+        answer: "Across 390+ contiguous acres in Marunji–Hinjewadi, the township spans 16 residential clusters across Sectors R1 through R34, connected internally by named landscaped avenues without crossing public highways."
+    }
+];
+
 export const TownshipIntelligence: React.FC = () => {
     const { township } = townshipData;
 
     return (
-        <div className="pt-4 pb-20 bg-transparent">
+        <div className="pt-4 pb-20 bg-white">
             <SEO 
                 title="Township Intelligence | Kolte Patil Life Republic"
                 description="Explore the infrastructure, connectivity, and community intelligence of Kolte Patil Life Republic, Hinjewadi. The definitive guide to Pune's most integrated township."
                 canonical="/township-intelligence"
+                schema={generateFAQSchema(intelFaqs)}
             />
 
             <div className="container mx-auto px-4">
                 {/* Header Section */}
-                <div className="max-w-4xl mb-10">
-                    <motion.span 
-                        initial={false}
-                        animate={{ opacity: 1, y: 0 }}
-                        className="rainbow-text-clip font-bold text-[10px] font-bold tracking-tight font-semibold block mb-6"
-                    >
-                        The Masterplan Intelligence
-                    </motion.span>
-                    <h1 className="text-4xl md:text-5xl font-sans font-bold text-[#202124] mb-10 leading-[1.1]">
-                        Kolte Patil Life Republic Township Intelligence: <br />390-Acre Integrated Ecosystem, Hinjewadi
+                <div className="max-w-5xl mb-10">
+                    <span className="text-amber-700 text-xs font-bold uppercase tracking-wider block mb-3">
+                        Masterplan &amp; Civic Infrastructure Ledger
+                    </span>
+                    <h1 className="text-3xl md:text-5xl font-sans font-bold text-[#202124] mb-6 leading-[1.15]">
+                        Kolte Patil Life Republic Township Intelligence: 390-Acre Integrated Ecosystem, Hinjewadi
                     </h1>
-                    <p className="text-[#5F6368] text-xl font-light leading-relaxed max-w-2xl">
-                        A systemic breakdown of Life Republic's 390-acre digital and physical infrastructure. Designed for high-velocity urban life with tranquil ecological buffers.
+                    <p className="text-[#5F6368] text-lg md:text-xl leading-relaxed max-w-3xl mb-8">
+                        A systemic breakdown of Life Republic&apos;s 390-acre civic and digital infrastructure across 16 MahaRERA-verified sectors in Marunji–Hinjewadi, Pune.
                     </p>
+                    <SERPDirectAnswerCard
+                        question="What Makes Life Republic's 390-Acre Infrastructure Different from Standalone Hinjewadi Societies?"
+                        answer="Unlike 2–5 acre standalone societies sharing congested public roads, Kolte Patil Life Republic integrates 16 sectors via an internal 150-ft Spine Road alongside operational Crimson Anisha Global School, a dedicated township fire station, 2.5 MLD water treatment & STP grid, 750 kW solar, and a 3.5-acre Urban Park."
+                        facts={[
+                            { label: 'Campus Area', value: township.total_area },
+                            { label: 'Resident Base', value: township.total_residents },
+                            { label: 'Arterial Road', value: '150-ft Internal Spine' },
+                            { label: 'Green Reserve', value: '70% Open / 3.5A Park' },
+                        ]}
+                        primaryCta={{ label: 'Full 390-Acre Monograph', to: '/township-guide' }}
+                        secondaryCta={{ label: 'MahaRERA Compliance Ledger', to: '/projects' }}
+                        theme="light"
+                    />
+                    <div className="mt-4">
+                        <EditorialTrustBanner category="Township Civic Infrastructure" theme="light" />
+                    </div>
                 </div>
 
                 {/* Stats Grid */}
-                <div className="grid grid-cols-2 md:grid-cols-4 gap-8 mb-32">
+                <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mb-16">
                     {[
                         { label: 'Total Area', value: township.total_area },
                         { label: 'Residents', value: township.total_residents },
                         { label: 'Connectivity', value: '150ft Spine' },
                         { label: 'Ecological', value: '3.5A Park' }
                     ].map((stat, idx) => (
-                        <motion.div 
+                        <div 
                             key={idx}
-                            initial={{ opacity: 0, y: 20 }}
-                            whileInView={{ opacity: 1, y: 0 }}
-                            transition={{ delay: idx * 0.1 }}
-                            className="border-l border-white/20 pl-8"
+                            className="border-l-2 border-amber-600 bg-[#F8F9FA] p-5 rounded-r-2xl"
                         >
-                            <span className="text-[#5F6368] text-[10px] font-bold tracking-tight font-medium block mb-2">{stat.label}</span>
-                            <span className="text-3xl font-sans font-bold text-[#202124]">{stat.value}</span>
-                        </motion.div>
+                            <span className="text-[#5F6368] text-xs font-bold uppercase tracking-wider block mb-1">{stat.label}</span>
+                            <span className="text-2xl sm:text-3xl font-sans font-bold text-[#202124]">{stat.value}</span>
+                        </div>
                     ))}
                 </div>
 

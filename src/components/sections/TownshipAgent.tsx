@@ -1,17 +1,29 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, Send, Sparkles, BrainCircuit, ExternalLink, Calendar, Cpu } from 'lucide-react';
+import { X, Send, Sparkles, BrainCircuit, ExternalLink, Calendar, Cpu, Mic, MicOff, Volume2, VolumeX } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { aiService, AI_MODEL_CATALOG, type AIProviderId } from '../../services/ai';
+import { aiService, AI_MODEL_CATALOG, type AIProviderId, type NeuralRagMode } from '../../services/ai';
 import { usePersonalizationStore } from '../../lib/personalizationStore';
+import { getShortlistedClusters } from '../../utils/buyer-session';
 
 interface ChatMessage {
     role: 'user' | 'agent';
     content: string;
     providerLabel?: string;
-    ragMode?: 'hybrid-neural' | 'lexical';
+    ragMode?: NeuralRagMode;
     suggestedLinks?: { label: string; path: string }[];
     webSources?: { title: string; url: string }[];
+}
+
+interface SpeechRecognitionInstance {
+    lang: string;
+    interimResults: boolean;
+    maxAlternatives: number;
+    start: () => void;
+    stop: () => void;
+    onresult: ((e: { results?: ArrayLike<ArrayLike<{ transcript?: string }>> }) => void) | null;
+    onerror: (() => void) | null;
+    onend: (() => void) | null;
 }
 
 function escapeHtml(text: string): string {
@@ -55,6 +67,11 @@ export const TownshipAgent: React.FC<{ defaultOpen?: boolean }> = ({ defaultOpen
     ]);
     const [input, setInput] = useState('');
     const [isTyping, setIsTyping] = useState(false);
+    const [isListening, setIsListening] = useState(false);
+    const [speakingIdx, setSpeakingIdx] = useState<number | null>(null);
+    const [shortlist, setShortlist] = useState<string[]>(() => getShortlistedClusters());
+    const recognitionRef = useRef<SpeechRecognitionInstance | null>(null);
+    const audioRef = useRef<HTMLAudioElement | null>(null);
     const scrollRef = useRef<HTMLDivElement>(null);
     const { updateIntentScore } = usePersonalizationStore();
 
@@ -63,6 +80,12 @@ export const TownshipAgent: React.FC<{ defaultOpen?: boolean }> = ({ defaultOpen
             scrollRef.current.scrollTop = scrollRef.current.scrollHeight;
         }
     }, [messages, isTyping]);
+
+    useEffect(() => {
+        const onShortlistUpdate = () => setShortlist(getShortlistedClusters());
+        window.addEventListener('lr-shortlist-updated', onShortlistUpdate);
+        return () => window.removeEventListener('lr-shortlist-updated', onShortlistUpdate);
+    }, []);
 
     useEffect(() => {
         if (!isOpen || liveProviders) return;
@@ -97,7 +120,7 @@ export const TownshipAgent: React.FC<{ defaultOpen?: boolean }> = ({ defaultOpen
             parts: [{ text: m.content }],
         }));
 
-        const reply = await aiService.askTownshipAgent(query, history, selectedProvider);
+        const reply = await aiService.askTownshipAgent(query, history, selectedProvider, shortlist);
         const descriptor = AI_MODEL_CATALOG.find((m) => m.id === reply.provider);
 
         setIsTyping(false);
@@ -112,6 +135,84 @@ export const TownshipAgent: React.FC<{ defaultOpen?: boolean }> = ({ defaultOpen
                 webSources: reply.webGrounding?.sources,
             },
         ]);
+    };
+
+    const toggleVoiceInput = () => {
+        if (isListening && recognitionRef.current) {
+            recognitionRef.current.stop();
+            setIsListening(false);
+            return;
+        }
+        const win = window as unknown as {
+            SpeechRecognition?: new () => SpeechRecognitionInstance;
+            webkitSpeechRecognition?: new () => SpeechRecognitionInstance;
+        };
+        const Recognition = win.SpeechRecognition || win.webkitSpeechRecognition;
+        if (!Recognition) return;
+        const rec = new Recognition();
+        rec.lang = 'en-IN';
+        rec.interimResults = false;
+        rec.maxAlternatives = 1;
+        rec.onresult = (e) => {
+            const spoken = e.results?.[0]?.[0]?.transcript?.trim();
+            if (spoken) {
+                setInput(spoken);
+                void handleSend(spoken);
+            }
+        };
+        rec.onerror = () => setIsListening(false);
+        rec.onend = () => setIsListening(false);
+        recognitionRef.current = rec;
+        setIsListening(true);
+        rec.start();
+    };
+
+    const toggleSpeak = async (idx: number, rawText: string) => {
+        if (speakingIdx === idx) {
+            audioRef.current?.pause();
+            window.speechSynthesis?.cancel();
+            setSpeakingIdx(null);
+            return;
+        }
+        audioRef.current?.pause();
+        window.speechSynthesis?.cancel();
+        setSpeakingIdx(idx);
+        const plain = rawText
+            .replace(/\*\*([^*]+)\*\*/g, '$1')
+            .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
+            .slice(0, 420);
+        try {
+            const res = await fetch('/api/voice', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                signal: AbortSignal.timeout(4500),
+                body: JSON.stringify({ text: plain }),
+            });
+            if (res.ok && res.headers.get('content-type')?.includes('audio/')) {
+                const blob = await res.blob();
+                const audioUrl = URL.createObjectURL(blob);
+                const audio = new Audio(audioUrl);
+                audioRef.current = audio;
+                audio.onended = () => {
+                    URL.revokeObjectURL(audioUrl);
+                    setSpeakingIdx(null);
+                };
+                audio.onerror = () => setSpeakingIdx(null);
+                await audio.play();
+                return;
+            }
+        } catch {
+            // Fall through gracefully to native browser speechSynthesis
+        }
+        if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+            const utter = new SpeechSynthesisUtterance(plain);
+            utter.lang = 'en-IN';
+            utter.onend = () => setSpeakingIdx(null);
+            utter.onerror = () => setSpeakingIdx(null);
+            window.speechSynthesis.speak(utter);
+        } else {
+            setSpeakingIdx(null);
+        }
     };
 
     const handleOpenEnquiry = (type: string) => {
@@ -172,7 +273,7 @@ export const TownshipAgent: React.FC<{ defaultOpen?: boolean }> = ({ defaultOpen
                                         </span>
                                     </h3>
                                     <p className="text-[11px] text-gray-300 font-medium">
-                                        {liveProviders ? '6 Edge LLMs + BGE Neural RAG' : 'All 16 MahaRERA Clusters · Hinjewadi'}
+                                        {liveProviders ? '6 Edge LLMs + Vectorize RAG' : 'All 16 MahaRERA Clusters · Hinjewadi'}
                                     </p>
                                 </div>
                             </div>
@@ -254,10 +355,24 @@ export const TownshipAgent: React.FC<{ defaultOpen?: boolean }> = ({ defaultOpen
                                         )}
                                     </div>
                                     {msg.role === 'agent' && msg.providerLabel && (
-                                        <span className="mt-1 px-1 text-[10px] text-[#5F6368] font-medium">
-                                            {msg.providerLabel}
-                                            {msg.ragMode === 'hybrid-neural' ? ' · BGE Neural RAG' : ''}
-                                        </span>
+                                        <div className="mt-1 px-1 flex items-center gap-2 text-[10px] text-[#5F6368] font-medium">
+                                            <span>
+                                                {msg.providerLabel}
+                                                {msg.ragMode === 'vector-hybrid-neural'
+                                                    ? ' · Vectorize + BGE Neural RAG'
+                                                    : msg.ragMode === 'hybrid-neural'
+                                                      ? ' · BGE Neural RAG'
+                                                      : ''}
+                                            </span>
+                                            <button
+                                                type="button"
+                                                onClick={() => toggleSpeak(idx, msg.content)}
+                                                className="inline-flex items-center gap-0.5 text-[#202124] hover:text-amber-700 !min-h-0 !min-w-0 px-1.5 py-0.5 rounded bg-gray-100"
+                                                aria-label={speakingIdx === idx ? 'Stop Voice Reply' : 'Listen to Reply'}
+                                            >
+                                                {speakingIdx === idx ? <VolumeX size={11} /> : <Volume2 size={11} />}
+                                            </button>
+                                        </div>
                                     )}
                                 </motion.div>
                             ))}
@@ -305,20 +420,48 @@ export const TownshipAgent: React.FC<{ defaultOpen?: boolean }> = ({ defaultOpen
                             </button>
                         </div>
 
+                        {shortlist.length > 0 && (
+                            <div className="px-3 py-1.5 bg-amber-50 border-t border-amber-200 flex items-center justify-between gap-2 text-[10px] text-amber-900">
+                                <span className="font-semibold truncate">
+                                    Shortlist Context: {shortlist.join(', ')}
+                                </span>
+                                <button
+                                    type="button"
+                                    onClick={() => handleSend(`Compare my shortlisted clusters (${shortlist.join(', ')}) on price, carpet, and possession`)}
+                                    className="font-bold underline shrink-0 !min-h-0 !min-w-0"
+                                >
+                                    Compare Now
+                                </button>
+                            </div>
+                        )}
+
                         <div className="p-3 bg-white border-t border-gray-100">
-                            <div className="relative flex items-center">
+                            <div className="relative flex items-center gap-1.5">
+                                <button
+                                    type="button"
+                                    onClick={toggleVoiceInput}
+                                    className={`p-2.5 rounded-xl border transition-all !min-h-0 !min-w-0 ${
+                                        isListening
+                                            ? 'bg-red-500 text-white border-red-500'
+                                            : 'bg-gray-100 text-[#202124] border-transparent hover:bg-gray-200'
+                                    }`}
+                                    aria-label={isListening ? 'Stop voice input' : 'Ask with voice'}
+                                    title="Ask with voice"
+                                >
+                                    {isListening ? <MicOff size={15} /> : <Mic size={15} />}
+                                </button>
                                 <input
                                     type="text"
                                     value={input}
                                     onChange={(e) => setInput(e.target.value)}
                                     onKeyDown={(e) => e.key === 'Enter' && handleSend()}
-                                    placeholder="Ask about sectors, prices, RERA..."
-                                    className="w-full pl-3.5 pr-11 py-2.5 bg-gray-100 border border-transparent rounded-xl focus:bg-white focus:border-gray-300 focus:outline-none text-xs sm:text-sm text-[#202124] placeholder-gray-500 transition-all"
+                                    placeholder={isListening ? 'Listening...' : 'Ask about sectors, prices, RERA...'}
+                                    className="flex-1 pl-3.5 pr-11 py-2.5 bg-gray-100 border border-transparent rounded-xl focus:bg-white focus:border-gray-300 focus:outline-none text-xs sm:text-sm text-[#202124] placeholder-gray-500 transition-all"
                                 />
                                 <button
                                     onClick={() => handleSend()}
                                     disabled={!input.trim() || isTyping}
-                                    className="absolute right-1.5 p-2 bg-[#151822] text-white rounded-lg hover:bg-black transition-all disabled:opacity-40"
+                                    className="absolute right-1.5 p-2 bg-[#151822] text-white rounded-lg hover:bg-black transition-all disabled:opacity-40 !min-h-0 !min-w-0"
                                     aria-label="Send Message"
                                 >
                                     <Send size={14} />

@@ -16,11 +16,15 @@ export interface WebGroundingSource {
     url: string;
 }
 
+export type NeuralRagMode = 'vector-hybrid-neural' | 'hybrid-neural' | 'vector-lexical' | 'lexical';
+
 export interface AgentReply {
     answer: string;
     provider: AIProviderId;
     model: string;
-    ragMode?: 'hybrid-neural' | 'lexical';
+    ragMode?: NeuralRagMode;
+    embedder?: string | null;
+    vectorHits?: number;
     reranker?: string | null;
     suggestedLinks: { label: string; path: string }[];
     webGrounding?: {
@@ -48,7 +52,8 @@ export const aiService = {
     async askTownshipAgent(
         query: string,
         history: AgentTurn[] = [],
-        provider: AIProviderId = 'auto'
+        provider: AIProviderId = 'auto',
+        shortlist: string[] = []
     ): Promise<AgentReply> {
         const cleanQuery = sanitizeQueryInput(query);
         const fallback = getCanonicalTownshipAnswer(cleanQuery);
@@ -74,6 +79,7 @@ export const aiService = {
                     body: JSON.stringify({
                         query: cleanQuery,
                         provider,
+                        shortlist: shortlist.slice(0, 6),
                         history: history.slice(-6).map((h) => ({
                             role: h.role === 'user' ? 'user' : 'assistant',
                             content: h.parts.map((p) => p.text).join(' '),
@@ -87,7 +93,9 @@ export const aiService = {
                         answer?: string;
                         provider?: AIProviderId;
                         model?: string;
-                        ragMode?: 'hybrid-neural' | 'lexical';
+                        ragMode?: NeuralRagMode;
+                        embedder?: string | null;
+                        vectorHits?: number;
                         reranker?: string | null;
                         suggestedLinks?: { label: string; path: string }[];
                         webGrounding?: AgentReply['webGrounding'];
@@ -98,6 +106,8 @@ export const aiService = {
                             provider: (data.provider || 'canonical') as AIProviderId,
                             model: typeof data.model === 'string' ? data.model : 'life-republic-canonical-v3',
                             ragMode: data.ragMode,
+                            embedder: data.embedder,
+                            vectorHits: data.vectorHits,
                             reranker: data.reranker,
                             suggestedLinks: Array.isArray(data.suggestedLinks) && data.suggestedLinks.length > 0
                                 ? data.suggestedLinks

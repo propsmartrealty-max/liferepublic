@@ -161,6 +161,7 @@ const CustomCursor = lazy(() => import('./components/ui/CustomCursor').then((m: 
 
 import { Layout } from './components/layout/Layout';
 import { ScrollToTop } from './components/layout/ScrollToTop';
+import { captureAttributionContext } from './utils/buyer-session';
 
 export const PageLoader = () => (
   <div
@@ -175,9 +176,7 @@ function App() {
   const [isFinePointer, setIsFinePointer] = useState(false);
 
   useEffect(() => {
-    if (!sessionStorage.getItem('lr_entry_page')) {
-      sessionStorage.setItem('lr_entry_page', window.location.pathname);
-    }
+    captureAttributionContext();
     if ('modelContext' in navigator) {
       void import('./utils/webmcp').then((m) => m.registerWebMcpTools());
     }

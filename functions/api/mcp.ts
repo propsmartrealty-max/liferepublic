@@ -1,29 +1,17 @@
 import { buildApiHeaders, cleanTextField, readBoundedJson, resolveCorsOrigin } from '../_security';
+import { retrieveHybridRagContext, type VectorRagAiBinding, type VectorRagIndexBinding } from '../_vector-rag';
 import {
     calculateTownshipCostSheet,
     getCanonicalTownshipAnswer,
-    searchTownshipKnowledge,
     TOWNSHIP_CORE_FACTS,
 } from '../../src/data/ai-knowledge';
 import { ALL_ECOSYSTEM_PROJECTS } from '../../src/data/ecosystem-content';
 
 interface Env {
-    AI?: {
-        run: (
-            model: string,
-            input: {
-                query: string;
-                contexts: { text: string }[];
-                top_k?: number;
-            }
-        ) => Promise<{
-            response?: { id: number; score: number }[];
-            data?: { id: number; score: number }[];
-        }>;
-    };
+    AI?: VectorRagAiBinding;
+    VECTORIZE?: VectorRagIndexBinding;
+    AI_GATEWAY_ID?: string;
 }
-
-const NEURAL_RERANK_MODEL = '@cf/baai/bge-reranker-base';
 
 const MCP_TOOLS = [
     {
@@ -119,36 +107,35 @@ async function executeToolCall(name: string, args: Record<string, unknown>, env?
     if (name === 'search_life_republic_homes') {
         const query = cleanTextField(args.query, 160);
         const limit = typeof args.limit === 'number' ? Math.min(Math.max(1, args.limit), 15) : 6;
-        const candidates = searchTownshipKnowledge(query, Math.max(limit * 2, 12));
-        let finalHits = candidates.slice(0, limit);
-        let searchMode: 'hybrid-neural' | 'lexical' = 'lexical';
-
-        if (env?.AI?.run && candidates.length > 1 && query.length >= 3) {
-            try {
-                const aiRes = await Promise.race([
-                    env.AI.run(NEURAL_RERANK_MODEL, {
-                        query,
-                        contexts: candidates.map((c) => ({ text: cleanTextField(`${c.title}. ${c.snippet || c.subtitle}`, 300) })),
-                        top_k: candidates.length,
-                    }),
-                    new Promise<never>((_, rej) => setTimeout(() => rej(new Error('mcp-rerank-timeout')), 1200)),
-                ]);
-                const rawPairs = Array.isArray(aiRes?.response) ? aiRes.response : Array.isArray(aiRes?.data) ? aiRes.data : null;
-                if (rawPairs && rawPairs.length > 0) {
-                    const scores = new Map(rawPairs.map((p) => [p.id, p.score]));
-                    finalHits = candidates
-                        .map((item, idx) => ({ item, score: (scores.get(idx) ?? 0) * 0.65 + Math.min(item.score / 120, 1) * 0.35 }))
-                        .sort((a, b) => b.score - a.score)
-                        .slice(0, limit)
-                        .map((x) => x.item);
-                    searchMode = 'hybrid-neural';
-                }
-            } catch {
-                // Keep lexical ordering seamlessly
-            }
-        }
+        const edgeCache = typeof caches !== 'undefined' ? (caches as unknown as { default?: Cache }).default : undefined;
+        const rag = await retrieveHybridRagContext({
+            ai: env?.AI,
+            vectorize: env?.VECTORIZE,
+            query,
+            edgeCache,
+            limit,
+            enableNeural: true,
+            aiGatewayId: env?.AI_GATEWAY_ID,
+        });
         return {
-            content: [{ type: 'text', text: JSON.stringify({ query, mode: searchMode, count: finalHits.length, results: finalHits }, null, 2) }],
+            content: [
+                {
+                    type: 'text',
+                    text: JSON.stringify(
+                        {
+                            query,
+                            mode: rag.ragMode,
+                            embedder: rag.embedder,
+                            reranker: rag.reranker,
+                            vectorHits: rag.vectorHits,
+                            count: rag.hits.length,
+                            results: rag.hits,
+                        },
+                        null,
+                        2
+                    ),
+                },
+            ],
         };
     }
 

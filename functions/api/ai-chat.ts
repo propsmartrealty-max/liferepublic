@@ -7,18 +7,15 @@ import {
 } from '../_security';
 import {
     AI_MODEL_CATALOG,
-    buildDynamicRagContext,
     buildGroundedSystemPrompt,
     formatContextBlock,
     getCanonicalTownshipAnswer,
     sanitizeQueryInput,
     scrubOutboundText,
     type AIProviderId,
-    type KnowledgeSearchHit,
 } from '../../src/data/ai-knowledge';
+import { retrieveHybridRagContext, type VectorRagIndexBinding } from '../_vector-rag';
 import { ALL_ECOSYSTEM_PROJECTS } from '../../src/data/ecosystem-content';
-
-const RAG_RERANK_MODEL = '@cf/baai/bge-reranker-base';
 
 interface Env {
     GEMINI_API_KEY?: string;
@@ -29,20 +26,13 @@ interface Env {
     DEEPSEEK_API_KEY?: string;
     MISTRAL_API_KEY?: string;
     LEADS_ADMIN_TOKEN?: string;
+    AI_GATEWAY_ID?: string;
+    VECTORIZE?: VectorRagIndexBinding;
     AI?: {
         run: (
             model: string,
-            input:
-                | {
-                      messages: { role: string; content: string }[];
-                      max_tokens?: number;
-                      temperature?: number;
-                  }
-                | {
-                      query: string;
-                      contexts: { text: string }[];
-                      top_k?: number;
-                  }
+            input: Record<string, unknown>,
+            options?: Record<string, unknown>
         ) => Promise<{
             response?: string | { id: number; score: number }[];
             data?: { id: number; score: number }[];
@@ -292,72 +282,6 @@ async function callClaude(
     return text || null;
 }
 
-async function rerankRagHits(
-    ai: Env['AI'],
-    query: string,
-    candidates: KnowledgeSearchHit[],
-    limit: number,
-    edgeCache: Cache | undefined
-): Promise<{ hits: KnowledgeSearchHit[]; ragMode: 'hybrid-neural' | 'lexical'; reranker: string | null }> {
-    if (!ai?.run || candidates.length <= 1 || query.length < 3) {
-        return { hits: candidates.slice(0, limit), ragMode: 'lexical', reranker: null };
-    }
-    const cacheKey = new Request(
-        `https://life-republic.in/__internal/chat-rag-rerank-v1?q=${encodeURIComponent(query.toLowerCase())}&n=${candidates.length}`
-    );
-    try {
-        let pairs: { id: number; score: number }[] | null = null;
-        if (edgeCache) {
-            const hit = await edgeCache.match(cacheKey);
-            if (hit) pairs = (await hit.json()) as { id: number; score: number }[];
-        }
-        if (!pairs) {
-            const contexts = candidates.map((c) => ({
-                text: cleanTextField(`${c.title}. ${c.snippet || c.subtitle}`, 320),
-            }));
-            const res = await Promise.race([
-                ai.run(RAG_RERANK_MODEL, { query, contexts, top_k: candidates.length }),
-                new Promise<never>((_, rej) => setTimeout(() => rej(new Error('rag-rerank-timeout')), 1200)),
-            ]);
-            const raw = Array.isArray(res?.response)
-                ? res.response
-                : Array.isArray(res?.data)
-                  ? res.data
-                  : null;
-            if (raw && raw.length > 0) {
-                pairs = raw.filter(
-                    (x): x is { id: number; score: number } =>
-                        typeof x?.id === 'number' && typeof x?.score === 'number'
-                );
-                if (edgeCache && pairs.length > 0) {
-                    await edgeCache.put(
-                        cacheKey,
-                        new Response(JSON.stringify(pairs), {
-                            status: 200,
-                            headers: { 'Content-Type': 'application/json', 'Cache-Control': 'public, max-age=3600' },
-                        })
-                    );
-                }
-            }
-        }
-        if (pairs && pairs.length > 0) {
-            const byId = new Map(pairs.map((p) => [p.id, p.score]));
-            const reranked = candidates
-                .map((c, idx) => ({
-                    item: c,
-                    blended: (byId.get(idx) ?? 0) * 0.65 + Math.min(c.score / 120, 1) * 0.35,
-                }))
-                .sort((a, b) => b.blended - a.blended)
-                .map((x) => x.item)
-                .slice(0, limit);
-            return { hits: reranked, ragMode: 'hybrid-neural', reranker: RAG_RERANK_MODEL };
-        }
-    } catch {
-        // Fall through to lexical candidates cleanly
-    }
-    return { hits: candidates.slice(0, limit), ragMode: 'lexical', reranker: null };
-}
-
 const REASONING_WORKERS_AI_MODELS = new Set([
     '@cf/google/gemma-4-26b-a4b-it',
     '@cf/openai/gpt-oss-120b',
@@ -560,6 +484,10 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
                         '@cf/mistralai/mistral-small-3.1-24b-instruct',
                     ],
                     reranker: '@cf/baai/bge-reranker-base',
+                    embedder: '@cf/baai/bge-base-en-v1.5',
+                    vectorIndex: env.VECTORIZE ? 'liferepublic-rag-v2' : null,
+                    voiceTtsModel: '@cf/deepgram/aura-2-en',
+                    aiGatewayConfigured: Boolean(env.AI_GATEWAY_ID),
                     koltePatilPunePortfolioEndpoint: 'https://life-republic.in/kolte-patil-projects-pune',
                     puneInfrastructureEndpoint: 'https://life-republic.in/pune-real-estate-infrastructure',
                 },
@@ -651,17 +579,26 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
         }
 
         const history = normalizeHistory((body.history as ChatHistoryTurn[]) || rawMessages.slice(0, -1));
-        const lexicalRag = buildDynamicRagContext(query, 14);
-        const rerankedRag = await rerankRagHits(context.env?.AI, query, lexicalRag.hits, 6, edgeCache);
-        const rerankedContextBlock = formatContextBlock(rerankedRag.hits) || lexicalRag.contextBlock;
+        const ragResult = await retrieveHybridRagContext({
+            ai: context.env?.AI,
+            vectorize: context.env?.VECTORIZE,
+            query,
+            edgeCache,
+            limit: 6,
+            aiGatewayId: context.env?.AI_GATEWAY_ID,
+        });
+        const shortlistNote = Array.isArray(body.shortlist) && body.shortlist.length > 0
+            ? `\nBUYER_SHORTLISTED_CLUSTERS: ${body.shortlist.slice(0, 6).map((x) => cleanTextField(x, 60)).join(', ')}`
+            : '';
+        const rerankedContextBlock = formatContextBlock(ragResult.hits);
         const systemPrompt = rerankedContextBlock
-            ? `${buildGroundedSystemPrompt()}\n\nRETRIEVED_VERIFIED_CONTEXT (${rerankedRag.ragMode.toUpperCase()}):\n${rerankedContextBlock}`
-            : buildGroundedSystemPrompt();
+            ? `${buildGroundedSystemPrompt()}${shortlistNote}\n\nRETRIEVED_VERIFIED_CONTEXT (${ragResult.ragMode.toUpperCase()}):\n${rerankedContextBlock}`
+            : `${buildGroundedSystemPrompt()}${shortlistNote}`;
 
         const cacheReq =
-            history.length === 0 && edgeCache
+            history.length === 0 && !shortlistNote && edgeCache
                 ? new Request(
-                      `https://life-republic.in/__internal/ai-qa-v6?p=${encodeURIComponent(requestedProvider)}&q=${encodeURIComponent(lexicalRag.intent.normalizedQuery)}`
+                      `https://life-republic.in/__internal/ai-qa-v7?p=${encodeURIComponent(requestedProvider)}&q=${encodeURIComponent(ragResult.intent.normalizedQuery)}`
                   )
                 : null;
         if (cacheReq && edgeCache) {
@@ -714,7 +651,7 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
         }
 
         let rawAnswer = scrubOutboundText(llmResult?.text || canonical.answer);
-        if (lexicalRag.intent.isReraIntent && canonical.matchedClusters.length > 0) {
+        if (ragResult.intent.isReraIntent && canonical.matchedClusters.length > 0) {
             const primary = canonical.matchedClusters[0];
             if (primary.rera && !rawAnswer.toUpperCase().includes(primary.rera.toUpperCase())) {
                 rawAnswer = `${rawAnswer}\n\nVerified MahaRERA: ${primary.name} (${primary.sector}) — ${primary.rera} | Possession: ${primary.possession}.`;
@@ -727,13 +664,15 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
             provider: usedFallback ? 'canonical' : llmResult!.provider,
             model: usedFallback ? 'life-republic-canonical-v3' : llmResult!.model,
             grounded: true,
-            ragMode: rerankedRag.ragMode,
-            reranker: rerankedRag.reranker,
-            ragContextCount: rerankedRag.hits.length,
+            ragMode: ragResult.ragMode,
+            embedder: ragResult.embedder,
+            vectorHits: ragResult.vectorHits,
+            reranker: ragResult.reranker,
+            ragContextCount: ragResult.hits.length,
             intent: {
-                bhk: lexicalRag.intent.detectedBhk,
-                budgetMaxLakhs: lexicalRag.intent.budgetMaxLakhs,
-                isReraIntent: lexicalRag.intent.isReraIntent,
+                bhk: ragResult.intent.detectedBhk,
+                budgetMaxLakhs: ragResult.intent.budgetMaxLakhs,
+                isReraIntent: ragResult.intent.isReraIntent,
             },
             webGrounding: llmResult?.webGrounding || { enabled: false, searchQueries: [], sources: [] },
             answer: safeAnswer,

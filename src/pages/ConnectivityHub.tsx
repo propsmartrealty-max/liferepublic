@@ -1,7 +1,9 @@
 import React from 'react';
-import { motion } from 'framer-motion';
 import { SEO } from '../components/seo/SEO';
 import { EcosystemDirectory } from '../components/seo/EcosystemDirectory';
+import { SERPDirectAnswerCard } from '../components/seo/SERPDirectAnswerCard';
+import { EditorialTrustBanner } from '../components/seo/EditorialTrustBanner';
+import { generateFAQSchema } from '../utils/schemaGenerator';
 import { Link } from 'react-router-dom';
 import { MapPin, Car, Building2, Milestone, Info } from 'lucide-react';
 import { Button } from '../components/ui/Button';
@@ -41,36 +43,59 @@ const locationNodes = [
     }
 ];
 
+const connectivityFaqs = [
+    {
+        question: "How far is Kolte Patil Life Republic from Hinjewadi Phase 1, 2, 3 and Pune Metro Line 3?",
+        answer: "Kolte Patil Life Republic (Survey No. 74, Marunji) is ~4.5 km (8–10 mins) from Rajiv Gandhi Infotech Park Phase 1, ~6 km from Phase 2, ~7.5 km from Phase 3, ~2 km from the upcoming Pune Metro Line 3 station alignment, and ~8 km from the Mumbai–Pune Expressway."
+    },
+    {
+        question: "Does the PMRDA 110m Ring Road connect directly to Life Republic Marunji?",
+        answer: "Yes, the western alignment of the PMRDA 110-meter Ring Road passes adjacent to the Marunji–Nere corridor, creating high-speed bypass access toward Wakad, Punawale, Chakan, and the Mumbai–Pune Expressway."
+    }
+];
+
 export const ConnectivityHub: React.FC = () => {
     return (
         <div className="pt-4">
             <SEO 
                 title="Connectivity & Distance Guide | Life Republic to Hinjewadi Phase 1, 2, 3"
-                description="connectivity guide for Kolte Patil Life Republic. Real-time distance data to Hinjewadi IT Park, Metro Line 3, Mumbai Expressway, and Marunji Road."
+                description="Connectivity guide for Kolte Patil Life Republic. Real-time distance data to Hinjewadi IT Park, Metro Line 3, Mumbai Expressway, and Marunji Road."
                 keywords="Life Republic connectivity, Hinjewadi phase 1 distance, Life Republic to Mumbai Expressway, Pune Metro Line 3 Hinjewadi, Marunji road development"
+                canonical="/connectivity"
+                schema={generateFAQSchema(connectivityFaqs)}
             />
             
             {/* Sovereign Location Hero */}
             <section className="relative py-16 bg-[#0F172A] overflow-hidden">
                 <div className="absolute inset-0 bg-gradient-to-r from-[#0F172A] via-[#0F172A]/90 to-[#111827]/75 z-10"></div>
                 <div className="absolute inset-0 bg-[url('/images/gallery/eros/master-layout.webp')] bg-cover bg-center opacity-20"></div>
-                <div className="container mx-auto px-4 relative z-20">
+                <div className="container mx-auto px-4 relative z-20 space-y-6">
                     <div className="max-w-3xl">
-                        <motion.div
-                            initial={false}
-                            animate={{ opacity: 1, x: 0 }}
-                            className="inline-flex items-center gap-2 px-4 py-2 bg-white/10 text-amber-300 font-bold rounded-full text-xs tracking-tight mb-6"
-                        >
+                        <div className="inline-flex items-center gap-2 px-4 py-2 bg-white/10 text-amber-300 font-bold rounded-full text-xs tracking-tight mb-6">
                             <MapPin size={14} /> Township Connectivity Ledger
-                        </motion.div>
+                        </div>
                         <h1 className="text-4xl md:text-5xl font-sans font-bold text-white mb-6 leading-tight">
                             Strategic Connectivity &amp; Transit Guide for <br />
                             <span className="text-amber-300 font-bold">Kolte Patil Life Republic, Hinjewadi</span>
                         </h1>
-                        <p className="text-gray-300 text-lg md:text-xl leading-relaxed mb-8">
-                            Kolte Patil Life Republic is architected at the geographic center of Pune's West growth corridor, providing seamless access to the global IT hub and critical transit arteries.
+                        <p className="text-gray-300 text-lg md:text-xl leading-relaxed mb-4">
+                            Kolte Patil Life Republic is architected at the geographic center of Pune&apos;s West growth corridor, providing seamless access to the global IT hub and critical transit arteries.
                         </p>
                     </div>
+                    <SERPDirectAnswerCard
+                        question="What Are the Key Commute Distances from Kolte Patil Life Republic Marunji?"
+                        answer="Situated along the 150-ft Marunji Spine corridor, Life Republic sits 4.5 km from Infosys/Wipro Phase 1 (~10 mins), 6 km from Phase 2 (~12 mins), 2 km from Metro Line 3 feeder access, and 8 km from the Mumbai–Pune Expressway Kiwale/Gahunje ramps."
+                        facts={[
+                            { label: 'IT Park Phase 1', value: '4.5 km / 10 Mins' },
+                            { label: 'Metro Line 3 Feeder', value: '2.0 km / 5 Mins' },
+                            { label: 'Mumbai Expressway', value: '8.0 km / 15 Mins' },
+                            { label: 'Anisha Global School', value: 'Inside Campus' },
+                        ]}
+                        primaryCta={{ label: 'Pune Ring Road & Metro Hub', to: '/pune-real-estate-infrastructure' }}
+                        secondaryCta={{ label: 'Sales Office Directions', to: '/life-republic-sales-office-hinjewadi' }}
+                        theme="dark"
+                    />
+                    <EditorialTrustBanner category="Connectivity & Commute Guide" theme="dark" />
                 </div>
             </section>
 
@@ -79,15 +104,11 @@ export const ConnectivityHub: React.FC = () => {
                 <div className="container mx-auto px-4">
                     <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
                         {locationNodes.map((cat, idx) => (
-                            <motion.div
+                            <div
                                 key={idx}
-                                initial={{ opacity: 0, y: 20 }}
-                                whileInView={{ opacity: 1, y: 0 }}
-                                viewport={{ once: true }}
-                                transition={{ delay: idx * 0.1 }}
-                                className="p-8 bg-[#F8F9FA] rounded-[2rem] border border-white/20"
+                                className="p-8 bg-[#F8F9FA] rounded-[2rem] border border-gray-200"
                             >
-                                <div className="w-14 h-14 bg-[#151822] border border-white/20 rounded-2xl shadow-sm flex items-center justify-center rainbow-text-clip font-bold mb-8">
+                                <div className="w-14 h-14 bg-[#151822] border border-white/20 rounded-2xl shadow-sm flex items-center justify-center text-[#E5C07B] font-bold mb-8">
                                     <cat.icon size={28} />
                                 </div>
                                 <h2 className="text-2xl font-bold text-[#202124] mb-8">{cat.title}</h2>
@@ -95,7 +116,7 @@ export const ConnectivityHub: React.FC = () => {
                                     {cat.nodes.map((node, nIdx) => (
                                         <div key={nIdx} className="flex items-center justify-between group">
                                             <div>
-                                                <div className="font-bold text-[#202124] group-hover:rainbow-text-clip font-bold transition-colors">{node.name}</div>
+                                                <div className="font-bold text-[#202124] transition-colors">{node.name}</div>
                                                 <div className="text-xs text-[#5F6368] uppercase font-medium mt-1">{node.time} Drive</div>
                                             </div>
                                             <div className="text-right">
@@ -104,7 +125,7 @@ export const ConnectivityHub: React.FC = () => {
                                         </div>
                                     ))}
                                 </div>
-                            </motion.div>
+                            </div>
                         ))}
                     </div>
                 </div>
@@ -160,7 +181,7 @@ export const ConnectivityHub: React.FC = () => {
                         size="lg" 
                         variant="primary" 
                         className="rounded-full px-12 h-14"
-                        onClick={() => window.dispatchEvent(new CustomEvent('open-sovereign-concierge'))}
+                        onClick={() => window.dispatchEvent(new CustomEvent('open-enquiry-modal', { detail: { project: 'Life Republic Township', type: 'Commute & Route Analysis Request' } }))}
                     >
                         Request Route Analysis
                     </Button>

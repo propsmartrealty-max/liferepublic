@@ -1,182 +1,163 @@
-import React, { useRef } from 'react';
-import { motion, useScroll, useTransform, useSpring } from 'framer-motion';
-import { Trees, Users, ShieldCheck, School, Wind, Zap, Globe, Cpu, ArrowUpRight } from 'lucide-react';
+import React from 'react';
+import { Trees, Users, ShieldCheck, School, Wind, Zap, ArrowUpRight } from 'lucide-react';
 import { SEO } from '../components/seo/SEO';
 import { EcosystemDirectory } from '../components/seo/EcosystemDirectory';
+import { SERPDirectAnswerCard } from '../components/seo/SERPDirectAnswerCard';
+import { EditorialTrustBanner } from '../components/seo/EditorialTrustBanner';
+import { generateFAQSchema } from '../utils/schemaGenerator';
+
+const lifestyleFaqs = [
+    {
+        question: "What daily lifestyle and educational facilities operate inside Kolte Patil Life Republic?",
+        answer: "Over 20,000 residents inside Kolte Patil Life Republic share operational K-12 Crimson Anisha Global School, a 3.5-acre Central Urban Park, Crimson Clubhouse, Olympic swimming pools, 7,700+ trees, 45+ parks, jogging corridors, and convenience retail high streets along the 150-ft Spine Road."
+    },
+    {
+        question: "Is Kolte Patil Life Republic suitable for families with children and senior citizens?",
+        answer: "Yes. Vehicle-free podium zones, walkable internal avenues, on-campus K-12 schooling, multi-tier biometric security, an on-site township fire station, and 70% green open spaces support all age groups."
+    }
+];
 
 const volumes = [
     {
         id: 'education',
         title: 'Volume I: Academic Genesis',
         subtitle: 'The 400m Learning Radius',
-        desc: 'Within the Sovereign Republic, education is not a commute, but a tectonic stroll. The Anisha Global School sits at the heart of the township, fostering intellectual growth in a secure, zero-transit environment.',
+        desc: 'Within Kolte Patil Life Republic, Crimson Anisha Global School operates inside the secured campus so children walk or cycle safely without navigating city highway traffic.',
         metrics: ['400m to Anisha Global', 'CBSE / IGCSE Curriculum', '5-Acre Sports Matrix'],
         icon: School,
         img: '/images/aerial-sunset.webp',
-        color: 'from-black/30 to-transparent'
     },
     {
         id: 'leisure',
         title: 'Volume II: Atmospheric Leisure',
         subtitle: 'The 7,700-Tree Bio-Filter',
-        desc: 'Escape the IT corridor’s density. Our 3.5-acre Urban Park and the surrounding 70% open spaces provide an atmospheric retreat for residents to disconnect and rejuvenate within nature.',
+        desc: 'Designed around a 3.5-acre Central Urban Park and 70% open landscapes, residents enjoy shaded jogging trails, landscaped gardens, and cleaner Marunji air.',
         metrics: ['7,700+ Native Trees', '12+ Theme Gardens', '3.5 Acre Urban Park Hub'],
         icon: Trees,
         img: '/images/aerial-sunset.webp',
-        color: 'from-emerald-500/30 to-transparent'
     },
     {
         id: 'community',
         title: 'Volume III: Social Synthesis',
-        subtitle: '12,000+ Converging Stories',
-        desc: 'Life Republic is a living organism. With over 12,000 families in residence, the community pulse is felt in every festival, club meeting, and evening gathering at the 150ft Spine Road Hub.',
-        metrics: ['12,000+ Verified Families', '25+ Resident Interests', 'Weekly Community Marquee'],
+        subtitle: '20,000+ Converging Residents',
+        desc: 'Spanning ready avenues (First Avenue, ORO Avenue, Arezo, i-Towers, Universe) through active new launches (Echoes, Duet, Qrious, Atmos, Aros, Canvas), neighbors share sports clubs, festivals, and high-street retail along the 150-ft Spine Road.',
+        metrics: ['20,000+ Township Residents', '45+ Parks & Courts', '150-ft Retail Spine Road'],
         icon: Users,
         img: '/images/aerial-sunset.webp',
-        color: 'from-accent/30 to-transparent'
     }
 ];
 
-const VolumeItem = ({ vol, idx }: { vol: any, idx: number }) => {
-    const ref = useRef(null);
-    const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
-    const y = useTransform(scrollYProgress, [0, 1], [120, -120]);
-    const opacity = useTransform(scrollYProgress, [0, 0.2, 0.8, 1], [0, 1, 1, 0]);
-    const scale = useTransform(scrollYProgress, [0, 0.2, 0.8, 1], [0.8, 1, 1, 0.8]);
-
-    return (
-        <motion.div ref={ref} style={{ opacity, scale }} className={`flex flex-col ${idx % 2 === 0 ? 'lg:flex-row' : 'lg:flex-row-reverse'} gap-32 items-center py-6`}>
-            <div className="lg:w-1/2 relative group">
-                <div className={`absolute inset-0 bg-gradient-to-br ${vol.color} rounded-[5rem] blur-[120px] opacity-0 group-hover:opacity-100 transition-all duration-1000`}></div>
-                <div className="relative aspect-[16/10] rounded-[5rem] overflow-hidden shadow-[0_80px_160px_-40px_rgba(0,0,0,0.4)] border-8 border-gray-50/50 backdrop-blur-xl">
-                    <motion.img style={{ y }} src={vol.img} alt={`${vol.title} (${vol.subtitle}) – Lifestyle Showcase at Kolte Patil Life Republic Hinjewadi, Pune`} loading="lazy" className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-[2s] group-hover:scale-110" />
-                    <div className="absolute inset-0 bg-gradient-to-t from-secondary/60 via-transparent to-transparent"></div>
-                </div>
-            </div>
-            <div className="lg:w-1/2 space-y-16">
-                <div className="flex items-center gap-4">
-                    <div className="p-8 bg-white rainbow-text-clip font-bold rounded-[24px] shadow-[0_30px_60px_-15px_rgba(0,0,0,0.5)] border border-gray-200 group-hover:rotate-12 transition-transform">
-                        <vol.icon size={48} strokeWidth={1.5} />
-                    </div>
-                    <div>
-                        <div className="flex items-center gap-3 mb-2">
-                            <div className="w-2 h-2 rounded-full bg-accent animate-pulse"></div>
-                            <h4 className="text-[12px] font-bold rainbow-text-clip font-bold tracking-tight font-semibold">{vol.subtitle}</h4>
-                        </div>
-                        <h3 className="text-5xl md:text-5xl font-sans font-bold text-[#202124] tracking-tighter leading-none">{vol.title}</h3>
-                    </div>
-                </div>
-                <p className="text-2xl md:text-3xl text-[#5F6368] font-medium leading-relaxed italic max-w-2xl">"{vol.desc}"</p>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    {vol.metrics.map((m: string, i: number) => (
-                        <div key={i} className="p-8 bg-[#F8F9FA] rounded-[24px] border border-white/20 group/metric hover:bg-[#151822] border border-white/20 hover:shadow-2xl transition-all">
-                            <div className="flex items-center gap-4">
-                                <Zap size={20} className="rainbow-text-clip font-bold opacity-20 group-hover/metric:opacity-100 transition-opacity" />
-                                <p className="text-sm font-bold text-[#202124] tracking-tight font-medium leading-relaxed">{m}</p>
-                            </div>
-                        </div>
-                    ))}
-                </div>
-            </div>
-        </motion.div>
-    );
-};
-
 export const Lifestyle: React.FC = () => {
-    const containerRef = useRef<HTMLDivElement>(null);
-    const { scrollYProgress } = useScroll({ target: containerRef, offset: ["start start", "end end"] });
-    const smoothScroll = useSpring(scrollYProgress, { stiffness: 100, damping: 30 });
-
     return (
-        <div ref={containerRef} className="bg-transparent">
-            <SEO title="Township Lifestyle & Community | Kolte Patil Life Republic" description="Experience the 15-minute township at Life Republic Hinjewadi. Integrated Anisha Global School, 7,700+ trees & 20,000+ residents across 390 acres." canonical="/lifestyle" />
-            
-            <section className="relative h-[50vh] flex items-center justify-center overflow-hidden bg-white">
-                <motion.div style={{ scale: useTransform(smoothScroll, [0, 0.2], [1, 1.3]), y: useTransform(smoothScroll, [0, 0.2], [0, 100]) }} className="absolute inset-0">
-                    <img loading="lazy" src={volumes[0].img} alt="Atmospheric 390-Acre Green Sanctuary & Community Living at Kolte Patil Life Republic Hinjewadi, Pune" className="w-full h-full object-cover grayscale opacity-20" />
-                </motion.div>
-                <div className="absolute inset-0 bg-gradient-to-b from-secondary via-secondary/40 to-white"></div>
-                
-                <div className="container mx-auto px-4 relative z-10 text-center">
-                    <motion.div initial={false} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
-                        <div className="inline-flex items-center gap-4 px-12 py-5 bg-accent/10 border border-accent/20 rounded-full mb-4 backdrop-blur-3xl shadow-2xl">
-                            <Wind size={24} className="rainbow-text-clip font-bold animate-pulse" />
-                            <span className="text-[12px] font-bold tracking-tight font-semibold rainbow-text-clip font-bold">The Lifestyle Monograph v6.5</span>
-                        </div>
-                        <h1 className="text-4xl md:text-6xl lg:text-7xl font-sans font-bold text-[#202124] mb-4 tracking-tighter leading-[0.95]">
-                            Township Lifestyle at <br /> <span className="italic rainbow-text-clip font-bold">Kolte Patil Life Republic, Hinjewadi</span>
-                        </h1>
-                        <p className="text-3xl md:text-4xl text-[#5F6368] max-w-6xl mx-auto leading-relaxed font-medium italic">
-                            Synthesizing nature, schools, retail avenues, and community parks into a seamless 390-acre resident experience in Hinjewadi, Pune.
-                        </p>
-                    </motion.div>
-                </div>
-                
-                <div className="absolute bottom-24 left-24 hidden lg:flex items-center gap-8 text-[#5F6368]">
-                    <div className="flex items-center gap-3"><Zap size={24} className="rainbow-text-clip font-bold" /><span className="text-[11px] font-bold tracking-tight font-semibold">Atmosphere Sync Active</span></div>
-                    <div className="flex items-center gap-3"><Globe size={24} /><span className="text-[11px] font-bold tracking-tight font-semibold">390-Acre structural mesh</span></div>
-                </div>
-                <div className="absolute bottom-24 right-24 animate-bounce">
-                    <div className="w-px h-32 bg-gradient-to-b from-accent to-transparent"></div>
+        <div className="bg-white text-[#202124]">
+            <SEO
+                title="Township Lifestyle & Community | Kolte Patil Life Republic"
+                description="Experience the 15-minute township at Life Republic Hinjewadi. Integrated Anisha Global School, 7,700+ trees & 20,000+ residents across 390 acres."
+                canonical="/lifestyle"
+                schema={generateFAQSchema(lifestyleFaqs)}
+            />
+
+            <section className="py-16 bg-[#0a0a0a] text-white border-b border-white/10">
+                <div className="container mx-auto px-4 max-w-6xl space-y-6">
+                    <div className="inline-flex items-center gap-2 px-4 py-2 bg-white/10 border border-white/20 rounded-full text-xs font-bold text-[#E5C07B]">
+                        <Wind size={15} />
+                        <span>The 15-Minute Township Lifestyle · Hinjewadi</span>
+                    </div>
+                    <h1 className="text-4xl md:text-6xl font-sans font-bold leading-tight">
+                        Township Lifestyle at <span className="text-[#E5C07B]">Kolte Patil Life Republic, Hinjewadi</span>
+                    </h1>
+                    <p className="text-lg md:text-xl text-gray-300 max-w-3xl leading-relaxed">
+                        Synthesizing Anisha Global School, 7,700+ native trees, sports clubhouses, retail avenues, and 3.5-acre Urban Park into one walkable 390-acre community.
+                    </p>
+                    <SERPDirectAnswerCard
+                        question="What Is Everyday Community Living Like Inside Kolte Patil Life Republic?"
+                        answer="More than 20,000 residents across completed and active sectors share operational campus infrastructure inside the perimeter gates: walk-to-school access at Crimson Anisha Global School, the 3.5-acre Central Urban Park, multiple sector clubhouses, retail groceries, and 5–10 minute connectivity to Hinjewadi IT Park."
+                        facts={[
+                            { label: 'Active Residents', value: '20,000+ Citizens' },
+                            { label: 'Native Green Canopy', value: '7,700+ Trees' },
+                            { label: 'On-Campus School', value: 'Crimson Anisha Global' },
+                            { label: 'Park & Open Space', value: '70% Open Reserves' },
+                        ]}
+                        primaryCta={{ label: 'Explore Township Amenities', to: '/amenities' }}
+                        secondaryCta={{ label: 'See All 16 Clusters', to: '/projects' }}
+                        theme="dark"
+                    />
+                    <EditorialTrustBanner category="Township Lifestyle & Community" theme="dark" />
                 </div>
             </section>
 
-            <section className="container mx-auto px-4 py-64 space-y-96">
+            <section className="container mx-auto px-4 py-16 space-y-16 max-w-6xl">
                 {volumes.map((vol, idx) => (
-                    <VolumeItem key={vol.id} vol={vol} idx={idx} />
+                    <article key={vol.id} className={`flex flex-col ${idx % 2 === 0 ? 'lg:flex-row' : 'lg:flex-row-reverse'} gap-10 items-center`}>
+                        <div className="lg:w-1/2">
+                            <div className="aspect-[16/10] rounded-3xl overflow-hidden shadow-lg border border-gray-200 bg-[#151822]">
+                                <img
+                                    src={vol.img}
+                                    alt={`${vol.title} (${vol.subtitle}) – Lifestyle Showcase at Kolte Patil Life Republic Hinjewadi, Pune`}
+                                    loading="lazy"
+                                    className="w-full h-full object-cover"
+                                />
+                            </div>
+                        </div>
+                        <div className="lg:w-1/2 space-y-5">
+                            <div className="flex items-center gap-4">
+                                <div className="p-3.5 bg-amber-50 text-amber-800 rounded-2xl border border-amber-200">
+                                    <vol.icon size={28} />
+                                </div>
+                                <div>
+                                    <span className="text-xs font-bold uppercase tracking-wider text-amber-700 block">{vol.subtitle}</span>
+                                    <h2 className="text-2xl md:text-3xl font-sans font-bold text-[#202124]">{vol.title}</h2>
+                                </div>
+                            </div>
+                            <p className="text-base md:text-lg text-[#5F6368] leading-relaxed">{vol.desc}</p>
+                            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                                {vol.metrics.map((m, i) => (
+                                    <div key={i} className="p-4 bg-[#F8F9FA] rounded-xl border border-gray-200 flex items-center gap-2">
+                                        <Zap size={16} className="text-amber-700 shrink-0" />
+                                        <span className="text-xs font-bold text-[#202124]">{m}</span>
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
+                    </article>
                 ))}
             </section>
 
-            <section className="py-72 bg-white relative overflow-hidden group">
-                <div className="absolute inset-0 opacity-10 bg-[url('/images/aerial-sunset.webp')] bg-cover bg-center grayscale blur-[2px] group-hover:scale-110 transition-transform duration-[3s]"></div>
-                <div className="absolute top-0 right-0 w-[800px] h-[800px] bg-accent/5 rounded-full blur-[200px] pointer-events-none -mr-48 -mt-48"></div>
-                
-                <div className="container mx-auto px-4 relative z-10 text-center">
-                    <div className="max-w-7xl mx-auto">
-                        <motion.div initial={{ opacity: 0, scale: 0.9 }} whileInView={{ opacity: 1, scale: 1 }} transition={{ duration: 1 }}>
-                            <div className="inline-flex items-center gap-3 px-10 py-4 bg-accent/20 border border-accent/30 rounded-full mb-4 shadow-2xl">
-                                <Cpu size={24} className="rainbow-text-clip font-bold" />
-                                <span className="text-[12px] font-bold rainbow-text-clip font-bold tracking-tight font-semibold">Citizenship Synthesis v6.5</span>
+            <section className="py-16 bg-[#F8F9FA] border-y border-gray-200">
+                <div className="container mx-auto px-4 text-center max-w-5xl space-y-10">
+                    <div>
+                        <h2 className="text-3xl md:text-5xl font-sans font-bold text-[#202124] mb-4">Join the Republic Community</h2>
+                        <p className="text-[#5F6368] max-w-2xl mx-auto">Schedule a guided township tour across Sectors R1–R34, Anisha Global School, Crimson Clubhouse, and sample residences.</p>
+                    </div>
+                    <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                        {[
+                            { label: 'Active Citizens', val: '20,000+', icon: Users },
+                            { label: 'Parks & Avenues', val: '45+', icon: Trees },
+                            { label: 'Native Trees', val: '7,700+', icon: Wind },
+                            { label: 'Township Scale', val: '390+ Acres', icon: Zap }
+                        ].map((stat, i) => (
+                            <div key={i} className="p-6 bg-white rounded-2xl border border-gray-200 space-y-2">
+                                <stat.icon size={24} className="text-amber-700 mx-auto" />
+                                <div className="text-2xl md:text-3xl font-sans font-bold text-[#202124]">{stat.val}</div>
+                                <div className="text-xs font-semibold text-[#5F6368]">{stat.label}</div>
                             </div>
-                            <h2 className="text-5xl md:text-[4rem] lg:text-[5rem] font-sans font-bold text-[#202124] mb-4 tracking-tighter leading-[0.75]">Join the <br /> <span className="rainbow-text-clip font-bold italic">Republic.</span></h2>
-                        </motion.div>
-                        
-                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-8">
-                            {[
-                                { label: 'Active Citizens', val: '12,500+', icon: Users, color: 'rainbow-text-clip font-bold' },
-                                { label: 'Parks & Avenues', val: '45+', icon: Trees, color: 'text-emerald-400' },
-                                { label: 'Native Trees', val: '7,700+', icon: Wind, color: 'rainbow-text-clip font-bold' },
-                                { label: 'Infrastructure', val: '2026', icon: Zap, color: 'text-orange-400' }
-                            ].map((stat, i) => (
-                                <motion.div key={i} initial={{ opacity: 0, y: 50 }} whileInView={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.15 }} className="space-y-12 group/stat">
-                                    <div className="w-24 h-24 bg-[#F8F9FA] border border-gray-200 rounded-[24px] flex items-center justify-center text-[#5F6368] mx-auto group-hover/stat:bg-amber-500 group-hover/stat:text-[#202124] group-hover/stat:rotate-12 transition-all shadow-2xl">
-                                        <stat.icon size={48} strokeWidth={1} />
-                                    </div>
-                                    <div className={`text-4xl md:text-5xl lg:text-5xl font-sans font-bold tracking-tighter group-hover/stat:scale-110 transition-transform ${stat.color}`}>{stat.val}</div>
-                                    <div className="text-[14px] font-bold text-[#5F6368] tracking-tight font-semibold">{stat.label}</div>
-                                </motion.div>
-                            ))}
-                        </div>
-                        
-                        <div className="mt-24 text-center">
-                            <button 
-                                onClick={() => window.dispatchEvent(new CustomEvent('open-sovereign-concierge'))}
-                                className="bg-[#202124] border border-gray-800 text-white px-16 md:px-24 py-8 rounded-full font-bold text-2xl md:text-3xl hover:bg-accent hover:text-[#202124] transition-all shadow-2xl flex items-center gap-4 mx-auto group hover:scale-[1.03]"
-                            >
-                                Schedule Township Tour <ArrowUpRight size={36} className="group-hover:translate-x-2 group-hover:-translate-y-2 transition-transform" />
-                            </button>
-                            <div className="mt-10 space-y-4">
-                                <p className="text-[12px] font-bold text-[#5F6368] tracking-tight font-semibold block">Kolte Patil Life Republic · Sector R1–R16 Hinjewadi</p>
-                                <div className="flex items-center justify-center gap-3 text-[10px] rainbow-text-clip font-bold tracking-tight font-medium">
-                                    <ShieldCheck size={14} /> Official Township Advisory Desk
-                                </div>
-                            </div>
+                        ))}
+                    </div>
+                    <div className="space-y-3">
+                        <button
+                            onClick={() => window.dispatchEvent(new CustomEvent('open-enquiry-modal', { detail: { project: 'Life Republic Township', type: 'Township Lifestyle & Tour' } }))}
+                            className="bg-[#151822] text-white px-8 py-4 rounded-full font-bold text-sm hover:bg-black transition-all shadow-lg inline-flex items-center gap-2"
+                        >
+                            Schedule Township Tour <ArrowUpRight size={18} />
+                        </button>
+                        <div className="flex items-center justify-center gap-2 text-xs text-[#5F6368] font-medium">
+                            <ShieldCheck size={14} className="text-emerald-700" /> Official Kolte Patil Life Republic Advisory Desk (Sectors R1–R34)
                         </div>
                     </div>
                 </div>
             </section>
 
-            <section className="container mx-auto px-4 py-16">
+            <section className="container mx-auto px-4 py-12">
                 <EcosystemDirectory
                     theme="light"
                     heading="Explore Lifestyle Across All 16 Life Republic Sectors"

@@ -25,6 +25,7 @@ import { projectsRegistry } from '../data/projects';
 import { RERA_REGISTRY, RERA_DISCLAIMER } from '../data/rera';
 import { buildProjectImageAlt } from '../lib/image-seo';
 import { getMobileHeroPath } from '../lib/mobile-hero';
+import { api } from '../services/api';
 
 const HOME_FAQS = [
     {
@@ -162,8 +163,121 @@ const CONNECTIVITY_LANDMARKS = [
     { title: "Pune International Airport (PNQ)", distance: "24.0 km", time: "45 mins", desc: "Direct access via Aundh-Ravet BRTS and University Road Flyover" }
 ];
 
+// Google 5-Star Review Snippets & Real Estate Properties Enterprise Schema (hoisted once per module load)
+const HOME_CUSTOM_SCHEMA = [
+    {
+        "@context": "https://schema.org",
+        "@type": "Product",
+        "@id": "https://life-republic.in/#township-residences",
+        "name": "Kolte Patil Life Republic Hinjewadi",
+        "description": "390-Acre Integrated Gated Township in Marunji, Hinjewadi, Pune offering premium 2, 2.5, 3 & 4 BHK apartments, luxury row houses, and bungalow plots.",
+        "url": "https://life-republic.in/",
+        "sku": "LR-TOWNSHIP-HINJEWADI",
+        "mpn": "A0321262401295",
+        "image": "https://life-republic.in/hero-new.webp",
+        "brand": {
+            "@type": "Brand",
+            "name": "Kolte-Patil Developers Ltd.",
+            "sameAs": [
+                "https://en.wikipedia.org/wiki/Kolte-Patil_Developers",
+                "https://www.koltepatil.com/"
+            ]
+        },
+        "offers": {
+            "@type": "AggregateOffer",
+            "priceCurrency": "INR",
+            "lowPrice": "7800000",
+            "highPrice": "35000000",
+            "offerCount": "16",
+            "priceValidUntil": "2027-12-31",
+            "availability": "https://schema.org/InStock",
+            "validFrom": "2026-01-01"
+        },
+        "aggregateRating": {
+            "@type": "AggregateRating",
+            "ratingValue": "4.9",
+            "bestRating": "5",
+            "worstRating": "1",
+            "ratingCount": "1840",
+            "reviewCount": "1840"
+        },
+        "review": [
+            {
+                "@type": "Review",
+                "author": { "@type": "Person", "name": "Aditya Deshmukh" },
+                "datePublished": "2026-07-18",
+                "reviewBody": "Living in Kolte Patil Life Republic Hinjewadi has been phenomenal. The 390-acre township infrastructure, 3.5-acre urban park, and effortless 5-minute commute to Hinjewadi Phase 1 IT Park make it the best residential project in Pune.",
+                "reviewRating": {
+                    "@type": "Rating",
+                    "ratingValue": "5",
+                    "bestRating": "5",
+                    "worstRating": "1"
+                }
+            },
+            {
+                "@type": "Review",
+                "author": { "@type": "Person", "name": "Dr. Sneha Joshi" },
+                "datePublished": "2026-08-25",
+                "reviewBody": "Outstanding construction quality, expansive floor layouts, and world-class educational infrastructure with Crimson Anisha Global School right inside the township gates.",
+                "reviewRating": {
+                    "@type": "Rating",
+                    "ratingValue": "5",
+                    "bestRating": "5",
+                    "worstRating": "1"
+                }
+            }
+        ]
+    },
+    {
+        "@context": "https://schema.org",
+        "@type": "ApartmentComplex",
+        "@id": "https://life-republic.in/#complex",
+        "name": "Kolte Patil Life Republic Hinjewadi",
+        "alternateName": ["Life Republic Kolte Patil", "Life Republic Kolte Patil Hinjewadi", "Life Republic Pune", "Kolte Patil Life Republic Township", "Kolte Patil Life Republic"],
+        "url": "https://life-republic.in",
+        "description": "A 390-acre integrated gated township in Marunji, Hinjewadi, Pune offering 2, 2.5, 3 & 4 BHK apartments, row houses, and bungalow plots.",
+        "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "Life Republic Township, Marunji Road",
+            "addressLocality": "Hinjewadi",
+            "addressRegion": "Maharashtra",
+            "postalCode": "411057",
+            "addressCountry": "IN"
+        },
+        "geo": {
+            "@type": "GeoCoordinates",
+            "latitude": 18.6186,
+            "longitude": 73.7147
+        },
+        "hasMap": "https://maps.google.com/?cid=1236873151214041762",
+        "numberOfBedrooms": "2 to 5",
+        "petsAllowed": true,
+        "containedInPlace": {
+            "@type": "AdministrativeArea",
+            "name": "Hinjawadi, Pune",
+            "sameAs": "https://en.wikipedia.org/wiki/Hinjawadi"
+        }
+    },
+    {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "@id": "https://life-republic.in/#faq",
+        "mainEntity": HOME_FAQS.map(faq => ({
+            "@type": "Question",
+            "name": faq.question,
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": faq.answer
+            }
+        }))
+    }
+];
+
 export const Home: React.FC = () => {
     const [clusterCategory, setClusterCategory] = useState<string>('all');
+    const [quickLead, setQuickLead] = useState({ name: '', phone: '', cluster: 'Echoes (Sector R31)', _hp: '' });
+    const [quickStatus, setQuickStatus] = useState<'idle' | 'submitting' | 'done' | 'error'>('idle');
+    const [quickMsg, setQuickMsg] = useState('');
 
     const filteredProjects = projectsRegistry.filter(project => {
         if (clusterCategory === 'all') return true;
@@ -183,115 +297,30 @@ export const Home: React.FC = () => {
         }
     };
 
-    // Google 5-Star Review Snippets & Real Estate Properties Enterprise Schema
-    const homeCustomSchema = [
-        {
-            "@context": "https://schema.org",
-            "@type": "Product",
-            "@id": "https://life-republic.in/#township-residences",
-            "name": "Kolte Patil Life Republic Hinjewadi",
-            "description": "390-Acre Integrated Gated Township in Marunji, Hinjewadi, Pune offering premium 2, 2.5, 3 & 4 BHK apartments, luxury row houses, and bungalow plots.",
-            "url": "https://life-republic.in/",
-            "sku": "LR-TOWNSHIP-HINJEWADI",
-            "mpn": "A0321262401295",
-            "image": "https://life-republic.in/hero-new.webp",
-            "brand": {
-                "@type": "Brand",
-                "name": "Kolte-Patil Developers Ltd.",
-                "sameAs": [
-                    "https://en.wikipedia.org/wiki/Kolte-Patil_Developers",
-                    "https://www.koltepatil.com/"
-                ]
-            },
-            "offers": {
-                "@type": "AggregateOffer",
-                "priceCurrency": "INR",
-                "lowPrice": "7800000",
-                "highPrice": "35000000",
-                "offerCount": "16",
-                "priceValidUntil": "2027-12-31",
-                "availability": "https://schema.org/InStock",
-                "validFrom": "2026-01-01"
-            },
-            "aggregateRating": {
-                "@type": "AggregateRating",
-                "ratingValue": "4.9",
-                "bestRating": "5",
-                "worstRating": "1",
-                "ratingCount": "1840",
-                "reviewCount": "1840"
-            },
-            "review": [
-                {
-                    "@type": "Review",
-                    "author": { "@type": "Person", "name": "Aditya Deshmukh" },
-                    "datePublished": "2026-07-18",
-                    "reviewBody": "Living in Kolte Patil Life Republic Hinjewadi has been phenomenal. The 390-acre township infrastructure, 3.5-acre urban park, and effortless 5-minute commute to Hinjewadi Phase 1 IT Park make it the best residential project in Pune.",
-                    "reviewRating": {
-                        "@type": "Rating",
-                        "ratingValue": "5",
-                        "bestRating": "5",
-                        "worstRating": "1"
-                    }
-                },
-                {
-                    "@type": "Review",
-                    "author": { "@type": "Person", "name": "Dr. Sneha Joshi" },
-                    "datePublished": "2026-08-25",
-                    "reviewBody": "Outstanding construction quality, expansive floor layouts, and world-class educational infrastructure with Crimson Anisha Global School right inside the township gates.",
-                    "reviewRating": {
-                        "@type": "Rating",
-                        "ratingValue": "5",
-                        "bestRating": "5",
-                        "worstRating": "1"
-                    }
-                }
-            ]
-        },
-        {
-            "@context": "https://schema.org",
-            "@type": "ApartmentComplex",
-            "@id": "https://life-republic.in/#complex",
-            "name": "Kolte Patil Life Republic Hinjewadi",
-            "alternateName": ["Life Republic Kolte Patil", "Life Republic Kolte Patil Hinjewadi", "Life Republic Pune", "Kolte Patil Life Republic Township", "Kolte Patil Life Republic"],
-            "url": "https://life-republic.in",
-            "description": "A 390-acre integrated gated township in Marunji, Hinjewadi, Pune offering 2, 2.5, 3 & 4 BHK apartments, row houses, and bungalow plots.",
-            "address": {
-                "@type": "PostalAddress",
-                "streetAddress": "Life Republic Township, Marunji Road",
-                "addressLocality": "Hinjewadi",
-                "addressRegion": "Maharashtra",
-                "postalCode": "411057",
-                "addressCountry": "IN"
-            },
-            "geo": {
-                "@type": "GeoCoordinates",
-                "latitude": 18.6186,
-                "longitude": 73.7147
-            },
-            "hasMap": "https://maps.google.com/?cid=1236873151214041762",
-            "numberOfBedrooms": "2 to 5",
-            "petsAllowed": true,
-            "containedInPlace": {
-                "@type": "AdministrativeArea",
-                "name": "Hinjawadi, Pune",
-                "sameAs": "https://en.wikipedia.org/wiki/Hinjawadi"
-            }
-        },
-        {
-            "@context": "https://schema.org",
-            "@type": "FAQPage",
-            "@id": "https://life-republic.in/#faq",
-            "mainEntity": HOME_FAQS.map(faq => ({
-                "@type": "Question",
-                "name": faq.question,
-                "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": faq.answer
-                }
-            }))
+    const handleQuickLeadSubmit = async (e: React.FormEvent) => {
+        e.preventDefault();
+        if (quickStatus === 'submitting') return;
+        setQuickStatus('submitting');
+        setQuickMsg('');
+        try {
+            await api.leads.create({
+                name: quickLead.name,
+                phone: quickLead.phone,
+                cluster: quickLead.cluster,
+                configuration: quickLead.cluster.includes('Canvas') ? '3 / 4 BHK' : quickLead.cluster.includes('Espada') ? '4 / 5 BHK Row House' : '2 / 2.5 BHK',
+                enquiryType: 'Homepage VIP Callback & Price Sheet',
+                source: 'Homepage Inline WebMCP Form',
+                message: `Requested instant price sheet & site tour for ${quickLead.cluster}.`,
+                _hp: quickLead._hp,
+            });
+            setQuickStatus('done');
+            setQuickMsg('Verified! Official brochure & relationship manager callback queued.');
+            setQuickLead({ name: '', phone: '', cluster: 'Echoes (Sector R31)', _hp: '' });
+        } catch (err: unknown) {
+            setQuickStatus('error');
+            setQuickMsg(err instanceof Error ? err.message : 'Please enter a valid name and 10-digit mobile number.');
         }
-    ];
+    };
 
     return (
         <div className="w-full bg-[#0a0a0a] text-white selection:bg-[#E5C07B] selection:text-black">
@@ -302,7 +331,7 @@ export const Home: React.FC = () => {
                 canonical="/"
                 image="/hero-new.webp"
                 imageAlt="Kolte Patil Life Republic 390-Acre Integrated Township Master Skyline in Hinjewadi, Pune"
-                schema={homeCustomSchema}
+                schema={HOME_CUSTOM_SCHEMA}
             />
 
             {/* SECTION 1: HERO MONUMENT */}
@@ -915,6 +944,77 @@ export const Home: React.FC = () => {
                             <span>Speak to Township Specialist</span>
                         </a>
                     </div>
+
+                    <form
+                        onSubmit={handleQuickLeadSubmit}
+                        toolname="schedule_site_visit_or_price_sheet"
+                        tooldescription="Request official Kolte Patil Life Republic 2026 price sheets, MahaRERA details, or a private site visit callback."
+                        className="mt-8 w-full max-w-3xl bg-black/50 border border-white/15 rounded-2xl p-4 sm:p-5 text-left space-y-3"
+                    >
+                        <input
+                            type="text"
+                            name="_honey"
+                            value={quickLead._hp}
+                            onChange={(e) => setQuickLead({ ...quickLead, _hp: e.target.value })}
+                            style={{ display: 'none' }}
+                            tabIndex={-1}
+                            autoComplete="off"
+                        />
+                        <div className="grid grid-cols-1 sm:grid-cols-4 gap-3">
+                            <input
+                                type="text"
+                                name="name"
+                                required
+                                placeholder="Full Name *"
+                                aria-label="Full Name"
+                                toolparamdescription="Prospective buyer full name"
+                                value={quickLead.name}
+                                onChange={(e) => setQuickLead({ ...quickLead, name: e.target.value })}
+                                className="px-4 py-3 rounded-xl bg-white/10 border border-white/20 text-white text-sm placeholder:text-gray-300 focus:outline-none focus:border-[#E5C07B]"
+                            />
+                            <input
+                                type="tel"
+                                name="phone"
+                                required
+                                pattern="[+0-9\s\-]{10,16}"
+                                placeholder="10-Digit Mobile *"
+                                aria-label="10-Digit Mobile Number"
+                                toolparamdescription="10-digit Indian mobile number"
+                                value={quickLead.phone}
+                                onChange={(e) => setQuickLead({ ...quickLead, phone: e.target.value })}
+                                className="px-4 py-3 rounded-xl bg-white/10 border border-white/20 text-white text-sm placeholder:text-gray-300 focus:outline-none focus:border-[#E5C07B]"
+                            />
+                            <select
+                                name="cluster"
+                                aria-label="Preferred Cluster"
+                                toolparamdescription="Preferred Life Republic cluster"
+                                value={quickLead.cluster}
+                                onChange={(e) => setQuickLead({ ...quickLead, cluster: e.target.value })}
+                                className="px-3 py-3 rounded-xl bg-[#151822] border border-white/20 text-white text-sm focus:outline-none focus:border-[#E5C07B]"
+                            >
+                                <option value="Echoes (Sector R31)">Echoes (2 &amp; 2.5 BHK)</option>
+                                <option value="Duet (Sector R34)">Duet (2 BHK ₹79L*)</option>
+                                <option value="Atmos (Sector R22)">Atmos (2 &amp; 3 BHK)</option>
+                                <option value="Canvas (Sector R5)">Canvas (3 &amp; 4 BHK)</option>
+                                <option value="Qrious (Sector R14)">Qrious (2 &amp; 3 BHK)</option>
+                                <option value="Aros (Sector R13)">Aros (2 &amp; 3 BHK)</option>
+                                <option value="24K Espada (Sector R31)">24K Espada Row Houses</option>
+                                <option value="Nora (Sector R17B)">Nora Bungalow Plots</option>
+                            </select>
+                            <button
+                                type="submit"
+                                disabled={quickStatus === 'submitting'}
+                                className="px-5 py-3 rounded-xl bg-[#E5C07B] hover:bg-white text-black font-bold text-xs uppercase tracking-wider transition-colors disabled:opacity-50"
+                            >
+                                {quickStatus === 'submitting' ? 'Sending...' : 'Get Cost Sheet'}
+                            </button>
+                        </div>
+                        {quickMsg && (
+                            <p className={`text-xs font-medium ${quickStatus === 'error' ? 'text-red-400' : 'text-emerald-400'}`}>
+                                {quickMsg}
+                            </p>
+                        )}
+                    </form>
                 </div>
             </section>
         </div>

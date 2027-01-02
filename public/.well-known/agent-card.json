@@ -12,6 +12,7 @@
     "streaming": false,
     "pushNotifications": false,
     "stateTransitionHistory": false,
+    "vectorizeSemanticSearch": true,
     "bgeNeuralReranker": true,
     "mcpJsonRpc2": true
   },
