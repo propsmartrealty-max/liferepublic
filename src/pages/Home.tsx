@@ -489,7 +489,7 @@ export const Home: React.FC = () => {
             </section>
 
             {/* SECTION 3: ACTIVE RESIDENTIAL CLUSTERS SHOWCASE */}
-            <section id="clusters" className="cv-section py-20 px-4 md:px-8 max-w-7xl mx-auto border-b border-white/10">
+            <section id="clusters" className="py-20 px-4 md:px-8 max-w-7xl mx-auto border-b border-white/10">
                 <div className="text-center max-w-3xl mx-auto mb-16">
                     <div className="inline-flex items-center gap-2 text-[#E5C07B] text-xs uppercase font-semibold tracking-widest mb-3">
                         <Sparkles size={14} />
@@ -530,7 +530,7 @@ export const Home: React.FC = () => {
                     {filteredProjects.map((project) => (
                         <article
                             key={project.id}
-                            className="bg-[#121212] rounded-2xl overflow-hidden border border-white/10 hover:border-[#E5C07B]/50 transition-all duration-300 flex flex-col group shadow-lg"
+                            className="cv-card bg-[#121212] rounded-2xl overflow-hidden border border-white/10 hover:border-[#E5C07B]/50 transition-all duration-300 flex flex-col group shadow-lg"
                         >
                             <div className="relative h-60 overflow-hidden">
                                 <img
@@ -558,7 +558,7 @@ export const Home: React.FC = () => {
                             <div className="p-6 flex-1 flex flex-col justify-between space-y-4">
                                 <div>
                                     <h3 className="text-xl font-bold text-white group-hover:text-[#E5C07B] transition-colors leading-snug">
-                                        <Link to={`/projects/${project.id}`}>
+                                        <Link to={`/projects/${project.id}`} className="inline-flex items-center min-h-[28px] py-1">
                                             {project.title.split('|')[0].trim()}
                                         </Link>
                                     </h3>

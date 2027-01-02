@@ -162,10 +162,15 @@ p a, span a {
   min-width: auto;
 }
 
-/* Defer off-screen style, layout & paint on long landing pages without hurting CLS */
+/* Defer off-screen style, layout & paint without collapsing section geometry */
 .cv-section {
   content-visibility: auto;
-  contain-intrinsic-block-size: auto 720px;
+  contain-intrinsic-block-size: auto 960px;
+}
+
+.cv-card {
+  content-visibility: auto;
+  contain-intrinsic-block-size: auto 480px;
 }
 
 /* Mobile image optimization constraints */
