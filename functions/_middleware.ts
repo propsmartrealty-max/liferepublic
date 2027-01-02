@@ -195,7 +195,7 @@ export const onRequest: PagesFunction = async (context) => {
                     'Cache-Control': 'public, max-age=60, s-maxage=86400, stale-while-revalidate=604800',
                     'X-Edge-Cache': 'REVALIDATED',
                     'X-Robots-Tag': 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1',
-                    'Link': `<${canonicalUrl}>; rel="canonical", <https://life-republic.in/sitemap-index.xml>; rel="sitemap", <https://life-republic.in/llms.txt>; rel="ai-knowledge", <https://life-republic.in/.well-known/ard.json>; rel="ard", <https://life-republic.in/.well-known/ai-catalog.json>; rel="ai-catalog"`,
+                    'Link': `<${canonicalUrl}>; rel="canonical", <https://life-republic.in/sitemap-index.xml>; rel="sitemap", <https://life-republic.in/llms.txt>; rel="ai-knowledge", <https://life-republic.in/.well-known/ard.json>; rel="ard", <https://life-republic.in/.well-known/ai-catalog.json>; rel="ai-catalog", <https://life-republic.in/api/mcp>; rel="mcp-server", <https://life-republic.in/.well-known/agent-card.json>; rel="agent-card"`,
                     'X-Google-Crawler-Class': crawler.crawlerClass,
                     'X-Google-Fetcher-Verified': String(crawler.verified),
                     'X-Google-Crawler-Product': crawler.product,
@@ -335,7 +335,7 @@ export const onRequest: PagesFunction = async (context) => {
         headers.set('Cloudflare-CDN-Cache-Control', 'no-store');
         headers.set('Referrer-Policy', 'no-referrer');
     } else if (response.status === 200) {
-        const isDynamicSearchFallback = !isPrerenderedPath && (path === '/search' || path.startsWith('/search/'));
+        const isDynamicSearchFallback = (!isPrerenderedPath && (path === '/search' || path.startsWith('/search/'))) || (path === '/search' && hasFunctionalQuery);
         headers.set(
             'X-Robots-Tag',
             isDynamicSearchFallback
@@ -348,7 +348,7 @@ export const onRequest: PagesFunction = async (context) => {
             headers.set('Cache-Control', 'public, max-age=60, s-maxage=86400, stale-while-revalidate=604800');
             headers.set(
                 'Link',
-                `<${canonicalUrl}>; rel="canonical", <https://life-republic.in/sitemap-index.xml>; rel="sitemap", <https://life-republic.in/llms.txt>; rel="ai-knowledge", <https://life-republic.in/.well-known/ard.json>; rel="ard", <https://life-republic.in/.well-known/ai-catalog.json>; rel="ai-catalog"`
+                `<${canonicalUrl}>; rel="canonical", <https://life-republic.in/sitemap-index.xml>; rel="sitemap", <https://life-republic.in/llms.txt>; rel="ai-knowledge", <https://life-republic.in/.well-known/ard.json>; rel="ard", <https://life-republic.in/.well-known/ai-catalog.json>; rel="ai-catalog", <https://life-republic.in/api/mcp>; rel="mcp-server", <https://life-republic.in/.well-known/agent-card.json>; rel="agent-card"`
             );
         }
     }

@@ -9,6 +9,7 @@ interface ChatMessage {
     role: 'user' | 'agent';
     content: string;
     providerLabel?: string;
+    ragMode?: 'hybrid-neural' | 'lexical';
     suggestedLinks?: { label: string; path: string }[];
     webSources?: { title: string; url: string }[];
 }
@@ -39,6 +40,7 @@ function formatSafeAgentMessage(content: string): string {
 export const TownshipAgent: React.FC<{ defaultOpen?: boolean }> = ({ defaultOpen = false }) => {
     const [isOpen, setIsOpen] = useState(defaultOpen);
     const [selectedProvider, setSelectedProvider] = useState<AIProviderId>('auto');
+    const [liveProviders, setLiveProviders] = useState<Record<string, boolean> | null>(null);
     const [messages, setMessages] = useState<ChatMessage[]>([
         {
             role: 'agent',
@@ -61,6 +63,13 @@ export const TownshipAgent: React.FC<{ defaultOpen?: boolean }> = ({ defaultOpen
             scrollRef.current.scrollTop = scrollRef.current.scrollHeight;
         }
     }, [messages, isTyping]);
+
+    useEffect(() => {
+        if (!isOpen || liveProviders) return;
+        void aiService.getLiveCapabilities().then((caps) => {
+            if (caps) setLiveProviders(caps);
+        });
+    }, [isOpen, liveProviders]);
 
     useEffect(() => {
         const handleOpen = (evt: Event) => {
@@ -98,6 +107,7 @@ export const TownshipAgent: React.FC<{ defaultOpen?: boolean }> = ({ defaultOpen
                 role: 'agent',
                 content: reply.answer,
                 providerLabel: descriptor ? `${descriptor.label} (${reply.model})` : reply.model,
+                ragMode: reply.ragMode,
                 suggestedLinks: reply.suggestedLinks,
                 webSources: reply.webGrounding?.sources,
             },
@@ -162,7 +172,7 @@ export const TownshipAgent: React.FC<{ defaultOpen?: boolean }> = ({ defaultOpen
                                         </span>
                                     </h3>
                                     <p className="text-[11px] text-gray-300 font-medium">
-                                        All 16 MahaRERA Clusters · Hinjewadi
+                                        {liveProviders ? '7 Edge LLMs + BGE Neural RAG' : 'All 16 MahaRERA Clusters · Hinjewadi'}
                                     </p>
                                 </div>
                             </div>
@@ -246,6 +256,7 @@ export const TownshipAgent: React.FC<{ defaultOpen?: boolean }> = ({ defaultOpen
                                     {msg.role === 'agent' && msg.providerLabel && (
                                         <span className="mt-1 px-1 text-[10px] text-[#5F6368] font-medium">
                                             {msg.providerLabel}
+                                            {msg.ragMode === 'hybrid-neural' ? ' · BGE Neural RAG' : ''}
                                         </span>
                                     )}
                                 </motion.div>

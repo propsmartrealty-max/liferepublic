@@ -22,8 +22,11 @@ export type AIProviderId =
     | 'gemini'
     | 'workers-ai-gemma'
     | 'workers-ai'
+    | 'workers-ai-llama4'
     | 'workers-ai-deepseek'
     | 'workers-ai-qwen'
+    | 'workers-ai-gpt-oss'
+    | 'workers-ai-mistral'
     | 'openai'
     | 'claude'
     | 'perplexity'
@@ -38,23 +41,27 @@ export interface AIModelDescriptor {
     modelName: string;
     vendor: string;
     role: string;
+    edgeNative?: boolean;
 }
 
 export const AI_MODEL_CATALOG: AIModelDescriptor[] = [
-    { id: 'auto', label: 'Auto Ensemble Router', modelName: 'enterprise-grounded-ensemble-v3', vendor: 'Life Republic Edge AI', role: 'BGE cross-encoder RAG routing across Gemini Search Grounding & Workers AI models' },
-    { id: 'gemini-search', label: 'Gemini 2.5 + Google Search Grounding', modelName: 'gemini-2.5-flash (google_search + url_context)', vendor: 'Google DeepMind / Web Search', role: 'Live Google Search & URL context grounded reasoning for Pune infrastructure, Metro Line 3 & Kolte Patil portfolio' },
-    { id: 'gemini', label: 'Google Gemini 2.5', modelName: 'gemini-2.5-flash', vendor: 'Google DeepMind', role: 'Primary fast reasoning & multimodal real-estate synthesis' },
-    { id: 'workers-ai-gemma', label: 'Google Gemma 4 (Edge AI)', modelName: '@cf/google/gemma-4-26b-a4b-it', vendor: 'Cloudflare Workers AI / Google', role: 'Edge-hosted Gemma 4 26B with zero external latency' },
-    { id: 'workers-ai', label: 'Meta Llama 3.3 70B (Edge AI)', modelName: '@cf/meta/llama-3.3-70b-instruct-fp8-fast', vendor: 'Cloudflare Workers AI / Meta', role: 'High-throughput 70B FP8 edge synthesis grounded on BGE RAG context' },
-    { id: 'workers-ai-deepseek', label: 'DeepSeek v4.1 Flash (Edge AI)', modelName: '@cf/deepseek-ai/deepseek-v4.1-flash-1214', vendor: 'Cloudflare Workers AI / DeepSeek', role: 'Fast carpet-area & ROI comparison synthesis at the edge' },
-    { id: 'workers-ai-qwen', label: 'Qwen 3.8 27B (Edge AI)', modelName: '@cf/qwen/qwen3.8-27b', vendor: 'Cloudflare Workers AI / Qwen', role: 'Multilingual & analytical real-estate comparison reasoning' },
-    { id: 'openai', label: 'OpenAI GPT', modelName: 'gpt-4o-mini', vendor: 'OpenAI', role: 'Structured apartment comparison & NRI advisory' },
-    { id: 'claude', label: 'Anthropic Claude', modelName: 'claude-3-5-haiku-latest', vendor: 'Anthropic', role: 'Precision RERA documentation & legal compliance explanations' },
-    { id: 'perplexity', label: 'Perplexity Sonar', modelName: 'sonar', vendor: 'Perplexity AI', role: 'Answer-engine citation synthesis & connectivity summaries' },
-    { id: 'grok', label: 'xAI Grok', modelName: 'grok-3-mini', vendor: 'xAI', role: 'Concise direct property Q&A' },
-    { id: 'deepseek', label: 'DeepSeek Cloud', modelName: 'deepseek-chat', vendor: 'DeepSeek', role: 'Cost-sheet & carpet-area breakdown synthesis' },
-    { id: 'mistral', label: 'Mistral Small', modelName: 'mistral-small-latest', vendor: 'Mistral AI', role: 'European / NRI multilingual buyer assistance' },
-    { id: 'canonical', label: 'Canonical Township Engine', modelName: 'life-republic-canonical-v3', vendor: 'Kolte Patil Life Republic Knowledge Base', role: 'Zero-latency deterministic grounded engine over all 16 MahaRERA clusters' },
+    { id: 'auto', label: 'Auto Ensemble Router', modelName: 'enterprise-grounded-ensemble-v4', vendor: 'Life Republic Edge AI', role: 'BGE cross-encoder RAG routing across Gemini Search Grounding & 7 live Cloudflare Workers AI models', edgeNative: true },
+    { id: 'workers-ai-gemma', label: 'Google Gemma 4 26B (Edge Live)', modelName: '@cf/google/gemma-4-26b-a4b-it', vendor: 'Cloudflare Workers AI / Google', role: 'Primary low-latency edge model with BGE neural RAG grounding', edgeNative: true },
+    { id: 'workers-ai', label: 'Meta Llama 3.3 70B (Edge Live)', modelName: '@cf/meta/llama-3.3-70b-instruct-fp8-fast', vendor: 'Cloudflare Workers AI / Meta', role: 'High-throughput 70B FP8 synthesis over verified RERA clusters', edgeNative: true },
+    { id: 'workers-ai-llama4', label: 'Meta Llama 4 Scout 17B (Edge Live)', modelName: '@cf/meta/llama-4-scout-17b-16e-instruct', vendor: 'Cloudflare Workers AI / Meta', role: 'Next-gen MoE reasoning on township pricing & floor plans', edgeNative: true },
+    { id: 'workers-ai-gpt-oss', label: 'OpenAI GPT-OSS 120B (Edge Live)', modelName: '@cf/openai/gpt-oss-120b', vendor: 'Cloudflare Workers AI / OpenAI', role: '120B open-weight structured real-estate comparison & NRI reasoning', edgeNative: true },
+    { id: 'workers-ai-deepseek', label: 'DeepSeek v4.1 Flash (Edge Live)', modelName: '@cf/deepseek-ai/deepseek-v4.1-flash-1214', vendor: 'Cloudflare Workers AI / DeepSeek', role: 'Deep reasoning carpet-area, cost-sheet & ROI comparison at the edge', edgeNative: true },
+    { id: 'workers-ai-qwen', label: 'Qwen 3.8 27B (Edge Live)', modelName: '@cf/qwen/qwen3.8-27b', vendor: 'Cloudflare Workers AI / Qwen', role: 'Analytical multi-sector & Pune micro-market advisory', edgeNative: true },
+    { id: 'workers-ai-mistral', label: 'Mistral Small 3.1 24B (Edge Live)', modelName: '@cf/mistralai/mistral-small-3.1-24b-instruct', vendor: 'Cloudflare Workers AI / Mistral', role: 'Multilingual & European/NRI FEMA investment synthesis', edgeNative: true },
+    { id: 'gemini-search', label: 'Gemini 2.5 + Google Search Grounding', modelName: 'gemini-2.5-flash (google_search + url_context)', vendor: 'Google DeepMind / Web Search', role: 'Live Google Search & URL context grounded reasoning (requires GEMINI_API_KEY, auto-routes to Edge AI)' },
+    { id: 'gemini', label: 'Google Gemini 2.5', modelName: 'gemini-2.5-flash', vendor: 'Google DeepMind', role: 'Cloud Gemini synthesis (auto-routes to Edge AI if key unset)' },
+    { id: 'openai', label: 'OpenAI GPT', modelName: 'gpt-4o-mini', vendor: 'OpenAI', role: 'Cloud OpenAI synthesis (auto-routes to Edge GPT-OSS 120B if key unset)' },
+    { id: 'claude', label: 'Anthropic Claude', modelName: 'claude-3-5-haiku-latest', vendor: 'Anthropic', role: 'Precision RERA compliance explanations (auto-routes to Edge AI if key unset)' },
+    { id: 'perplexity', label: 'Perplexity Sonar', modelName: 'sonar', vendor: 'Perplexity AI', role: 'Citation synthesis (auto-routes to Edge AI if key unset)' },
+    { id: 'grok', label: 'xAI Grok', modelName: 'grok-3-mini', vendor: 'xAI', role: 'Concise Q&A (auto-routes to Edge AI if key unset)' },
+    { id: 'deepseek', label: 'DeepSeek Cloud', modelName: 'deepseek-chat', vendor: 'DeepSeek', role: 'Cloud DeepSeek synthesis (auto-routes to Edge DeepSeek v4.1 if key unset)' },
+    { id: 'mistral', label: 'Mistral Cloud', modelName: 'mistral-small-latest', vendor: 'Mistral AI', role: 'Cloud Mistral synthesis (auto-routes to Edge Mistral 3.1 if key unset)' },
+    { id: 'canonical', label: 'Canonical Township Engine', modelName: 'life-republic-canonical-v3', vendor: 'Kolte Patil Life Republic Knowledge Base', role: 'Zero-latency deterministic grounded engine over all 16 MahaRERA clusters', edgeNative: true },
 ];
 
 export const TOWNSHIP_CORE_FACTS = {
@@ -757,6 +764,15 @@ export function searchTownshipKnowledge(rawQuery: string, limit = 12): Knowledge
         .slice(0, limit);
 }
 
+export function formatContextBlock(hits: KnowledgeSearchHit[]): string {
+    return hits
+        .map(
+            (h, i) =>
+                `[${i + 1}] (${h.type.toUpperCase()}) ${h.title}: ${h.snippet || h.subtitle} | Canonical URL: ${h.url}`
+        )
+        .join('\n');
+}
+
 export function buildDynamicRagContext(rawQuery: string, limit = 6): {
     hits: KnowledgeSearchHit[];
     intent: QueryIntent;
@@ -764,13 +780,66 @@ export function buildDynamicRagContext(rawQuery: string, limit = 6): {
 } {
     const intent = extractQueryIntent(rawQuery);
     const hits = searchTownshipKnowledge(rawQuery, limit);
-    const contextBlock = hits
-        .map(
-            (h, i) =>
-                `[${i + 1}] (${h.type.toUpperCase()}) ${h.title}: ${h.snippet || h.subtitle} | Canonical URL: ${h.url}`
-        )
-        .join('\n');
-    return { hits, intent, contextBlock };
+    return { hits, intent, contextBlock: formatContextBlock(hits) };
+}
+
+export function calculateTownshipCostSheet(params: {
+    agreementLakhs?: number;
+    isFemaleOwner?: boolean;
+    isReadyOC?: boolean;
+    configuration?: 'all' | '2bhk' | '3bhk' | '4bhk' | 'row-house' | 'plot';
+}) {
+    const agreementLakhs = Math.min(Math.max(Number(params.agreementLakhs) || 85, 50), 600);
+    const isFemaleOwner = params.isFemaleOwner !== false;
+    const isReadyOC = Boolean(params.isReadyOC);
+    const config = params.configuration || 'all';
+
+    const stampDutyRate = isFemaleOwner ? 0.06 : 0.07;
+    const gstRate = isReadyOC ? 0 : 0.05;
+    const stampDutyLakhs = Number((agreementLakhs * stampDutyRate).toFixed(2));
+    const gstLakhs = Number((agreementLakhs * gstRate).toFixed(2));
+    const registrationLakhs = 0.3;
+    const totalAllInLakhs = Number((agreementLakhs + stampDutyLakhs + gstLakhs + registrationLakhs).toFixed(2));
+    const downPayment20Lakhs = Number((agreementLakhs * 0.2).toFixed(2));
+    const monthlyRate = 8.5 / 12 / 100;
+    const tenureMonths = 240;
+    const estimatedMonthlyEmiInr = Math.round(
+        (agreementLakhs * 0.8 * 100000 * monthlyRate * Math.pow(1 + monthlyRate, tenureMonths)) /
+            (Math.pow(1 + monthlyRate, tenureMonths) - 1)
+    );
+
+    const matchedClusters = ALL_ECOSYSTEM_PROJECTS.filter((p) => {
+        if (isReadyOC && p.status !== 'Ready to Move' && p.status !== 'Sold Out / Resale') return false;
+        if (config === 'all') return true;
+        if (config === 'row-house') return p.tags.includes('row-house') || p.tags.includes('villa');
+        return p.tags.includes(config);
+    })
+        .slice(0, 4)
+        .map((p) => ({
+            name: p.name,
+            sector: p.sector,
+            price: p.price,
+            maharera: p.rera,
+            possession: p.possession,
+            url: `${TOWNSHIP_CORE_FACTS.canonicalDomain}/projects/${p.slug}`,
+        }));
+
+    return {
+        agreementLakhs,
+        isFemaleOwner,
+        isReadyOC,
+        stampDutyRatePercent: stampDutyRate * 100,
+        stampDutyLakhs,
+        gstRatePercent: gstRate * 100,
+        gstLakhs,
+        registrationLakhs,
+        totalAllInLakhs,
+        downPayment20Lakhs,
+        estimatedMonthlyEmiInr,
+        matchedClusters,
+        disclaimer:
+            'Indicative Mulshi/Marunji statutory estimate excluding floor-rise, PLC, society corpus, or legal charges.',
+    };
 }
 
 export function scrubOutboundText(text: string): string {

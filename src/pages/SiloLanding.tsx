@@ -1,13 +1,15 @@
-import React from 'react';
-import { useParams, Link, useLocation } from 'react-router-dom';
+import React, { useEffect, useState } from 'react';
+import { useParams, Link, useLocation, useNavigate } from 'react-router-dom';
 import { ALL_CURATED_SEARCH_ITEMS, CURATED_SEARCH_SLUGS_SET, extractSiloData } from '../lib/pSEO-engine';
 import { ID_TO_SLUG } from '../data/slug-registry';
 import { SEO } from '../components/seo/SEO';
 import { buildProjectImageAlt } from '../lib/image-seo';
+import { searchSynthesis, type SearchResult } from '../lib/search-synthesis';
+import { aiService, type AgentReply } from '../services/ai';
 import { 
     CheckCircle2, ChevronRight, Home, Star, MapPin, 
     Clock, ShieldCheck, ArrowRight, ChevronDown, 
-    Sparkles, PhoneCall, MessageCircle, FileText
+    Sparkles, PhoneCall, MessageCircle, FileText, Search
 } from 'lucide-react';
 import { Button } from '../components/ui/Button';
 import { EMICalculator } from '../components/ui/EMICalculator';
@@ -15,13 +17,56 @@ import { EMICalculator } from '../components/ui/EMICalculator';
 export const SiloLanding: React.FC = () => {
     const { siloSlug } = useParams<{ siloSlug?: string }>();
     const location = useLocation();
+    const navigate = useNavigate();
     const queryParam = new URLSearchParams(location.search).get('q') || 
                        new URLSearchParams(location.search).get('query') || 
                        new URLSearchParams(location.search).get('keyword') || '';
     const activeSlug = siloSlug || queryParam || 'kolte-patil-life-republic-township-hinjewadi';
     const isHubDirectory = !siloSlug && !queryParam;
+    const isSearchActionQuery = !siloSlug && Boolean(queryParam);
     const isCuratedIndexable = isHubDirectory || Boolean(siloSlug && CURATED_SEARCH_SLUGS_SET.has(siloSlug.toLowerCase()));
     const siloData = extractSiloData(activeSlug);
+
+    const [searchDraft, setSearchDraft] = useState<string | null>(null);
+    const searchInput = searchDraft !== null ? searchDraft : queryParam;
+    const [liveState, setLiveState] = useState<{
+        query: string;
+        hits: SearchResult[];
+        aiOverview: AgentReply | null;
+        loading: boolean;
+    } | null>(null);
+
+    useEffect(() => {
+        if (!isSearchActionQuery || queryParam.trim().length < 2) {
+            return;
+        }
+        let cancelled = false;
+        Promise.all([
+            searchSynthesis.query(queryParam),
+            aiService.askTownshipAgent(queryParam, [], 'auto'),
+        ]).then(([hits, aiReply]) => {
+            if (cancelled) return;
+            setLiveState({ query: queryParam, hits, aiOverview: aiReply, loading: false });
+        }).catch(() => {
+            if (!cancelled) setLiveState({ query: queryParam, hits: [], aiOverview: null, loading: false });
+        });
+        return () => {
+            cancelled = true;
+        };
+    }, [queryParam, isSearchActionQuery]);
+
+    const liveHits = isSearchActionQuery && liveState?.query === queryParam ? liveState.hits : [];
+    const aiOverview = isSearchActionQuery && liveState?.query === queryParam ? liveState.aiOverview : null;
+    const isLiveLoading = isSearchActionQuery && queryParam.trim().length >= 2 && liveState?.query !== queryParam;
+
+    const handleSearchSubmit = (e: React.FormEvent) => {
+        e.preventDefault();
+        const q = searchInput.trim();
+        if (q.length >= 2) {
+            setSearchDraft(null);
+            navigate(`/search?q=${encodeURIComponent(q)}`);
+        }
+    };
 
     const canonicalPath = siloSlug ? `/search/${siloSlug}` : '/search';
     const currentUrl = `https://life-republic.in${canonicalPath}`;
@@ -159,6 +204,75 @@ export const SiloLanding: React.FC = () => {
                     </nav>
                 </div>
             </div>
+
+            {(!siloSlug) && (
+                <section aria-label="AI & Neural Search Bar" className="container mx-auto px-4 sm:px-6 pt-6">
+                    <div className="bg-white rounded-2xl border border-gray-200 shadow-sm p-4 sm:p-6 space-y-4">
+                        <form onSubmit={handleSearchSubmit} className="flex flex-col sm:flex-row gap-3">
+                            <div className="relative flex-1">
+                                <Search size={18} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#5F6368]" />
+                                <input
+                                    type="search"
+                                    value={searchInput}
+                                    onChange={(e) => setSearchDraft(e.target.value)}
+                                    placeholder="Search clusters, MahaRERA IDs, 2/3/4 BHK Pune localities or Metro Line 3..."
+                                    aria-label="Search Kolte Patil Life Republic and Pune Portfolio"
+                                    className="w-full pl-10 pr-4 py-3 rounded-xl border border-gray-300 bg-[#F8F9FA] text-sm text-[#202124] focus:bg-white focus:outline-none focus:border-gray-500"
+                                />
+                            </div>
+                            <button
+                                type="submit"
+                                className="px-6 py-3 rounded-xl bg-[#151822] text-white text-xs font-bold uppercase tracking-wider hover:bg-black transition-colors"
+                            >
+                                Search with Edge AI
+                            </button>
+                        </form>
+
+                        {isSearchActionQuery && (
+                            <div className="space-y-4 pt-2 border-t border-gray-100">
+                                {isLiveLoading ? (
+                                    <p className="text-xs text-[#5F6368] font-medium">
+                                        Running BGE neural cross-encoder reranking &amp; grounded AI synthesis for &ldquo;{queryParam}&rdquo;...
+                                    </p>
+                                ) : (
+                                    <>
+                                        {aiOverview && (
+                                            <div data-ai-grounding="true" className="p-4 rounded-xl bg-amber-50/70 border border-amber-200 space-y-2">
+                                                <div className="flex items-center justify-between gap-2 text-[11px] font-bold text-amber-900">
+                                                    <span className="inline-flex items-center gap-1.5">
+                                                        <Sparkles size={13} /> AI Overview ({aiOverview.model})
+                                                    </span>
+                                                    {aiOverview.ragMode === 'hybrid-neural' && (
+                                                        <span className="px-2 py-0.5 rounded bg-white border border-amber-300 text-[10px]">
+                                                            BGE Neural RAG
+                                                        </span>
+                                                    )}
+                                                </div>
+                                                <p className="text-sm text-[#202124] leading-relaxed">{aiOverview.answer}</p>
+                                            </div>
+                                        )}
+                                        {liveHits.length > 0 && (
+                                            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                                                {liveHits.slice(0, 6).map((hit) => (
+                                                    <Link
+                                                        key={hit.slug}
+                                                        to={hit.slug}
+                                                        className="p-3 rounded-xl bg-[#F8F9FA] hover:bg-white border border-gray-200 hover:border-amber-500 transition-all"
+                                                    >
+                                                        <div className="text-[10px] font-bold uppercase tracking-wider text-amber-800">{hit.type}</div>
+                                                        <div className="text-sm font-bold text-[#202124] line-clamp-1">{hit.title}</div>
+                                                        <div className="text-xs text-[#5F6368] line-clamp-2 mt-0.5">{hit.subtitle}</div>
+                                                    </Link>
+                                                ))}
+                                            </div>
+                                        )}
+                                    </>
+                                )}
+                            </div>
+                        )}
+                    </div>
+                </section>
+            )}
 
             {/* Hero / Header Section */}
             <section className="pt-8 pb-12">

@@ -11,7 +11,9 @@
   "capabilities": {
     "streaming": false,
     "pushNotifications": false,
-    "stateTransitionHistory": false
+    "stateTransitionHistory": false,
+    "bgeNeuralReranker": true,
+    "mcpJsonRpc2": true
   },
   "defaultInputModes": ["text", "application/json"],
   "defaultOutputModes": ["text", "application/json"],
@@ -33,6 +35,12 @@
       "name": "Pune Metro Line 3 & Ring Road Corridor Analysis",
       "description": "Maps Pune Metro Line 3, PMRDA 110m Ring Road, and Mumbai-Pune Expressway Missing Link impact on Kolte Patil Life Republic.",
       "tags": ["metro", "ring-road", "infrastructure"]
+    },
+    {
+      "id": "calculate-cost-sheet-emi",
+      "name": "Calculate Maharashtra Stamp Duty, GST & EMI",
+      "description": "Computes Mulshi female/male Stamp Duty, OC vs UC GST exemption, 20% down payment, and 20-year loan EMI with matching township sectors.",
+      "tags": ["cost-sheet", "stamp-duty", "gst", "emi", "calculator"]
     }
   ]
 }

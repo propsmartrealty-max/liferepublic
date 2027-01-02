@@ -55,6 +55,9 @@ Kolte-Patil Life Republic is a 390+ acre integrated, master-planned gated townsh
 
 ## Machine-Readable Data Feeds, HTML Knowledge Hubs & Semantic Catalog
 - [Live Multi-Model AI Concierge API (GET/POST)](https://life-republic.in/api/ai-chat)
+- [Model Context Protocol (MCP) JSON-RPC 2.0 Server](https://life-republic.in/api/mcp)
+- [A2A Agent Discovery Card](https://life-republic.in/.well-known/agent-card.json)
+- [OpenSearch Neural Search Specification](https://life-republic.in/opensearch.xml)
 - [Semantic Township Search API (GET/POST)](https://life-republic.in/api/search?q=2+BHK)
 - [Research Artifacts Hub — 31 Spec Sheets & Pune Portfolio Dossiers](https://life-republic.in/artifacts)
 - [16-Cluster & Pune Real Estate FAQ Encyclopedia — 120+ Verified Q&As](https://life-republic.in/faqs)

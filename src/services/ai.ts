@@ -20,6 +20,8 @@ export interface AgentReply {
     answer: string;
     provider: AIProviderId;
     model: string;
+    ragMode?: 'hybrid-neural' | 'lexical';
+    reranker?: string | null;
     suggestedLinks: { label: string; path: string }[];
     webGrounding?: {
         enabled: boolean;
@@ -31,6 +33,18 @@ export interface AgentReply {
 export { AI_MODEL_CATALOG, type AIProviderId };
 
 export const aiService = {
+    async getLiveCapabilities(): Promise<Record<string, boolean> | null> {
+        if (typeof window === 'undefined') return null;
+        try {
+            const res = await fetch('/api/ai-chat', { signal: AbortSignal.timeout(4000) });
+            if (!res.ok) return null;
+            const json = (await res.json()) as { configuredLiveProviders?: Record<string, boolean> };
+            return json?.configuredLiveProviders || null;
+        } catch {
+            return null;
+        }
+    },
+
     async askTownshipAgent(
         query: string,
         history: AgentTurn[] = [],
@@ -44,6 +58,7 @@ export const aiService = {
                 answer: fallback.answer,
                 provider: 'canonical',
                 model: 'life-republic-canonical-v3',
+                ragMode: 'lexical',
                 suggestedLinks: fallback.suggestedLinks,
             };
         }
@@ -72,6 +87,8 @@ export const aiService = {
                         answer?: string;
                         provider?: AIProviderId;
                         model?: string;
+                        ragMode?: 'hybrid-neural' | 'lexical';
+                        reranker?: string | null;
                         suggestedLinks?: { label: string; path: string }[];
                         webGrounding?: AgentReply['webGrounding'];
                     };
@@ -80,6 +97,8 @@ export const aiService = {
                             answer: scrubOutboundText(data.answer.trim()),
                             provider: (data.provider || 'canonical') as AIProviderId,
                             model: typeof data.model === 'string' ? data.model : 'life-republic-canonical-v3',
+                            ragMode: data.ragMode,
+                            reranker: data.reranker,
                             suggestedLinks: Array.isArray(data.suggestedLinks) && data.suggestedLinks.length > 0
                                 ? data.suggestedLinks
                                 : fallback.suggestedLinks,
@@ -98,6 +117,7 @@ export const aiService = {
             answer: fallback.answer,
             provider: 'canonical',
             model: 'life-republic-canonical-v3',
+            ragMode: 'lexical',
             suggestedLinks: fallback.suggestedLinks,
         };
     },

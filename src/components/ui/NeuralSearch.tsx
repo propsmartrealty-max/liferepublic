@@ -54,6 +54,12 @@ export const NeuralSearch: React.FC<{ isOpen: boolean; onClose: () => void }> = 
         }
     };
 
+    const triggerAiOverview = (rawQ: string) => {
+        const clean = rawQ.trim();
+        onClose();
+        window.dispatchEvent(new CustomEvent('open-sovereign-ai', { detail: { query: clean } }));
+    };
+
     const handleSelect = (result: SearchResult) => {
         personalizationStore.trackSearchQuery(query);
         navigate(result.slug);
@@ -94,6 +100,29 @@ export const NeuralSearch: React.FC<{ isOpen: boolean; onClose: () => void }> = 
                         <div className="max-h-[60vh] overflow-y-auto p-4 custom-scrollbar">
                             {results.length > 0 ? (
                                 <div className="space-y-2">
+                                    {query.trim().length >= 3 && (
+                                        <div className="flex flex-wrap items-center justify-between gap-2 p-3 rounded-2xl bg-amber-50 border border-amber-200 mb-2">
+                                            <button
+                                                type="button"
+                                                onClick={() => triggerAiOverview(query)}
+                                                className="inline-flex items-center gap-1.5 text-xs font-bold text-[#202124] hover:text-amber-800"
+                                            >
+                                                <Sparkles size={14} className="text-amber-700" />
+                                                Ask AI Concierge: &ldquo;{query.trim()}&rdquo; →
+                                            </button>
+                                            <button
+                                                type="button"
+                                                onClick={() => {
+                                                    personalizationStore.trackSearchQuery(query);
+                                                    navigate(`/search?q=${encodeURIComponent(query.trim())}`);
+                                                    onClose();
+                                                }}
+                                                className="text-[11px] font-semibold text-amber-800 hover:underline"
+                                            >
+                                                Full Neural Results Page →
+                                            </button>
+                                        </div>
+                                    )}
                                     {results.map((result, idx) => (
                                         <button
                                             key={idx}

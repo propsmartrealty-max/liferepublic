@@ -192,7 +192,7 @@ export const generateSiteNavigationSchema = () => {
             { '@type': 'SiteNavigationElement', 'position': 1, 'name': 'All 16 Clusters & Projects', 'url': `${DOMAIN}/projects` },
             { '@type': 'SiteNavigationElement', 'position': 2, 'name': '2026 Price List', 'url': `${DOMAIN}/location/kolte-patil-life-republic-price` },
             { '@type': 'SiteNavigationElement', 'position': 3, 'name': '390-Acre Master Plan', 'url': `${DOMAIN}/location/kolte-patil-life-republic-master-plan` },
-            { '@type': 'SiteNavigationElement', 'position': 4, 'name': 'Research Artifacts (26)', 'url': `${DOMAIN}/artifacts` },
+            { '@type': 'SiteNavigationElement', 'position': 4, 'name': 'Research Artifacts (31)', 'url': `${DOMAIN}/artifacts` },
             { '@type': 'SiteNavigationElement', 'position': 5, 'name': 'Cluster & RERA FAQs', 'url': `${DOMAIN}/faqs` },
             { '@type': 'SiteNavigationElement', 'position': 6, 'name': 'Media Center & Blogs', 'url': `${DOMAIN}/media-center` },
             { '@type': 'SiteNavigationElement', 'position': 7, 'name': 'Market Reports', 'url': `${DOMAIN}/market-reports` },

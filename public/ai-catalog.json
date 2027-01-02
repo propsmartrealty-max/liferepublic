@@ -14,7 +14,7 @@
       "url": "https://life-republic.in/api/mcp",
       "version": "1.0.0",
       "updatedAt": "2026-12-31T00:00:00Z",
-      "capabilities": ["search_life_republic_homes", "get_cluster_maharera_specs", "ask_township_concierge", "get_sales_office_details"],
+      "capabilities": ["search_life_republic_homes", "get_cluster_maharera_specs", "compare_clusters", "calculate_cost_sheet", "ask_township_concierge", "get_sales_office_details"],
       "tags": ["mcp", "real-estate", "kolte-patil", "life-republic", "hinjewadi", "pune"],
       "description": "JSON-RPC 2.0 Model Context Protocol endpoint exposing callable township search, MahaRERA verification, 24-project Pune portfolio specs, and official Marunji Sales Office scheduling tools.",
       "representativeQueries": [
@@ -46,9 +46,9 @@
       "url": "https://life-republic.in/api/ai-chat",
       "version": "3.0.0",
       "updatedAt": "2026-12-31T00:00:00Z",
-      "capabilities": ["gemini-2.5-flash", "google_search-grounding", "gemma-4", "llama-3.3", "maharera-verification"],
+      "capabilities": ["bge-neural-rag", "gemma-4-26b", "llama-3.3-70b", "llama-4-scout", "gpt-oss-120b", "deepseek-v4.1-flash", "qwen-3.8-27b", "mistral-small-3.1", "gemini-google-search-grounding", "maharera-verification"],
       "tags": ["real-estate", "kolte-patil", "life-republic", "hinjewadi", "pune", "gemini"],
-      "description": "RAG-grounded edge AI concierge (Google Gemini 2.5 Flash/Pro with google_search & url_context, Cloudflare Workers AI Gemma 4 & Llama 3.3, OpenAI, Claude, Perplexity, Grok, DeepSeek, Mistral, and canonical fallback).",
+      "description": "2-stage BGE neural RAG-grounded edge AI concierge (7 live Cloudflare Workers AI LLMs: Gemma 4, Llama 3.3, Llama 4 Scout, GPT-OSS 120B, DeepSeek v4.1 Flash, Qwen 3.8, Mistral 3.1, plus Gemini 2.5 google_search & url_context, external APIs, and canonical fallback).",
       "representativeQueries": [
         "What are the starting prices for 2 BHK in Life Republic?",
         "Share MahaRERA numbers across all Life Republic clusters",

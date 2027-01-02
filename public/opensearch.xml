@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<OpenSearchDescription xmlns="http://a9.com/-/spec/opensearch/1.1/" xmlns:moz="http://www.mozilla.org/2006/browser/search/">
+  <ShortName>Life Republic AI Search</ShortName>
+  <Description>Neural cross-encoder search &amp; MahaRERA property intelligence across Kolte Patil Life Republic Hinjewadi and 67 Pune micro-markets.</Description>
+  <InputEncoding>UTF-8</InputEncoding>
+  <OutputEncoding>UTF-8</OutputEncoding>
+  <Image width="32" height="32" type="image/png">https://life-republic.in/favicon.png?v=kp2</Image>
+  <Url type="text/html" method="get" template="https://life-republic.in/search?q={searchTerms}" />
+  <Url type="application/json" method="get" template="https://life-republic.in/api/search?q={searchTerms}&amp;limit=10" />
+  <Query role="example" searchTerms="2 BHK Duet" />
+  <moz:SearchForm>https://life-republic.in/search</moz:SearchForm>
+</OpenSearchDescription>

@@ -1,4 +1,9 @@
-import { searchTownshipKnowledge, getCanonicalTownshipAnswer, TOWNSHIP_CORE_FACTS } from '../data/ai-knowledge';
+import {
+    searchTownshipKnowledge,
+    getCanonicalTownshipAnswer,
+    calculateTownshipCostSheet,
+    TOWNSHIP_CORE_FACTS,
+} from '../data/ai-knowledge';
 
 interface WebMcpToolDefinition {
     name: string;
@@ -16,7 +21,7 @@ let registeredOnce = false;
 
 /**
  * Registers imperative WebMCP browser tools when navigator.modelContext is available
- * (Chrome 150+ WebMCP / Lighthouse Agentic Browsing), with zero impact on standard browsers.
+ * (Chrome 150+ WebMCP / Lighthouse Agentic Browsing), with live /api/* edge endpoints and canonical fallbacks.
  */
 export function registerWebMcpTools(): void {
     if (registeredOnce || typeof window === 'undefined' || typeof navigator === 'undefined') {
@@ -29,7 +34,7 @@ export function registerWebMcpTools(): void {
         {
             name: 'search_life_republic_homes',
             description:
-                'Search across all 16 Kolte Patil Life Republic Hinjewadi sectors, 24 Kolte Patil Pune projects, and 67 Pune micro-markets.',
+                'Hybrid neural cross-encoder search across all 16 Kolte Patil Life Republic Hinjewadi sectors, 24 Kolte Patil Pune projects, and 67 Pune micro-markets.',
             inputSchema: {
                 type: 'object',
                 properties: {
@@ -38,15 +43,23 @@ export function registerWebMcpTools(): void {
                 required: ['query'],
             },
             execute: async (input) => {
-                const q = String(input?.query || '');
+                const q = String(input?.query || '').trim();
+                try {
+                    const res = await fetch(`/api/search?q=${encodeURIComponent(q)}&limit=8`, {
+                        signal: AbortSignal.timeout(2500),
+                    });
+                    if (res.ok) return await res.json();
+                } catch {
+                    // Fall through cleanly to local grounded KB
+                }
                 const hits = searchTownshipKnowledge(q, 8);
-                return { query: q, count: hits.length, results: hits };
+                return { query: q, mode: 'lexical', count: hits.length, results: hits };
             },
         },
         {
             name: 'ask_township_concierge',
             description:
-                'Answer verified questions on Kolte Patil Life Republic prices, MahaRERA numbers, possession timelines, schools, and Hinjewadi transit.',
+                'Answer verified questions via BGE-reranked Edge AI on Kolte Patil Life Republic prices, MahaRERA numbers, possession timelines, schools, and Hinjewadi transit.',
             inputSchema: {
                 type: 'object',
                 properties: {
@@ -55,9 +68,56 @@ export function registerWebMcpTools(): void {
                 required: ['question'],
             },
             execute: async (input) => {
-                const question = String(input?.question || '');
+                const question = String(input?.question || '').trim();
+                try {
+                    const res = await fetch('/api/ai-chat', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        signal: AbortSignal.timeout(6000),
+                        body: JSON.stringify({ query: question, provider: 'auto' }),
+                    });
+                    if (res.ok) return await res.json();
+                } catch {
+                    // Fall through cleanly to deterministic engine
+                }
                 return getCanonicalTownshipAnswer(question);
             },
+        },
+        {
+            name: 'get_cluster_maharera_specs',
+            description:
+                'Retrieve exact MahaRERA ID, RERA carpet area band, indicative price, possession timeline, and canonical URL for any Life Republic sector.',
+            inputSchema: {
+                type: 'object',
+                properties: {
+                    cluster: { type: 'string', description: 'Cluster name or sector (e.g. "Echoes", "Canvas", "Duet", "Atmos", "24K Espada")' },
+                },
+                required: ['cluster'],
+            },
+            execute: async (input) => {
+                const cluster = String(input?.cluster || '').trim();
+                const hits = searchTownshipKnowledge(cluster, 4);
+                return { cluster, matches: hits };
+            },
+        },
+        {
+            name: 'calculate_cost_sheet',
+            description:
+                'Compute indicative Mulshi/Marunji Stamp Duty (6% female / 7% standard), GST (0% OC vs 5% UC), Registration, All-In Cost, 20% Down Payment & EMI.',
+            inputSchema: {
+                type: 'object',
+                properties: {
+                    agreementLakhs: { type: 'number', description: 'Agreement value in INR Lakhs (e.g. 85)' },
+                    isFemaleOwner: { type: 'boolean', description: 'True for 6% female stamp duty rebate' },
+                    isReadyOC: { type: 'boolean', description: 'True for 0% GST ready/resale homes' },
+                },
+            },
+            execute: async (input) =>
+                calculateTownshipCostSheet({
+                    agreementLakhs: typeof input?.agreementLakhs === 'number' ? input.agreementLakhs : 85,
+                    isFemaleOwner: input?.isFemaleOwner !== false,
+                    isReadyOC: Boolean(input?.isReadyOC),
+                }),
         },
         {
             name: 'get_sales_office_info',
