@@ -96,6 +96,13 @@ const MCP_TOOLS = [
     },
 ];
 
+const MCP_RESOURCES = [
+    { uri: 'https://life-republic.in/llms.txt', name: 'Concise Township AI Grounding Spec', mimeType: 'text/markdown' },
+    { uri: 'https://life-republic.in/llms-full.txt', name: 'Complete Township Monograph', mimeType: 'text/markdown' },
+    { uri: 'https://life-republic.in/township-knowledge.json', name: 'Township Structured Knowledge Graph', mimeType: 'application/json' },
+    { uri: 'https://life-republic.in/kolte-patil-projects-pune', name: 'All 24 Kolte Patil Pune Projects Directory', mimeType: 'text/html' },
+];
+
 function findClusterProfile(needleRaw: unknown) {
     const needle = cleanTextField(needleRaw, 80).toLowerCase();
     return (

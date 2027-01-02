@@ -359,6 +359,7 @@ async function rerankRagHits(
 }
 
 const REASONING_WORKERS_AI_MODELS = new Set([
+    '@cf/google/gemma-4-26b-a4b-it',
     '@cf/deepseek-ai/deepseek-v4.1-flash-1214',
     '@cf/openai/gpt-oss-120b',
 ]);
@@ -372,7 +373,7 @@ async function callWorkersAiModel(
 ): Promise<string | null> {
     const result = await ai.run(model, {
         messages: [{ role: 'system', content: systemPrompt }, ...history, { role: 'user', content: query }],
-        max_tokens: REASONING_WORKERS_AI_MODELS.has(model) ? 1400 : 520,
+        max_tokens: REASONING_WORKERS_AI_MODELS.has(model) ? 1800 : 520,
         temperature: 0.25,
     });
     const text =
@@ -406,7 +407,8 @@ async function runProvider(
     systemPrompt: string,
     history: { role: 'user' | 'assistant'; content: string }[],
     query: string,
-    autoWebGrounding = false
+    autoWebGrounding = false,
+    allowEdgeCloudFallback = false
 ): Promise<{ text: string; provider: AIProviderId; model: string; webGrounding?: WebGroundingResult } | null> {
     try {
         if ((provider === 'gemini-search' || provider === 'gemini') && env.GEMINI_API_KEY?.startsWith('AIza')) {
@@ -481,7 +483,7 @@ async function runProvider(
             if (text) return { text, provider: 'mistral', model: 'mistral-small-latest' };
         }
 
-        const edgeCloudModel = EDGE_CLOUD_FALLBACK_MODEL_MAP[provider];
+        const edgeCloudModel = allowEdgeCloudFallback ? EDGE_CLOUD_FALLBACK_MODEL_MAP[provider] : undefined;
         if (edgeCloudModel && env.AI?.run) {
             const text = await callWorkersAiModel(env.AI, edgeCloudModel, systemPrompt, history, query);
             if (text) return { text, provider: 'workers-ai-' + (provider === 'openai' ? 'gpt-oss' : provider) as AIProviderId, model: edgeCloudModel };
@@ -652,7 +654,7 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
         const cacheReq =
             history.length === 0 && edgeCache
                 ? new Request(
-                      `https://life-republic.in/__internal/ai-qa-v3?p=${encodeURIComponent(requestedProvider)}&q=${encodeURIComponent(lexicalRag.intent.normalizedQuery)}`
+                      `https://life-republic.in/__internal/ai-qa-v4?p=${encodeURIComponent(requestedProvider)}&q=${encodeURIComponent(lexicalRag.intent.normalizedQuery)}`
                   )
                 : null;
         if (cacheReq && edgeCache) {
@@ -666,19 +668,19 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
         const providerOrder: Exclude<AIProviderId, 'auto' | 'canonical'>[] = [
             'gemini-search',
             'gemini',
+            'workers-ai-gemma',
+            'workers-ai',
+            'workers-ai-llama4',
+            'workers-ai-gpt-oss',
+            'workers-ai-qwen',
+            'workers-ai-mistral',
+            'workers-ai-deepseek',
             'openai',
             'claude',
             'perplexity',
             'grok',
             'deepseek',
             'mistral',
-            'workers-ai-gemma',
-            'workers-ai',
-            'workers-ai-llama4',
-            'workers-ai-gpt-oss',
-            'workers-ai-deepseek',
-            'workers-ai-qwen',
-            'workers-ai-mistral',
         ];
         const useAutoSearch = body.useGoogleSearch === true || needsLiveWebGrounding(query);
 
@@ -690,7 +692,8 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
                     : providerOrder;
 
             for (const candidate of orderedCandidates) {
-                llmResult = await runProvider(candidate, context.env || {}, systemPrompt, history, query, useAutoSearch);
+                const allowFallback = requestedProvider === candidate;
+                llmResult = await runProvider(candidate, context.env || {}, systemPrompt, history, query, useAutoSearch, allowFallback);
                 if (llmResult) break;
             }
         }
