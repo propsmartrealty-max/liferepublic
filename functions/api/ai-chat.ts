@@ -371,9 +371,11 @@ async function callWorkersAiModel(
     history: { role: 'user' | 'assistant'; content: string }[],
     query: string
 ): Promise<string | null> {
+    const isReasoningModel = REASONING_WORKERS_AI_MODELS.has(model);
     const result = await ai.run(model, {
         messages: [{ role: 'system', content: systemPrompt }, ...history, { role: 'user', content: query }],
-        max_tokens: REASONING_WORKERS_AI_MODELS.has(model) ? 1800 : 520,
+        max_tokens: isReasoningModel ? 2200 : 520,
+        ...(isReasoningModel ? { reasoning_effort: 'low' } : {}),
         temperature: 0.25,
     });
     const text =
@@ -654,7 +656,7 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
         const cacheReq =
             history.length === 0 && edgeCache
                 ? new Request(
-                      `https://life-republic.in/__internal/ai-qa-v4?p=${encodeURIComponent(requestedProvider)}&q=${encodeURIComponent(lexicalRag.intent.normalizedQuery)}`
+                      `https://life-republic.in/__internal/ai-qa-v5?p=${encodeURIComponent(requestedProvider)}&q=${encodeURIComponent(lexicalRag.intent.normalizedQuery)}`
                   )
                 : null;
         if (cacheReq && edgeCache) {
