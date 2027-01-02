@@ -1,7 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Calculator, ArrowRight, CheckCircle2 } from 'lucide-react';
-import { ALL_ECOSYSTEM_PROJECTS } from '../../data/ecosystem-content';
+import { CLUSTER_SUMMARIES } from '../../data/sectors-summary';
 
 interface CostSheetClusterMatcherProps {
     defaultConfig?: 'all' | '2bhk' | '3bhk' | '4bhk' | 'row-house' | 'plot';
@@ -79,7 +79,7 @@ export const CostSheetClusterMatcher: React.FC<CostSheetClusterMatcherProps> = (
     }, [agreementLakhs, isFemaleOwner, isReadyOC]);
 
     const matchedClusters = useMemo(() => {
-        return ALL_ECOSYSTEM_PROJECTS.filter((p) => {
+        return CLUSTER_SUMMARIES.filter((p) => {
             if (isReadyOC && p.status !== 'Ready to Move' && p.status !== 'Sold Out / Resale') {
                 return false;
             }

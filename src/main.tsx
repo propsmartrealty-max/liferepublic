@@ -1,4 +1,4 @@
-import { StrictMode } from 'react';
+import { StrictMode, startTransition } from 'react';
 import { hydrateRoot, createRoot } from 'react-dom/client';
 import { BrowserRouter } from 'react-router-dom';
 import './index.css';
@@ -35,13 +35,22 @@ async function bootstrap() {
         } catch {
             // Fall through cleanly if chunk preload fails
         }
-        hydrateRoot(rootElement, app, {
-            onRecoverableError(error) {
-                if (import.meta.env.DEV) {
-                    console.warn('Hydration recoverable notice:', error);
-                }
-            },
-        });
+        const runHydration = () => {
+            startTransition(() => {
+                hydrateRoot(rootElement, app, {
+                    onRecoverableError(error) {
+                        if (import.meta.env.DEV) {
+                            console.warn('Hydration recoverable notice:', error);
+                        }
+                    },
+                });
+            });
+        };
+        if (typeof window !== 'undefined' && typeof window.requestAnimationFrame === 'function') {
+            window.requestAnimationFrame(() => window.setTimeout(runHydration, 0));
+        } else {
+            runHydration();
+        }
     } else {
         createRoot(rootElement).render(app);
     }

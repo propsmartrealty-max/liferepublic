@@ -587,7 +587,14 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
             }
         }
 
-        const safeAnswer = scrubOutboundText(llmResult?.text || canonical.answer);
+        let rawAnswer = scrubOutboundText(llmResult?.text || canonical.answer);
+        if (rag.intent.isReraIntent && canonical.matchedClusters.length > 0) {
+            const primary = canonical.matchedClusters[0];
+            if (primary.rera && !rawAnswer.toUpperCase().includes(primary.rera.toUpperCase())) {
+                rawAnswer = `${rawAnswer}\n\nVerified MahaRERA: ${primary.name} (${primary.sector}) — ${primary.rera} | Possession: ${primary.possession}.`;
+            }
+        }
+        const safeAnswer = scrubOutboundText(rawAnswer);
         const usedFallback = !llmResult;
         const responsePayload = JSON.stringify({
             success: true,

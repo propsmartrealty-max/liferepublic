@@ -286,14 +286,12 @@ export const Navbar: React.FC = () => {
 
             {/* ── Prominent Main Navbar ──────────────────────────────── */}
             <header
-                className="fixed left-0 right-0 z-[110] transition-all duration-300 ease-[cubic-bezier(0.4,0,0.2,1)]"
+                className="fixed left-0 right-0 z-[110] sm:backdrop-blur-xl transition-all duration-300 ease-[cubic-bezier(0.4,0,0.2,1)]"
                 style={{
                     top: '3.5px',
-                    WebkitBackdropFilter: 'blur(30px) saturate(200%)',
-                    backdropFilter: 'blur(30px) saturate(200%)',
                     background: scrolled
-                        ? 'rgba(7, 8, 11, 0.95)'
-                        : 'rgba(7, 8, 11, 0.82)',
+                        ? 'rgba(7, 8, 11, 0.96)'
+                        : 'rgba(7, 8, 11, 0.92)',
                     borderBottom: scrolled
                         ? '1px solid rgba(255, 255, 255, 0.12)'
                         : '1px solid rgba(255, 255, 255, 0.08)',
@@ -332,7 +330,6 @@ export const Navbar: React.FC = () => {
                         {/* Live Township Status Pill (Desktop Prominent) */}
                         <div className="hidden xl:flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/[0.04] border border-white/10 text-[11px] font-medium text-white/70">
                             <span className="relative flex h-2 w-2">
-                                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
                                 <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
                             </span>
                             <span className="font-semibold text-white/90 tracking-wider uppercase text-[10px]">

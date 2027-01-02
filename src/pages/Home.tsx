@@ -327,7 +327,7 @@ export const Home: React.FC = () => {
                 </div>
 
                 <div className="relative z-10 max-w-5xl mx-auto text-center pt-24 pb-16 flex flex-col items-center">
-                    <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-[#E5C07B] text-xs font-semibold uppercase tracking-widest mb-6">
+                    <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 sm:backdrop-blur-md border border-white/20 text-[#E5C07B] text-xs font-semibold uppercase tracking-widest mb-6">
                         <Sparkles size={14} className="text-[#E5C07B]" />
                         <span>MahaRERA Registered 390-Acre Integrated Township</span>
                     </div>
@@ -343,19 +343,19 @@ export const Home: React.FC = () => {
 
                     {/* Township Highlights Badges */}
                     <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 w-full max-w-4xl mb-10 text-left">
-                        <div className="bg-white/5 backdrop-blur-md border border-white/10 rounded-xl p-3.5">
+                        <div className="bg-[#141414]/90 sm:bg-white/5 sm:backdrop-blur-md border border-white/10 rounded-xl p-3.5">
                             <span className="text-2xl font-bold text-[#E5C07B] block">390+</span>
                             <span className="text-xs text-gray-300 uppercase tracking-wider">Acres Master City</span>
                         </div>
-                        <div className="bg-white/5 backdrop-blur-md border border-white/10 rounded-xl p-3.5">
+                        <div className="bg-[#141414]/90 sm:bg-white/5 sm:backdrop-blur-md border border-white/10 rounded-xl p-3.5">
                             <span className="text-2xl font-bold text-[#E5C07B] block">20,000+</span>
                             <span className="text-xs text-gray-300 uppercase tracking-wider">Happy Residents</span>
                         </div>
-                        <div className="bg-white/5 backdrop-blur-md border border-white/10 rounded-xl p-3.5">
+                        <div className="bg-[#141414]/90 sm:bg-white/5 sm:backdrop-blur-md border border-white/10 rounded-xl p-3.5">
                             <span className="text-2xl font-bold text-[#E5C07B] block">16</span>
                             <span className="text-xs text-gray-300 uppercase tracking-wider">Township Sectors</span>
                         </div>
-                        <div className="bg-white/5 backdrop-blur-md border border-white/10 rounded-xl p-3.5">
+                        <div className="bg-[#141414]/90 sm:bg-white/5 sm:backdrop-blur-md border border-white/10 rounded-xl p-3.5">
                             <span className="text-2xl font-bold text-[#E5C07B] block">₹78L*</span>
                             <span className="text-xs text-gray-300 uppercase tracking-wider">Starting Price</span>
                         </div>
@@ -372,7 +372,7 @@ export const Home: React.FC = () => {
                         </a>
                         <button
                             onClick={() => handleEnquire(undefined, 'Price Sheet Download')}
-                            className="px-8 py-4 bg-white/10 hover:bg-white/20 text-white font-medium rounded-full border border-white/30 backdrop-blur-md transition-all duration-300 flex items-center gap-2 text-sm tracking-wide"
+                            className="px-8 py-4 bg-white/10 hover:bg-white/20 text-white font-medium rounded-full border border-white/30 sm:backdrop-blur-md transition-all duration-300 flex items-center gap-2 text-sm tracking-wide"
                         >
                             <Download size={16} className="text-[#E5C07B]" />
                             <span>Download 2026 Price Sheet</span>
@@ -389,7 +389,7 @@ export const Home: React.FC = () => {
             </header>
 
             {/* SECTION 1.5: SERP FEATURED SNIPPET & VERIFIED BUYER BRIEF */}
-            <section aria-label="Quick Township Overview" className="pt-12 px-4 md:px-8 max-w-7xl mx-auto">
+            <section aria-label="Quick Township Overview" className="cv-section pt-12 px-4 md:px-8 max-w-7xl mx-auto">
                 <SERPDirectAnswerCard
                     question="What Are the 2026 Prices, Configurations & MahaRERA Sectors at Kolte Patil Life Republic Hinjewadi?"
                     answer="Kolte Patil Life Republic (Survey No. 74, Marunji–Hinjewadi, Pune 411057) is a 390+ acre MahaRERA-approved integrated township across 16 sectors. Residences start at 2 BHK flats from ₹79 Lakhs* in Duet (R34) and ₹85 Lakhs* in Echoes (R31)—zero 1 BHK units exist—scaling through 3 BHK Atmos/Canvas towers (₹1.15 Cr*–₹1.89 Cr*) to 24K Espada row houses (₹3.40 Cr*) and Signature Villas (₹3.50 Cr*)."
@@ -419,7 +419,7 @@ export const Home: React.FC = () => {
             </section>
 
             {/* SECTION 2: EXECUTIVE SUMMARY & MASTER PLAN NARRATIVE */}
-            <section id="master-plan" className="py-20 px-4 md:px-8 max-w-7xl mx-auto border-b border-white/10">
+            <section id="master-plan" className="cv-section py-20 px-4 md:px-8 max-w-7xl mx-auto border-b border-white/10">
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
                     <div className="lg:col-span-7 space-y-6">
                         <div className="inline-flex items-center gap-2 text-[#E5C07B] text-xs uppercase font-semibold tracking-widest">
@@ -489,7 +489,7 @@ export const Home: React.FC = () => {
             </section>
 
             {/* SECTION 3: ACTIVE RESIDENTIAL CLUSTERS SHOWCASE */}
-            <section id="clusters" className="py-20 px-4 md:px-8 max-w-7xl mx-auto border-b border-white/10">
+            <section id="clusters" className="cv-section py-20 px-4 md:px-8 max-w-7xl mx-auto border-b border-white/10">
                 <div className="text-center max-w-3xl mx-auto mb-16">
                     <div className="inline-flex items-center gap-2 text-[#E5C07B] text-xs uppercase font-semibold tracking-widest mb-3">
                         <Sparkles size={14} />
@@ -597,7 +597,7 @@ export const Home: React.FC = () => {
             </section>
 
             {/* SECTION 4: 2026 PRICE LIST & CONFIGURATION MATRIX */}
-            <section id="pricing-matrix" className="py-20 px-4 md:px-8 max-w-7xl mx-auto border-b border-white/10">
+            <section id="pricing-matrix" className="cv-section py-20 px-4 md:px-8 max-w-7xl mx-auto border-b border-white/10">
                 <div className="text-center max-w-3xl mx-auto mb-16">
                     <div className="inline-flex items-center gap-2 text-[#E5C07B] text-xs uppercase font-semibold tracking-widest mb-3">
                         <FileCheck size={14} />
@@ -670,7 +670,7 @@ export const Home: React.FC = () => {
             </section>
 
             {/* SECTION 5: STRATEGIC HINJEWADI CONNECTIVITY MATRIX */}
-            <section id="location-connectivity" className="py-20 px-4 md:px-8 max-w-7xl mx-auto border-b border-white/10">
+            <section id="location-connectivity" className="cv-section py-20 px-4 md:px-8 max-w-7xl mx-auto border-b border-white/10">
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
                     <div className="lg:col-span-5 space-y-6">
                         <div className="inline-flex items-center gap-2 text-[#E5C07B] text-xs uppercase font-semibold tracking-widest">
@@ -716,7 +716,7 @@ export const Home: React.FC = () => {
             </section>
 
             {/* SECTION 6: MAHARERA COMPLIANCE REGISTRY */}
-            <section id="rera-compliance" className="py-20 px-4 md:px-8 max-w-7xl mx-auto border-b border-white/10">
+            <section id="rera-compliance" className="cv-section py-20 px-4 md:px-8 max-w-7xl mx-auto border-b border-white/10">
                 <div className="text-center max-w-3xl mx-auto mb-16">
                     <div className="inline-flex items-center gap-2 text-[#E5C07B] text-xs uppercase font-semibold tracking-widest mb-3">
                         <Shield size={14} />
@@ -760,7 +760,7 @@ export const Home: React.FC = () => {
             </section>
 
             {/* SECTION 6.5: TOWNSHIP EXPANSION & FUTURE BLUEPRINT (2026-2030) */}
-            <section id="township-expansion" className="py-20 px-4 md:px-8 max-w-7xl mx-auto border-b border-white/10 bg-[#0d0f16]/60 rounded-3xl my-12">
+            <section id="township-expansion" className="cv-section py-20 px-4 md:px-8 max-w-7xl mx-auto border-b border-white/10 bg-[#0d0f16]/60 rounded-3xl my-12">
                 <div className="text-center max-w-3xl mx-auto mb-16">
                     <div className="inline-flex items-center gap-2 text-[#E5C07B] text-xs uppercase font-semibold tracking-widest mb-3">
                         <Sparkles size={14} />
@@ -838,7 +838,7 @@ export const Home: React.FC = () => {
             </section>
 
             {/* SECTION 7: FREQUENTLY ASKED QUESTIONS (FAQPAGE SCHEMA) */}
-            <section id="faqs" className="py-20 px-4 md:px-8 max-w-5xl mx-auto border-b border-white/10">
+            <section id="faqs" className="cv-section py-20 px-4 md:px-8 max-w-5xl mx-auto border-b border-white/10">
                 <div className="text-center max-w-3xl mx-auto mb-16">
                     <div className="inline-flex items-center gap-2 text-[#E5C07B] text-xs uppercase font-semibold tracking-widest mb-3">
                         <Clock size={14} />
@@ -884,7 +884,7 @@ export const Home: React.FC = () => {
             </section>
 
             {/* SECTION 8: VIP SITE VISIT & CONVERSION BANNER */}
-            <section className="py-20 px-4 md:px-8 max-w-7xl mx-auto">
+            <section className="cv-section py-20 px-4 md:px-8 max-w-7xl mx-auto">
                 <div className="relative rounded-3xl overflow-hidden bg-gradient-to-r from-neutral-900 via-neutral-800 to-black p-8 sm:p-12 md:p-16 border border-[#E5C07B]/30 shadow-2xl text-center flex flex-col items-center">
                     <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#E5C07B]/10 border border-[#E5C07B]/30 text-[#E5C07B] text-xs font-semibold uppercase tracking-widest mb-6">
                         <CheckCircle2 size={14} />

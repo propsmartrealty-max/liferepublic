@@ -16,7 +16,7 @@ export const FloatingContact: React.FC = () => {
     return (
         <>
             <div className="fixed sm:bottom-8 bottom-6 sm:right-8 right-6 z-50 flex flex-col items-end gap-3">
-                <div className="flex flex-col gap-3 bg-[#151822] backdrop-blur-2xl p-2 rounded-full border border-white/20 shadow-glass">
+                <div className="flex flex-col gap-3 bg-[#151822]/95 sm:backdrop-blur-xl p-2 rounded-full border border-white/20 shadow-glass">
                     <a
                         href={`https://wa.me/919370552525?text=${encodeURIComponent("Hello, I am interested in Kolte Patil Life Republic Hinjewadi. Please share brochure and price details.")}`}
                         target="_blank"
@@ -38,9 +38,6 @@ export const FloatingContact: React.FC = () => {
                         aria-label="WhatsApp Enquiry"
                     >
                         <MessageSquare className="sm:size-[24px] size-[20px]" />
-                        {!isLive && (
-                             <span className="absolute inset-0 rounded-full border-2 border-primary bg-accent animate-ping opacity-20 pointer-events-none" />
-                        )}
                     </a>
 
                     <a
@@ -52,9 +49,6 @@ export const FloatingContact: React.FC = () => {
                         title="Call Sales Office"
                     >
                         <Phone className="sm:size-[24px] size-[20px]" />
-                        {isLive && (
-                            <span className="absolute inset-0 rounded-full border-2 border-primary bg-accent animate-ping opacity-20 pointer-events-none" />
-                        )}
                     </a>
                 </div>
             </div>

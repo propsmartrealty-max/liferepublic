@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ChevronDown, ChevronUp, Sparkles, Building2, MapPin, Tag, Compass } from 'lucide-react';
-import { ALL_ECOSYSTEM_PROJECTS } from '../../data/ecosystem-content';
+import { CLUSTER_SUMMARIES } from '../../data/sectors-summary';
 
 export const KeywordEcosystem: React.FC = () => {
     const [showExtendedSectors, setShowExtendedSectors] = useState(false);
@@ -64,7 +64,7 @@ export const KeywordEcosystem: React.FC = () => {
                             <span>Active &amp; Signature Sectors</span>
                         </div>
                         <ul className="space-y-1.5 text-[11px] text-gray-700">
-                            {ALL_ECOSYSTEM_PROJECTS.slice(0, 8).map((proj) => (
+                            {CLUSTER_SUMMARIES.slice(0, 8).map((proj) => (
                                 <li key={proj.id}>
                                     <Link to={`/projects/${proj.slug}`} className="hover:text-amber-700 hover:underline block">
                                         {proj.name} ({proj.sector}) · {proj.price}
@@ -119,7 +119,7 @@ export const KeywordEcosystem: React.FC = () => {
                 {/* Expandable 16-Cluster Spec Dossier & FAQ Cross-Links */}
                 {showExtendedSectors && (
                     <div className="mt-8 pt-6 border-t border-gray-200 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3 text-[11px]">
-                        {ALL_ECOSYSTEM_PROJECTS.map((proj) => (
+                        {CLUSTER_SUMMARIES.map((proj) => (
                             <div key={proj.id} className="p-3 bg-white border border-gray-200 rounded-lg space-y-1">
                                 <div className="font-bold text-gray-900">{proj.name} · {proj.sector}</div>
                                 <div className="text-gray-600 font-mono text-[10px]">RERA: {proj.rera}</div>

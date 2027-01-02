@@ -162,6 +162,12 @@ p a, span a {
   min-width: auto;
 }
 
+/* Defer off-screen style, layout & paint on long landing pages without hurting CLS */
+.cv-section {
+  content-visibility: auto;
+  contain-intrinsic-block-size: auto 720px;
+}
+
 /* Mobile image optimization constraints */
 img {
   max-width: 100%;

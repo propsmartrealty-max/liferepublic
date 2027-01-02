@@ -2,7 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { RERA_REGISTRY } from '../../data/rera';
 import { Facebook, Instagram, Twitter, Linkedin, Phone, MapPin, ArrowUpRight } from 'lucide-react';
-import { pseoSlugs, pseoRegistry } from '../../data/pseo-registry';
+import { FOOTER_PSEO_LINKS } from '../../data/sectors-summary';
 import { seoClusters } from '../../data/seo-clusters';
 import { KeywordEcosystem } from '../seo/KeywordEcosystem';
 
@@ -19,16 +19,13 @@ export const Footer: React.FC = () => {
 
     return (
         <>
-        <footer className="relative bg-white text-[#202124] font-bold pt-24 pb-12 overflow-hidden">
+        <footer className="cv-section relative bg-white text-[#202124] font-bold pt-24 pb-12 overflow-hidden">
             {/* Fluid Curve Top */}
             <div className="absolute top-0 left-0 w-full overflow-hidden leading-[0]">
                 <svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none" className="relative block w-[calc(113%+1.3px)] h-[60px] md:h-[100px] fill-primary">
                     <path d="M985.66,92.83C906.67,72,823.78,31,743.84,14.19c-82.26-17.34-168.06-16.33-250.45.39-57.84,11.73-114,31.07-172,41.86A600.21,600.21,0,0,1,0,27.35V120H1200V95.8C1132.19,118.92,1055.71,111.31,985.66,92.83Z" className="shape-fill"></path>
                 </svg>
             </div>
-
-            {/* Background Glow */}
-            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-accent/5 rounded-full blur-[120px] pointer-events-none"></div>
 
             <div className="container mx-auto px-6 relative z-10 pt-16">
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-6 lg:gap-8 mb-8">
@@ -270,10 +267,10 @@ export const Footer: React.FC = () => {
                                         <span className="text-gray-300 mx-1">|</span>
                                     </span>
                                 ))}
-                                {pseoSlugs.slice(0, 15).map((slug, idx) => (
-                                    <span key={slug} className="inline-flex items-center">
-                                        <Link to={`/location/${slug}`} className="inline-block py-2 px-1.5 text-xs text-[#3c4043] hover:text-[#202124] hover:rainbow-text-clip font-semibold transition-colors">{pseoRegistry[slug].title.split('|')[0].trim()}</Link>
-                                        {idx !== 14 && <span className="text-gray-300 mx-1">|</span>}
+                                {FOOTER_PSEO_LINKS.map((item, idx) => (
+                                    <span key={item.slug} className="inline-flex items-center">
+                                        <Link to={`/location/${item.slug}`} className="inline-block py-2 px-1.5 text-xs text-[#3c4043] hover:text-[#202124] hover:rainbow-text-clip font-semibold transition-colors">{item.label}</Link>
+                                        {idx !== FOOTER_PSEO_LINKS.length - 1 && <span className="text-gray-300 mx-1">|</span>}
                                     </span>
                                 ))}
                             </div>
