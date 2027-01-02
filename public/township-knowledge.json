@@ -39,7 +39,7 @@
       "label": "Auto Ensemble Router",
       "modelName": "enterprise-grounded-ensemble-v4",
       "vendor": "Life Republic Edge AI",
-      "role": "BGE cross-encoder RAG routing across Gemini Search Grounding & 7 live Cloudflare Workers AI models",
+      "role": "BGE cross-encoder RAG routing across 6 live Cloudflare Workers AI LLMs & optional Gemini Search Grounding",
       "edgeNative": true
     },
     {
@@ -76,11 +76,10 @@
     },
     {
       "id": "workers-ai-deepseek",
-      "label": "DeepSeek v4.1 Flash (Edge Live)",
-      "modelName": "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
-      "vendor": "Cloudflare Workers AI / DeepSeek",
-      "role": "Deep reasoning carpet-area, cost-sheet & ROI comparison at the edge",
-      "edgeNative": true
+      "label": "DeepSeek (Cloud / Workers Paid Tier)",
+      "modelName": "deepseek-chat / @cf/deepseek-ai/deepseek-v4.1-flash-1214",
+      "vendor": "DeepSeek / Cloudflare Workers Paid",
+      "role": "Auto-routes to Edge Qwen 3.8 on Workers Free tier or uses DEEPSEEK_API_KEY"
     },
     {
       "id": "workers-ai-qwen",
@@ -145,7 +144,7 @@
       "label": "DeepSeek Cloud",
       "modelName": "deepseek-chat",
       "vendor": "DeepSeek",
-      "role": "Cloud DeepSeek synthesis (auto-routes to Edge DeepSeek v4.1 if key unset)"
+      "role": "Cloud DeepSeek synthesis (auto-routes to Edge Qwen 3.8 if key unset)"
     },
     {
       "id": "mistral",

@@ -45,12 +45,12 @@ export interface AIModelDescriptor {
 }
 
 export const AI_MODEL_CATALOG: AIModelDescriptor[] = [
-    { id: 'auto', label: 'Auto Ensemble Router', modelName: 'enterprise-grounded-ensemble-v4', vendor: 'Life Republic Edge AI', role: 'BGE cross-encoder RAG routing across Gemini Search Grounding & 7 live Cloudflare Workers AI models', edgeNative: true },
+    { id: 'auto', label: 'Auto Ensemble Router', modelName: 'enterprise-grounded-ensemble-v4', vendor: 'Life Republic Edge AI', role: 'BGE cross-encoder RAG routing across 6 live Cloudflare Workers AI LLMs & optional Gemini Search Grounding', edgeNative: true },
     { id: 'workers-ai-gemma', label: 'Google Gemma 4 26B (Edge Live)', modelName: '@cf/google/gemma-4-26b-a4b-it', vendor: 'Cloudflare Workers AI / Google', role: 'Primary low-latency edge model with BGE neural RAG grounding', edgeNative: true },
     { id: 'workers-ai', label: 'Meta Llama 3.3 70B (Edge Live)', modelName: '@cf/meta/llama-3.3-70b-instruct-fp8-fast', vendor: 'Cloudflare Workers AI / Meta', role: 'High-throughput 70B FP8 synthesis over verified RERA clusters', edgeNative: true },
     { id: 'workers-ai-llama4', label: 'Meta Llama 4 Scout 17B (Edge Live)', modelName: '@cf/meta/llama-4-scout-17b-16e-instruct', vendor: 'Cloudflare Workers AI / Meta', role: 'Next-gen MoE reasoning on township pricing & floor plans', edgeNative: true },
     { id: 'workers-ai-gpt-oss', label: 'OpenAI GPT-OSS 120B (Edge Live)', modelName: '@cf/openai/gpt-oss-120b', vendor: 'Cloudflare Workers AI / OpenAI', role: '120B open-weight structured real-estate comparison & NRI reasoning', edgeNative: true },
-    { id: 'workers-ai-deepseek', label: 'DeepSeek v4.1 Flash (Edge Live)', modelName: '@cf/deepseek-ai/deepseek-v4.1-flash-1214', vendor: 'Cloudflare Workers AI / DeepSeek', role: 'Deep reasoning carpet-area, cost-sheet & ROI comparison at the edge', edgeNative: true },
+    { id: 'workers-ai-deepseek', label: 'DeepSeek (Cloud / Workers Paid Tier)', modelName: 'deepseek-chat / @cf/deepseek-ai/deepseek-v4.1-flash-1214', vendor: 'DeepSeek / Cloudflare Workers Paid', role: 'Auto-routes to Edge Qwen 3.8 on Workers Free tier or uses DEEPSEEK_API_KEY' },
     { id: 'workers-ai-qwen', label: 'Qwen 3.8 27B (Edge Live)', modelName: '@cf/qwen/qwen3.8-27b', vendor: 'Cloudflare Workers AI / Qwen', role: 'Analytical multi-sector & Pune micro-market advisory', edgeNative: true },
     { id: 'workers-ai-mistral', label: 'Mistral Small 3.1 24B (Edge Live)', modelName: '@cf/mistralai/mistral-small-3.1-24b-instruct', vendor: 'Cloudflare Workers AI / Mistral', role: 'Multilingual & European/NRI FEMA investment synthesis', edgeNative: true },
     { id: 'gemini-search', label: 'Gemini 2.5 + Google Search Grounding', modelName: 'gemini-2.5-flash (google_search + url_context)', vendor: 'Google DeepMind / Web Search', role: 'Live Google Search & URL context grounded reasoning (requires GEMINI_API_KEY, auto-routes to Edge AI)' },
@@ -59,7 +59,7 @@ export const AI_MODEL_CATALOG: AIModelDescriptor[] = [
     { id: 'claude', label: 'Anthropic Claude', modelName: 'claude-3-5-haiku-latest', vendor: 'Anthropic', role: 'Precision RERA compliance explanations (auto-routes to Edge AI if key unset)' },
     { id: 'perplexity', label: 'Perplexity Sonar', modelName: 'sonar', vendor: 'Perplexity AI', role: 'Citation synthesis (auto-routes to Edge AI if key unset)' },
     { id: 'grok', label: 'xAI Grok', modelName: 'grok-3-mini', vendor: 'xAI', role: 'Concise Q&A (auto-routes to Edge AI if key unset)' },
-    { id: 'deepseek', label: 'DeepSeek Cloud', modelName: 'deepseek-chat', vendor: 'DeepSeek', role: 'Cloud DeepSeek synthesis (auto-routes to Edge DeepSeek v4.1 if key unset)' },
+    { id: 'deepseek', label: 'DeepSeek Cloud', modelName: 'deepseek-chat', vendor: 'DeepSeek', role: 'Cloud DeepSeek synthesis (auto-routes to Edge Qwen 3.8 if key unset)' },
     { id: 'mistral', label: 'Mistral Cloud', modelName: 'mistral-small-latest', vendor: 'Mistral AI', role: 'Cloud Mistral synthesis (auto-routes to Edge Mistral 3.1 if key unset)' },
     { id: 'canonical', label: 'Canonical Township Engine', modelName: 'life-republic-canonical-v3', vendor: 'Kolte Patil Life Republic Knowledge Base', role: 'Zero-latency deterministic grounded engine over all 16 MahaRERA clusters', edgeNative: true },
 ];

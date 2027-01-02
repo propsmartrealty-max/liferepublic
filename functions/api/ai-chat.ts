@@ -360,7 +360,6 @@ async function rerankRagHits(
 
 const REASONING_WORKERS_AI_MODELS = new Set([
     '@cf/google/gemma-4-26b-a4b-it',
-    '@cf/deepseek-ai/deepseek-v4.1-flash-1214',
     '@cf/openai/gpt-oss-120b',
 ]);
 
@@ -372,18 +371,25 @@ async function callWorkersAiModel(
     query: string
 ): Promise<string | null> {
     const isReasoningModel = REASONING_WORKERS_AI_MODELS.has(model);
-    const result = await ai.run(model, {
+    const raw = (await ai.run(model, {
         messages: [{ role: 'system', content: systemPrompt }, ...history, { role: 'user', content: query }],
         max_tokens: isReasoningModel ? 2200 : 520,
         ...(isReasoningModel ? { reasoning_effort: 'low' } : {}),
         temperature: 0.25,
-    });
+    })) as {
+        response?: unknown;
+        choices?: { message?: { content?: unknown }; finish_reason?: unknown }[];
+        result?: { choices?: { message?: { content?: unknown }; finish_reason?: unknown }[] };
+    } | null;
     const text =
-        typeof result?.response === 'string' && result.response.trim()
-            ? result.response.trim()
-            : typeof result?.choices?.[0]?.message?.content === 'string' && result.choices[0].message.content.trim()
-              ? result.choices[0].message.content.trim()
-              : '';
+        typeof raw?.response === 'string' && raw.response.trim()
+            ? raw.response.trim()
+            : typeof raw?.choices?.[0]?.message?.content === 'string' && raw.choices[0].message.content.trim()
+              ? raw.choices[0].message.content.trim()
+              : typeof raw?.result?.choices?.[0]?.message?.content === 'string' &&
+                  raw.result.choices[0].message.content.trim()
+                ? raw.result.choices[0].message.content.trim()
+                : '';
     return text || null;
 }
 
@@ -392,15 +398,15 @@ const WORKERS_AI_MODEL_MAP: Partial<Record<AIProviderId, string>> = {
     'workers-ai': '@cf/meta/llama-3.3-70b-instruct-fp8-fast',
     'workers-ai-llama4': '@cf/meta/llama-4-scout-17b-16e-instruct',
     'workers-ai-gpt-oss': '@cf/openai/gpt-oss-120b',
-    'workers-ai-deepseek': '@cf/deepseek-ai/deepseek-v4.1-flash-1214',
     'workers-ai-qwen': '@cf/qwen/qwen3.8-27b',
     'workers-ai-mistral': '@cf/mistralai/mistral-small-3.1-24b-instruct',
 };
 
-const EDGE_CLOUD_FALLBACK_MODEL_MAP: Partial<Record<AIProviderId, string>> = {
-    openai: '@cf/openai/gpt-oss-120b',
-    deepseek: '@cf/deepseek-ai/deepseek-v4.1-flash-1214',
-    mistral: '@cf/mistralai/mistral-small-3.1-24b-instruct',
+const EDGE_CLOUD_FALLBACK_MAP: Partial<Record<AIProviderId, { provider: AIProviderId; model: string }>> = {
+    openai: { provider: 'workers-ai-gpt-oss', model: '@cf/openai/gpt-oss-120b' },
+    deepseek: { provider: 'workers-ai-qwen', model: '@cf/qwen/qwen3.8-27b' },
+    'workers-ai-deepseek': { provider: 'workers-ai-qwen', model: '@cf/qwen/qwen3.8-27b' },
+    mistral: { provider: 'workers-ai-mistral', model: '@cf/mistralai/mistral-small-3.1-24b-instruct' },
 };
 
 async function runProvider(
@@ -462,7 +468,7 @@ async function runProvider(
             );
             if (text) return { text, provider: 'grok', model: 'grok-3-mini' };
         }
-        if (provider === 'deepseek' && hasUsableSecret(env.DEEPSEEK_API_KEY)) {
+        if ((provider === 'deepseek' || provider === 'workers-ai-deepseek') && hasUsableSecret(env.DEEPSEEK_API_KEY)) {
             const text = await callOpenAICompatible(
                 'https://api.deepseek.com/v1/chat/completions',
                 env.DEEPSEEK_API_KEY,
@@ -485,10 +491,10 @@ async function runProvider(
             if (text) return { text, provider: 'mistral', model: 'mistral-small-latest' };
         }
 
-        const edgeCloudModel = allowEdgeCloudFallback ? EDGE_CLOUD_FALLBACK_MODEL_MAP[provider] : undefined;
-        if (edgeCloudModel && env.AI?.run) {
-            const text = await callWorkersAiModel(env.AI, edgeCloudModel, systemPrompt, history, query);
-            if (text) return { text, provider: 'workers-ai-' + (provider === 'openai' ? 'gpt-oss' : provider) as AIProviderId, model: edgeCloudModel };
+        const edgeCloudFallback = allowEdgeCloudFallback ? EDGE_CLOUD_FALLBACK_MAP[provider] : undefined;
+        if (edgeCloudFallback && env.AI?.run) {
+            const text = await callWorkersAiModel(env.AI, edgeCloudFallback.model, systemPrompt, history, query);
+            if (text) return { text, provider: edgeCloudFallback.provider, model: edgeCloudFallback.model };
         }
 
         const workersAiModel = WORKERS_AI_MODEL_MAP[provider];
@@ -530,7 +536,7 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
                     workersAi: workersAiReady,
                     workersAiLlama4Scout: workersAiReady,
                     workersAiGptOss120b: workersAiReady,
-                    workersAiDeepseek: workersAiReady,
+                    workersAiDeepseek: false,
                     workersAiQwen: workersAiReady,
                     workersAiMistral31: workersAiReady,
                     openai: hasUsableSecret(env.OPENAI_API_KEY),
@@ -550,7 +556,6 @@ export const onRequestGet: PagesFunction<Env> = async (context) => {
                         '@cf/meta/llama-3.3-70b-instruct-fp8-fast',
                         '@cf/meta/llama-4-scout-17b-16e-instruct',
                         '@cf/openai/gpt-oss-120b',
-                        '@cf/deepseek-ai/deepseek-v4.1-flash-1214',
                         '@cf/qwen/qwen3.8-27b',
                         '@cf/mistralai/mistral-small-3.1-24b-instruct',
                     ],
@@ -656,7 +661,7 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
         const cacheReq =
             history.length === 0 && edgeCache
                 ? new Request(
-                      `https://life-republic.in/__internal/ai-qa-v5?p=${encodeURIComponent(requestedProvider)}&q=${encodeURIComponent(lexicalRag.intent.normalizedQuery)}`
+                      `https://life-republic.in/__internal/ai-qa-v6?p=${encodeURIComponent(requestedProvider)}&q=${encodeURIComponent(lexicalRag.intent.normalizedQuery)}`
                   )
                 : null;
         if (cacheReq && edgeCache) {
@@ -676,7 +681,6 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
             'workers-ai-gpt-oss',
             'workers-ai-qwen',
             'workers-ai-mistral',
-            'workers-ai-deepseek',
             'openai',
             'claude',
             'perplexity',
@@ -689,13 +693,22 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
         let llmResult: { text: string; provider: AIProviderId; model: string; webGrounding?: WebGroundingResult } | null = null;
         if (requestedProvider !== 'canonical') {
             const orderedCandidates =
-                requestedProvider !== 'auto' && providerOrder.includes(requestedProvider)
+                requestedProvider !== 'auto' &&
+                (providerOrder.includes(requestedProvider) || requestedProvider === 'workers-ai-deepseek')
                     ? [requestedProvider, ...providerOrder.filter((p) => p !== requestedProvider)]
                     : providerOrder;
 
             for (const candidate of orderedCandidates) {
                 const allowFallback = requestedProvider === candidate;
-                llmResult = await runProvider(candidate, context.env || {}, systemPrompt, history, query, useAutoSearch, allowFallback);
+                llmResult = await runProvider(
+                    candidate,
+                    context.env || {},
+                    systemPrompt,
+                    history,
+                    query,
+                    useAutoSearch,
+                    allowFallback
+                );
                 if (llmResult) break;
             }
         }

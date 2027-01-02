@@ -172,7 +172,7 @@ export const TownshipAgent: React.FC<{ defaultOpen?: boolean }> = ({ defaultOpen
                                         </span>
                                     </h3>
                                     <p className="text-[11px] text-gray-300 font-medium">
-                                        {liveProviders ? '7 Edge LLMs + BGE Neural RAG' : 'All 16 MahaRERA Clusters · Hinjewadi'}
+                                        {liveProviders ? '6 Edge LLMs + BGE Neural RAG' : 'All 16 MahaRERA Clusters · Hinjewadi'}
                                     </p>
                                 </div>
                             </div>
